@@ -1,0 +1,53 @@
+/* Light and dark themes (CLAUDE.md section 5, 2026-11-22); html[data-theme] is set before first paint in index.html. */
+
+:root {
+  /* Tailwind colour channels, used as rgb(var(--rgb-x) / alpha) */
+  --rgb-primary: 37 77 219; --rgb-primary-hover: 29 63 185; --rgb-secondary: 57 93 133;
+  --rgb-accent: 174 131 50; --rgb-accent-light: 250 241 220;
+  --rgb-bg: 231 236 243; --rgb-surface: 255 255 255; --rgb-surface-muted: 242 245 250;
+  --rgb-ink: 20 32 56; --rgb-ink-soft: 91 104 125; --rgb-line: 206 216 230;
+  --rgb-success: 22 134 91; --rgb-warning: 128 87 13; --rgb-danger: 185 59 59;
+  /* Tokens introduced by the colour mapping */
+  --surface-subtle: #F9FAFC; --text-faint: #94A0B3;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --rgb-primary: 110 145 245; --rgb-primary-hover: 140 168 248; --rgb-secondary: 120 150 200;
+  --rgb-accent: 230 180 80; --rgb-accent-light: 58 46 22;
+  --rgb-bg: 14 20 36; --rgb-surface: 22 29 48; --rgb-surface-muted: 31 40 64;
+  --rgb-ink: 230 234 242; --rgb-ink-soft: 163 174 194; --rgb-line: 42 53 80;
+  --rgb-success: 74 200 145; --rgb-warning: 230 180 80; --rgb-danger: 240 120 120;
+  color-scheme: dark;
+}
+
+/* Dark token values; repeated on the workspace shells because they redefine tokens at that level. */
+html[data-theme="dark"],
+html[data-theme="dark"] .workspace-shell,
+html[data-theme="dark"] :is(.workspace-shell--dept_head, .workspace-shell--registrar) {
+  --primary: #6E91F5; --primary-hover: #8CA8F8; --secondary: #7896C8;
+  --accent-yellow: #E6B450; --accent-yellow-light: #3A2E16;
+  --background: #0E1424; --surface: #161D30; --surface-subtle: #1A2236; --surface-muted: #1F2840;
+  --text-primary: #E6EAF2; --text-secondary: #A3AEC2; --text-faint: #6F7B91; --border: #2A3550;
+  --success: #4AC891; --warning: #E6B450; --danger: #F07878;
+  --dh-primary: #6E91F5; --dh-primary-hover: #8CA8F8; --dh-primary-soft: #1E2B4F;
+  --dh-bg: #0E1424; --dh-surface: #161D30; --dh-subtle: #1A2236;
+  --dh-ink: #E6EAF2; --dh-muted: #A3AEC2; --dh-faint: #6F7B91; --dh-line: #2A3550;
+  --dh-success: #4AC891; --dh-warning: #E6B450; --dh-danger: #F07878;
+}
+html[data-theme="dark"] body { background: var(--background); color: var(--text-primary); }
+
+/* Pastel status tints become translucent tints of their own text colour on dark. */
+html[data-theme="dark"] :is(.dh-pill, .bd-tag, .book-tag, .directory-status, .overview-badge, .campus-tile-icon, .dh-stat-icon, .dh-empty-icon, .ai-mark, .ai-avatar) { background: color-mix(in srgb, currentColor 16%, transparent) !important; }
+html[data-theme="dark"] :is(.dh-feedback, .dh-inline-error, .bd-error, .ai-error, .ai-alert) { background: color-mix(in srgb, currentColor 12%, transparent); border-color: color-mix(in srgb, currentColor 30%, transparent); }
+html[data-theme="dark"] :is(.dh-attn-sched.is-todo) { background: color-mix(in srgb, var(--warning) 8%, transparent); }
+html[data-theme="dark"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+html[data-theme="dark"] :is(input, select, textarea) { background-color: var(--surface); color: var(--text-primary); border-color: var(--border); }
+html[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--text-faint); }
+html[data-theme="dark"] img[src$="granby-logo.png"] { filter: drop-shadow(0 0 1px rgba(255,255,255,.25)); }
+
+/* Theme choice inside the profile menu */
+.theme-choice { display: flex; gap: 2px; margin: 4px; padding: 2px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-muted); }
+.theme-choice button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 30px !important; padding: 4px 6px !important; border-radius: 5px; font-size: .75rem !important; color: var(--text-secondary); }
+.theme-choice button[aria-pressed="true"] { background: var(--surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.theme-label { padding: 6px 10px 0; font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }

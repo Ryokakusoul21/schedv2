@@ -1,0 +1,7 @@
+.env*
+node_modules/
+dist/
+scripts/fixtures/
+supabase/.temp/
+artifacts/
+*.tsbuildinfo

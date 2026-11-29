@@ -1,0 +1,62 @@
+/* Selectable colour palettes (docs/DECISIONS.md 2026-11-26). Navy is the default and needs no rules.
+   Each palette sets: Tailwind channels, the hex tokens the workspace stylesheets use, and the sidebar tint.
+   Status colours (success / warning / danger) are deliberately untouched. */
+
+/* ---------- Violet (from the profile reference) ---------- */
+html[data-palette="violet"], html[data-palette="violet"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 124 58 237; --rgb-primary-hover: 109 40 217; --rgb-secondary: 134 76 190;
+  --rgb-accent: 192 38 211; --rgb-accent-light: 250 232 255;
+  --primary: #7C3AED; --primary-hover: #6D28D9; --secondary: #864CBE; --accent-yellow: #C026D3; --accent-yellow-light: #FAE8FF;
+  --dh-primary: #7C3AED; --dh-primary-hover: #6D28D9; --dh-primary-soft: #F3ECFE;
+  --pal-sidebar: #1A0B33; --pal-hero: linear-gradient(135deg, #2E1065, #7C3AED 60%, #C026D3);
+}
+html[data-theme="dark"][data-palette="violet"], html[data-theme="dark"][data-palette="violet"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 167 139 250; --rgb-primary-hover: 196 181 253; --rgb-secondary: 180 140 230;
+  --rgb-accent: 232 121 249; --rgb-accent-light: 60 20 70;
+  --primary: #A78BFA; --primary-hover: #C4B5FD; --secondary: #B48CE6; --accent-yellow: #E879F9; --accent-yellow-light: #3C1446;
+  --dh-primary: #A78BFA; --dh-primary-hover: #C4B5FD; --dh-primary-soft: #2A1B4A;
+  --rgb-bg: 13 10 24; --rgb-surface: 24 19 38; --rgb-surface-muted: 34 27 54; --rgb-line: 52 42 78;
+  --background: #0D0A18; --surface: #181326; --surface-subtle: #1C1630; --surface-muted: #221B36; --border: #342A4E;
+  --dh-bg: #0D0A18; --dh-surface: #181326; --dh-subtle: #1C1630; --dh-line: #342A4E;
+  --pal-sidebar: #0B0616;
+}
+
+/* ---------- Emerald ---------- */
+html[data-palette="emerald"], html[data-palette="emerald"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 15 138 106; --rgb-primary-hover: 11 112 86; --rgb-secondary: 46 110 94;
+  --rgb-accent: 183 121 31; --rgb-accent-light: 252 240 214;
+  --primary: #0F8A6A; --primary-hover: #0B7056; --secondary: #2E6E5E; --accent-yellow: #B7791F; --accent-yellow-light: #FCF0D6;
+  --dh-primary: #0F8A6A; --dh-primary-hover: #0B7056; --dh-primary-soft: #E6F5F0;
+  --pal-sidebar: #052A22;
+}
+html[data-theme="dark"][data-palette="emerald"], html[data-theme="dark"][data-palette="emerald"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 52 211 153; --rgb-primary-hover: 110 231 183; --rgb-secondary: 100 180 160;
+  --primary: #34D399; --primary-hover: #6EE7B7; --secondary: #64B4A0;
+  --dh-primary: #34D399; --dh-primary-hover: #6EE7B7; --dh-primary-soft: #123A30;
+  --rgb-bg: 8 20 18; --rgb-surface: 16 30 27; --rgb-surface-muted: 23 42 38; --rgb-line: 36 60 54;
+  --background: #081412; --surface: #101E1B; --surface-subtle: #13241F; --surface-muted: #172A26; --border: #243C36;
+  --dh-bg: #081412; --dh-surface: #101E1B; --dh-subtle: #13241F; --dh-line: #243C36;
+  --pal-sidebar: #03120E;
+}
+
+/* ---------- Crimson ---------- */
+html[data-palette="crimson"], html[data-palette="crimson"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 180 35 60; --rgb-primary-hover: 150 26 48; --rgb-secondary: 31 78 121;
+  --rgb-accent: 31 78 121; --rgb-accent-light: 228 238 248;
+  --primary: #B4233C; --primary-hover: #961A30; --secondary: #1F4E79; --accent-yellow: #1F4E79; --accent-yellow-light: #E4EEF8;
+  --dh-primary: #B4233C; --dh-primary-hover: #961A30; --dh-primary-soft: #FCEBEE;
+  --pal-sidebar: #2A0810;
+}
+html[data-theme="dark"][data-palette="crimson"], html[data-theme="dark"][data-palette="crimson"] :is(.workspace-shell, .workspace-shell--dept_head, .workspace-shell--registrar) {
+  --rgb-primary: 251 113 133; --rgb-primary-hover: 253 164 175; --rgb-secondary: 125 170 215;
+  --rgb-accent: 125 170 215; --rgb-accent-light: 20 36 56;
+  --primary: #FB7185; --primary-hover: #FDA4AF; --secondary: #7DAAD7; --accent-yellow: #7DAAD7; --accent-yellow-light: #142438;
+  --dh-primary: #FB7185; --dh-primary-hover: #FDA4AF; --dh-primary-soft: #3E1520;
+  --rgb-bg: 20 10 13; --rgb-surface: 31 18 22; --rgb-surface-muted: 42 25 30; --rgb-line: 64 40 47;
+  --background: #140A0D; --surface: #1F1216; --surface-subtle: #24151A; --surface-muted: #2A191E; --border: #40282F;
+  --dh-bg: #140A0D; --dh-surface: #1F1216; --dh-subtle: #24151A; --dh-line: #40282F;
+  --pal-sidebar: #12040A;
+}
+
+/* Navy sidebar follows the palette */
+html[data-palette]:not([data-palette="navy"]) .workspace-shell .shell-sidebar { background: var(--pal-sidebar); }

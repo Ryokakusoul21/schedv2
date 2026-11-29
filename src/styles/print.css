@@ -1,0 +1,45 @@
+/* Print and PDF: one table layout for every list (PrintSheet). Colours are fixed so dark mode and palettes never reach paper. */
+.print-sheet { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm 18mm; @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, sans-serif; color: #64748b; } }
+
+  /* Only pages that render a PrintSheet are affected; every other page prints as before. */
+  body:has(.print-sheet) { background: #fff !important; }
+  body:has(.print-sheet) #root { display: none !important; }
+
+  .print-sheet { display: block; color: #111827; background: #fff; font: 10pt/1.4 Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ps-head { margin-bottom: 10pt; padding-bottom: 8pt; border-bottom: 2pt solid #203764; }
+  .ps-org { font-size: 8.5pt; font-weight: 700; letter-spacing: .08em; color: #203764; }
+  .ps-head h1 { margin: 3pt 0 2pt; font-size: 16pt; font-weight: 700; }
+  .ps-meta { font-size: 9pt; color: #475569; }
+
+  .ps-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .ps-table thead { display: table-header-group; }
+  .ps-table th, .ps-table td { padding: 4.5pt 6pt; text-align: left; vertical-align: top; }
+  .ps-table thead th { background: #203764; color: #fff; font-weight: 700; }
+  .ps-table .is-right { text-align: right; font-variant-numeric: tabular-nums; }
+  .ps-table tbody tr { break-inside: avoid; }
+  .ps-table tr.ps-row:nth-of-type(even) td { background: #eef2fa; }
+  .ps-table tr.ps-group th { background: #dbe4f3; color: #203764; font-size: 10pt; border-top: 1pt solid #203764; break-after: avoid; }
+  .ps-table tr.ps-subtotal td { font-weight: 700; border-top: .5pt solid #94a3b8; color: #334155; }
+  .ps-table tr.ps-total td { font-weight: 700; border-top: 1.5pt solid #203764; border-bottom: 1.5pt solid #203764; background: #f1f5f9; }
+  .ps-empty { padding: 24pt 0; color: #475569; }
+  .ps-foot { position: fixed; bottom: -12mm; left: 0; font-size: 8.5pt; color: #64748b; }
+
+  /* Schedule import comparison only: one landscape page per section, original and imported side by side. */
+  @page pair { size: A4 landscape; margin: 10mm 12mm 18mm; @bottom-left { content: "Granby Colleges of Science and Technology · Schedule Import Comparison"; font: 8.5pt Arial, sans-serif; color: #64748b; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Arial, sans-serif; color: #64748b; } }
+  @page report { @bottom-left { content: "Granby Colleges of Science and Technology · Schedule Import Comparison"; font: 8.5pt Arial, sans-serif; color: #64748b; } }
+  /* The report puts its footer in the page margin, because a fixed footer misplaces when portrait and landscape pages mix. */
+  body:has(.print-sheet.has-appendix) { page: report; }
+  .print-sheet.has-appendix .ps-foot { display: none; }
+  .ps-pair { page: pair; break-before: page; break-inside: avoid; }
+  .ps-pair h2 { font-size: 11pt; font-weight: 700; color: #203764; margin: 0 0 4pt; }
+  .ps-pair-row { display: flex; gap: 8mm; justify-content: center; }
+  .ps-pair figure { flex: none; margin: 0; }
+  .ps-pair figcaption { font-size: 8.5pt; font-weight: 700; color: #475569; margin-bottom: 2pt; }
+  /* Height-bound so a portrait page fits beside its twin on one landscape sheet; width follows the page shape. */
+  .ps-pair .ps-page { position: relative; height: 160mm; aspect-ratio: var(--ratio, 0.7071); border: .5pt solid #94a3b8; }
+  .ps-pair .ps-page > img, .ps-pair .ps-page > svg, .ps-pair .ps-page .ps-overlay svg { display: block; width: 100%; height: 100%; }
+  .ps-pair .ps-page .ps-overlay { position: absolute; inset: 0; }
+}

@@ -1,0 +1,97 @@
+# Activity log
+
+- 2026-11-22: Merged room-booking project rules into CLAUDE.md (section 9, features 7 to 10, design rules).
+- 2026-11-22: Applied CLAUDE.md rules: full labels, institution name, dark mode tokens, light-text trims.
+- 2026-11-22: Added analytics (migration 0010, /analytics page, nav items, db tests 176/176).
+- 2026-11-22: Registrar department schedule cards + timetable dialog (migration 0011, db tests 177/177).
+- 2026-11-22: Academic calendar redesign (years, automatic term status, migration 0012).
+- 2026-11-23: Added Junior High School, Elementary and Pre-elementary departments to supabase/departments.sql and seed.sql (13 departments in total).
+- 2026-11-23: Demo departments (Computer Science, Education, Engineering) removed from seed; supabase/remove-demo-departments.sql moves their people, rooms, bookings, imports, head and deputy to the real departments and deletes them on the live project.
+
+## 2026-11-27 · Schedule import accuracy: Stages 1 and 2
+- Migration `0020_import_review.sql`: `schedule_imports.extracted/file_name/reviewed_at`; `import_issues`, `import_aliases`, `import_rules` (read-only by RLS, written via `save_import_review`, `resolve_import_issue`, `save_import_rule`, all head-only and audited).
+- Real PDF copied to `scripts/fixtures/schedule-1st-sem-2026.pdf`; expected result `schedule-1st-sem-2026.expected.json` (25 pages, 183 classes, 68 known source problems). Fixtures are git-ignored (CLAUDE.md section 9 exemption).
+- Tests: `scripts/test-import-expected.mjs` 8/8; `scripts/test-db.mjs` 183 passed, 1 failed (the existing "college departments 0" failure).
+- Correction: GD-407 is a real room; the unknown rooms are GA Complab, Annex Complab, Annex AVR and TBA.
+
+## 2026-11-27 · Schedule import accuracy: Stage 3 (PDF reader)
+- Added `pdfjs-dist` 6.5.438 (approved). `src/lib/pdfGrid.ts` rebuilds the grid from drawn borders (time rows, day columns, blocks spanning several days, header, subject table, block positions); `src/lib/pdfRead.ts` loads pdf.js in the browser only when needed. Not wired into the upload screen yet (Stage 4).
+- Tests: `node scripts/test-pdf-reader.mjs` 4/4 (183/183 classes on day, time, subject and room; 25/25 headers and subject tables; no warnings). `node scripts/test-pdf-reader-browser.mjs` (dev server + PLAYWRIGHT_MODULE) matches exactly in Chrome, 25 pages in about 2.2 s.
+
+## 2026-11-27 · Schedule import accuracy: Stage 4 (cleaning and matching)
+- `src/lib/importMatch.ts`: cleans text, matches subjects to each page's own subject table (exact, saved alias, then word-prefix and Jaro-Winkler similarity), rooms through the existing `matchRoom` plus room aliases, instructors across all pages (initials ignored, aliases first). Produces matched classes, issues and booking-preview rows (practicum excluded, multi-day blocks expanded).
+- `supabase/real-rooms.sql`: GA-COMPLAB, ANNEX-COMPLAB, ANNEX-AVR added; Annex building reactivated.
+- Expected result updated: 33 known problems (room unknown flags gone; initial-only name differences no longer flagged).
+- Tests: `scripts/test-import-match.mjs` 8/8; reader 4/4; expected 8/8; database 184 passed, 1 failed (existing "college departments 0").
+
+## 2026-11-27 · Schedule import accuracy: Stage 5 (checks)
+- `src/lib/importCheck.ts`: hours per week vs units (yellow), listed subject with no class (red), same-section overlap (red), class size over room capacity (red), room used by two sections at once (red), instructor teaching two classes at once (red). Reports only; never changes data.
+- Real PDF: 19 hours mismatches, 1 missing subject (BSCS-4A CS Thesis Writing 2), 1 over capacity (BSIT-1A, 52 vs 50), 9 room clashes and 5 instructor clashes. All 14 clashes checked by hand against the printed times and added to the expected result (47 known problems).
+- Tests: `scripts/test-import-check.mjs` 7/7; match 8/8; expected 8/8; reader 4/4; type check clean.
+
+## 2026-11-27 · Schedule import accuracy: Stage 6 (redraw in the original layout)
+- `pdfGrid.ts` now returns each page's grid (day columns, every time-row border, subject table position).
+- `src/lib/importLayout.ts`: `layoutSheet` places imported classes on that grid from their imported day and times (not from the printed box), so wrong data shows as a moved block; `sheetSvg` draws the page in page points with optional red/yellow/green/orange marks (escaped text).
+- Tests: `scripts/test-import-layout.mjs` 5/5 (all 183 redrawn blocks land on the printed blocks within 0.5 pt; a changed day/time moves the block). Side-by-side images in `artifacts/import-layout/` (pages 1 and 11).
+
+## 2026-11-27 · Schedule import accuracy: Stage 7 (automatic comparison)
+- `src/lib/importDiff.ts`: `diffImport` compares extracted and imported data per cell (missing class, extra class, moved day, moved time, changed subject, changed room, changed instructor from the subject table); `cellMarks` picks one mark per cell (red > missing > purple > orange > yellow > green).
+- `importLayout.ts`: missing classes drawn as grey dashed outlines at their printed position; purple and missing marks added.
+- Tests: `scripts/test-import-diff.mjs` 4/4 (an untouched real import differs only by the 6 subject renames and 2 instructor fixes; a deliberately broken copy reports all 5 changes); layout 5/5, match 8/8, check 7/7, reader 4/4; type check clean.
+
+## 2026-11-27 · Schedule import accuracy: Stage 8 (comparison report)
+- Decision: option B (narrow exception to the one-table print rule, recorded in CLAUDE.md section 9 and DECISIONS.md); output is the browser print dialog.
+- `src/lib/importReport.ts`: numbered difference table grouped by section (red, then yellow, then changes), summary in the meta line, "Before Review" and "Approved" versions (Result column and change log).
+- `PrintSheet` gained an optional `appendix`; `ImportReportPrint.tsx` adds one landscape page per section with problems: original page image (`renderPageImages`) with numbered marks, and the redrawn page with the same numbers. The report's footer prints in the page margin (named pages `report` and `pair`).
+- Real PDF: 26 printed pages (5 portrait table pages, 21 landscape side-by-side pages). `artifacts/import-report/report.pdf`.
+- Tests: `scripts/test-import-report.mjs` 4/4, `scripts/test-import-report-browser.mjs` 5/5, existing `test-print-browser.mjs` PASS; layout, diff, check, match, reader and print-rows suites pass; type check and build pass.
+
+## 2026-11-27 · Schedule import accuracy: Stage 9 (review screen)
+- Spec amended (CLAUDE.md feature 1, DECISIONS.md): schedule import takes only PDF and photo; Excel, CSV, the CSV template, the spreadsheet AI path and manual entry (Add a class) removed. Bulk room import keeps CSV and Excel.
+- `parse-schedule`: AI now returns `is_schedule`; the server answers `not_schedule` (422) for files that are not class schedules; spreadsheet text input removed.
+- `ScheduleImport.tsx`: digital PDF -> `ImportReview`; photo or scanned PDF -> AI reader -> existing preview; Continue hands rows to the existing Check and Confirm (shared booking function unchanged). Review data and answers saved once with the first staged import (`useSaveReview`: `save_import_review` + `resolve_import_issue` with aliases).
+- `ImportReview.tsx` + `importReviewState.ts`: original page (image with clickable, numbered cells), imported page (redrawn, clickable), problem list with suggestion buttons, room picker and Keep as printed; Undo; Previous/Next problem; Overlay; Comparison PDF (print dialog). Checks re-run after every answer. Phones: tabs; tablet: problems below; desktop: three columns; both pages always the same size.
+- Tests: `test-import-review.mjs` 7/7; `test-import-review-browser.mjs` 33 checks at 320/390/430/768/1280/1920/1440; `test-import-browser.mjs` rewritten for the new rules and passing in the app; all earlier import suites pass; type check and build pass. Database 184/1 and AI 53/2 failures are the existing "college departments 0" and model-default tests.
+
+## 2026-11-27 · Schedule import accuracy: Stage 10 (questions)
+- Decision (user replied "go"): fixed sentence templates filled with facts (no AI, nothing sent out), English only, chat-style panel.
+- `src/lib/importQuestions.ts`: one question per problem kind (15 kinds, including instructor clashes) with its answer buttons; one 12-hour time format.
+- `src/components/ReviewChat.tsx`: RoomWise questions as message bubbles (numbered, red or yellow), answer buttons under each; answered questions collapse to the question line plus "your reply" with Undo; open questions first. Replaces the old problem list in `ImportReview`; phone tab renamed Questions.
+- Tests: `scripts/test-import-questions.mjs` 5/5 (all 47 real problems produce a clean question; exact wording for six kinds); review browser test 34 checks; import browser test passes; type check and build pass.
+
+## 2026-11-27 · Schedule import accuracy: Stage 11 (typed corrections)
+- `supabase/functions/import-chat` + `_shared/import-chat.ts`: validated request (300 characters, size-limited context), rate limit, one structured command (`ImportCommand`), no tools, nothing saved. Prompt treats the message as untrusted data.
+- `src/lib/importCommand.ts`: plans each command into exact, previewed changes (ambiguous section asks which; unknown room or section refused; over-broad commands refused; time changes refused). Instructor names matched locally.
+- `ReviewTyping.tsx` in the review chat: your message, RoomWise reply or a preview with Confirm and Cancel. Confirmed changes are stored as overrides so Undo of a button answer keeps them; room rules are saved with the import (`save_import_rule`).
+- Tests: `scripts/test-import-command.mjs` 11/11; review browser test now 41 checks (7 typed-correction checks with a simulated AI); all import suites, type check, build and the import browser test pass. Database 184/1 and AI 53/2 are the existing unrelated failures.
+- Not deployed: the `import-chat` and updated `parse-schedule` Edge Functions, migration 0020 and the room seed still need to go to live Supabase.
+
+## 2026-11-27 · Schedule import accuracy: Stage 12 (learning loop)
+- `src/lib/importLearning.ts`: room rules become aliases; saved hour and unscheduled-subject rules answer their questions up front; new rules from "keep as printed" answers; dated notes of every saved answer used. `importMatch` now reports which aliases it used. `applyAnswer` refuses a name or subject answer on any other kind of question.
+- Review: "Used N saved answers" per section; rule answers show "Saved answer from Nov 27" and can be undone; new rules saved with the import.
+- `SavedAnswers.tsx` on the Schedule page (collapsed): rooms, subjects, instructors, rules; edit, forget (inline confirm), switch rules. Migration `0021_import_learning.sql`.
+- Real PDF: first import 47 questions, second import of the same PDF 19 (only clashes, capacity, TBA and the incomplete name remain).
+- Tests: `scripts/test-import-learning.mjs` 5/5; database 185 passed, 1 failed (existing); review browser 47 checks; import browser test with Saved answers passes at 390 and 1440; type check and build pass.
+- Live Supabase still needs migrations 0020 and 0021, the room seed, and the `import-chat` and updated `parse-schedule` Edge Functions.
+
+## 2026-11-27 · Schedule import accuracy: Stage 13 (approve and save)
+- Migration `0022_import_approval.sql`: trigger refuses `preview -> confirmed` while any `import_issues` row is open; whole confirm (bookings included) rolls back; stamps `reviewed_at`.
+- `ScheduleImport.tsx`: Confirm locked until the review is saved (status line, Try again on failure); done screen adds Comparison PDF (Approved: Result column, changes, change log from answer timestamps). Answers now carry `at` and `label`.
+- Tests: database 186 passed, 1 failed (existing "college departments 0"; new approval test passes); app browser test runs the full flow on the real PDF (answer all, continue, check, failed save then retry, confirm, approved report prints, learned rules saved); all import suites, review browser test, type check and build pass.
+- Live Supabase still needs migrations 0020, 0021, 0022, the room seed, and the `import-chat` and updated `parse-schedule` Edge Functions.
+
+## 2026-11-27 · Schedule import accuracy: Stage 14 (testing and release)
+- `npm run test:import` (`scripts/test-import-all.mjs`): 13 node suites (including the database and `scripts/import-accuracy.mjs`) and 4 browser suites; 17 of 17 passed.
+- Accuracy report: every field 100% (headers 25/25, subject tables 25/25, day, time, subject and room as printed and as matched 183/183, problems found 47/47, no false problems). Saved to `artifacts/import-accuracy.json`.
+- Fixed stale tests: department test (four colleges, decision 2026-11-23), now 187/187; bulk QR browser test (Export menu) passes.
+- `docs/schedule-import-deploy.md`: database, Edge Functions, app, after-deploy checks, release tests.
+- AI default model mismatch (`gemini-2.5-flash` in code vs `claude-opus-5-5` in DECISIONS) was settled the same day: Gemini is correct.
+
+## 2026-11-27 · After Stage 14: model, GA Complab, capacity 55
+- User answers: model is `gemini-2.5-flash`; "GA Complab" is GA-310; every room capacity 55.
+- AI tests rewritten for the Gemini request (55/55). DECISIONS default 5 corrected.
+- `real-rooms.sql`: GA-COMPLAB removed, GA-310 named "(GA Complab)", all rooms 55 (Annex too); `real-rooms-update.sql` upgrades existing databases.
+- `importDiff.diffImport` takes an optional room-name lookup so the printed name "GA Complab" on GA-310 is not reported as a changed room (ImportReview and the approved report pass it).
+- Expected result: GA Complab rooms -> GA-310; capacity problem removed (46 known problems). Tests and counts updated (16 must fix, 30 to check, 46 questions, second import 18); capacity answers are tested with rooms that hold 50. New match test for GA Complab and the Annex rooms.
+- Verified: `npm run test:import` 17 of 17 (database 187/187), AI 55/55, type check and build clean.
+

@@ -1,0 +1,208 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { supabase } from '../lib/supabase'
+import { callFunction } from '../lib/functions'
+import type { AdminUser, Profile } from '../lib/types'
+
+async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.rpc(fn, args)
+  if (error) throw new Error(error.message)
+  return data as T
+}
+/** Throws a readable error for table writes. */
+const ok = <T,>(r: { data: T; error: { message: string } | null }): T => {
+  if (r.error) throw new Error(r.error.message)
+  return r.data
+}
+
+// ---------- dashboards ----------
+export interface HeadDash {
+  department: string | null; full_name: string; rooms: number; approvals_waiting: number
+  utilization_pct: number; no_show_pct: number | null; flags: number; util_by_day: number[]
+  schedule: { classes: number; last_import: string | null }
+}
+export interface RegistrarDash {
+  buildings: number; rooms: number; departments: number; shared_rooms: number
+  util_by_building: { name: string; pct: number }[]; peak_hours: number[]; least_used: { name: string; pct: number }[]
+  attention: { maintenance: number; overdue_approvals: number; shared_flags: number }
+}
+export interface AdminDash {
+  active_users: number; awaiting_role: number
+  by_role: { admin: number; registrar: number; dept_head: number; faculty: number }
+  recent: { action: string; detail: { name?: string; to?: string[] }; at: string }[]
+}
+export const useHeadDash = () => useQuery({ queryKey: ['head-dash'], queryFn: () => rpc<HeadDash>('head_dashboard'), refetchInterval: 60_000 })
+export const useRegistrarDash = () => useQuery({ queryKey: ['registrar-dash'], queryFn: () => rpc<RegistrarDash>('registrar_dashboard'), refetchInterval: 60_000 })
+export const useAdminDash = () => useQuery({ queryKey: ['admin-dash'], queryFn: () => rpc<AdminDash>('admin_dashboard'), refetchInterval: 60_000 })
+export const useUnread = () => useQuery({ queryKey: ['unread'], queryFn: () => rpc<number>('unread_notifications'), refetchInterval: 30_000 })
+
+// ---------- reference data ----------
+export type BuildingPurpose = 'academic' | 'administrative' | 'science_technology' | 'support' | 'other'
+export type BuildingStatus = 'operational' | 'limited' | 'closed'
+export type RoomStatusValue = 'available' | 'maintenance' | 'unavailable'
+export type Designation = 'unassigned' | 'shared' | 'department'
+export interface Building {
+  campus?: string | null
+  id: string; code: string; name: string; location: string; purpose: BuildingPurpose; status: BuildingStatus
+  opens_at: string; closes_at: string; photo_path: string | null; active: boolean   // times arrive as "HH:MM:SS"
+}
+export interface Floor { id: string; building_id: string; level: number; name: string }
+export interface Department { id: string; name: string; head_id: string | null; deputy_id: string | null; programs?: string[] }
+export interface Room {
+  id: string; code: string; short_code: string; name: string; building_id: string; floor_id: string; floor: number; capacity: number
+  equipment: string[]; accessible: boolean; owner_department_id: string | null; designation: Designation; status: RoomStatusValue
+  under_maintenance: boolean; active: boolean; room_type: string; reference_photo_path: string | null
+}
+export type AcademicLevel = 'college' | 'senior_high' | 'junior_high' | 'elementary' | 'pre_elementary'
+export interface CalendarEntry { id: string; kind: 'semester' | 'exam_week'; label: string; start_date: string; end_date: string; level: AcademicLevel | null }
+
+const table = <T,>(key: string, name: string, order: string) =>
+  (enabled = true) => useQuery({ queryKey: [key], enabled, queryFn: async () => ok(await supabase.from(name).select('*').order(order)) as T[] })
+export const useBuildings = table<Building>('buildings', 'buildings', 'name')
+export const useDepartments = table<Department>('departments', 'departments', 'name')
+export const useRoomList = table<Room>('rooms', 'rooms', 'name')
+export const useFloors = table<Floor>('floors', 'floors', 'level')
+/** Registrar: utilization (%) of every active room over the last 30 days, against its building's opening hours. */
+export const useRoomUtilization = (refetchInterval: number | false = false) => useQuery({
+  queryKey: ['room-utilization'], staleTime: 60_000, refetchInterval,
+  queryFn: async () => { const rows = await rpc<{ room_id: string; pct: number }[]>('room_utilization'); return new Map(rows.map((r) => [r.room_id, r.pct])) },
+})
+/** Registrar: when a room is busy and what kind of booking it is (no names or titles). */
+export interface BusyBlock { starts: string; ends: string; kind: 'class' | 'event' | 'adhoc'; status: string }
+export const useBusyBlocks = (room: string | null, from: string, to: string) => useQuery({
+  queryKey: ['busy', room, from, to], enabled: !!room,
+  queryFn: () => rpc<BusyBlock[]>('room_busy_blocks', { p_room: room, p_from: from, p_to: to }),
+})
+/** People the current user may see (the database decides which rows). Never includes email. */
+export const usePeople = () => useQuery({ queryKey: ['people'], queryFn: async () => ok(await supabase.from('profiles').select('id,full_name,department_id,roles,active').order('full_name')) as Profile[] })
+/** Admin only: every account including email (the database refuses anyone else). */
+export const useAdminUsers = () => useQuery({ queryKey: ['admin-users'], queryFn: () => rpc<AdminUser[]>('admin_users') })
+export const useCalendar = table<CalendarEntry>('calendar', 'academic_calendar', 'start_date')
+
+/** Insert / update / delete on a table; all writes are authorised by Row Level Security, not by the UI. */
+export function useWrite(name: string, keys: string[]) {
+  const qc = useQueryClient()
+  const done = () => { keys.forEach((k) => qc.invalidateQueries({ queryKey: [k] })); qc.invalidateQueries({ queryKey: ['registrar-dash'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) }
+  return {
+    insert: useMutation({ mutationFn: async (row: Record<string, unknown>) => ok(await supabase.from(name).insert(row)), onSuccess: done }),
+    update: useMutation({ mutationFn: async (a: { id: string; patch: Record<string, unknown> }) => ok(await supabase.from(name).update(a.patch).eq('id', a.id)), onSuccess: done }),
+    remove: useMutation({ mutationFn: async (id: string) => ok(await supabase.from(name).delete().eq('id', id)), onSuccess: done }),
+  }
+}
+
+// ---------- room QR ----------
+export const roomQrLink = (room: string) => rpc<string>('room_qr_link', { p_room: room })
+export const revokeRoomQr = (room: string) => rpc<void>('revoke_room_qr', { p_room: room })
+
+// ---------- head: provisional walk-ins ----------
+export interface ProvisionalRow { id: string; title: string; time_range: string; rooms: { name: string }; profiles: { full_name: string } }
+export function useProvisional(departmentId: string | null | undefined) {
+  return useQuery({
+    queryKey: ['provisional', departmentId], enabled: !!departmentId,
+    queryFn: async () => ok(await supabase.from('bookings').select('id,title,time_range,rooms!inner(name,owner_department_id),profiles!user_id(full_name)')
+      .eq('status', 'provisional').eq('rooms.owner_department_id', departmentId!).order('time_range')) as unknown as ProvisionalRow[],
+  })
+}
+export function useRevokeProvisional() {
+  const qc = useQueryClient()
+  return useMutation({ mutationFn: (id: string) => rpc<void>('revoke_provisional', { p_booking: id }), onSuccess: () => qc.invalidateQueries() })
+}
+
+export interface ClassRow { id: string; title: string; time_range: string; status: string; rooms: { name: string } }
+export function useDeptClasses(departmentId: string | null | undefined) {
+  return useQuery({
+    queryKey: ['classes', departmentId], enabled: !!departmentId,
+    queryFn: async () => ok(await supabase.from('bookings').select('id,title,time_range,status,rooms(name)')
+      .eq('department_id', departmentId!).eq('kind', 'class').in('status', ['confirmed', 'pending']).overlaps('time_range', `[${new Date().toISOString()},)`).order('time_range').limit(200)) as unknown as ClassRow[],
+  })
+}
+
+// ---------- admin: user management ----------
+export function useUpdateProfile() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (a: { id: string; patch: Partial<Pick<Profile, 'roles' | 'department_id' | 'full_name'>> }) => ok(await supabase.from('profiles').update(a.patch).eq('id', a.id)),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['people'] }); qc.invalidateQueries({ queryKey: ['admin-users'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) },
+  })
+}
+const refreshPeople = (qc: ReturnType<typeof useQueryClient>) => { qc.invalidateQueries({ queryKey: ['people'] }); qc.invalidateQueries({ queryKey: ['admin-users'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) }
+
+/** Creates the account with a generated temporary password, returned ONCE and emailed to the person when mail is configured. */
+export function useCreateUser() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => callFunction<{ id: string; temporary_password: string; emailed?: boolean }>('admin-create-user', b),
+    onSuccess: () => refreshPeople(qc),
+  })
+}
+
+/** Issues a new temporary password (the person must choose their own at next sign-in). Returned ONCE. */
+export function useResetPassword() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (userId: string) => callFunction<{ temporary_password: string; name: string; emailed?: boolean; email?: string }>('reset-user-password', { user_id: userId }),
+    onSuccess: () => refreshPeople(qc),
+  })
+}
+
+/** Activates or deactivates an account AND blocks or unblocks the login itself. */
+export function useSetActive() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (a: { id: string; active: boolean }) => callFunction<{ ok: true }>('set-user-active', { user_id: a.id, active: a.active }),
+    onSuccess: () => refreshPeople(qc),
+  })
+}
+
+/** Dept head: confirmed bookings in the department's own rooms over the next 7 days (RLS: can_review_room). */
+export interface DeptBookingRow { id: string; time_range: string; kind: string; rooms: { name: string; owner_department_id: string } }
+export function useDeptRoomBookings(departmentId: string | null | undefined) {
+  return useQuery({
+    queryKey: ['dept-room-bookings', departmentId], enabled: !!departmentId, refetchInterval: 60_000,
+    queryFn: async () => {
+      const now = new Date(), week = new Date(now.getTime() + 7 * 864e5)
+      return ok(await supabase.from('bookings').select('id,time_range,kind,rooms!inner(name,owner_department_id)')
+        .eq('rooms.owner_department_id', departmentId!).eq('status', 'confirmed')
+        .overlaps('time_range', `[${now.toISOString()},${week.toISOString()})`).limit(1000)) as unknown as DeptBookingRow[]
+    },
+  })
+}
+
+// ---------- analytics (migration 0010; aggregates only) ----------
+export type AnalyticsScope = 'campus' | 'department'
+export interface Analytics {
+  scope: AnalyticsScope; from: string; to: string; days: number; rooms: number; bookings: number; booked_hours: number
+  utilization_pct: number | null
+  by_building: { name: string; rooms: number; pct: number | null }[]
+  by_room: { code: string; name: string; building: string; bookings: number; pct: number | null }[]
+  heatmap: number[][]
+  trend: { date: string; hours: number }[]
+  by_source: { form: number; nlp: number; qr: number; schedule: number }
+  by_kind: { class: number; event: number; adhoc: number }
+  approvals: { requests: number; approved: number; declined: number; pending: number; overdue: number; escalated: number; median_hours: number | null }
+  approvals_by_department: { department: string; requests: number; decided: number; overdue: number; median_hours: number | null }[] | null
+  no_show: { released: number; checked_in: number; walk_ins: number }
+  flags: number; waitlist: number
+  demand_by_department: { department: string; requests: number }[] | null
+}
+export interface AccountAnalytics {
+  active: number; inactive: number; awaiting_role: number; temporary_password: number; multi_role: number; departments_without_head: number
+  by_role: { admin: number; registrar: number; dept_head: number; faculty: number }
+  monthly: { month: string; new_accounts: number; role_changes: number }[]
+}
+export const useAnalytics = (from: string, to: string, scope: AnalyticsScope, department: string | null) => useQuery({
+  queryKey: ['analytics', from, to, scope, department], staleTime: 60_000,
+  queryFn: () => rpc<Analytics>('analytics', { p_from: from, p_to: to, p_scope: scope, p_department: department }),
+})
+export const useAccountAnalytics = (enabled: boolean) => useQuery({ queryKey: ['account-analytics'], enabled, staleTime: 60_000, queryFn: () => rpc<AccountAnalytics>('account_analytics') })
+
+// ---------- registrar: department class schedules (migration 0011; class subjects, rooms, times only) ----------
+export interface DeptSchedule { id: string; name: string; programs?: string[]; head: string | null; rooms: number; last_import: string | null; classes_week: number; classes_upcoming: number; by_day: number[]; hours_by_day?: number[]; utilization_pct?: number | null }
+export interface DeptClass { room_code: string; room_name: string; starts: string; ends: string; title: string; status: string }
+export const useDepartmentSchedules = (weekStart: string) => useQuery({ queryKey: ['dept-schedules', weekStart], staleTime: 60_000, queryFn: () => rpc<DeptSchedule[]>('department_schedules', { p_week_start: weekStart }) })
+export const useDepartmentTimetable = (department: string | null, weekStart: string) => useQuery({
+  queryKey: ['dept-timetable', department, weekStart], enabled: !!department,
+  queryFn: () => rpc<DeptClass[]>('department_timetable', { p_department: department, p_week_start: weekStart }),
+})
+
+/** Registrar: scheduled classes per semester (migration 0012). */
+export const useTermClassCounts = () => useQuery({ queryKey: ['term-class-counts'], staleTime: 60_000, queryFn: async () => new Map((await rpc<{ semester_id: string; classes: number }[]>('term_class_counts')).map((r) => [r.semester_id, Number(r.classes)])) })
