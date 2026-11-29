@@ -2,6 +2,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist'
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 import assert from 'node:assert/strict'
+import { mock } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 
 const db = new PGlite({ extensions: { btree_gist, pgcrypto } })
@@ -50,7 +51,7 @@ const shared = await room('SH-1', null), csRoom = await room('CS-1', cs)
 
 const as = (id) => db.exec(`select set_config('app.uid','${id}',false)`)
 const book = (r, s, e, src = 'form', extra = {}) => db.query(`select * from book_room($1,$2,$3,'t',$4::booking_source,null,$5::booking_kind,$6)`, [r, s, e, src, extra.kind ?? 'adhoc', extra.walk ?? false])
-const T = (h) => `2030-01-01T${String(h).padStart(2, '0')}:00:00+08:00`
+const T = (h, m = '00') => `2030-01-01T${String(h).padStart(2, '0')}:${m}:00+08:00`
 let pass = 0, fail = 0
 const check = async (name, fn, expectErr) => {
   try { await fn(); if (expectErr) { fail++; console.log('FAIL', name, '(expected error)') } else { pass++; console.log('ok  ', name) } }
@@ -112,6 +113,8 @@ await check('declined frees the slot', async () => {
 await check('direct insert blocked by exclusion constraint (even bypassing RPC)', () =>
   db.query(`insert into bookings(room_id,user_id,title,source,status,time_range) values ($1,$2,'x','form','confirmed',tstzrange($3,$4))`, [shared, ids.fac, T(9), T(10)]), 'no_double_booking')
 // ---------------- QR walk-in ----------------
+// Real walk-ins start at the database clock. Run these cases during the fixture building's open day.
+mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-24T11:00:00+08:00') })
 const noUser = () => db.exec(`select set_config('app.uid','',false)`)
 const q1 = await room('Q-1', null), q2 = await room('Q-2', null), q3 = await room('Q-3', null)
 const tok = async (code) => (await db.query('select qr_token($1) t', [code])).rows[0].t
@@ -173,6 +176,10 @@ await noUser()
 await check('revoked QR token stops working', async () => { const t = await tok('Q-9'); await db.query(`update rooms set qr_secret='rotated' where code='Q-9'`); await walk(ids.fac, 'Q-9', t) }, 'invalid or revoked')
 
 // ---------------- dashboards / admin / safeguards ----------------
+mock.timers.setTime(Date.parse('2026-11-25T06:59:00+08:00'))
+await check('hours: a QR walk-in one minute before opening is refused',
+  async () => walk(ids.fac, 'Q-1', await tok('Q-1'), 30), 'opening hours')
+mock.timers.reset()
 await as(ids.none)
 await check('account with no roles cannot book', () => book(shared, T(16), T(17)), 'cannot book')
 await as(ids.fac)
@@ -1218,4 +1225,50 @@ await check('import review: faculty cannot save reviews, resolve issues or write
   if (!blocked) throw new Error('direct insert allowed')
 })
 
+// Isolate the hours cases from the inventory and reservations used by ranking tests.
+const eveningHall = await newBuilding('Evening Hall')
+await db.query("update buildings set opens_at = '18:30', closes_at = '23:30' where id = $1", [eveningHall.id])
+const eveningRoom = await roomX('EVE-1', { b: eveningHall.id, equip: ['hours-fixture'] })
+const hoursSearch = (start, end, preferred) => find(start, end, 1, ['hours-fixture'], false, preferred)
+await as(ids.fac)
+await check('hours: full opening-to-closing interval appears in search and can be booked in UTC', async () => {
+  assert.deepEqual(names(await hoursSearch(D2(18, '30'), D2(23, '30'))), ['EVE-1'])
+  await book(eveningRoom, '2030-01-02T10:30:00Z', '2030-01-02T15:30:00Z')
+})
+await check('hours: an NLP booking one minute before opening is refused',
+  () => book(eveningRoom, T(18, '29'), T(19), 'nlp'), 'opening hours')
+await check('hours: an imported class extending past closing is refused', async () => {
+  await as(ids.head)
+  await book(eveningRoom, T(23), T(23, '31'), 'schedule', { kind: 'class' })
+}, 'opening hours')
+await check('hours: recurring bookings enforce the same interval', () =>
+  db.query("select book_recurring($1,$2,$3,'Late class','daily','2030-01-04')", [eveningRoom, T(17), T(19)]), 'opening hours')
+await check('hours: crossing a closed night is refused even when both clock times look open', async () => {
+  const start = '2030-01-03T22:00:00+08:00', end = '2030-01-04T19:00:00+08:00'
+  await book(eveningRoom, start, end)
+}, 'opening hours')
+await check('hours: closed rooms stay out of relaxed results and alternatives use actual evening hours', async () => {
+  const j = await hoursSearch(T(17), T(18), bld)
+  assert.deepEqual(j.results, [])
+  assert.ok(j.alternative_times.length)
+  for (const slot of j.alternative_times) {
+    assert.equal(slot.top_room.room_id, eveningRoom)
+    assert.ok(Date.parse(slot.start) >= Date.parse(T(18, '30')))
+    assert.ok(Date.parse(slot.end) <= Date.parse(T(23, '30')))
+  }
+  const relaxed = await hoursSearch(T(21), T(22), bld)
+  assert.equal(relaxed.relaxed_building, true)
+  assert.deepEqual(names(relaxed), ['EVE-1'])
+})
+await check('hours: alternative and direct searches both reject a short range over midnight', async () => {
+  const j = await hoursSearch('2030-01-03T23:00:00+08:00', '2030-01-04T00:30:00+08:00')
+  assert.deepEqual(j.results, [])
+  for (const slot of j.alternative_times) assert.ok(Date.parse(slot.end) <= Date.parse('2030-01-03T23:30:00+08:00'))
+})
+await check('hours: a building that closes at midnight accepts an end exactly at midnight', async () => {
+  await db.query("update buildings set closes_at = '24:00' where id = $1", [eveningHall.id])
+  const start = '2030-01-05T23:00:00+08:00', midnight = '2030-01-06T00:00:00+08:00'
+  assert.deepEqual(names(await hoursSearch(start, midnight)), ['EVE-1'])
+  await book(eveningRoom, start, midnight)
+})
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0)
