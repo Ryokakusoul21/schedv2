@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "postbuild": "node scripts/test-auth-dist.mjs",
     "test:auth-dist": "npm run build && node scripts/test-auth-dist-browser.mjs",
+    "test:nlp-accuracy": "node scripts/test-nlp-accuracy.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test:import": "node scripts/test-import-all.mjs"
