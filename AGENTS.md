@@ -133,4 +133,4 @@ Report honestly. If tests fail or a step was skipped, say so with the output.
 - The test account `superadmin@gsct.com` must be deleted before launch.
 - Building opening hours are not yet enforced in booking or search.
 - Dynamic booking adjustment, school events and class suspensions are not built.
-- The project is not yet a git repository. Initialize one before parallel agent work, and never auto-push.
+- The Git repository starts in `roomwise/`. Never auto-push.

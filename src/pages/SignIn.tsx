@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
-import { Field, inputCls } from '../components/form'
 
 const Svg = ({ children, className = 'h-5 w-5' }: { children: React.ReactNode; className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>{children}</svg>
@@ -36,19 +35,8 @@ export default function SignIn() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
-  const [mode, setMode] = useState<'in' | 'forgot'>('in')
-  const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-
-  const sendReset = async (e: FormEvent) => {
-    e.preventDefault()
-    setBusy(true); setErr(null)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin })
-    if (error && (error.status === 429 || /rate limit/i.test(error.message))) setErr('Too many attempts. Please wait a few minutes and try again.')
-    else setSent(true) // same message whether or not the account exists
-    setBusy(false)
-  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -92,9 +80,8 @@ export default function SignIn() {
             <img src="/brand/granby-logo.png" alt="Granby Colleges of Science and Technology seal" width={48} height={48} className="h-12 w-12" />
             <p className="text-xs font-semibold tracking-wide text-slate-500">GRANBY COLLEGES OF SCIENCE AND TECHNOLOGY</p>
           </div>
-          <h1 className="text-5xl font-bold text-slate-900">{mode === 'in' ? 'Sign in' : 'Reset password'}</h1>
-          <p className="mt-3 text-base text-slate-500">{mode === 'in' ? 'Welcome back. Enter your account details to manage schedules and rooms.' : 'Enter your email and we’ll send you a link to choose a new password.'}</p>
-          {mode === 'in' ? (
+          <h1 className="text-5xl font-bold text-slate-900">Sign in</h1>
+          <p className="mt-3 text-base text-slate-500">Welcome back. Enter your account details to manage schedules and rooms.</p>
           <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-base font-medium text-slate-800">Email address
               <div className="relative mt-1.5">
@@ -109,57 +96,14 @@ export default function SignIn() {
                 <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 hover:text-slate-700"><EyeI off={show} /></button>
               </div>
             </label>
-            <div className="-mt-2 text-right"><button type="button" onClick={() => { setMode('forgot'); setErr(null); setSent(false) }} className="text-sm font-semibold text-blue-700 hover:underline">Forgot password?</button></div>
             {err && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
             <button type="submit" disabled={busy} className="flex min-h-16 w-full text-lg items-center justify-center gap-2 rounded-xl bg-blue-700 font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600/40 focus:ring-offset-2 disabled:opacity-70">
               {busy ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Signing in…</>) : 'Sign in →'}
             </button>
           </form>
-          ) : (
-          <form onSubmit={sendReset} className="mt-8 space-y-5">
-            {sent ? (
-              <p role="status" className="rounded-xl bg-blue-50 p-4 text-base text-blue-900">If an account exists for {email.trim()}, a password reset link is on its way. Check your inbox.</p>
-            ) : (<>
-              <label className="block text-base font-medium text-slate-800">Email address
-                <div className="relative mt-1.5">
-                  <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400"><MailI /></span>
-                  <input required type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
-                </div>
-              </label>
-              {err && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
-              <button type="submit" disabled={busy} className="flex min-h-16 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 text-lg font-semibold text-white transition hover:bg-blue-800 disabled:opacity-70">{busy ? 'Sending…' : 'Send reset link'}</button>
-            </>)}
-            <button type="button" onClick={() => { setMode('in'); setErr(null) }} className="w-full text-center text-sm font-semibold text-blue-700 hover:underline">← Back to sign in</button>
-          </form>
-          )}
+          <p className="mt-4 text-sm text-slate-600">Need a new password? Contact your Super Administrator.</p>
         </div>
       </main>
     </div>
-  )
-}
-
-/** Shown after someone follows the emailed reset link: they choose a new password. */
-export function ResetPassword({ onDone }: { onDone: () => void }) {
-  const [pw, setPw] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState<string | null>(null)
-  const submit = async (e: FormEvent) => {
-    e.preventDefault()
-    if (pw.length < 8) { setErr('Use at least 8 characters.'); return }
-    setBusy(true); setErr(null)
-    const { error } = await supabase.auth.updateUser({ password: pw })
-    setBusy(false)
-    if (error) setErr('We couldn’t update your password. The link may have expired; request a new one.')
-    else onDone()
-  }
-  return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#FAFBFD] p-4">
-      <form onSubmit={submit} className="w-full max-w-[480px] space-y-5 rounded-2xl bg-white p-10 shadow-[0_20px_50px_-12px_rgba(15,30,80,.25)]">
-        <h1 className="text-4xl font-bold text-slate-900">Choose a new password</h1>
-        <input required type="password" autoComplete="new-password" placeholder="New password (8+ characters)" value={pw} onChange={(e) => setPw(e.target.value)} className="min-h-14 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-lg outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/30" />
-        {err && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
-        <button type="submit" disabled={busy} className="min-h-14 w-full rounded-xl bg-blue-700 text-lg font-semibold text-white disabled:opacity-70">{busy ? 'Saving…' : 'Save password'}</button>
-      </form>
-    </main>
   )
 }

@@ -1,7 +1,8 @@
 import { PGlite } from '@electric-sql/pglite'
 import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist'
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
-import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
 
 const db = new PGlite({ extensions: { btree_gist, pgcrypto } })
 await db.exec(`create extension if not exists pgcrypto;
@@ -12,32 +13,25 @@ create role authenticated; create role anon;
 grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;`)
-await db.exec(readFileSync('supabase/migrations/0001_core.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0002_qr_walkin.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0003_dashboards_admin.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0004_find_waitlist_recurrence_notify.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0005_ai_features.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0006_lock_down_functions.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0007_privacy.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0008_credentials.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0009_campus_structure.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0010_analytics.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0011_department_schedules.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0012_term_class_counts.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0013_academic_levels.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0014_department_programs.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0019_remove_holidays.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0020_import_review.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0021_import_learning.sql', 'utf8'))
-await db.exec(readFileSync('supabase/migrations/0022_import_approval.sql', 'utf8'))
+// Storage metadata is enough to exercise the migrations' SQL policies locally.
+await db.exec(`create schema storage;
+  create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects(bucket_id text references storage.buckets, name text, primary key(bucket_id, name));
+  create function storage.foldername(path text) returns text[] language sql immutable as $$
+    select (string_to_array(path, '/'))[1:array_length(string_to_array(path, '/'), 1)-1]
+  $$;
+  alter table storage.objects enable row level security;
+  grant usage on schema storage to authenticated;
+  grant select, insert, update, delete on storage.objects to authenticated;`)
 
-await db.exec(readFileSync('supabase/migrations/0023_campus_facilities.sql', 'utf8'))
-
-await db.exec(readFileSync('supabase/migrations/0024_registrar_facilities.sql', 'utf8'))
-
-await db.exec(readFileSync('supabase/migrations/0025_venue_details.sql', 'utf8'))
-
-await db.exec(readFileSync('supabase/migrations/0026_venue_qr_codes.sql', 'utf8'))
+const migrations = readdirSync('supabase/migrations').filter(name => name.endsWith('.sql')).sort()
+assert.ok(migrations.length > 0, 'No database migrations found')
+for (const [index, name] of migrations.entries()) {
+  const version = String(index + 1).padStart(4, '0')
+  assert.ok(name.startsWith(version + '_'), `Expected migration ${version}, found ${name}`)
+  await db.exec(readFileSync(`supabase/migrations/${name}`, 'utf8'))
+}
+console.log(`Applied ${migrations.length} migrations through ${migrations.at(-1)}`)
 
 const ids = { admin: crypto.randomUUID(), head: crypto.randomUUID(), fac: crypto.randomUUID(), other: crypto.randomUUID(), reg: crypto.randomUUID(), none: crypto.randomUUID() }
 for (const id of Object.values(ids)) await db.query('insert into auth.users values ($1)', [id])
@@ -583,9 +577,38 @@ const fnRows = async () => (await db.query(`select p.proname, p.oid::regprocedur
 const USER_FACING = ['regenerate_venue_qr', 'venue_day', 'reserve_venue', 'cancel_venue_booking', 'admin_dashboard', 'book_recurring', 'book_room', 'can_book_now', 'can_review_room', 'cancel_booking', 'cancel_schedule_import', 'check_in',
   'confirm_schedule_import', 'contest_photo', 'create_schedule_import', 'decide_booking', 'faculty_dashboard', 'find_rooms', 'has_role', 'head_dashboard', 'join_waitlist',
   'leave_waitlist', 'photo_eligibility', 'registrar_dashboard', 'review_photo', 'revoke_provisional', 'revoke_room_qr', 'room_qr_link', 'room_scan', 'room_status_now',
-  'save_push_subscription', 'set_email_notifications', 'unread_notifications', 'update_schedule_import',
+  'save_push_subscription', 'set_email_notifications', 'set_avatar', 'set_full_name', 'unread_notifications', 'update_schedule_import',
   'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_schedules', 'department_timetable', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias'].sort()
 const asRole = async (role, uid, sql) => { await as(uid ?? ''); await db.exec(`set role ${role}`); try { return await db.query(sql) } finally { await db.exec('reset role') } }
+
+await check('avatar path and normalized name change only on the signed-in profile', async () => {
+  const path = `${ids.fac}/123.jpg`
+  await asRole('authenticated', ids.fac, `select set_avatar('${path}'), set_full_name('  Fay   Example  ')`)
+  const profile = await asRole('authenticated', ids.fac, `select full_name, avatar_path from profiles where id = '${ids.fac}'`)
+  assert.deepEqual(profile.rows, [{ full_name: 'Fay Example', avatar_path: path }])
+  const other = await db.query('select full_name, avatar_path from profiles where id = $1', [ids.other])
+  assert.deepEqual(other.rows, [{ full_name: 'Otto Other', avatar_path: null }])
+  await asRole('authenticated', ids.fac, "select set_avatar(null), set_full_name('Fay Faculty')")
+})
+await check('profile rejects an avatar path belonging to another user', () =>
+  asRole('authenticated', ids.fac, `select set_avatar('${ids.other}/123.jpg')`), 'invalid avatar path')
+await check('profile rejects a blank display name', () =>
+  asRole('authenticated', ids.fac, "select set_full_name('  ')"), '2 to 80 characters')
+await check('avatar bucket is private and accepts an upload in the owner folder', async () => {
+  const bucket = await db.query("select public, allowed_mime_types, file_size_limit from storage.buckets where id = 'avatars'")
+  assert.deepEqual(bucket.rows[0].allowed_mime_types, ['image/jpeg'])
+  assert.equal(bucket.rows[0].public, false)
+  assert.equal(Number(bucket.rows[0].file_size_limit), 2097152)
+  await asRole('authenticated', ids.fac, `insert into storage.objects values ('avatars','${ids.fac}/123.jpg')`)
+})
+await check('avatar storage rejects writes into a different user folder', () =>
+  asRole('authenticated', ids.other, `insert into storage.objects values ('avatars','${ids.fac}/456.jpg')`), 'row-level security')
+await check('avatar storage allows signed-in reads and only owner deletion', async () => {
+  const file = `bucket_id = 'avatars' and name = '${ids.fac}/123.jpg'`
+  assert.equal((await asRole('authenticated', ids.other, `select name from storage.objects where ${file}`)).rows.length, 1)
+  assert.equal((await asRole('authenticated', ids.other, `delete from storage.objects where ${file} returning name`)).rows.length, 0)
+  assert.equal((await asRole('authenticated', ids.fac, `delete from storage.objects where ${file} returning name`)).rows.length, 1)
+})
 
 await check('registrar can edit a venue and faculty cannot change it', async () => {
   await asRole('authenticated', ids.reg, "update venues set status='Under maintenance', location='East entrance' where id='annex-b-stage'")

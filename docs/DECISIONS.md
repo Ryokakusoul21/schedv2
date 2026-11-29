@@ -378,3 +378,7 @@ User chose to remove the whole holiday feature. The Holidays section and dialog 
 
 ## 2026-11-26: Print and PDF use one table layout
 User found the printed building page showed empty boxes and asked for a table list everywhere. Cause: print hid every button (floor headers are buttons) and collapsed floors render no table. Fix: `PrintSheet` (portal on body, hidden on screen, replaces the app only when printing, other pages print as before) with the institution name, title, filter note, print date, one table with a repeating header, and a footer. Building page prints rooms grouped by floor with floor subtotals and a total, honouring the screen filters and archived toggle; the Buildings list prints one row per building; the Room QR codes sheet gets a table list as page 1 before the cut-out labels. Utilization bars and the live status dot are not printed. Users and Departments have no print option today, so nothing was added there.
+
+## 2026-11-29 · Git baseline, local test coverage and staging preparation
+
+The user approved a local baseline commit followed by a separate commit for migration coverage, production auth checks and the staging checklist. The two allowed screens are Sign in and Change password. Forgotten passwords use administrator-issued temporary passwords. Staging creation and deployment require a confirmed target and separate authorization.

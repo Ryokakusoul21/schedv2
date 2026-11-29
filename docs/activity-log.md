@@ -95,3 +95,6 @@
 - Expected result: GA Complab rooms -> GA-310; capacity problem removed (46 known problems). Tests and counts updated (16 must fix, 30 to check, 46 questions, second import 18); capacity answers are tested with rooms that hold 50. New match test for GA Complab and the Annex rooms.
 - Verified: `npm run test:import` 17 of 17 (database 187/187), AI 55/55, type check and build clean.
 
+## 2026-11-29 · Local release checks
+
+Initialized Git in the app folder. The database suite now applies every numbered migration in sequence and exercises avatar storage policies, avatar paths and profile names. The build checks its auth assets, and the browser suite checks the signed-out entry points and the forced password-change screen against the production bundle. The staging procedure is in `docs/staging-checklist.md`.

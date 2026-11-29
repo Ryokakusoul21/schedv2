@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { LockKey } from '@phosphor-icons/react'
@@ -7,7 +7,7 @@ import { Button, EmptyState, Skeleton } from './components/ui'
 import { SignOutButton } from './components/SignOutButton'
 import { useAuth } from './lib/auth'
 import { useView } from './lib/view'
-import { configured, supabase } from './lib/supabase'
+import { configured } from './lib/supabase'
 import type { Role } from './lib/types'
 
 // Each role's screens are code-split.
@@ -36,7 +36,6 @@ const PhotoReview = lazy(() => import('./pages/PhotoReview'))
 // The only two authentication screens (spec amendment 2026-11-19): Sign in, and Change password (forced at first sign-in).
 // There is deliberately no registration screen and no "forgot password" screen: administrators create accounts and reset passwords.
 const SignIn = lazy(() => import('./pages/SignIn'))
-const ResetPassword = lazy(() => import('./pages/SignIn').then((m) => ({ default: () => <m.ResetPassword onDone={() => window.location.replace('/')} /> })))
 const ChangePassword = lazy(() => import('./pages/ChangePassword'))
 const Account = lazy(() => import('./pages/Account'))
 
@@ -69,15 +68,9 @@ function BookingAccess({ children }: { children: ReactNode }) {
 
 export default function App() {
   const { loading, signedIn, profile, profileError, retryProfile } = useAuth()
-  const [recovering, setRecovering] = useState(() => /type=recovery/.test(window.location.hash))
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') setRecovering(true) })
-    return () => data.subscription.unsubscribe()
-  }, [])
   if (loading) return <Loading />
   if (!configured)
     return <EmptyState icon={<LockKey size={24} />} title="Backend not configured" hint="Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local (see .env.example)." />
-  if (recovering) return <Suspense fallback={<Loading />}><ResetPassword /></Suspense>
   if (!signedIn) return <Suspense fallback={<Loading />}><SignIn /></Suspense>
   if (!profile && profileError && profileError.code !== 'PGRST116')
     // The database ANSWERED with an error (not "no such row"), so say so instead of blaming the account.
