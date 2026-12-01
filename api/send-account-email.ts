@@ -6,15 +6,20 @@ const json = (status: number, body: Record<string, unknown>) => Response.json(bo
 
 export async function POST(request: Request) {
   const token = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
-  const { SUPABASE_URL: url, SUPABASE_ANON_KEY: anon, SUPABASE_SERVICE_ROLE_KEY: serviceKey } = process.env
-  if (!token || !url || !anon || !serviceKey) return json(401, { error: 'unauthorized' })
+  const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL
+  const anon = process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY
+  if (!token || !url || !anon) return json(401, { error: 'unauthorized', reason: 'supabase_public_config_missing' })
 
-  const asUser = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } })
+  const asUser = createClient(url, anon, {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
   const { data: auth, error: authError } = await asUser.auth.getUser(token)
   if (authError || !auth.user) return json(401, { error: 'unauthorized' })
 
-  const service = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
-  const { data: caller } = await service.from('profiles').select('roles,active,must_change_password').eq('id', auth.user.id).maybeSingle()
+  const { data: profiles, error: adminError } = await asUser.rpc('admin_users')
+  if (adminError || !profiles) return json(403, { error: 'forbidden' })
+  const caller = profiles.find((row: { id: string }) => row.id === auth.user.id)
   if (!caller || caller.active !== true || caller.must_change_password === true || !caller.roles?.includes('admin')) return json(403, { error: 'forbidden' })
 
   const body = await request.json().catch(() => null) as { profile_id?: unknown; password?: unknown; kind?: unknown } | null
@@ -22,9 +27,8 @@ export async function POST(request: Request) {
     return json(400, { error: 'invalid request' })
   }
 
-  const { data: profile } = await service.from('profiles').select('id,email,full_name,department_id,must_change_password').eq('id', body.profile_id).maybeSingle()
-  const { data: target } = await service.auth.admin.getUserById(body.profile_id)
-  const email = target.user?.email?.trim().toLowerCase()
+  const profile = profiles.find((row: { id: string }) => row.id === body.profile_id)
+  const email = profile?.email?.trim().toLowerCase()
   if (!profile || !email || profile.must_change_password !== true || email !== profile.email?.trim().toLowerCase()) return json(409, { error: 'account credentials have changed; issue a new temporary password' })
 
   let status: 'success' | 'pending' | 'declined' = 'declined'
@@ -41,12 +45,16 @@ export async function POST(request: Request) {
     console.error('[account-email] send failed', reason, e.code ?? '', e.responseCode ?? '')
   }
 
-  const { error: logError } = await service.from('account_email_deliveries').insert({
-    profile_id: profile.id, department_id: profile.department_id, status, provider: 'gmail', provider_email_id: null,
-  })
-  if (logError) console.error('[account-email] delivery log failed', logError.code)
-  const { error: updateError } = await service.from('profiles').update({ email_status: status }).eq('id', profile.id)
+  const { error: updateError } = await asUser.from('profiles').update({ email_status: status }).eq('id', profile.id)
   if (updateError) console.error('[account-email] profile status update failed', updateError.code)
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (serviceKey) {
+    const service = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
+    const { error: logError } = await service.from('account_email_deliveries').insert({
+      profile_id: profile.id, department_id: profile.department_id, status, provider: 'gmail', provider_email_id: null,
+    })
+    if (logError) console.error('[account-email] delivery log failed', logError.code)
+  }
 
   return json(200, { emailed: status !== 'declined', email_status: status, email: status !== 'declined' ? email : undefined, reason: reason || undefined })
 }

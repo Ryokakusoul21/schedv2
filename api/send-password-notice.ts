@@ -6,7 +6,8 @@ const json = (status: number, body: Record<string, unknown>) => Response.json(bo
 
 export async function POST(request: Request) {
   const token = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '')
-  const { SUPABASE_URL: url, SUPABASE_ANON_KEY: anon } = process.env
+  const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL
+  const anon = process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY
   if (!token || !url || !anon) return json(401, { error: 'unauthorized' })
   const client = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } })
   const { data: auth, error } = await client.auth.getUser(token)

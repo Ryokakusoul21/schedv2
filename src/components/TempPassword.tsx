@@ -5,7 +5,7 @@ import { Button, Card } from './ui'
 /**
  * Shows a temporary password ONCE. It is not stored anywhere we can look it up again, so if it is lost the Super Administrator issues a new one.
  */
-export function TempPasswordCard({ name, password, emailedTo, emailStatus, onDone }: { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; onDone: () => void }) {
+export function TempPasswordCard({ name, password, emailedTo, emailStatus, emailReason, onDone }: { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string; onDone: () => void }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(password); setCopied(true) } catch { setCopied(false) }
@@ -20,7 +20,7 @@ export function TempPasswordCard({ name, password, emailedTo, emailStatus, onDon
             ? <><span className="font-semibold text-success">Delivered to {emailedTo}.</span> Shown here once as a backup.</>
             : emailStatus === 'pending'
               ? <><span className="font-semibold text-warning">Accepted by the email provider for {emailedTo}; delivery is pending.</span> Shown here once as a backup.</>
-              : <><span className="font-semibold text-ink">Not delivered. Shown only once:</span> give it to {name} privately.</>}
+              : <><span className="font-semibold text-ink">Not delivered{emailReason ? ` (${emailReason.replaceAll('_', ' ')}).` : '.'} Shown only once:</span> give it to {name} privately.</>}
         </p>
       </div>
       <div className="flex gap-2">

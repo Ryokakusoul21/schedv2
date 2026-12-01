@@ -159,17 +159,17 @@ const refreshPeople = (qc: ReturnType<typeof useQueryClient>) => { qc.invalidate
 async function sendAccountEmail(profileId: string, password: string, kind: 'new' | 'reset') {
   try {
     const { data: { session } } = await supabase.auth.getSession()
-    if (!session?.access_token) return { emailed: false, email_status: 'declined' as const }
+    if (!session?.access_token) return { emailed: false, email_status: 'declined' as const, email_reason: 'session_missing' }
     const response = await fetch('/api/send-account-email', {
       method: 'POST',
       headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ profile_id: profileId, password, kind }),
     })
-    const result = await response.json().catch(() => ({})) as { emailed?: boolean; email_status?: 'success' | 'pending' | 'declined'; email?: string }
-    if (!response.ok) return { emailed: false, email_status: 'declined' as const }
-    return { emailed: result.emailed === true, email_status: result.email_status ?? 'declined' as const, email: result.email }
+    const result = await response.json().catch(() => ({})) as { emailed?: boolean; email_status?: 'success' | 'pending' | 'declined'; email?: string; reason?: string }
+    if (!response.ok) return { emailed: false, email_status: 'declined' as const, email_reason: result.reason ?? `mail_route_http_${response.status}` }
+    return { emailed: result.emailed === true, email_status: result.email_status ?? 'declined' as const, email: result.email, email_reason: result.reason }
   } catch {
-    return { emailed: false, email_status: 'declined' as const }
+    return { emailed: false, email_status: 'declined' as const, email_reason: 'mail_route_unavailable' }
   }
 }
 

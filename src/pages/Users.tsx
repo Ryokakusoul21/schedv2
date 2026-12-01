@@ -17,7 +17,7 @@ const ROLES: { v: Role; label: string }[] = [
   { v: 'faculty', label: 'Faculty' }, { v: 'dept_head', label: 'Head of Department' }, { v: 'registrar', label: 'Registrar' }, { v: 'admin', label: 'Super Administrator' },
 ]
 const roleText = (r: Role[]) => (r.length ? r.map((x) => ROLES.find((y) => y.v === x)?.label ?? x).join(', ') : 'No role yet')
-type Temp = { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined' }
+type Temp = { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string }
 type ImportRow = { line: number; name: string; email: string; department: string; roles: Role[]; error?: string }
 
 function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) => void }) {
@@ -79,7 +79,7 @@ function UserEditor({ p, isSelf, onClose, onTemp }: { p: AdminUser; isSelf: bool
           <p className="text-xs text-ink-soft">Emails a new temporary password, changed at next sign-in.</p>
           <FormError error={reset.error} />
           <ConfirmButton label="Issue a new temporary password" confirmLabel="Tap again to confirm" disabled={reset.isPending}
-            onConfirm={() => reset.mutate(p.id, { onSuccess: (r) => { onTemp({ name: r.name, password: r.temporary_password, emailedTo: r.emailed ? r.email : undefined, emailStatus: r.email_status }); onClose() } })} />
+            onConfirm={() => reset.mutate(p.id, { onSuccess: (r) => { onTemp({ name: r.name, password: r.temporary_password, emailedTo: r.emailed ? r.email : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onClose() } })} />
         </div>
       )}
     </div>
@@ -99,7 +99,7 @@ function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: 
     e.preventDefault()
     const initial = middleInitial.trim().replace(/\.$/, '')
     const name = `${lastName.trim()}, ${givenName.trim()}${initial ? ` ${initial}.` : ''}`
-    create.mutate({ email, full_name: name, department_id: dept || null, roles }, { onSuccess: (r) => { onCreated({ name, password: r.temporary_password, emailedTo: r.emailed ? email.trim() : undefined, emailStatus: r.email_status }); onDone() } })
+    create.mutate({ email, full_name: name, department_id: dept || null, roles }, { onSuccess: (r) => { onCreated({ name, password: r.temporary_password, emailedTo: r.emailed ? email.trim() : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onDone() } })
   }
   return (
     <Dialog title="Add account" onClose={onDone}>
@@ -234,7 +234,7 @@ export default function Users() {
   return (
     <div className="workspace-page staff-workspace user-directory space-y-4">
       <SectionTitle action={<div className="flex flex-wrap gap-2">{!adding && !importing && <><Button variant="outline" className="min-h-10 px-3 text-sm" onClick={() => setImporting(true)}><FileArrowUp size={18} />Bulk import</Button><Button className="min-h-10 px-3 text-sm" onClick={() => setAdding(true)}><Plus size={18} weight="bold" /> Add user</Button></>}</div>}>Users</SectionTitle>
-      {temp && <TempPasswordCard name={temp.name} password={temp.password} emailedTo={temp.emailedTo} emailStatus={temp.emailStatus} onDone={() => setTemp(null)} />}
+      {temp && <TempPasswordCard name={temp.name} password={temp.password} emailedTo={temp.emailedTo} emailStatus={temp.emailStatus} emailReason={temp.emailReason} onDone={() => setTemp(null)} />}
       {adding && <CreateUserForm onDone={() => setAdding(false)} onCreated={setTemp} />}
       {importing && <BulkImport departments={depts.data ?? []} onClose={() => setImporting(false)} onCreated={() => void q.refetch()} />}
       <div className="staff-filterbar">
