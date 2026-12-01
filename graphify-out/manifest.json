@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "src/components/TempPassword.tsx": {
-    "mtime": 1796085672.5664306,
-    "seen": 1796127914.608284,
-    "ast_hash": "092c151d1a8547ba011aea6f1b2131e1",
+    "mtime": 1796139878.3774953,
+    "seen": 1796141771.2587566,
+    "ast_hash": "fea9e776a6e3443c1b834f03ae1508fa",
     "semantic_hash": ""
   },
   "src/components/TimetableDialog.tsx": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useStaffData.ts": {
-    "mtime": 1796134847.3408163,
-    "seen": 1796134915.6701584,
-    "ast_hash": "8f0b55edfcd34490e06d157847523b7f",
+    "mtime": 1796141425.547831,
+    "seen": 1796141771.2587566,
+    "ast_hash": "a827048766a9afce863306af4ac1ad0d",
     "semantic_hash": ""
   },
   "src/hooks/useVenues.ts": {
@@ -972,9 +972,9 @@
     "semantic_hash": ""
   },
   "src/pages/Users.tsx": {
-    "mtime": 1796086076.9037974,
-    "seen": 1796127914.6092844,
-    "ast_hash": "756559e2bb382080a2284021d7ab36b7",
+    "mtime": 1796139878.3703184,
+    "seen": 1796141771.2587566,
+    "ast_hash": "9bf664235eba1a860cf2bf8ac80465b2",
     "semantic_hash": ""
   },
   "src/pages/VenueBooking.tsx": {
@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "docs/SETUP.md": {
-    "mtime": 1796135188.4674575,
-    "seen": 1796135242.203403,
-    "ast_hash": "2abec18a919a1c03de2a12885511eb52",
+    "mtime": 1796139899.3040493,
+    "seen": 1796141771.2587566,
+    "ast_hash": "71d7dba94fbc2bca2b0614441398540c",
     "semantic_hash": ""
   },
   "docs/activity-log.md": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "docs/staging-checklist.md": {
-    "mtime": 1796135232.9390004,
-    "seen": 1796135242.203403,
-    "ast_hash": "43cd6ae5b271e81fade91bfff6cc3989",
+    "mtime": 1796139899.30505,
+    "seen": 1796141771.2587566,
+    "ast_hash": "24b01e9142d49ff760ddc667fe56b2d5",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1716,9 +1716,9 @@
     "semantic_hash": ""
   },
   "api/send-account-email.ts": {
-    "mtime": 1796135272.7740052,
-    "seen": 1796135289.1231604,
-    "ast_hash": "0240241e62f0dbd9e941da746283c074",
+    "mtime": 1796141753.4603179,
+    "seen": 1796141771.2587566,
+    "ast_hash": "e1a3c6ddffa65d064766b736263c744c",
     "semantic_hash": ""
   },
   "api/_lib/gmail.ts": {
@@ -1734,9 +1734,9 @@
     "semantic_hash": ""
   },
   "api/send-password-notice.ts": {
-    "mtime": 1796135088.9632604,
-    "seen": 1796135242.203403,
-    "ast_hash": "e7805bab03f92bf12d4038e0f82a83ed",
+    "mtime": 1796139812.5009203,
+    "seen": 1796141771.2587566,
+    "ast_hash": "fc3068fb1b13d4ce4fb43b177d5d22b0",
     "semantic_hash": ""
   },
   "package-lock.json": {

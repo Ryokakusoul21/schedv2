@@ -22,19 +22,26 @@ export async function POST(request: Request) {
   const caller = profiles.find((row: { id: string }) => row.id === auth.user.id)
   if (!caller || caller.active !== true || caller.must_change_password === true || !caller.roles?.includes('admin')) return json(403, { error: 'forbidden' })
 
-  const body = await request.json().catch(() => null) as { profile_id?: unknown; password?: unknown; kind?: unknown } | null
-  if (!body || typeof body.profile_id !== 'string' || typeof body.password !== 'string' || body.password.length < 8 || body.password.length > 200 || !['new', 'reset'].includes(String(body.kind))) {
-    return json(400, { error: 'invalid request' })
-  }
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null
+  const profileId = typeof body?.profile_id === 'string' ? body.profile_id
+    : typeof body?.user_id === 'string' ? body.user_id
+    : typeof body?.id === 'string' ? body.id : ''
+  const password = typeof body?.password === 'string' ? body.password
+    : typeof body?.temporary_password === 'string' ? body.temporary_password : ''
+  const kind = body?.kind ?? body?.operation
+  if (!body) return json(400, { error: 'invalid request', reason: 'invalid_json' })
+  if (!profileId) return json(400, { error: 'invalid request', reason: 'profile_id_missing' })
+  if (password.length < 8 || password.length > 200) return json(400, { error: 'invalid request', reason: 'temporary_password_invalid' })
+  if (!['new', 'reset'].includes(String(kind))) return json(400, { error: 'invalid request', reason: 'email_kind_invalid' })
 
-  const profile = profiles.find((row: { id: string }) => row.id === body.profile_id)
+  const profile = profiles.find((row: { id: string }) => row.id === profileId)
   const email = profile?.email?.trim().toLowerCase()
-  if (!profile || !email || profile.must_change_password !== true || email !== profile.email?.trim().toLowerCase()) return json(409, { error: 'account credentials have changed; issue a new temporary password' })
+  if (!profile || !email || profile.must_change_password !== true) return json(409, { error: 'account credentials have changed; issue a new temporary password' })
 
   let status: 'success' | 'pending' | 'declined' = 'declined'
   let reason = 'smtp_credentials_missing'
   try {
-    const mail = temporaryPasswordEmail((key) => key === 'APP_URL' ? process.env.APP_URL : undefined, { email, name: profile.full_name ?? '' }, body.password, body.kind as 'new' | 'reset')
+    const mail = temporaryPasswordEmail((key) => key === 'APP_URL' ? process.env.APP_URL : undefined, { email, name: profile.full_name ?? '' }, password, kind as 'new' | 'reset')
     const send = gmailMailer()
     await send(email, mail)
     status = 'pending'

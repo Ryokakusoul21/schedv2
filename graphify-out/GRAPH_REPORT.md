@@ -1,7 +1,7 @@
-# Graph Report - roomwise  (2026-12-01)
+# Graph Report - roomwise  (2026-12-02)
 
 ## Corpus Check
-- 278 files · ~238,711 words
+- 278 files · ~238,870 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `19cacde2`
+- Built from commit: `bf41bcfd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -148,16 +148,16 @@
 10. `@phosphor-icons/react` - 56 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `2026-11-22 · Sidebar: navigation only, collapsible` --references--> `useApprovals()`  [INFERRED]
-  docs/DECISIONS.md → src/hooks/useApprovals.ts
 - `2026-11-27 · Schedule import accuracy: Stage 11 (typed corrections)` --references--> `ImportCommand`  [INFERRED]
   docs/activity-log.md → supabase/functions/_shared/import-chat.ts
-- `2026-11-27 · Schedule import accuracy: Stage 8 (comparison report)` --references--> `renderPageImages()`  [INFERRED]
-  docs/activity-log.md → src/lib/pdfRead.ts
+- `2026-11-22 · Sidebar: navigation only, collapsible` --references--> `useApprovals()`  [INFERRED]
+  docs/DECISIONS.md → src/hooks/useApprovals.ts
 - `2026-11-27 · After Stage 14: model, GA Complab, capacity 55` --references--> `diffImport()`  [INFERRED]
   docs/activity-log.md → src/lib/importDiff.ts
-- `2026-11-22 · Department Head dashboard redesign` --references--> `useDecide()`  [INFERRED]
-  docs/DECISIONS.md → src/hooks/useData.ts
+- `2026-11-27 · Schedule import accuracy: Stage 8 (comparison report)` --references--> `renderPageImages()`  [INFERRED]
+  docs/activity-log.md → src/lib/pdfRead.ts
+- `2026-11-22 · Department Head dashboard redesign` --references--> `useDeptRoomBookings()`  [INFERRED]
+  docs/DECISIONS.md → src/hooks/useStaffData.ts
 
 ## Import Cycles
 - None detected.
@@ -605,16 +605,16 @@ Nodes (5): down(), fit(), isFree(), minuteAt(), move()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `@supabase/supabase-js` connect `nlp-booking/index.ts` to `account-email-webhook/index.ts`, `devDependencies`, `schedule.ts`, `templates.ts`, `ai.ts`, `submit-photo/index.ts`, `SignIn.tsx`, `ui.tsx`, `dependencies`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **What connects `RFC-4180` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `RoomWise decisions` be split into smaller, more focused modules?**
   _Cohesion score 0.024390243902439025 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `Button` to `FloorDialog.tsx`, `RoomTimeline.tsx`, `ImportReview.tsx`, `campus.ts`, `Buildings.tsx`, `Calendar.tsx`, `App.tsx`, `Analytics.tsx`, `main.tsx`, `importLayout.ts`, `FloorPlan.tsx`, `Account.tsx`, `devDependencies`, `printRows.ts`, `BuildingDetail.tsx`, `FormError`, `SignIn.tsx`, `ui.tsx`, `AssistantChat.tsx`, `AppShell.tsx`, `dependencies`, `Notifications.tsx`, `RegistrarDashboard.tsx`, `usePhotos.ts`, `Campus3D.tsx`, `Hero.tsx`, `Buildings.tsx`, `HeadDashboard.tsx`, `DepartmentSchedules.tsx`, `RoomDirectory.tsx`, `password.ts`, `react-router-dom`, `BookingActivityChart.tsx`, `Skeleton`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `ImportReview` be split into smaller, more focused modules?**
   _Cohesion score 0.07246376811594203 - nodes in this community are weakly interconnected._
-- **Why does `Button()` connect `Button` to `FloorDialog.tsx`, `RoomTimeline.tsx`, `ImportReview`, `ImportReview.tsx`, `campus.ts`, `Buildings.tsx`, `Calendar.tsx`, `App.tsx`, `FloorPlan.tsx`, `Account.tsx`, `BuildingDetail.tsx`, `FormError`, `ui.tsx`, `AssistantChat.tsx`, `Book`, `AppShell.tsx`, `Notifications.tsx`, `usePhotos.ts`, `Buildings.tsx`, `RoomDirectory.tsx`, `BuildingQrExportDialog`, `react-router-dom`, `Skeleton`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `cx()` connect `Button` to `RoomTimeline.tsx`, `ImportReview`, `ImportReview.tsx`, `campus.ts`, `Analytics.tsx`, `FloorPlan.tsx`, `BuildingDetail.tsx`, `FormError`, `AssistantChat.tsx`, `Book`, `AppShell.tsx`, `Notifications.tsx`, `RegistrarDashboard.tsx`, `usePhotos.ts`, `Campus3D.tsx`, `Buildings.tsx`, `HeadDashboard.tsx`, `DepartmentSchedules.tsx`, `RoomDirectory.tsx`, `Skeleton`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Should `ImportReview.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08866995073891626 - nodes in this community are weakly interconnected._
