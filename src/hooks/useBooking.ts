@@ -13,19 +13,21 @@ export interface FoundRoom {
 }
 export interface FindResult {
   results: FoundRoom[]
+  suggestion_id?: string
   relaxed_building: boolean
   alternative_times: { start: string; end: string; top_room: FoundRoom }[]
 }
-export interface FindArgs { start: string; end: string; capacity?: number; equipment: string[]; accessible: boolean; building?: string; roomType?: string }
+export interface FindArgs { previous?: string; start: string; end: string; capacity?: number; equipment: string[]; accessible: boolean; building?: string; roomType?: string }
 
 /** Availability and ranking are decided by the database; this only sends the criteria. */
-export const useFindRooms = () =>
+export const useFindRooms = (assistant = false) =>
   useMutation({
     mutationFn: (a: FindArgs) =>
-      rpc<FindResult>('find_rooms', { p_start: a.start, p_end: a.end, p_capacity: a.capacity ?? null, p_equipment: a.equipment, p_accessible: a.accessible, p_building: a.building ?? null, p_room_type: a.roomType ?? null }),
+      rpc<FindResult>(assistant ? 'assistant_find_rooms' : 'find_rooms', { ...(assistant ? { p_previous: a.previous ?? null } : {}), p_start: a.start, p_end: a.end, p_capacity: a.capacity ?? null, p_equipment: a.equipment, p_accessible: a.accessible, p_building: a.building ?? null, p_room_type: a.roomType ?? null }),
   })
 
 export interface BookArgs {
+  suggestionId?: string
   room: string; start: string; end: string; title: string; attendees?: number
   repeat: 'none' | 'daily' | 'weekly'; until?: string; skipConflicts: boolean
   source?: 'form' | 'nlp' // which path created it (recorded in the audit trail)
@@ -36,6 +38,9 @@ export function useBook() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (a: BookArgs): Promise<{ status: string } | SeriesResult> => {
+      if (a.suggestionId) return rpc('book_suggestion', { p_id: a.suggestionId, p_room: a.room, p_start: a.start,
+        p_end: a.end, p_title: a.title, p_attendees: a.attendees ?? null, p_repeat: a.repeat,
+        p_until: a.until ?? null, p_skip: a.skipConflicts })
       if (a.repeat === 'none') {
         const booking = await rpc<{ status: string } | { status: string }[]>('book_room', { p_room: a.room, p_start: a.start, p_end: a.end, p_title: a.title, p_source: a.source ?? 'form', p_attendees: a.attendees ?? null })
         return Array.isArray(booking) ? booking[0] : booking

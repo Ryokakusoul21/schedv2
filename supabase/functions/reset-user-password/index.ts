@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js'
 import { handleResetPassword } from '../_shared/credentials.ts'
 import { isActiveAdmin } from '../_shared/guard.ts'
 import { corsFor, responder } from '../_shared/http.ts'
-import { sendTemporaryPassword } from '../_shared/mail.ts'
+import { sendTrackedTemporaryPassword } from '../_shared/mail.ts'
 
 const env = (k: string) => Deno.env.get(k)
 const cors = corsFor(env('ALLOWED_ORIGIN'))
@@ -38,8 +38,14 @@ Deno.serve(async (req) => {
       const { data: target } = id ? await service.auth.admin.getUserById(id) : { data: { user: null } }
       const email = target?.user?.email
       // Still returned to the admin as a fallback in case the email never arrives.
-      const emailed = !!email && await sendTemporaryPassword(env, { email, name: r.name }, r.temporary_password, 'reset')
-      return reply({ ...r, emailed, email: emailed ? email : undefined }, 200)
+      const mail = email ? await sendTrackedTemporaryPassword(env, { email, name: r.name }, r.temporary_password, 'reset') : { status: 'declined' as const, provider: 'none' as const, providerEmailId: null }
+      if (id) {
+        const { data: profile } = await service.from('profiles').select('department_id').eq('id', id).maybeSingle()
+        await service.from('account_email_deliveries').insert({ profile_id: id, department_id: profile?.department_id ?? null, status: mail.status, provider: mail.provider, provider_email_id: mail.providerEmailId })
+        await service.from('profiles').update({ email_status: mail.status }).eq('id', id)
+      }
+      const emailed = mail.status !== 'declined'
+      return reply({ ...r, emailed, email_status: mail.status, email: emailed ? email : undefined }, 200)
     }
     return reply(out.body, out.status)
   } catch (e) {

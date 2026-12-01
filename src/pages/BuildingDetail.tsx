@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CalendarDots, CaretDown, CaretLeft, DoorOpen, Export, MagnifyingGlass, MapPin, PencilSimple, Plus, Printer, Stack, TableIcon, Trash, Archive, ArrowCounterClockwise, Buildings as BuildingsIcon, QrCode } from '@phosphor-icons/react'
+import { CalendarDots, CaretDown, CaretLeft, DoorOpen, Export, MagnifyingGlass, MapPin, PencilSimple, Plus, Printer, Stack, TableIcon, Trash, Archive, ArrowCounterClockwise, Buildings as BuildingsIcon, MapTrifold, QrCode } from '@phosphor-icons/react'
 import { supabase } from '../lib/supabase'
 import { campusError, useBuildingPhotoUrls, useRefreshCampus } from '../hooks/useCampus'
-import { useBuildings, useDepartments, useFloors, useRoomList, useRoomUtilization, type Room, type Floor } from '../hooks/useStaffData'
+import { useBuildings, useDepartments, useFloorPlanDrafts, useFloors, usePublishFloorPlan, usePublishedFloorPlans, useRoomList, useRoomUtilization, useSaveFloorPlanDraft, type Room, type Floor } from '../hooks/useStaffData'
 import { buildingStatusLabel, designationLabel, filterRooms, fmtHours, purposeLabel, roomIsOpen, roomsCsv, roomStatusLabel, typeLabel, type RoomFilter } from '../lib/campus'
 import { downloadText } from '../lib/image'
 import { BuildingDialog } from '../components/BuildingDialog'
@@ -17,6 +17,7 @@ import { ActionsMenu } from '../components/ActionsMenu'
 import { Button, Card, EmptyState, ErrorState, Skeleton, StatusDot, cx } from '../components/ui'
 import { PrintSheet } from '../components/PrintSheet'
 import { floorGroups, nameWithoutCode, roomRows } from '../lib/printRows'
+import { FloorPlanEditor } from '../components/FloorPlan'
 
 const STATUS_CHIPS: [RoomFilter, string][] = [['all', 'All'], ['available', 'Available'], ['maintenance', 'Maintenance'], ['unavailable', 'Unavailable']]
 
@@ -24,6 +25,8 @@ const STATUS_CHIPS: [RoomFilter, string][] = [['all', 'All'], ['available', 'Ava
 export default function BuildingDetail() {
   const { id } = useParams()
   const buildings = useBuildings(), floors = useFloors(), rooms = useRoomList(), depts = useDepartments(), util = useRoomUtilization()
+  const planDrafts = useFloorPlanDrafts(), publishedPlans = usePublishedFloorPlans()
+  const savePlan = useSaveFloorPlanDraft(), publishPlan = usePublishFloorPlan()
   const refresh = useRefreshCampus()
   const building = buildings.data?.find((b) => b.id === id)
   const photos = useBuildingPhotoUrls([building?.photo_path ?? null])
@@ -34,6 +37,7 @@ export default function BuildingDetail() {
   const [closed, setClosed] = useState<Set<string>>(new Set())
   const [editBuilding, setEditBuilding] = useState(false)
   const [floorDialog, setFloorDialog] = useState<{ floor?: Floor } | null>(null)
+  const [editingPlanFloor, setEditingPlanFloor] = useState<string | null>(null)
   const [roomDialog, setRoomDialog] = useState<{ room?: Room; floorId?: string } | null>(null)
   const [timetable, setTimetable] = useState<Room | null>(null)
   const [qrRoom, setQrRoom] = useState<Room | null>(null)
@@ -146,7 +150,11 @@ export default function BuildingDetail() {
                 <span id={`floor-${f.id}`} className="bd-floor-name">{f.name}</span>
                 <span className="bd-floor-meta">{list.length} room{list.length === 1 ? '' : 's'} · {floorSeats.toLocaleString()} seats{hiddenArchived > 0 ? ` · ${hiddenArchived} archived hidden` : ''}</span>
               </button>
-              <div className="bd-floor-actions print:hidden">
+            <div className="bd-floor-actions print:hidden">
+                <Button variant="outline" className="bd-btn is-sm" aria-expanded={editingPlanFloor === f.id}
+                  onClick={() => { if (closed.has(f.id)) toggle(f.id); setEditingPlanFloor(editingPlanFloor === f.id ? null : f.id) }}>
+                  <MapTrifold size={14} />{publishedPlans.data?.some(plan => plan.floor_id === f.id) ? 'Edit floor plan' : 'Create floor plan'}
+                </Button>
                 <Button variant="outline" className="bd-btn is-sm" onClick={() => setRoomDialog({ floorId: f.id })}><Plus size={13} weight="bold" />Add room</Button>
                 <ActionsMenu compact accessibleLabel={`Actions for ${f.name}`}>
                   <button onClick={() => setFloorDialog({ floor: f })}><PencilSimple size={18} />Rename floor</button>
@@ -187,7 +195,12 @@ export default function BuildingDetail() {
                   </tr>
                 })}</tbody>
               </table></div>
-            ) : <div className="bd-floor-empty"><DoorOpen size={16} aria-hidden="true" />No rooms on this floor yet.<button type="button" className="bd-link" onClick={() => setRoomDialog({ floorId: f.id })}>Add the first room</button></div>}</div>}
+            ) : <div className="bd-floor-empty"><DoorOpen size={16} aria-hidden="true" />No rooms on this floor yet.<button type="button" className="bd-link" onClick={() => setRoomDialog({ floorId: f.id })}>Add the first room</button></div>}
+              {editingPlanFloor === f.id && <FloorPlanEditor building={building} floor={f} rooms={mine.filter(room => room.floor_id === f.id && room.active)}
+                draft={planDrafts.data?.find(plan => plan.floor_id === f.id)?.layout} published={publishedPlans.data?.find(plan => plan.floor_id === f.id)?.layout}
+                onSave={layout => savePlan.mutateAsync({ floorId: f.id, layout })}
+                onPublish={async () => { await publishPlan.mutateAsync(f.id); await publishedPlans.refetch() }}
+                busy={savePlan.isPending || publishPlan.isPending} error={(savePlan.error ?? publishPlan.error)?.message} />}</div>}
           </section>
         )
       })}

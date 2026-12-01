@@ -98,3 +98,37 @@
 ## 2026-11-29 · Local release checks
 
 Initialized Git in the app folder. The database suite now applies every numbered migration in sequence and exercises avatar storage policies, avatar paths and profile names. The build checks its auth assets, and the browser suite checks the signed-out entry points and the forced password-change screen against the production bundle. The staging procedure is in `docs/staging-checklist.md`.
+
+On the local review branch, all 27 migrations applied in PGlite and 220 database tests passed. The NLP fixture passed 34 simulated cases per language. A separate checkout at `bf6c6ec` passed 211 database checks through `0026`. The checklist covers 11 deployable functions. Hosted deployment, device checks and live Gemini scoring await a staging project.
+
+## 2026-11-30 · Independent booking time evaluation
+
+Added a focused 105-case date, start-time and capacity set with a live runner. `gemini-3.1-flash-lite` passed the minimal model access check using the local API key and an ephemeral model override. Two structured evaluation attempts stalled with repeated request timeouts; the latest stopped at 15/105 before an accuracy summary, so no score or promotion decision was made. The focused set does not replace the full multilingual promotion benchmark. Staging remains unavailable while the Supabase account is at its free-project limit.
+
+## 2026-11-30 · Campus floor plan
+
+Added campus, building and floor map navigation to Faculty and Head of Department room search, plus Registrar-only room and floor-feature layout editing with draft save and publish. Added migration 0029 with separate draft and published storage, RLS, validation and audit logging. Typecheck and production build passed; no browser or database migration suite was run.
+
+## 2026-11-30 · Architectural floor-plan editor
+
+Replaced rectangle-only layout blocks with a shared SVG floor-plan scene: merged room walls, doors with swing arcs, windows, corridor paths, stair treads and direction, entrance symbols, and top-down furniture/equipment glyphs. Expanded Registrar editing with a semantic palette, room-hosted doors/windows/furniture, grid and nearby-edge snapping, rotation, keyboard nudging, selection inspector, and preview. Updated migration 0029 layout validation for the new item model and switched the room-search map to the same renderer. Typecheck passed. Production build and database migration suite were not run for this refinement; migration is not deployed.
+
+## 2026-11-30 · Expandable floor-plan editor
+
+Added a maximize/minimize control to the Registrar plan editor. Expanded mode uses a fixed full-viewport workspace with a wider canvas and persistent palette; Escape exits, and body scrolling is restored afterward. Typecheck and production build checked after implementation.
+
+## 2026-11-30 · Floor-plan keyboard controls
+
+Added visible keyboard help and canvas shortcuts for nudging, fine nudging, rotating, removing, draft saving, and clearing selection. Existing toolbar controls remain available. Verified with TypeScript and production build.
+
+## 2026-11-30 · Floor-plan structure and furniture placement
+
+Made placed walls/corridors/stairs/entrances/elevators/restrooms selectable from a sidebar list, including corridor plans that overlap room graphics. Pointer movement is smooth with near-grid snapping, and structural shapes have resize handles. Furniture placement and dragging are constrained to its host room. Room drag now derives all child positions from the original pointer-down snapshot (fixing cumulative drift); resizing keeps furniture inside and respects the largest hosted object. Typecheck and production build passed.
+
+## 2026-11-30 · Floor-plan openings and active rooms
+
+Enabled mouse dragging for doors and windows; dragging selects the nearest host-room wall and updates opening position. Stairs now support Up/Down direction in the inspector and SVG symbol. Registrar room placement filters archived rooms and strips archived room-bound objects from drafts; published map layouts are filtered against the active catalog. Migration 0029 validates active room membership and publishes against active-room coverage. Typecheck passed; production build pending.
+
+## 2026-11-30 · Floor-plan duplication and inspector placement
+
+Added a Duplicate action for selected non-room plan objects, including structure, doors/windows, furniture, and equipment; copies receive a new layout ID, inherit their parent-room relationship, and become the active selection. Moved selected-element properties from the bottom of the palette into a floating panel at the upper-left of the canvas. Typecheck and production build checked.

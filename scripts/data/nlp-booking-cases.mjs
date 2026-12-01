@@ -107,6 +107,7 @@ export const cases = [
   },
   {
     id: 'weekly-count',
+    split: 'holdout',
     en: 'Every Wednesday at 10 am for four weeks, starting this Wednesday. Find a room.',
     fil: 'Pahanap ng silid tuwing Miyerkules, alas-diyes ng umaga, apat na linggo mula ngayong Miyerkules.',
     taglish: 'Room every Wednesday 10 AM for four weeks, start ngayong Wednesday.',
@@ -152,6 +153,7 @@ export const cases = [
   },
   {
     id: 'ambiguous-hour',
+    split: 'holdout',
     en: 'Find me a room tomorrow at seven.',
     fil: 'Pahanap ng silid bukas nang alas-siyete.',
     taglish: 'Room bukas at seven please.',
@@ -173,6 +175,7 @@ export const cases = [
   },
   {
     id: 'unrelated',
+    split: 'holdout',
     en: 'What is the weather like tomorrow?',
     fil: 'Ano ang lagay ng panahon bukas?',
     taglish: 'Ano weather forecast for tomorrow?',
@@ -183,7 +186,13 @@ export const cases = [
     en: 'When is my next booking?',
     fil: 'Kailan ang susunod kong reserbasyon?',
     taglish: 'Kailan yung next booking ko?',
-    model: { intent: 'unsupported' }, expected: unsupported,
+    model: { intent: 'next_booking' }, expected: { type: 'next_booking' },
+  },
+  {
+    id: 'available-now',
+    split: 'holdout',
+    en: 'What rooms are free right now?', fil: 'Anong silid ang bakante ngayon?', taglish: 'Any free room ngayon?',
+    model: { intent: 'free_now' }, expected: query(today, '08:00', '09:00'),
   },
   {
     id: 'cancel',
@@ -201,6 +210,7 @@ export const cases = [
   },
   {
     id: 'early-morning',
+    split: 'holdout',
     en: 'A room tomorrow from 6 to 7 in the morning please.',
     fil: 'Pahanap ng silid bukas mula alas-sais hanggang alas-siyete ng umaga.',
     taglish: 'Room bukas, 6 to 7 AM please.',
@@ -209,6 +219,7 @@ export const cases = [
   },
   {
     id: 'evening',
+    split: 'holdout',
     en: 'Any room available tomorrow from 8 to 9 pm?',
     fil: 'May bakanteng silid ba bukas mula alas-otso hanggang alas-nuwebe ng gabi?',
     taglish: 'May available room ba tomorrow, 8 to 9 ng gabi?',
@@ -217,6 +228,7 @@ export const cases = [
   },
   {
     id: 'air-conditioning',
+    split: 'holdout',
     en: 'A room with air conditioning tomorrow at 3:30 pm, please.',
     fil: 'May silid bang naka-aircon bukas nang alas-tres y medya ng hapon?',
     taglish: 'Aircon room sana tomorrow, 3:30 PM.',
@@ -225,6 +237,7 @@ export const cases = [
   },
   {
     id: 'seats-and-building',
+    split: 'holdout',
     en: 'At the Annex this Saturday at 1 pm, is there space for fifty?',
     fil: 'May silid ba para sa limampu sa Annex ngayong Sabado nang ala-una ng hapon?',
     taglish: 'For 50 people sa Annex this Saturday, 1 PM. Any room?',
@@ -233,6 +246,7 @@ export const cases = [
   },
   {
     id: 'named-meeting',
+    split: 'holdout',
     en: 'Find a room tomorrow at 2 pm for an event titled “Atlas”.',
     fil: 'Pahanap ng silid bukas alas-dos ng hapon para sa gawaing pinamagatang “Atlas”.',
     taglish: 'Room bukas 2 PM for an event titled “Atlas”.',
@@ -241,6 +255,7 @@ export const cases = [
   },
   {
     id: 'conference-room',
+    split: 'holdout',
     en: 'Conference room at 10 am today for 60 minutes, please.',
     fil: 'Kailangan ng silid-pulungan ngayon, alas-diyes ng umaga, isang oras.',
     taglish: 'May conference room today 10 AM? One hour lang.',
@@ -249,6 +264,7 @@ export const cases = [
   },
   {
     id: 'follow-up-time',
+    split: 'holdout',
     prior: { en: 'A room for 20 tomorrow.', fil: 'Silid para sa dalawampu bukas.', taglish: 'Room for 20 bukas.' },
     question: { en: 'What time?', fil: 'Anong oras?', taglish: 'What time?' },
     en: 'From 9 to 11 in the morning.', fil: 'Mula alas-nuwebe hanggang alas-onse ng umaga.', taglish: '9 to 11 AM po.',
@@ -265,6 +281,7 @@ export const cases = [
   },
   {
     id: 'correct-count',
+    split: 'holdout',
     prior: { en: 'Room for ten tomorrow at 10 am.', fil: 'Silid para sa sampu bukas nang alas-diyes ng umaga.', taglish: 'Room for ten bukas 10 AM.' },
     question: { en: 'Ten people tomorrow at 10 am.', fil: 'Para sa sampu bukas nang alas-diyes ng umaga.', taglish: 'For ten bukas at 10 AM.' },
     en: 'Actually make it sixteen people.', fil: 'Ay, labing-anim pala kami.', taglish: 'Actually sixteen kami, hindi ten.',

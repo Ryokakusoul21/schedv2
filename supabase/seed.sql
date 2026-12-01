@@ -35,15 +35,15 @@ insert into rooms(code, short_code, name, building_id, floor, capacity, equipmen
 select v.code, v.short_code, v.name, b.id, v.floor, v.capacity, v.equipment::text[], v.accessible, d.id, v.room_type,
        case when d.id is null then 'shared' else 'department' end
 from (values
-  ('MAIN-101', 'M101', 'Room 101',          'Main Building', 1, 40,  '{projector,whiteboard}',           true,  null::text,            'classroom'),
-  ('MAIN-102', 'M102', 'Room 102',          'Main Building', 1, 30,  '{whiteboard}',                     true,  null,                  'classroom'),
-  ('MAIN-201', 'M201', 'Lecture Hall',      'Main Building', 2, 120, '{projector,microphone,air conditioning}', true, null,             'lecture_hall'),
-  ('MAIN-202', 'M202', 'Computer Science Lab 1',          'Main Building', 2, 35,  '{projector,air conditioning}',     false, 'College of Informatics and Computing Sciences','computer_lab'),
-  ('MAIN-203', 'M203', 'Computer Science Lab 2',          'Main Building', 2, 35,  '{projector,air conditioning}',     false, 'College of Informatics and Computing Sciences','computer_lab'),
-  ('MAIN-204', 'M204', 'Education Room',    'Main Building', 2, 45,  '{projector,whiteboard}',           false, 'College of Education','classroom'),
-  ('ANX-101',  'A101', 'Annex Room 1',      'Annex',         1, 25,  '{whiteboard}',                     true,  null,                  'classroom'),
-  ('ANX-102',  'A102', 'Engineering Lab',   'Annex',         1, 30,  '{projector}',                      false, 'College of Informatics and Computing Sciences','laboratory'),
-  ('ANX-201',  'A201', 'Conference Room',   'Annex',         2, 15,  '{projector,whiteboard,air conditioning}', true, null,              'conference_room')
+  ('MAIN-101', 'M101', 'Room 101',          'Main Building', 1, 55, '{projector,whiteboard}',           true,  null::text,            'classroom'),
+  ('MAIN-102', 'M102', 'Room 102',          'Main Building', 1, 55, '{whiteboard}',                     true,  null,                  'classroom'),
+  ('MAIN-201', 'M201', 'Lecture Hall',      'Main Building', 2, 55, '{projector,microphone,air conditioning}', true, null,             'lecture_hall'),
+  ('MAIN-202', 'M202', 'Computer Science Lab 1',          'Main Building', 2, 55, '{projector,air conditioning}',     false, 'College of Informatics and Computing Sciences','computer_lab'),
+  ('MAIN-203', 'M203', 'Computer Science Lab 2',          'Main Building', 2, 55, '{projector,air conditioning}',     false, 'College of Informatics and Computing Sciences','computer_lab'),
+  ('MAIN-204', 'M204', 'Education Room',    'Main Building', 2, 55, '{projector,whiteboard}',           false, 'College of Education','classroom'),
+  ('ANX-101',  'A101', 'Annex Room 1',      'Annex',         1, 55, '{whiteboard}',                     true,  null,                  'classroom'),
+  ('ANX-102',  'A102', 'Engineering Lab',   'Annex',         1, 55, '{projector}',                      false, 'College of Informatics and Computing Sciences','laboratory'),
+  ('ANX-201',  'A201', 'Conference Room',   'Annex',         2, 55, '{projector,whiteboard,air conditioning}', true, null,              'conference_room')
 ) as v(code, short_code, name, building, floor, capacity, equipment, accessible, dept, room_type)
 join buildings b on b.name = v.building
 left join departments d on d.name = v.dept

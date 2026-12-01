@@ -336,11 +336,14 @@ await check('one approval decides the whole series', async () => {
 })
 await noUser()
 const q10 = await room('Q-10', cs)
+mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-24T11:00:00+08:00') })
 await check('provisional walk-in can be approved by the owning head (regression)', async () => {
   const b = (await walk(ids.other, 'Q-10', await tok('Q-10'), 60)).rows[0]; if (b.status !== 'provisional') throw new Error(b.status)
   await as(ids.head); await db.query('select decide_booking($1,true)', [b.id])
   const s = (await db.query('select status from bookings where id=$1', [b.id])).rows[0].status; if (s !== 'confirmed') throw new Error(s)
 })
+
+mock.timers.reset()
 
 // reminders
 await noUser()
@@ -581,9 +584,9 @@ const fnRows = async () => (await db.query(`select p.proname, p.oid::regprocedur
   has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') auth
   from pg_proc p where p.pronamespace = 'public'::regnamespace and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')`)).rows
 // Every function a signed-in user may call. Adding a function means deciding here, on purpose, whether browsers may run it.
-const USER_FACING = ['regenerate_venue_qr', 'venue_day', 'reserve_venue', 'cancel_venue_booking', 'admin_dashboard', 'book_recurring', 'book_room', 'can_book_now', 'can_review_room', 'cancel_booking', 'cancel_schedule_import', 'check_in',
+const USER_FACING = ['assistant_find_rooms','book_suggestion','my_next_booking','regenerate_venue_qr', 'venue_day', 'reserve_venue', 'cancel_venue_booking', 'admin_dashboard', 'book_recurring', 'book_room', 'can_book_now', 'can_review_room', 'cancel_booking', 'cancel_schedule_import', 'check_in',
   'confirm_schedule_import', 'contest_photo', 'create_schedule_import', 'decide_booking', 'faculty_dashboard', 'find_rooms', 'has_role', 'head_dashboard', 'join_waitlist',
-  'leave_waitlist', 'photo_eligibility', 'registrar_dashboard', 'review_photo', 'revoke_provisional', 'revoke_room_qr', 'room_qr_link', 'room_scan', 'room_status_now',
+  'leave_waitlist', 'photo_eligibility', 'publish_floor_plan', 'registrar_dashboard', 'review_photo', 'revoke_provisional', 'revoke_room_qr', 'room_qr_link', 'room_scan', 'room_status_now', 'save_floor_plan_draft',
   'save_push_subscription', 'set_email_notifications', 'set_avatar', 'set_full_name', 'unread_notifications', 'update_schedule_import',
   'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_schedules', 'department_timetable', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias'].sort()
 const asRole = async (role, uid, sql) => { await as(uid ?? ''); await db.exec(`set role ${role}`); try { return await db.query(sql) } finally { await db.exec('reset role') } }
@@ -1271,4 +1274,30 @@ await check('hours: a building that closes at midnight accepts an end exactly at
   assert.deepEqual(names(await hoursSearch(start, midnight)), ['EVE-1'])
   await book(eveningRoom, start, midnight)
 })
+await check('assistant suggestions are private, idempotent and reuse successful choices', async () => {
+  const search = (user, start, end, prev = null) => asRole('authenticated',user,
+    `select assistant_find_rooms('${start}','${end}',1,array['hours-fixture'],false,null,null,${prev ? `'${prev}'` : 'null'}) j`).then(r => r.rows[0].j)
+  const earlier = await search(ids.fac, T(17), T(18))
+  const offered = await search(ids.fac, T(21), T(22), earlier.suggestion_id)
+  const state = async id => (await asRole('authenticated',ids.fac,`select outcome from assistant_outcomes where id='${id}'`)).rows[0].outcome
+  assert.equal(await state(earlier.suggestion_id),'retimed')
+  const save = `select book_suggestion('${offered.suggestion_id}','${eveningRoom}','${T(21)}','${T(22)}','Fixture',1,'none',null,false) j`
+  await assert.rejects(asRole('authenticated',ids.other,save), /Suggestion unavailable/)
+  assert.equal((await asRole('authenticated',ids.other,`select * from assistant_outcomes where id='${offered.suggestion_id}'`)).rows.length,0)
+  const first = await asRole('authenticated',ids.fac,save)
+  assert.deepEqual((await asRole('authenticated',ids.fac,save)).rows,first.rows)
+  assert.equal(await state(offered.suggestion_id),'accepted')
+  // The second day already has a full evening booking; ask for an unoccupied day.
+  const later = await search(ids.fac,'2030-01-07T20:00:00+08:00','2030-01-07T21:00:00+08:00')
+  assert.ok(later.results[0].reasons.includes('Previously selected by you'))
+  await db.query("update assistant_suggestions set created_at=now()-interval '25 hours' where id=$1",[later.suggestion_id])
+  assert.equal(await state(later.suggestion_id),'abandoned')
+})
+await check('next booking belongs to the caller and starts in the future', async () => {
+  const next = (await asRole('authenticated',ids.fac,'select my_next_booking() j')).rows[0].j
+  const expected = (await db.query("select title from bookings where user_id=$1 and lower(time_range)>=now() and status in ('confirmed','pending','provisional') order by lower(time_range),id limit 1",[ids.fac])).rows[0]
+  assert.equal(next.title,expected.title)
+  assert.equal((await asRole('authenticated',ids.none,'select my_next_booking() j')).rows[0].j,null)
+})
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0)

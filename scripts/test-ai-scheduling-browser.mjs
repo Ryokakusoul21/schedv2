@@ -1,4 +1,4 @@
-// Isolated browser checks for the AI Scheduling floating panel. Mocks auth and API; no live writes.
+// Isolated browser checks for the Booking copilot floating panel. Mocks auth and API; no live writes.
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
@@ -28,7 +28,7 @@ await page.route('**/rest/v1/**', (r) => {
 })
 
 const launcher = page.locator('.copilot-launcher')
-const panel = page.getByRole('dialog', { name: 'AI Scheduling' })
+const panel = page.getByRole('dialog', { name: 'Booking copilot' })
 const noOverflow = async (w) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `page overflows sideways at ${w}px`)
 
 try {
@@ -51,26 +51,19 @@ try {
   // Book-again chip uses the person's own latest booking.
   await panel.getByRole('button', { name: 'Book GA-303 again' }).waitFor()
 
-  // Ask, see room cards, Review hands off to the Book page with room and time.
+  // Ask, see compact room rows; the draft stays in the dock on every page.
   await panel.locator('textarea').fill('30 people tomorrow 2 to 4 PM')
   await panel.locator('textarea').press('Enter')
-  await panel.locator('.ai-room').first().waitFor()
-  assert.equal(await panel.locator('.ai-room').count(), 2)
-  assert.match(await panel.locator('.ai-room').first().innerText(), /GA-304.*Needs approval/s)
+  await panel.locator('.book-room-row').first().waitFor()
   await page.screenshot({ path: `${out}/results-1440.png`, animations: 'disabled' })
-  await panel.locator('.ai-room').nth(1).getByRole('button', { name: 'Review' }).click()
-  await page.waitForURL(/\/book\?/)
-  const u = new URL(page.url())
-  assert.equal(u.searchParams.get('room'), 'r1')
-  assert.equal(u.searchParams.get('start'), at('2026-11-25', '14:00'))
-  assert.equal(await panel.count(), 0, 'panel closed after Review')
-  await launcher.waitFor({ state: 'detached' })
+  assert.equal(new URL(page.url()).pathname, '/', 'asking must not leave the page')
+  await noOverflow(1440)
 
   // Still available on My Bookings.
   await page.goto(base + '/bookings'); await launcher.waitFor()
 
   assert.deepEqual(errors, [])
-  console.log('AI Scheduling browser checks passed')
+  console.log('Booking copilot browser checks passed')
 } finally {
   await browser.close()
 }

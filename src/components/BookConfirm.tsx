@@ -18,6 +18,7 @@ interface Props {
   attendees?: number
   /** Which path found the room; recorded on the booking for the audit trail. */
   source?: 'form' | 'nlp'
+  suggestionId?: string
   initialTitle?: string
   initialRepeat?: 'none' | 'daily' | 'weekly'
   initialUntil?: string | null
@@ -28,7 +29,7 @@ interface Props {
 const addDays = (d: string, n: number) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10) }
 
 /** Confirmation summary shown before anything is saved. Handles one-off and repeating bookings. */
-export function BookConfirm({ roomId, roomName, building, needsApproval, start, end, attendees, source = 'form', initialTitle = '', initialRepeat = 'none', initialUntil = null, onCancel, onPendingChange }: Props) {
+export function BookConfirm({ roomId, roomName, building, needsApproval, start, end, attendees, suggestionId, source = 'form', initialTitle = '', initialRepeat = 'none', initialUntil = null, onCancel, onPendingChange }: Props) {
   const nav = useNavigate()
   const book = useBook()
   const first = manilaDate(start)
@@ -58,7 +59,7 @@ export function BookConfirm({ roomId, roomName, building, needsApproval, start, 
     if (badUntil || book.isPending) return
     onPendingChange?.(true)
     book.mutate(
-      { room: roomId, start, end, title: title.trim(), attendees, repeat, until, skipConflicts: skip, source },
+      { room: roomId, start, end, title: title.trim(), attendees, repeat, until, skipConflicts: skip, source, suggestionId },
       { onSuccess: setDone, onSettled: () => onPendingChange?.(false) },
     )
   }

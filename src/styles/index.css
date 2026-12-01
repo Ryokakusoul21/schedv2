@@ -510,7 +510,7 @@ body{background:var(--background);color:var(--text-primary);font-family:'Inter V
 .staff-filterbar input { flex:1; width:auto; min-width:160px; }
 .staff-workspace .ui-section-title { padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:24px; }
 .staff-workspace .ui-section-title h2 { font-size:clamp(1.65rem,3vw,2.125rem); }
-.user-directory-columns,.user-directory-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 145px 40px; gap:20px; align-items:center; padding:16px 20px; width:100%; text-align:left; }
+.user-directory-columns,.user-directory-row { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 92px 140px 40px; gap:16px; align-items:center; padding:16px 20px; width:100%; text-align:left; }
 .user-directory-columns { background:var(--surface-muted); color:var(--text-secondary); font-size:.75rem; font-weight:500; }
 .user-directory-row { min-height:84px; font-size:.875rem; }
 .user-directory-row:hover { background:var(--surface-subtle); }
@@ -559,6 +559,7 @@ body{background:var(--background);color:var(--text-primary);font-family:'Inter V
   .user-directory-row { grid-template-columns:minmax(0,1fr) auto; gap:12px; padding:16px; }
   .user-directory-row>span:nth-child(2) { grid-column:1; grid-row:2; }
   .user-directory-row>span:nth-child(3) { grid-column:1; grid-row:3; }
+  .user-directory-row>span:nth-child(4) { grid-column:1; grid-row:4; }
   .user-directory-row>span:last-child { grid-column:2; grid-row:1; }
   .staff-workspace.operations-overview .overview-stat:nth-child(2) { border-right:0; }
   .staff-workspace.operations-overview .overview-stat:nth-child(-n+2) { border-bottom:1px solid var(--border); }
@@ -578,3 +579,21 @@ body{background:var(--background);color:var(--text-primary);font-family:'Inter V
 /* Department strands (migration 0014) */
 .dept-programs { display: flex; flex-wrap: wrap; gap: 4px; }
 .dept-programs li { padding: 2px 8px; border-radius: 999px; background: var(--surface-muted); font-size: .6875rem; color: var(--text-secondary); }
+
+/* Mobile bar for Faculty and Head of Department: raised Scan QR in the middle, More sheet */
+.primary-nav-scan { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 46px; font-size: 11px; font-weight: 600; color: var(--primary); }
+.primary-nav-scan-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-top: -24px; border-radius: 50%; background: var(--primary); color: #fff; box-shadow: 0 0 0 4px var(--surface), 0 6px 16px color-mix(in srgb, var(--primary) 35%, transparent); transition: transform .15s ease; }
+.primary-nav-scan:active .primary-nav-scan-icon { transform: scale(.95); }
+.primary-nav-scan.is-active .primary-nav-scan-icon { background: var(--primary-hover); }
+.more-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.more-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px; border-radius: 12px; font-size: .8125rem; text-align: center; color: var(--text-primary); overflow-wrap: anywhere; }
+.more-item:hover { background: var(--surface-muted); }
+.more-item.is-active { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); color: var(--primary); }
+.more-item-icon { position: relative; display: grid; place-items: center; }
+.more-item-icon .shell-nav-dot { top: -2px; right: -4px; box-shadow: 0 0 0 2px var(--surface); }
+.more-profile { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; }
+.more-profile-who { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12px; }
+.more-profile-who strong, .more-profile-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more-profile-who small { font-size: .8125rem; color: var(--text-secondary); }
+.more-profile > button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; color: var(--text-secondary); }
+.more-profile > button:hover { background: var(--surface-muted); }

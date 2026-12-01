@@ -1,7 +1,7 @@
 export type Role = 'admin' | 'registrar' | 'dept_head' | 'faculty'
 /** What a signed-in user can read about people. Email addresses are NOT readable here (database rule); only the admin gets them. */
 export interface Profile { id: string; full_name: string; department_id: string | null; roles: Role[]; active: boolean; email_notifications?: boolean; must_change_password?: boolean; avatar_path?: string | null }
-export interface AdminUser extends Profile { email: string | null }
+export interface AdminUser extends Profile { email: string | null; created_at?: string; email_status?: 'success' | 'pending' | 'declined' | null }
 export type RoomStatus = 'available' | 'occupied' | 'needs_approval' | 'unavailable'
 export interface RoomNow { room_id: string; name: string; building: string; capacity: number; status: RoomStatus; free_until: string | null }
 export interface FacultyDash {

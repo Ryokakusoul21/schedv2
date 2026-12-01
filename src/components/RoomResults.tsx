@@ -37,6 +37,7 @@ export function RoomResults({ data, searched, onPick, onRetime, pageSize }: Prop
           return <li className={pageSize ? 'book-room-row' : 'room-match'} key={r.room_id}>
             <div>
               <h3>{r.name}</h3>
+              {!!r.reasons?.length && <p className="schedule-caption">{r.reasons.join(' · ')}</p>}
               <p className="schedule-caption">{pageSize ? `${r.building} · ${r.capacity} seats` : `${r.building} · Floor ${r.floor}`}</p>
             </div>
             {!pageSize && <div className="text-sm"><p>{r.capacity} seats</p>{!!r.equipment.length && <p className="schedule-caption">{r.equipment.join(' · ')}</p>}</div>}

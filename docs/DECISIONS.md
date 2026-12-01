@@ -6,6 +6,11 @@ Read at the start of every session. Append whenever a decision is made or the sp
 
 | Date | Decision |
 |---|---|
+| 2026-12-01 | **Fixed room capacity:** all existing rooms, including inactive/demo rooms, and all newly created or bulk-imported rooms must have capacity 55. The Registrar cannot override the fixed capacity in the room editor; a database migration updates existing records. |
+| 2026-12-01 | **Booking outlook redesign:** show demand and no-show estimates in separate metric cards, explain sample thresholds in empty states, and isolate the AI summary action/result/error beneath them. Keep existing analytics calculations and summary endpoint; on AI failure, preserve the metrics and offer a retry. Stack the cards on narrow screens. |
+| 2026-12-01 | **SMTP configuration:** read the existing `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM` variables in the shared mailer for SMTP delivery. Production Edge Functions need the same values configured as Supabase secrets; Vite's `.env.local` does not populate deployed function secrets. SMTP provider acceptance remains Pending in delivery analytics without a delivery webhook. |
+| 2026-12-01 | **Account name fields (amends the same-day Users redesign):** collect Last name and Given name as required fields, with an optional Middle initial, in single-account creation and the new bulk-import template. Store the existing `full_name` value as `Last, Given M.`; continue accepting legacy bulk-import files with a single Name column. |
+| 2026-12-01 | **Users and account-email redesign:** make the Users directory the primary view; offer single-user creation and CSV/Excel bulk import; require each imported row's department, group results by department, and default missing roles to Faculty. Keep one ordinary Name field (middle initial optional), sort newly created accounts first, and show per-account email status. Track account credential email delivery as Success, Pending, or Declined; expose aggregate counts, success rate, and department breakdown in admin Analytics. Resend delivery events are signature-verified; SMTP/Gmail acceptance stays Pending because it has no delivery webhook integration. Temporary passwords from bulk-created accounts are available once in a private CSV download. |
 | 2026-11-19 | The project folder was empty, so RoomWise is built from scratch (no existing stack, routes or auth to preserve). |
 | 2026-11-19 | Stack: Vite + React + TypeScript SPA, React Router, TanStack Query, Zod, Tailwind (design tokens), Phosphor icons, Inter, `vite-plugin-pwa`; Supabase (Postgres + `btree_gist`, RLS, Auth, Storage, Edge Functions). All trusted logic and all Claude calls run server-side. No Next.js. |
 | 2026-11-19 | Build order chosen by the user: QR walk-in, then role dashboards and screens, then auto-find / waitlist / recurrence / notification delivery, then the three AI features (NLP chat, schedule import, photo check). |
@@ -26,6 +31,12 @@ Read at the start of every session. Append whenever a decision is made or the sp
 | 2026-11-27 | **Release checks (Stage 14):** `npm run test:import` runs every import suite plus the accuracy report (all fields 100% on the real PDF). Two stale tests fixed to match recorded decisions: the department test now expects the four colleges with programs (decision 2026-11-23), and the bulk QR browser test opens the QR export from the Export menu. The AI model question was answered the same day (next row). |
 | 2026-11-27 | **Three answers from the user:** (1) AI model is `gemini-2.5-flash` (the code was right; this log and the two AI tests were stale and are fixed, 55 of 55 pass). (2) **"GA Complab" is room GA-310**, one room: the separate `GA-COMPLAB` room is removed, GA-310's name becomes "GA-310 Computer laboratory 1 (GA Complab)" so schedule imports match it, and the comparison does not count the mapping as a change. Annex Complab and Annex AVR stay as their own Annex rooms. (3) **Every room's capacity is 55** (supersedes 50 from 2026-11-26): BSIT-1A's 52 students now fit, so that problem is gone (46 known problems, 16 must fix and 30 to check). Existing databases get both through `supabase/real-rooms-update.sql` (capacity 30, 40 or 50 becomes 55; the GA-310 name, only if the Registrar has not renamed it). |
 
+| 2026-11-29 | **AI model evaluation:** the key's model list includes `gemini-2.5-flash` and `gemini-3.1-flash-lite`. A minimal GenerateContent request returned HTTP 404 for `gemini-2.5-flash`; `gemini-3.1-flash-lite` passed access checks. On synthetic live benchmarks, `gemini-3.1-flash-lite` scored 54/105 exact for booking NLP (English 21/35, Filipino 22/35, Taglish 11/35; 51 accuracy mismatches, 0 final model/API failures), 2/2 for schedule-photo reading, and 2/2 for cleanliness assessment. One transient timeout was logged during NLP and recovered by the runner. The schedule and cleanliness fixtures are synthetic, and the cleanliness images are illustrations, so these results do not establish production accuracy. **Promotion target:** at least 90% exact date and start-time fields in each language, and at least 85% exact overall, with all cases scored and no model/API failures. **Keep the global fallback unchanged**: the accessible candidate is not accurate enough for NLP, while the existing fallback returns 404 for this key. Keep per-feature model overrides; `gemini-3.1-flash-lite` is only a promising vision candidate pending representative evaluation and staging verification. |
+| 2026-11-29 | **Field-level NLP report and stronger-model trial:** a repeat run of `gemini-3.1-flash-lite` scored 56/105 exact (English 24/35, Filipino 21/35, Taglish 11/35; 49 accuracy mismatches, 0 model/API failures), versus 54/105 on the first run. Field exactness by language (English / Filipino / Taglish; 25 expected-query cases each): date 16/25, 14/25, 8/25; start 16/25, 13/25, 8/25; end 16/25, 13/25, 8/25; capacity 21/25, 20/25, 21/25; equipment 23/25, 22/25, 20/25; building 25/25, 24/25, 24/25. The critical date/start thresholds fail in every language. The key's model endpoint listed `gemini-3.5-flash`; its minimal access check passed with a larger output budget, but structured calls timed out and then returned repeated HTTP 429s. The 105-case trial was stopped before a usable accuracy score. `gemini-2.5-pro` also returned 404. No available candidate has passed the NLP promotion gate; do not promote or deploy based on the partial 3.5-flash result. |
+| 2026-11-29 | **NLP prompt adjustment after field-level review:** clarified that explicit date and start time should not trigger clarification or requests for optional filters; added direct Filipino clock examples and specified that "mamayang gabi" needs an exact time. This is a prompt-only change; the recorded 3.1 field scores are the pre-change baseline. Re-run the live field benchmark before deciding whether deterministic parsing is still needed or promoting any model. |
+| 2026-11-29 | **NLP benchmark diagnostics and holdout:** split the 35 booking scenarios into 23 tuning scenarios (69 language utterances) and 12 held-out scenarios (36 utterances, with 10 query scenarios per language). Live runs default to the held-out split; only held-out results count toward the promotion gate. Tuning runs use `--split=tune`; offline fixture validation can use `--split=all`. Accuracy mismatches now include expected and actual response types, and every clarify response prints the source text and exact question. Do not tune the prompt against held-out results. |
+| 2026-11-29 | **Live `gemini-3.1-flash-lite` held-out run after the prompt adjustment:** 34/36 exact (English 12/12, Filipino 11/12, Taglish 11/12); date and start time were each 10/10 in all three languages. Two response-type mismatches: `ambiguous-hour` returned `query` rather than `clarify` in Filipino and Taglish. English clarified with “Is that 7 AM or 7 PM?” One transient API timeout was logged; all 36 cases were scored and there were no terminal model/API failures. The numerical promotion gate passed (94.4% exact, critical fields 100%), but do not promote on this result alone: the prompt had already been adjusted using the full fixture set before the split, and its ambiguity example overlaps the held-out scenario, so this is not a clean independent holdout. Do not tune against these results; establish a genuinely untouched evaluation set before making a promotion decision. |
+
 ## B. Defaults Claude chose without asking (ratified by the user on 2026-11-19; reverse any time)
 
 These were made before `CLAUDE.md` existed. Each is easy to change.
@@ -36,7 +47,7 @@ These were made before `CLAUDE.md` existed. Each is easy to change.
 | 2 | Utilization is measured against **7:00 AM-7:00 PM, every day** (Sundays included, so Sunday reads low). | `0003_dashboards_admin.sql` |
 | 3 | Recurring ad hoc bookings skip **holidays only**, not exam weeks. (Schedule import skips both.) | `book_recurring` |
 | 4 | **Registrars can book** rooms (only Admin is barred). | `book_room` |
-| 5 | AI model default is **`gemini-2.5-flash`** (Gemini REST client, secret `GEMINI_API_KEY`; confirmed by the user 2026-11-27, replacing the earlier `claude-opus-5-5` default); override with `AI_MODEL`, `AI_MODEL_NLP`, `AI_MODEL_VISION`. | `_shared/ai.ts` |
+| 5 | The code fallback remains **`gemini-2.5-flash`** (Gemini REST client, secret `GEMINI_API_KEY`; confirmed by the user 2026-11-27, replacing the earlier `claude-opus-5-5` default); override with `AI_MODEL`, `AI_MODEL_NLP`, `AI_MODEL_VISION`. A live check for this key returned 404. `gemini-3.1-flash-lite` passed synthetic schedule and cleanliness checks but scored only 54/105 for booking NLP, so it is not approved as a global or NLP default. Keep staging on explicitly verified per-task overrides and require representative accuracy checks before promotion. | `_shared/ai.ts` |
 | 6 | Photo window: from 10 min before the booking ends until **6 h after**, only for bookings you checked in to. Retention default **60 days** (clamped 30-90). | `0005_ai_features.sql`, `submit-photo` |
 | 7 | Photos are sent to the AI **before** faces are blurred (the AI locates the faces); only the blurred copy is stored. | `submit-photo` |
 | 8 | If the AI is down, photo submission is **refused** (nothing stored) rather than stored unblurred. | `submit-photo` |
@@ -51,10 +62,10 @@ These were made before `CLAUDE.md` existed. Each is easy to change.
 
 | # | Item | Status |
 |---|---|---|
-| 1 | **Dependencies added without asking** (spec section 2): `qrcode` (room QR images), `read-excel-file` (+ `write-excel-file` dev-only, for tests), `@anthropic-ai/sdk`, `imagescript` (MIT option of its dual license). | Approved 2026-11-19 |
+| 1 | **Dependencies added without asking** (spec section 2): `qrcode` (room QR images), `read-excel-file` (+ `write-excel-file` dev-only, for tests), `@anthropic-ai/sdk` (removed 2026-11-29 after Gemini REST migration), `imagescript` (MIT option of its dual license). | Additions approved 2026-11-19; SDK removal approved 2026-11-29 |
 | 2 | **QR scanning** now uses the `qr-scanner` library (MIT, loaded only on the scan screen), approved 2026-11-19. The scanned value is accepted only if `src/lib/qr.ts` recognises it as one of our own room links. | Resolved |
 | 3 | **Design references:** the mobile layout reference was received on 2026-11-20; the written blue color tokens remain authoritative. On 2026-11-20 the faculty redesign was checked in Chrome at 320 / 390 / 430 / 768 / 1440px using browser-only data and authentication fixtures. Screenshots are in `artifacts/dashboard/`; the supplied mobile reference has since been used to refine the layout, with updated screenshots named `reference-*.png`. | Mobile reference implemented; separate palette image not supplied |
-| 4 | **Never run against real services:** no Supabase project, no Anthropic key, so Edge Functions, storage policies and live AI quality are untested. Waiting on the project URL + anon key (steps in `docs/SETUP.md`). | Open |
+| 4 | **Live database and production AI accuracy remain unverified:** synthetic live checks for `gemini-3.1-flash-lite` scored NLP 54/105, schedule-photo 2/2, and cleanliness 2/2. The vision fixtures are synthetic (cleanliness images are illustrations); NLP accuracy is inadequate for promotion. `gemini-2.5-flash` returned 404 for this key. The user will provide a face-free, labeled room-photo set; it has not been uploaded. No live database call was run. | Open |
 | 5 | **How real users sign in.** Decided and built: admin-issued temporary passwords, a Sign in screen, a forced Change password at first login, admin reset, login blocked on deactivation. | Resolved (code written and tested; needs deploy: `db push` + new functions) |
 | 9 | **Seal quality:** in the supplied photo the seal is already a semi-transparent watermark over the sky, so the logo looks pale and the colours are muddy. Ask the school for the original seal file (a PNG with a transparent background, or a vector) and I will swap it in. | User will supply the file |
 | 10 | **Existing sessions after a password reset or deactivation** stay valid until their access token expires (about an hour) or they sign out; new sign-ins are blocked immediately. Supabase has no "revoke all sessions for user X" call in the admin API. | Known limitation |
@@ -382,3 +393,75 @@ User found the printed building page showed empty boxes and asked for a table li
 ## 2026-11-29 · Git baseline, local test coverage and staging preparation
 
 The user approved a local baseline commit followed by a separate commit for migration coverage, production auth checks and the staging checklist. The two allowed screens are Sign in and Change password. Forgotten passwords use administrator-issued temporary passwords. Staging creation and deployment require a confirmed target and separate authorization.
+
+## 2026-11-29 · Staging, building hours and booking language tests
+
+The first hosted deployment is authorized for a dedicated free staging project through migration `0026`. Supabase declined creation because the account has reached its active free-project limit. Migration `0027` stays on the local review branch until approved. Room bookings must fit the building's Manila operating day, including the opening and closing boundaries. The multilingual booking fixture runs with simulated responses first and live Gemini once staging exists. Use Graphify and the project's Obsidian vault for ongoing work.
+
+## 2026-11-30: Floating booking prompt on Find a room
+
+Replace the Faculty and Head of Department `Ask the assistant` launcher and dialog with a floating prompt near the lower center of the available workspace. Start collapsed as a single composer at the bottom; focusing it expands the non-modal panel upward, and its subtle header chevron collapses it again. Use a white surface and neutral border, with brand blue reserved for focus and the right-arrow send action. Keep the composer at the bottom of the expanded panel, below a single-column set of four selectable example requests and the conversation/results area. Examples must match supported assistant actions; the standard date-and-time form, room views, availability checks and confirmation flow remain available. The AI still only parses and searches; it does not book or check arbitrary booking status. No backend or permission change.
+
+## 2026-11-30: Single-frame booking prompt
+
+Keep the floating booking prompt to one outer frame. The composer has no nested border; focus styling moves to the outer panel so the right-arrow action and keyboard focus remain clear.
+
+## 2026-11-30: Campus and floor plan navigation
+
+Room discovery starts with a campus, building, and floor hierarchy, then shows an interactive 2D plan with live room availability. Keep a directory/list alternative. Registrar can edit room positions and sizes, add corridors, entrances, and stair markers, save a private draft, preview it in the editor, and publish it. Drafts are Registrar-only; published layouts are readable to signed-in users. Layouts link existing room records and never store availability or booking data. Do not add a 3D model in this phase.
+
+## 2026-11-30: Semantic floor-plan editor
+
+Use one shared SVG renderer for published room search plans and Registrar editing. Draw joined room walls, door gaps and swing arcs, windows, stairs, entrances, corridors, and equipment symbols. Keep snapping, 90-degree rotation, selection handles, and object controls in the editor; save the semantic layout as a Registrar draft before publishing. The plan describes existing room records and does not hold booking state.
+
+## 2026-11-30: Expandable Registrar floor-plan editor
+
+The floor-plan authoring surface should open inline and offer a maximize/minimize control. Expanded mode fills the viewport so the canvas is the main work area while the element palette stays beside it on desktop. Escape exits expanded mode, and the editor restores the page scroll state when closed.
+
+## 2026-11-30: Floor-plan keyboard controls
+
+Make core floor-plan editing usable from the keyboard: focus canvas elements, nudge with arrows, fine-nudge with Shift plus arrows, rotate with R, remove with Delete/Backspace, save a draft with Ctrl/Cmd+S, and clear selection with Escape. Show the shortcuts in the editor and keep native text and select inputs unaffected.
+
+## 2026-11-30: Floor-plan object placement behavior
+
+Every structural element remains selectable from a placed-elements list so it can be moved or resized even when it sits beneath room shapes. Use smooth pointer movement with nearby grid/edge snapping. Furniture is constrained to its host room; moving or resizing a room carries its furniture from the original drag positions and clamps each object inside the updated room bounds.
+
+## 2026-11-30: Floor-plan openings, stairs, and archived rooms
+
+Doors and windows should be repositionable directly with the mouse by dragging them along or between the host room walls; retain inspector controls for wall, position, width, and swing. Stair symbols show a direction arrow and support Up or Down. Archived rooms and their room-attached objects must be excluded from floor-plan editing and published map rendering; publishing coverage counts active rooms only.
+
+## 2026-11-30: Duplicate floor-plan objects and floating inspector
+
+Allow duplication of placed structure, wall openings, furniture, and equipment while keeping room records unique. Show selected element properties in a compact floating panel on the left side of the drawing canvas, not in the bottom of the tool palette.
+
+## 2026-11-30: Conversational booking copilot
+
+Reframe the room prompt as a booking copilot. Keep the conversation, availability results, selected room, and unsubmitted booking draft together; follow-up messages can refine the request and trigger a fresh availability search. Keep the composer at the bottom of the expanded floating panel. The user chooses a room and confirms through the existing `BookConfirm` flow; the copilot does not create or modify bookings on its own. No schema, permission, or Gemini model change.
+
+## 2026-11-30: Dock booking copilot on the room-search page
+
+Supersedes the lower-center floating prompt on `/book`: remove that overlay and use the existing side chat launcher to open a right-docked booking copilot. Keep room filters and results on the page, and keep the conversation, editable search, and unsubmitted booking confirmation inside the side panel. The panel is non-modal and preserves chat state when closed. Mobile uses the existing bottom-sheet adaptation. No backend or model change.
+
+## 2026-11-30: Compact booking copilot results
+
+Keep the dock readable at chat width: use compact room rows instead of the full-width three-column result grid, show three matches before offering more, avoid repeating the room count, and keep the composer hint short enough for a single line. Results scroll independently while the composer stays visible.
+
+## 2026-12-01: Find a room redesign (Head of Department and Faculty)
+
+Removed the Floor directory and Room list views; Floor plan (default) and Timeline remain. Search stays on the Floor plan with a one-line free count, and campus and floor cards show "N free of M". Filters sit on one row, the 3D campus and court or stage links became header buttons, and the page uses a wider layout. The non-compact view and the assistant are unchanged.
+
+## 2026-12-01: Assistant panel redesign reverted
+
+A "Find with text" redesign of the assistant panel was tried and reverted at the user's request. The original "AI Scheduling" and "Booking copilot" panel is back unchanged.
+
+## 2026-12-01: One assistant panel on every page
+
+The "Booking copilot" dock now opens from the launcher on every page and replaces the separate "AI Scheduling" panel. Drafts and confirmation stay in the dock; no hand-off to /book. The "Book {room} again" chip sits under the header while the box is empty and uses the person's latest booking that was not cancelled or declined (no model involved).
+
+## 2026-12-01: Mobile bar for Faculty and Head of Department
+
+Phone bar is Dashboard, Find a room, Scan QR (raised, always in the middle), My Bookings, More. More opens a sheet with the pages that do not fit (Head of Department: Approvals with its pending dot, Schedule, Analytics), the account pages, and a profile card with sign out. Registrar and Super Administrator keep their own tabs. The top-bar hamburger menu is unchanged.
+
+## 2026-12-01: Book from the 3D campus view
+
+In Find a room mode, picking a room (list or 3D window) shows a "Book this room" bar ("Request approval" for rooms that need it); rooms not free show their status instead. The button opens the normal Reserve dialog over the 3D view with date and times editable, defaulting to the next half hour for one hour. It uses BookConfirm and the shared booking function, so the double-booking check and approval hold apply as everywhere else.

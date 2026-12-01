@@ -58,10 +58,14 @@ npx supabase secrets set CRON_SECRET=<long random string> APP_URL=http://localho
 npx supabase secrets set SCHOOL_LAT=<lat> SCHOOL_LNG=<lng> SCHOOL_RADIUS_M=150 SCHOOL_IP_PREFIXES=<school wifi public IP prefix, comma separated>
 # AI features:
 npx supabase secrets set GEMINI_API_KEY=<key>
-# Email: temporary passwords (new accounts and resets) and notifications. Uses a school Gmail account with an App Password
-# (Google Account > Security > 2-Step Verification on > App passwords). About 500 emails a day. APP_URL is the sign-in link.
-npx supabase secrets set GMAIL_USER=<school account>@gmail.com GMAIL_APP_PASSWORD="<16-letter app password>" APP_URL=https://your-app-address
-# Alternative if the school later gets its own domain: RESEND_API_KEY=<key> MAIL_FROM="Granby Colleges of Science and Technology <no-reply@domain>" (Gmail wins if both are set)
+# Email: temporary passwords (new accounts and resets) and notifications use the configured SMTP server, or Resend.
+npx supabase secrets set SMTP_HOST=<smtp-host> SMTP_PORT=<port> SMTP_USER=<account> SMTP_PASSWORD=<password> EMAIL_FROM=<sender-address> APP_URL=https://your-app-address
+# Alternative: RESEND_API_KEY=<key> MAIL_FROM="Granby Colleges of Science and Technology <no-reply@domain>" (SMTP takes priority if both are set)
+# For Resend delivery analytics, configure a webhook for email.sent, email.delivered, email.bounced, email.failed,
+# email.complained, and email.suppressed at https://<project-ref>.supabase.co/functions/v1/account-email-webhook.
+# Store its signing secret as RESEND_WEBHOOK_SECRET and deploy this endpoint with --no-verify-jwt (Svix signature is its authentication).
+npx supabase secrets set RESEND_WEBHOOK_SECRET=<webhook-signing-secret>
+npx supabase functions deploy account-email-webhook --no-verify-jwt
 npx supabase secrets set VAPID_PUBLIC_KEY=<pub> VAPID_PRIVATE_KEY=<priv> VAPID_SUBJECT=mailto:you@yourdomain   # keys: npx web-push generate-vapid-keys
 ```
 Deploy. The two scheduler-called functions use a shared secret instead of a user token, so they skip JWT verification:
@@ -84,7 +88,10 @@ npm run typecheck
 node scripts/test-db.mjs      # database rules on embedded Postgres
 node scripts/test-auth.mjs    # password rules and the account functions (fakes, no project needed)
 node scripts/test-ai.mjs      # AI-feature logic with simulated model responses
+npm run test:nlp-accuracy     # 102 synthetic English, Filipino and Taglish requests
 node scripts/check-seed.mjs   # seed.sql and bootstrap.sql
 ```
 
 `npm run build` checks the generated auth bundles. After an auth change, run `npm run test:auth-dist` with Chrome and Playwright available (or set `PLAYWRIGHT_MODULE` to the Playwright module URL). It builds and serves the production app locally, intercepts backend requests and checks both allowed screens. In a test checkout without frontend configuration, set `VITE_SUPABASE_URL=http://127.0.0.1:54321` and `VITE_SUPABASE_ANON_KEY=local-test-only` for that build. The test needs no real account or key.
+
+The booking language benchmark uses a fixed Manila clock and synthetic room inventory. Its 34 scenarios each have an English, Filipino and Taglish request, including follow-up turns. It checks the response type and resolved booking fields. The default mode validates the harness using simulated extraction. Once staging is available, supply the staging Gemini key to the server-side test process as `GEMINI_API_KEY` and run `npm run test:nlp-accuracy -- --live`. Live mode sends the synthetic requests through the application's Gemini client and prompt, reports exact matches by language and names the mismatched fields. Availability and bookings are tested separately against staging.

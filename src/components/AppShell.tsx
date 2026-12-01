@@ -99,6 +99,25 @@ function WorkspaceSearch({ items }: { items: NavItem[] }) {
   </div>
 }
 
+/** Mobile "More" sheet: the pages that do not fit in the bar, account pages, and a profile card with sign out. */
+function MoreSheet({ items, view, onClose }: { items: NavItem[]; view: View; onClose: () => void }) {
+  const { profile } = useAuth()
+  const { views } = useView()
+  return <Dialog title="More pages" onClose={onClose}>
+    {views.length > 1 && <div className="mb-3"><ViewSwitcher /></div>}
+    <div className="more-grid" onClick={onClose}>
+      {items.map(n => <NavLink key={n.to} to={n.to} className={({ isActive }) => cx('more-item', isActive && 'is-active')}>
+        <span className="more-item-icon">{n.icon}{n.to === '/approvals' && view === 'dept_head' && <ApprovalsBadge dot />}</span>{n.label}
+      </NavLink>)}
+      {PROFILE_LINKS.map(([tab, label, icon]) => <Link key={tab} to={`/account?tab=${tab}`} className="more-item"><span className="more-item-icon">{icon}</span>{label}</Link>)}
+    </div>
+    <div className="more-profile">
+      <Link to="/account?tab=account" onClick={onClose} className="more-profile-who"><Avatar className="profile-head-avatar" /><span className="min-w-0"><strong>{profile?.full_name}</strong><small>{viewLabel[view]}</small></span></Link>
+      <button type="button" aria-label="Sign out" title="Sign out" onClick={() => void supabase.auth.signOut()}><SignOut size={20} /></button>
+    </div>
+  </Dialog>
+}
+
 function ViewSwitcher() {
   const { views, view, setView } = useView()
   if (views.length < 2) return <span className="shell-role">{viewLabel[view]}</span>
@@ -114,14 +133,19 @@ export function AppShell() {
   const { pathname } = useLocation()
   const { view } = useView()
   const nav = navFor(view)
-  const mobileNav = view === 'dept_head' ? nav.slice(0, 3) : nav
+  // Faculty and Head of Department get one bar: Dashboard, Find a room, Scan QR in the middle, My Bookings, More.
+  const bookerBar = view === 'faculty' || view === 'dept_head'
+  const mobileNav = bookerBar ? ['/', '/book', '/scan', '/bookings'].map(to => nav.find(n => n.to === to)).filter((n): n is NavItem => !!n) : nav
+  const moreItems = bookerBar ? nav.filter(n => !mobileNav.includes(n)) : []
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const closeMore = useCallback(() => setMoreOpen(false), [])
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const toggleCollapsed = () => setCollapsed(c => { const v = !c; try { localStorage.setItem(SIDEBAR_KEY, v ? '1' : '0') } catch { /* storage blocked */ } return v })
   const closeMenu = useCallback(() => setOpen(false), [])
   const { profile } = useAuth()
   const section = pathname.split('/')[1]
-  const titles: Record<string, string> = { venues: 'Venue details', buildings: 'Campus Facilities', departments: 'Departments', users: 'Users', calendar: 'Academic year', notifications: 'Notifications', photos: 'Photo review', approvals: 'Approvals', schedule: 'Schedule', book: 'Find a room', bookings: 'My bookings', scan: 'Scan QR', account: 'Account settings', r: 'Room details', photo: 'Room photo', analytics: 'Analytics' }
+  const titles: Record<string, string> = { venues: 'Venue details', buildings: 'Campus Facilities', departments: 'Departments', users: 'Users', calendar: 'Academic year', notifications: 'Notifications', photos: 'Photo review', approvals: 'Approvals', schedule: 'Schedule', book: 'Find a room', bookings: 'My bookings', scan: 'Scan QR', account: 'Account settings', r: 'Room details', photo: 'Room photo', analytics: 'Analytics', 'campus-3d': '3D campus view' }
   const pageTitle = pathname === '/book/venue' ? 'Book a court or stage' : section ? titles[section] ?? 'Workspace' : 'Dashboard'
   const link = ({ isActive }: { isActive: boolean }) =>
     cx('workspace-nav-link press flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium', isActive ? 'bg-primary/10 text-primary' : 'text-ink-soft hover:bg-surface-muted')
@@ -170,6 +194,8 @@ export function AppShell() {
           </Dialog>
         )}
 
+        {moreOpen && <MoreSheet items={moreItems} view={view} onClose={closeMore} />}
+
         <main id="main-content" className="min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8"><Outlet /></main>
 
         {(view === 'faculty' || view === 'dept_head') && <SchedulingCopilot />}
@@ -178,17 +204,22 @@ export function AppShell() {
           <ul className="mx-auto flex max-w-xl justify-around">
             {mobileNav.map((n) => (
               <li key={n.to} className="min-w-0 flex-1">
-                <NavLink to={n.to} end={n.to === '/'}
-                  className={({ isActive }) => cx('primary-nav-link press flex flex-col items-center justify-center gap-1 px-1 py-1 text-[11px] font-medium', isActive ? 'text-primary' : 'text-ink-soft')}>
-                  {n.icon}<span className="max-w-full text-center leading-tight">{n.label}</span>
-                </NavLink>
+                {bookerBar && n.to === '/scan'
+                  ? <NavLink to={n.to} className={({ isActive }) => cx('primary-nav-scan press', isActive && 'is-active')} aria-label={n.label}>
+                    <span className="primary-nav-scan-icon"><QrCode size={26} weight="bold" /></span><span>{n.label}</span>
+                  </NavLink>
+                  : <NavLink to={n.to} end={n.to === '/'}
+                    className={({ isActive }) => cx('primary-nav-link press flex flex-col items-center justify-center gap-1 px-1 py-1 text-[11px] font-medium', isActive ? 'text-primary' : 'text-ink-soft')}>
+                    {n.icon}<span className="max-w-full text-center leading-tight">{n.label}</span>
+                  </NavLink>}
               </li>
             ))}
-            {view === 'dept_head' && <li className="min-w-0 flex-1">
-              <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
-                className={cx('primary-nav-link flex w-full flex-col items-center justify-center gap-1 text-[11px] font-medium', nav.slice(4).some(n => n.to === pathname) && 'is-active')}>
+            {bookerBar && <li className="relative min-w-0 flex-1">
+              <button type="button" aria-haspopup="dialog" aria-expanded={moreOpen} onClick={() => setMoreOpen(true)}
+                className={cx('primary-nav-link flex w-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-ink-soft', (moreItems.some(n => n.to === pathname) || pathname === '/account') && 'is-active')}>
                 <List size={20} />More
               </button>
+              {view === 'dept_head' && <ApprovalsBadge dot />}
             </li>}
           </ul>
         </nav>

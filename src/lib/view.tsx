@@ -22,7 +22,7 @@ export function ViewProvider({ children }: { children: ReactNode }) {
     if (has('dept_head')) v.push('dept_head')
     if (has('registrar')) v.push('registrar')
     if (has('admin')) v.push('admin')
-    // A Dept. Head already has every Faculty ability inside their own workspace.
+    // A Head of Department already has every Faculty ability inside their own workspace.
     if (has('faculty') && !has('dept_head')) v.push('faculty')
     return v
   }, [has])

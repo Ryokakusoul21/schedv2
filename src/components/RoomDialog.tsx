@@ -18,7 +18,6 @@ export function RoomDialog({ room, defaultFloorId, onClose }: { room?: Room; def
   const [code, setCode] = useState(room?.code ?? '')
   const [name, setName] = useState(room?.name ?? '')
   const [floorId, setFloorId] = useState(room?.floor_id ?? defaultFloorId ?? '')
-  const [capacity, setCapacity] = useState(String(room?.capacity ?? 30))
   const [type, setType] = useState(room?.room_type ?? 'classroom')
   const [status, setStatus] = useState<string>(room?.status ?? 'available')
   const [equipment, setEquipment] = useState((room?.equipment ?? []).join(', '))
@@ -38,7 +37,7 @@ export function RoomDialog({ room, defaultFloorId, onClose }: { room?: Room; def
     setBusy(true); setErr(null)
     const designation: Designation = desig === '' ? 'unassigned' : desig === 'shared' ? 'shared' : 'department'
     const row = {
-      code: code.trim().toUpperCase(), name: name.trim(), building_id: chosen.building_id, floor_id: chosen.id, capacity: Number(capacity), room_type: type, status,
+      code: code.trim().toUpperCase(), name: name.trim(), building_id: chosen.building_id, floor_id: chosen.id, capacity: 55, room_type: type, status,
       equipment: equipment.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean), designation, owner_department_id: designation === 'department' ? desig : null,
     }
     try {
@@ -64,7 +63,7 @@ export function RoomDialog({ room, defaultFloorId, onClose }: { room?: Room; def
         </Field>
         {!groups.length && <p className="text-sm text-warning">Add a building and at least one floor first.</p>}
         <div className="facility-editor-pair">
-          <Field label="Seating capacity *"><input required type="number" min={1} max={2000} value={capacity} onChange={(e) => setCapacity(e.target.value)} className={inputCls} /></Field>
+          <Field label="Seating capacity" hint="All rooms use a standard capacity of 55."><input type="number" value={55} readOnly className={inputCls} /></Field>
           <Field label="Room type *"><select value={type} onChange={(e) => setType(e.target.value)} className={inputCls}>{ROOM_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
           <Field label="Status *"><select value={status} onChange={(e) => setStatus(e.target.value)} className={inputCls}>{ROOM_STATUSES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
         </div>

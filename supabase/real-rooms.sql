@@ -2,7 +2,7 @@
 -- Safe to run more than once: existing buildings and rooms (matched by name and room code) are left exactly as they are,
 -- so the Registrar's later edits are never overwritten. Floors are created automatically from the floor number.
 --
--- Capacity: every room starts at 55 (decision 2026-11-27); the Registrar can set exact figures in Buildings.
+-- Capacity: every room uses the fixed school standard of 55 (decision 2026-12-01).
 -- The Department Incharge is the room's designation: a room with a department is that department's room; a room with no
 -- department (GA-302, GA-304, GC-303, GC-403, GD-201) is Not assigned, so it is not bookable and does not appear in search
 -- until the Registrar designates it.

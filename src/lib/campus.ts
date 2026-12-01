@@ -116,7 +116,7 @@ export function roomsCsv(b: Building, floors: Floor[], rooms: Room[], depts: Pic
 }
 
 // ---------------- CSV import of rooms ----------------
-export const ROOM_IMPORT_TEMPLATE = 'building,floor,room_number,room_name,seats,type,status,designation,equipment\nMAIN,3,MAIN-301,Biology laboratory,35,Science laboratory,Available,Computer Science,"Projector; Air conditioning"\nMAIN,Ground Floor,MAIN-102,Faculty room,12,Classroom,Available,General / Shared,Whiteboard\n'
+export const ROOM_IMPORT_TEMPLATE = 'building,floor,room_number,room_name,type,status,designation,equipment\nMAIN,3,MAIN-301,Biology laboratory,Science laboratory,Available,Computer Science,"Projector; Air conditioning"\nMAIN,Ground Floor,MAIN-102,Faculty room,Classroom,Available,General / Shared,Whiteboard\n'
 
 const FLOOR_WORDS: Record<string, number> = { basement: 0, ground: 1, 'ground floor': 1, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 }
 export function floorLevelFromText(text: string, floors: Floor[]): number | null {
@@ -161,7 +161,7 @@ export function rowsFromRoomTable(table: string[][], ctx: { buildings: Building[
     if (!/^[A-Z0-9-]{1,40}$/.test(code)) problems.push(code ? 'Room number may use only letters, numbers and dashes' : 'Room number is missing')
     else if (taken.has(code)) problems.push(`Room number ${code} already exists`)
     const name = get(r, 'name'); if (!name || name.length > 80) problems.push(name ? 'Room name is too long (80 max)' : 'Room name is missing')
-    const seats = Number(get(r, 'seats')); if (!Number.isInteger(seats) || seats < 1 || seats > 2000) problems.push('Seats must be a whole number from 1 to 2000')
+    const seats = 55 // Legacy spreadsheet seat values are ignored; every room uses the standard capacity.
     const tText = get(r, 'type'), type = tText ? ROOM_TYPES.find(([k, l]) => norm(k) === norm(tText) || norm(l) === norm(tText))?.[0] : 'classroom'
     if (!type) problems.push(`Unknown room type “${tText}”`)
     const sText = get(r, 'status'), status = sText ? ROOM_STATUSES.find(([k, l]) => norm(k) === norm(sText) || norm(l) === norm(sText))?.[0] : 'available'
@@ -173,7 +173,7 @@ export function rowsFromRoomTable(table: string[][], ctx: { buildings: Building[
     }
     const equipment = [...new Set(get(r, 'equipment').split(/[;,]/).map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12)
     if (code && !problems.some((p) => /Room number/.test(p))) taken.add(code) // catches duplicates inside the same file
-    out.push({ line, problems, shown: { building: bText, floor: fText, code, name, seats: get(r, 'seats') },
+    out.push({ line, problems, shown: { building: bText, floor: fText, code, name, seats: String(seats) },
       value: problems.length || !b || level === null || !type || !status ? null : { code, name, building_id: b.id, floor: level, capacity: seats, room_type: type, status, designation, owner_department_id: owner, equipment, accessible: false } })
   })
   return out

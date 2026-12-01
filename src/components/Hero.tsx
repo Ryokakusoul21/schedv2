@@ -3,7 +3,7 @@ import { BuildingIllustration } from './Illustration'
 import { Skeleton } from './ui'
 import { todayLong } from '../lib/format'
 
-/** Compact blue header for the Admin and Registrar dashboards, aligned with their content. */
+/** Compact blue header for the Super Administrator and Registrar dashboards, aligned with their content. */
 export function Hero({ name, sub, loading }: { name?: string; sub?: ReactNode; loading?: boolean }) {
   return (
     <section className="workspace-hero">

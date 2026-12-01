@@ -1,8 +1,6 @@
 -- Only needed if you already ran an EARLIER version of real-rooms.sql. Safe to run more than once.
--- Capacities the Registrar already changed (anything other than the old defaults 30, 40 or 50) are left alone.
--- Decision 2026-11-27: every room starts at 55.
-update rooms set capacity = 55
-where (code ~ '^G[A-D]-[0-9]{3}$' or code in ('ANNEX-COMPLAB', 'ANNEX-AVR')) and capacity in (30, 40, 50);
+-- Decision 2026-12-01: every room, including demo and inactive rooms, uses a capacity of 55.
+update rooms set capacity = 55 where capacity is distinct from 55;
 
 -- "GA Complab" in the schedule PDF is room GA-310; the name carries it so imports match it. A name the Registrar changed is left alone.
 update rooms set name = 'GA-310 Computer laboratory 1 (GA Complab)'

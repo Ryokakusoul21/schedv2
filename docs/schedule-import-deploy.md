@@ -22,7 +22,7 @@ supabase functions deploy import-chat
 ```
 
 - `parse-schedule` now refuses files that are not class schedules and no longer accepts spreadsheets.
-- `import-chat` is new. It needs the same secrets as the booking chat (`GEMINI_API_KEY`, `ALLOWED_ORIGIN`; optional `AI_MODEL`, `AI_MODEL_NLP`); the default model is `gemini-2.5-flash`. No new secret.
+- `import-chat` is new. It needs the same secrets as the booking chat (`GEMINI_API_KEY`, `ALLOWED_ORIGIN`; optional `AI_MODEL`, `AI_MODEL_NLP`); no new secret. Before deployment, set verified stable model IDs and run `node scripts/check-gemini-model.mjs` from the app root. For this key, `gemini-2.5-flash` returned 404. `gemini-3.1-flash-lite` passed the synthetic schedule-photo benchmark (2/2), but the fixtures do not establish production accuracy; it scored 54/105 on the separate booking NLP benchmark and is not approved as the NLP/global default.
 
 ## 3. App
 

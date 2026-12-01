@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarBlank } from '@phosphor-icons/react'
 import { useAuth } from '../lib/auth'
 import { useView, viewLabel } from '../lib/view'
 
-/** Shared dashboard frame for every workspace (admin, registrar, dept head, faculty). Decision 2026-11-22. */
+/** Shared dashboard frame for every workspace (Super Administrator, Registrar, Head of Department, Faculty). Decision 2026-11-22. */
 
 const zone = 'Asia/Manila'
 

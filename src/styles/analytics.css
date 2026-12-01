@@ -69,6 +69,46 @@
 .an-facts dd { font-weight: 600; font-variant-numeric: tabular-nums; }
 .an-facts dd.is-danger, .an-danger { color: var(--danger, #DC5050); font-weight: 600; }
 
+/* Booking outlook and its separate AI action area. */
+.an-outlook { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.an-outlook-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+.an-outlook-head h2 { font-size: 1rem; font-weight: 650; letter-spacing: -.01em; }
+.an-outlook-head p { margin-top: 4px; color: var(--text-secondary); font-size: .75rem; }
+.an-outlook-head > svg { flex: 0 0 auto; color: var(--primary); }
+.an-outlook-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px 20px; }
+.an-outlook-metric { min-width: 0; padding: 15px 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--background); }
+.an-outlook-label { display: block; color: var(--text-secondary); font-size: .75rem; font-weight: 550; }
+.an-outlook-value,.an-outlook-empty { display: block; margin-top: 9px; font-size: 1.7rem; font-weight: 650; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.an-outlook-value small { margin-left: 5px; color: var(--text-secondary); font-size: .8125rem; font-weight: 500; letter-spacing: 0; }
+.an-outlook-empty { font-size: 1.125rem; letter-spacing: -.01em; }
+.an-outlook-metric p { margin-top: 7px; color: var(--text-secondary); font-size: .75rem; line-height: 1.45; }
+.an-outlook-ai { padding: 14px 20px 18px; border-top: 1px solid var(--border); background: color-mix(in srgb,var(--surface-muted) 55%,var(--surface)); }
+.an-outlook-ai-head { display: flex; align-items: center; gap: 11px; }
+.an-outlook-ai-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: color-mix(in srgb,var(--primary) 10%,var(--surface)); color: var(--primary); }
+.an-outlook-ai-head > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.an-outlook-ai-head strong { font-size: .8125rem; font-weight: 600; }
+.an-outlook-ai-head small { color: var(--text-secondary); font-size: .6875rem; }
+.an-ai-button { display: inline-flex; min-height: 40px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: #fff; font-size: .8125rem; font-weight: 600; transition: background .16s ease,border-color .16s ease; }
+.an-ai-button:hover:not(:disabled) { border-color: var(--primary-hover); background: var(--primary-hover); }
+.an-ai-button:disabled { cursor: progress; opacity: .7; }
+.an-spin { animation: an-spin 1s linear infinite; }
+@keyframes an-spin { to { transform: rotate(360deg); } }
+.an-outlook-summary { margin: 13px 0 0 45px; padding: 12px 14px; border-left: 2px solid var(--primary); border-radius: 0 8px 8px 0; background: var(--surface); font-size: .8125rem; line-height: 1.55; white-space: pre-wrap; }
+.an-outlook-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 13px 0 0 45px; color: var(--danger); font-size: .75rem; }
+.an-outlook-error button { flex: 0 0 auto; color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) {
+  .an-outlook-head { padding: 15px 16px; }
+  .an-outlook-grid { grid-template-columns: minmax(0,1fr); padding: 12px 16px; }
+  .an-outlook-metric { padding: 13px 14px; }
+  .an-outlook-value { font-size: 1.5rem; }
+  .an-outlook-ai { padding: 13px 16px 15px; }
+  .an-outlook-ai-head { flex-wrap: wrap; }
+  .an-outlook-ai-head > span:nth-child(2) { min-width: calc(100% - 50px); }
+  .an-ai-button { width: 100%; margin-top: 2px; }
+  .an-outlook-summary,.an-outlook-error { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .an-spin { animation: none; } }
+
 @media (max-width: 1250px) { .an { padding: 24px; } }
 @media (max-width: 767px) { .an-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .an-kpi:nth-child(3) { border-left: 0; } .an-kpi:nth-child(n+3) { border-top: 1px solid var(--border); } .an-facts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 639px) { .an { padding: 16px 12px 28px; gap: 14px; } .an-head h1 { font-size: 1.375rem; } .an-filters { width: 100%; } .an-filters .bd-seg { width: 100%; overflow-x: auto; } .an-kpi-value { font-size: 1.375rem; } }

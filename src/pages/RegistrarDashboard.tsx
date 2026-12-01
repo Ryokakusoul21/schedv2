@@ -127,6 +127,8 @@ export default function RegistrarDashboard() {
     <div className="dh rg campus-role-content">
       {q.isError && <InlineError message={errMsg(q.error)} onRetry={refresh} />}
 
+      <Link to="/campus-3d?mode=fac" className="dh-link">Campus facilities in 3D view<ArrowRight size={13} aria-hidden="true" /></Link>
+
       <DepartmentSchedules />
 
       {/* Campus status: readiness numbers, then issues (one line when all clear) */}

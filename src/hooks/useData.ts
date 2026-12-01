@@ -44,7 +44,7 @@ export function useMyBookings(olderBookingId?: string | null) {
   return useQuery({
     queryKey: ['my-bookings', uid, olderBookingId ?? null], enabled: !!uid,
     queryFn: async () => {
-      // "Mine" is filtered explicitly. The database already hides other people's bookings, but a Dept. Head may legitimately see
+      // "Mine" is filtered explicitly. The database already hides other people's bookings, but a Head of Department may legitimately see
       // bookings in their own rooms, and those must not appear under My Bookings.
       const mine = () => supabase.from('bookings')
         .select('id,room_id,title,status,kind,series_id,checked_in_at,time_range,needs_approval,rooms(name)').eq('user_id', uid!)

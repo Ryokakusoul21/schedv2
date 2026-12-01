@@ -12,7 +12,7 @@ Backend: Supabase (Postgres + `btree_gist`, RLS, Auth, Storage, Edge Functions o
 | `npm run dev` / `npm run build` / `npm run typecheck` | dev server / production build / `tsc -b` (works from `roomwise/` or from the parent folder, which has a small forwarding `package.json`) |
 | `node scripts/test-auth.mjs` | 31 tests for password rules, the temporary-password generator, and the create / change / reset / activate handlers |
 | `node scripts/test-db.mjs` | 152 database tests on embedded Postgres (PGlite, stubbed `auth` schema, copies Supabase's default function grants) |
-| `node scripts/test-ai.mjs` | 54 AI-logic and QR-link tests (fake Claude client; no network, no key) |
+| `node scripts/test-ai.mjs` | 54 AI-logic and QR-link tests (simulated Gemini client; no network, no key) |
 | `node scripts/check-seed.mjs` | checks `supabase/seed.sql` and `bootstrap.sql` run cleanly and repeatably |
 
 ## Routes (`src/App.tsx`; UI guards are cosmetic, the server enforces access)
@@ -29,7 +29,7 @@ Every booking path calls **`book_room()`**: form, NLP (`source=nlp`), QR walk-in
 Key database functions: `book_room` `book_recurring` `decide_booking` `cancel_booking` `find_rooms`/`rank_rooms` `join_waitlist` `walk_in` (service role only) `room_scan` `revoke_provisional` `release_no_shows` `escalate_overdue` `send_reminders` `send_photo_reminders` · `faculty_dashboard` `head_dashboard` `registrar_dashboard` `admin_dashboard` `room_status_now` · `create/update/confirm/cancel_schedule_import` `schedule_analyze` · `photo_eligibility` `record_photo` (service role only) `review_photo` `contest_photo` `can_review_room` · `ai_check_and_log` · `room_qr_link` `revoke_room_qr`.
 
 ## Edge Functions (`supabase/functions/`, server-side only; secrets listed in `.env.example`)
-`walk-in` (presence check) · `admin-create-user` (temporary password, returned once) · `reset-user-password` · `set-user-active` (also blocks the login) · `change-password` (the only thing that clears `must_change_password`) · `deliver-notifications` (email + push) · `nlp-booking` · `parse-schedule` · `submit-photo` · `purge-photos`. Shared, tested logic in `_shared/` (`ai.ts` Claude wrapper, `nlp.ts`, `schedule.ts` (also used by the browser), `schedule-ai.ts`, `photo.ts`, `blur.ts`, `http.ts`). Scheduler: `supabase/cron.sql` (run once in the SQL editor).
+`walk-in` (presence check) · `admin-create-user` (temporary password, returned once; records credential email delivery) · `reset-user-password` · `account-email-webhook` (signature-verified Resend events) · `set-user-active` (also blocks the login) · `change-password` (the only thing that clears `must_change_password`) · `deliver-notifications` (email + push) · `nlp-booking` · `parse-schedule` · `submit-photo` · `purge-photos`. Migration `0030_account_email_delivery.sql` stores delivery state and aggregate analytics by department. Shared, tested logic in `_shared/` (`ai.ts` Gemini REST client, `nlp.ts`, `schedule.ts` (also used by the browser), `schedule-ai.ts`, `photo.ts`, `blur.ts`, `http.ts`). Scheduler: `supabase/cron.sql` (run once in the SQL editor).
 
 ## Key front-end files
 `src/components/` AppShell, ui, form, charts, Hero, RoomResults, BookConfirm, AssistantChat, ScheduleImport · `src/hooks/` useData, useBooking, useStaffData, useSchedule, usePhotos, useAssistant · `src/lib/` supabase, auth, view, format, push, functions, qr (scanned-link rules).
@@ -118,3 +118,6 @@ HeadDashboard.tsx orders the lower dashboard as department tasks, pending approv
 ## Schedule import (2026-11-27)
 PDF or photo only. Digital PDF: `pdfGrid.ts` (reader) -> `importMatch.ts` (cleaning, matching, saved answers) -> `importCheck.ts` (checks) -> `ImportReview.tsx` (original and imported pages via `importLayout.ts`, questions from `importQuestions.ts` in `ReviewChat.tsx`, typed corrections via `import-chat` Edge Function and `importCommand.ts` in `ReviewTyping.tsx`) -> existing Check and Confirm. Comparison report: `importDiff.ts`, `importReport.ts`, `ImportReportPrint.tsx`. Learning: `importLearning.ts`, `SavedAnswers.tsx` on the Schedule page. Migrations 0020 to 0022. Tests: `npm run test:import`. Deploy steps: `docs/schedule-import-deploy.md`.
 
+## Interactive campus floor plans (2026-11-30)
+
+src/components/FloorPlan.tsx provides campus-to-building-to-floor navigation, published room plans, and the Registrar draft editor. The booking map uses the existing room catalog and live room-day availability. Migration 0029_floor_plan_layouts.sql stores published layouts separately from Registrar-only drafts; save and publish RPCs validate room ownership, geometry, semantic object types, hosted openings and furnishings, and complete floor coverage. The shared SVG scene draws architectural walls, door swings, windows, corridors, stairs, entrances, and room equipment. No room or booking data is duplicated in layout JSON.

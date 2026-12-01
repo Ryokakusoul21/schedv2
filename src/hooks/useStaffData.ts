@@ -46,6 +46,14 @@ export interface Building {
   opens_at: string; closes_at: string; photo_path: string | null; active: boolean   // times arrive as "HH:MM:SS"
 }
 export interface Floor { id: string; building_id: string; level: number; name: string }
+interface FloorPlanGeometry { x: number; y: number; w: number; h: number; rotation: 0 | 90 }
+export type FloorPlanItem =
+  | ({ id: string; kind: 'room'; room_id: string } & FloorPlanGeometry)
+  | ({ id: string; kind: 'feature'; feature: 'corridor' | 'stairs' | 'entrance' | 'elevator' | 'restroom'; direction?: 'up' | 'down'; room_id?: never } & FloorPlanGeometry)
+  | ({ id: string; kind: 'wall' } & FloorPlanGeometry)
+  | { id: string; kind: 'opening'; opening: 'door' | 'window'; room_id: string; side: 'north' | 'east' | 'south' | 'west'; offset: number; span: number; swing: 'left' | 'right' }
+  | ({ id: string; kind: 'furniture'; furniture: 'desk' | 'chair' | 'computer' | 'teacher_table' | 'whiteboard' | 'aircon' | 'server_rack'; room_id: string } & FloorPlanGeometry)
+export interface FloorPlanRecord { floor_id: string; layout: FloorPlanItem[]; published_at?: string; updated_at?: string }
 export interface Department { id: string; name: string; head_id: string | null; deputy_id: string | null; programs?: string[] }
 export interface Room {
   id: string; code: string; short_code: string; name: string; building_id: string; floor_id: string; floor: number; capacity: number
@@ -61,6 +69,28 @@ export const useBuildings = table<Building>('buildings', 'buildings', 'name')
 export const useDepartments = table<Department>('departments', 'departments', 'name')
 export const useRoomList = table<Room>('rooms', 'rooms', 'name')
 export const useFloors = table<Floor>('floors', 'floors', 'level')
+export const usePublishedFloorPlans = (enabled = true) => useQuery({
+  queryKey: ['floor-plans'], enabled,
+  queryFn: async () => ok(await supabase.from('floor_plan_layouts').select('floor_id,layout,published_at')) as FloorPlanRecord[],
+})
+export const useFloorPlanDrafts = (enabled = true) => useQuery({
+  queryKey: ['floor-plan-drafts'], enabled,
+  queryFn: async () => ok(await supabase.from('floor_plan_drafts').select('floor_id,layout,updated_at')) as FloorPlanRecord[],
+})
+export function useSaveFloorPlanDraft() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ floorId, layout }: { floorId: string; layout: FloorPlanItem[] }) => rpc<void>('save_floor_plan_draft', { p_floor: floorId, p_layout: layout }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['floor-plan-drafts'] }),
+  })
+}
+export function usePublishFloorPlan() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (floorId: string) => rpc<void>('publish_floor_plan', { p_floor: floorId }),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: ['floor-plans'] }); void qc.invalidateQueries({ queryKey: ['floor-plan-drafts'] }) },
+  })
+}
 /** Registrar: utilization (%) of every active room over the last 30 days, against its building's opening hours. */
 export const useRoomUtilization = (refetchInterval: number | false = false) => useQuery({
   queryKey: ['room-utilization'], staleTime: 60_000, refetchInterval,
@@ -74,7 +104,7 @@ export const useBusyBlocks = (room: string | null, from: string, to: string) => 
 })
 /** People the current user may see (the database decides which rows). Never includes email. */
 export const usePeople = () => useQuery({ queryKey: ['people'], queryFn: async () => ok(await supabase.from('profiles').select('id,full_name,department_id,roles,active').order('full_name')) as Profile[] })
-/** Admin only: every account including email (the database refuses anyone else). */
+/** Super Administrator only: every account including email (the database refuses anyone else). */
 export const useAdminUsers = () => useQuery({ queryKey: ['admin-users'], queryFn: () => rpc<AdminUser[]>('admin_users') })
 export const useCalendar = table<CalendarEntry>('calendar', 'academic_calendar', 'start_date')
 
@@ -130,7 +160,7 @@ const refreshPeople = (qc: ReturnType<typeof useQueryClient>) => { qc.invalidate
 export function useCreateUser() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => callFunction<{ id: string; temporary_password: string; emailed?: boolean }>('admin-create-user', b),
+    mutationFn: (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => callFunction<{ id: string; temporary_password: string; emailed?: boolean; email_status?: 'success' | 'pending' | 'declined' }>('admin-create-user', b),
     onSuccess: () => refreshPeople(qc),
   })
 }
@@ -139,7 +169,7 @@ export function useCreateUser() {
 export function useResetPassword() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (userId: string) => callFunction<{ temporary_password: string; name: string; emailed?: boolean; email?: string }>('reset-user-password', { user_id: userId }),
+    mutationFn: (userId: string) => callFunction<{ temporary_password: string; name: string; emailed?: boolean; email?: string; email_status?: 'success' | 'pending' | 'declined' }>('reset-user-password', { user_id: userId }),
     onSuccess: () => refreshPeople(qc),
   })
 }
@@ -153,7 +183,7 @@ export function useSetActive() {
   })
 }
 
-/** Dept head: confirmed bookings in the department's own rooms over the next 7 days (RLS: can_review_room). */
+/** Head of Department: confirmed bookings in the department's own rooms over the next 7 days (RLS: can_review_room). */
 export interface DeptBookingRow { id: string; time_range: string; kind: string; rooms: { name: string; owner_department_id: string } }
 export function useDeptRoomBookings(departmentId: string | null | undefined) {
   return useQuery({
@@ -187,6 +217,7 @@ export interface Analytics {
 export interface AccountAnalytics {
   active: number; inactive: number; awaiting_role: number; temporary_password: number; multi_role: number; departments_without_head: number
   by_role: { admin: number; registrar: number; dept_head: number; faculty: number }
+  email_delivery: { success: number; pending: number; declined: number; total: number; success_rate: number | null; by_department: { department: string; success: number; pending: number; declined: number; total: number; success_rate: number | null }[] }
   monthly: { month: string; new_accounts: number; role_changes: number }[]
 }
 export const useAnalytics = (from: string, to: string, scope: AnalyticsScope, department: string | null) => useQuery({

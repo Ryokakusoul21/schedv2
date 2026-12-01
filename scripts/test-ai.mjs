@@ -1,7 +1,8 @@
-// Tests for the AI feature logic (no network, no API key: a fake Claude client stands in).
+// Tests for the AI feature logic (no network, no API key: a simulated Gemini client stands in).
 // Run: node scripts/test-ai.mjs   (Node 22.18+ strips TypeScript types natively)
 import assert from 'node:assert/strict'
 import { Image } from 'imagescript'
+import { checkGeminiModel } from './check-gemini-model.mjs'
 import * as S from '../supabase/functions/_shared/schedule.ts'
 import { routeFromQr } from '../src/lib/qr.ts'
 import { sniffKind, tableToCsv } from '../src/lib/fileKind.ts'
@@ -239,6 +240,34 @@ await test('handleNlp: rate limit stops the request before the AI is called', as
   const { d, calls } = deps({ rateOk: async () => false }); const r = await N.handleNlp({ message: 'room tomorrow 2pm' }, d)
   assert.equal(r.status, 429); assert.equal(r.body.code, 'rate_limited'); assert.equal(calls.extract, 0)
 })
+await test('handleNlp: server asks about bare 12-hour times in English, Filipino, and Taglish', async () => {
+  const cases = [
+    ['Find me a room tomorrow at seven.', 'en'],
+    ['Pahanap ng silid bukas nang alas-siyete.', 'fil'],
+    ['Room bukas at seven please.', 'taglish'],
+  ]
+  for (const [message, language] of cases) {
+    const { d, calls } = deps({ extract: async () => ({ ...base, language, start_time: '07:00' }) })
+    const r = await N.handleNlp({ message }, d)
+    assert.equal(r.body.type, 'clarify', message)
+    assert.match(r.body.question, language === 'fil' ? /Umaga ba o hapon/ : /AM or PM/)
+    assert.equal(calls.extract, 0, 'server clarification should not need a Gemini call')
+  }
+})
+await test('handleNlp: explicit meridiems and 24-hour times are not overridden by the server rule', async () => {
+  for (const [message, start_time] of [['tomorrow at 2 PM', '14:00'], ['bukas alas-dos ng hapon', '14:00'], ['tomorrow at 14:00', '14:00']]) {
+    const { d } = deps({ extract: async () => ({ ...base, start_time }) })
+    const r = await N.handleNlp({ message }, d)
+    assert.equal(r.body.type, 'query', message)
+  }
+})
+await test('handleNlp: a missing time or a capacity number does not trigger an AM/PM question', async () => {
+  for (const message of ['Need a room for 8 tomorrow.', 'Need a room tomorrow.']) {
+    const { d } = deps()
+    const r = await N.handleNlp({ message }, d)
+    assert.equal(r.body.type, 'query', message) // extraction fake supplies the base query; server rule leaves it alone
+  }
+})
 await test('handleNlp: AI outage returns 503 ai_unavailable so the UI can fall back to the form', async () => {
   const { d } = deps({ extract: async () => { throw new A.AiUnavailable('timeout') } }); const r = await N.handleNlp({ message: 'room tomorrow 2pm' }, d)
   assert.equal(r.status, 503); assert.equal(r.body.code, 'ai_unavailable')
@@ -267,11 +296,34 @@ await test('handleNlp: a model that "obeys" an injection still yields only a val
   assert.equal(none.body.type, 'clarify'); assert.ok(none.body.question.includes('Main Building'))
 })
 
-// ============================ Claude wrapper ============================
+// ============================ Gemini REST client ============================
 const Schema = z.object({ a: z.string(), n: z.number().nullable() })
 const fakeClient = (impl) => { const seen = []; return { seen, c: { beta: { messages: { create: async (p, o) => { seen.push({ p, o }); return impl(p, o) } } } } } }
 const okRes = (obj) => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(obj) }] })
 const cfgOpus = A.aiConfig('nlp', () => undefined)
+
+await test('model deploy check: a 404 fails with model/status and never logs the key', async () => {
+  const errors = []
+  const apiKey = 'do-not-log-this-key'
+  const passed = await checkGeminiModel('missing-model', ['NLP'], apiKey, async (url, options) => {
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/missing-model:generateContent')
+    assert.equal(options.headers['x-goog-api-key'], apiKey)
+    return { ok: false, status: 404 }
+  }, { error: (message) => errors.push(message), log: () => {} })
+  assert.equal(passed, false)
+  assert.match(errors[0], /HTTP 404.*model not found or unavailable/)
+  assert.ok(!errors[0].includes(apiKey))
+})
+
+await test('model deploy check: leaves room for thinking models to return text', async () => {
+  const messages = []
+  const passed = await checkGeminiModel('gemini-3.5-flash', ['NLP'], 'test-key', async (_url, options) => {
+    messages.push(JSON.parse(options.body))
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'OK' }] } }] }) }
+  }, { error: (message) => assert.fail(message), log: () => {} })
+  assert.equal(passed, true)
+  assert.equal(messages[0].generationConfig.maxOutputTokens, 64)
+})
 
 await test('aiConfig: defaults to gemini-2.5-flash and honours per-feature overrides', () => {
   assert.equal(cfgOpus.model, 'gemini-2.5-flash'); assert.equal(cfgOpus.effort, 'low')
@@ -390,9 +442,12 @@ await test('PhotoAssessment schema rejects out-of-vocabulary values; photo helpe
   assert.equal(P.retentionDays('10'), 30); assert.equal(P.retentionDays('500'), 90); assert.equal(P.retentionDays('45'), 45); assert.equal(P.retentionDays(undefined), 60); assert.equal(P.retentionDays('abc'), 60)
   assert.ok(P.PhotoRequest.safeParse({ booking_id: 'nope', image: 'x'.repeat(200) }).success === false)
 })
-await test('photo/schedule structured-output schemas are accepted by the SDK helper (no unsupported constructs)', async () => {
-  const { zodOutputFormat } = await import('@anthropic-ai/sdk/helpers/zod')
-  for (const s of [N.ModelQuery, P.PhotoAssessment, SA.ParsedSchedule]) { const f = zodOutputFormat(s); assert.equal(f.type, 'json_schema'); assert.ok(f.schema) }
+await test('photo/schedule structured-output schemas are accepted by Zod JSON Schema generation', () => {
+  for (const s of [N.ModelQuery, P.PhotoAssessment, SA.ParsedSchedule]) {
+    const schema = z.toJSONSchema(s)
+    assert.equal(schema.type, 'object')
+    assert.ok(schema.properties)
+  }
 })
 
 // ============================ anonymization ============================

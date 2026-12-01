@@ -5,6 +5,8 @@ RoomWise is a mobile-first, AI-assisted school room booking system for **GRANBY 
 This file is derived from `CLAUDE.md`. If the two ever disagree, `CLAUDE.md` and `docs/DECISIONS.md` win; tell the user about the conflict.
 
 ## 0. Read first, every session
+From the workspace root, use Graphify to query the existing graph before exploring source. Use the exported Obsidian vault in `graphify-out/obsidian/` for navigation and project notes. After code changes, run `graphify update .` from that root and refresh the vault with `graphify export obsidian --dir graphify-out/obsidian`.
+
 1. `docs/DECISIONS.md` (dated user decisions and spec changes; binding)
 2. `docs/PROJECT_MAP.md` (stack, routes, data model, key files)
 3. `docs/activity-log.md` (what happened recently)
@@ -68,7 +70,7 @@ Full detail: `CLAUDE.md` section 3.
 - Never commit secrets. **Never push or deploy unless the user asks.**
 
 ## 5. Database conventions
-- Migrations live in `supabase/migrations/NNNN_name.sql`. Latest is `0026`; the next is `0027`.
+- Migrations live in `supabase/migrations/NNNN_name.sql`. This branch includes `0027`. The approved first staging deployment ends at `0026`.
 - Every migration that adds a function **must end with `select public.lock_down_functions();`**. PostgreSQL makes new functions callable by everyone otherwise. The test suite fails if a function is left open or a browser-callable one is not on the reviewed `USER_FACING` list in `scripts/test-db.mjs`.
 - Re-running old `0006` restores its old lock-down list; re-run the last lines of `0009` afterwards.
 - Use `security definer` functions with `set search_path = public` and an explicit role check inside.
@@ -131,6 +133,6 @@ Report honestly. If tests fail or a step was skipped, say so with the output.
 ## 10. Known open items (see `docs/DECISIONS.md` section C)
 - Live Supabase and live AI quality are not fully verified; later migrations may not be applied to the live project.
 - The test account `superadmin@gsct.com` must be deleted before launch.
-- Building opening hours are not yet enforced in booking or search.
+- Building opening hours are enforced in booking and search by migration `0027`, pending review and deployment.
 - Dynamic booking adjustment, school events and class suspensions are not built.
 - The Git repository starts in `roomwise/`. Never auto-push.

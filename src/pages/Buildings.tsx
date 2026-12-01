@@ -115,7 +115,7 @@ export default function Buildings() {
   return <div className="workspace-page workspace-page--wide building-directory building-directory--full">
     <PrintSheet title="Campus Facilities" meta={q || purpose || status ? ['Filtered list'] : []}
       columns={columns.map(label => ({ label }))} rows={records.map(cells => ({ kind: 'row', cells }))} empty="No facilities to print." />
-    <div className="directory-heading"><div><h1>Campus Facilities</h1></div><Button onClick={() => setAdding(true)} className="print:hidden"><Plus size={18} />Add building</Button></div>
+    <div className="directory-heading"><div><h1>Campus Facilities</h1></div><div className="flex flex-wrap gap-2 print:hidden"><Link to="/campus-3d?mode=fac" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-primary"><Stack size={18} />3D campus view</Link><Button onClick={() => setAdding(true)}><Plus size={18} />Add building</Button></div></div>
     {!error && <section className="campus-metrics directory-stats" aria-label="Campus totals">{loading ? [0, 1, 2, 3, 4, 5].map(i => <Skeleton key={i} className="h-32" />) : <>
       <DashboardTile label="Buildings" value={sum.buildings.toLocaleString()} icon={<BuildingsIcon size={18} />} note={sum.operational < sum.buildings ? `${sum.buildings - sum.operational} not fully operational` : undefined} />
       <DashboardTile label="Courts" value={venueQuery.isError ? "—" : String(campusVenues.filter(v => v.kind === "Court").length)} icon={<MapPin size={18} />} />

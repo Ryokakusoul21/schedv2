@@ -59,7 +59,7 @@ In that case, say in one line that you skipped questions and why, then do it.
 | Role | Can do |
 |---|---|
 | **Super Administrator** (stored as `admin`) | Create, edit and deactivate users; assign roles; issue and reset temporary passwords; system settings and audit logs; campus booking analytics as counts and percentages only (amended 2026-11-22). Nothing else (no booking, no room edits, no individual booking details or names). A person who also needs Registrar powers is given both roles. |
-| **Registrar** | Manage buildings, departments, rooms (capacity, equipment, owning department or Shared), academic calendar. Receives shared-room flags and escalations. Sees every department's **class** schedule (subject, room, time; never faculty names, never ad-hoc bookings) on the dashboard (amended 2026-11-22, migration 0011). |
+| **Registrar** | Manage buildings, departments, room equipment and ownership (all room capacities are fixed at 55), academic calendar. Receives shared-room flags and escalations. Sees every department's **class** schedule (subject, room, time; never faculty names, never ad-hoc bookings) on the dashboard (amended 2026-11-22, migration 0011). |
 | **Head of Department** (stored as `dept_head`) | Upload and confirm own department's schedules; approve or decline other departments' requests for rooms their department owns. Has all Faculty abilities. |
 | **Faculty** | Book rooms (form, NLP chat, QR walk-in); upload post-use room photo. |
 
@@ -96,11 +96,11 @@ If the project already exists, **keep its current stack** and map these choices 
 - **PWA:** `vite-plugin-pwa` so the app installs on phones and works with camera access for QR scanning and photos.
 - **QR scanning:** one lightweight camera-based scanner library; ask before adding it.
 - **Backend:** **Supabase**: PostgreSQL (with `btree_gist` for the `(room_id, time_range)` exclusion constraint), Row Level Security for role permissions, Auth, Storage for photos, and Edge Functions for server logic.
-- **Server-side only (Edge Functions or RPC):** the shared booking function, approval workflow, schedule import commit, walk-in validation, and **all Claude API calls** (NLP parsing, schedule parsing, photo check).
+- **Server-side only (Edge Functions or RPC):** the shared booking function, approval workflow, schedule import commit, walk-in validation, and **all Gemini API calls** (NLP parsing, schedule parsing, photo check).
 
 **Vite-specific rules**
 - Vite has no server of its own. Anything that must be trusted (booking, permissions, AI calls) runs in Supabase, never in the browser.
-- **Never put secrets in `VITE_*` environment variables.** Anything with that prefix is shipped to the browser. The Claude API key and service-role key live only in Edge Function secrets.
+- **Never put secrets in `VITE_*` environment variables.** Anything with that prefix is shipped to the browser. The Gemini API key and service-role key live only in Edge Function secrets.
 - Use code-splitting (`React.lazy`) per role dashboard to keep mobile load fast.
 - Do not add SSR or Next.js-style patterns. Keep it a client-rendered SPA.
 

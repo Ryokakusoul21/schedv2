@@ -16,6 +16,7 @@ const HeadDashboard = lazy(() => import('./pages/HeadDashboard'))
 const RegistrarDashboard = lazy(() => import('./pages/RegistrarDashboard'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const Book = lazy(() => import('./pages/Book'))
+const Campus3D = lazy(() => import('./pages/Campus3D'))
 const Bookings = lazy(() => import('./pages/Bookings'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Approvals = lazy(() => import('./pages/Approvals'))
@@ -102,6 +103,7 @@ export default function App() {
         <Route element={<AppShell />}>
           <Route index element={<Home />} />
           <Route path="book" element={<BookingAccess><Book /></BookingAccess>} />
+          <Route path="campus-3d" element={<Campus3D />} />
           <Route path="book/venue" element={<BookingAccess><VenueBooking /></BookingAccess>} />
           <Route path="bookings" element={<BookingAccess><Bookings /></BookingAccess>} />
           <Route path="scan" element={<BookingAccess><Scan /></BookingAccess>} />

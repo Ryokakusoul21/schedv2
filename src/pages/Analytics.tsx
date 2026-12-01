@@ -1,5 +1,7 @@
+import { useMutation } from '@tanstack/react-query'
+import { callFunction } from '../lib/functions'
 import { useMemo, useState, type ReactNode } from 'react'
-import { ChartBar } from '@phosphor-icons/react'
+import { ArrowClockwise, ChartBar, Sparkle } from '@phosphor-icons/react'
 import { useView } from '../lib/view'
 import { useAccountAnalytics, useAnalytics, useDepartments, type Analytics as Data, type AnalyticsScope } from '../hooks/useStaffData'
 import { Skeleton, cx } from '../components/ui'
@@ -153,6 +155,21 @@ function Accounts() {
       <Kpi label="Departments without a head" value={a.departments_without_head} />
     </section>
     <div className="an-grid an-grid--2">
+      <Panel id="an-account-email" title="Account email delivery">
+        <p className="mb-3 text-sm text-ink-soft">Success rate {a.email_delivery.success_rate == null ? '—' : `${a.email_delivery.success_rate}%`}</p>
+        <dl className="an-facts">
+          <div><dt>Success</dt><dd>{a.email_delivery.success}</dd></div><div><dt>Pending</dt><dd>{a.email_delivery.pending}</dd></div>
+          <div><dt>Declined</dt><dd className={cx(a.email_delivery.declined > 0 && 'is-danger')}>{a.email_delivery.declined}</dd></div><div><dt>Total attempts</dt><dd>{a.email_delivery.total}</dd></div>
+        </dl>
+        <p className="mt-3 text-xs text-ink-soft">Pending means accepted by the mail provider and awaiting delivery confirmation.</p>
+      </Panel>
+      <Panel id="an-account-email-dept" title="Account email by department" flush>
+        {a.email_delivery.by_department.length ? <div className="dh-table-wrap"><table className="dh-table"><thead><tr><th scope="col">Department</th><th scope="col" className="text-right">Success</th><th scope="col" className="text-right">Pending</th><th scope="col" className="text-right">Declined</th><th scope="col" className="text-right">Rate</th></tr></thead>
+          <tbody>{a.email_delivery.by_department.map(x=><tr key={x.department}><th scope="row">{x.department}</th><td className="text-right">{x.success}</td><td className="text-right">{x.pending}</td><td className={cx('text-right',x.declined>0&&'an-danger')}>{x.declined}</td><td className="text-right">{x.success_rate==null?'—':`${x.success_rate}%`}</td></tr>)}</tbody></table></div>
+          : <p className="dh-note p-4">No account email attempts yet.</p>}
+      </Panel>
+    </div>
+    <div className="an-grid an-grid--2">
       <Panel id="an-roles" title="Accounts by role"><Bars unit="" rows={[
         { label: 'Faculty', value: a.by_role.faculty }, { label: 'Head of Department', value: a.by_role.dept_head },
         { label: 'Registrar', value: a.by_role.registrar }, { label: 'Super Administrator', value: a.by_role.admin }]} />
@@ -167,6 +184,55 @@ function Accounts() {
 }
 
 /* ------------------------------------------------------------------ page */
+
+function BookingInsights({ d, department }: { d: Data; department: string | null }) {
+  const summary = useMutation({ mutationFn: () => callFunction<{ summary: string }>('analytics-summary',
+    { from: d.from, to: d.to, scope: d.scope, department }) })
+  const history = d.trend.filter(row => row.date < today()).slice(-28)
+  const demand = history.length >= 14 && history.some(row => row.hours > 0)
+    ? Math.round(7 * history.reduce((sum, row) => sum + row.hours, 0) / history.length) : null
+  const observed = d.no_show.released + d.no_show.checked_in
+  const risk = observed >= 20 && d.to <= today() ? Math.round(100 * d.no_show.released / observed) : null
+  return <section className="an-outlook" aria-label="Booking outlook">
+    <header className="an-outlook-head">
+      <div><h2>Booking outlook</h2><p>{d.scope === 'department' ? 'Your department' : 'Campus'} · {longDate(d.from)} to {longDate(d.to)}</p></div>
+      <ChartBar size={22} weight="duotone" aria-hidden="true" />
+    </header>
+    <div className="an-outlook-grid">
+      <article className="an-outlook-metric">
+        <span className="an-outlook-label">Demand forecast</span>
+        {demand === null ? <>
+          <strong className="an-outlook-empty">Not ready yet</strong>
+          <p>{history.length < 14 ? `Needs 14 complete days · ${history.length} available` : `No booking activity in the last ${history.length} complete days`}</p>
+        </> : <>
+          <strong className="an-outlook-value">{demand}<small> h / week</small></strong>
+          <p>Based on {history.length} complete days of booking history.</p>
+        </>}
+      </article>
+      <article className="an-outlook-metric">
+        <span className="an-outlook-label">No-show estimate</span>
+        {risk === null ? <>
+          <strong className="an-outlook-empty">Not ready yet</strong>
+          <p>{d.to > today() ? 'Choose a completed date range to estimate no-shows.' : `Needs 20 completed outcomes · ${observed} recorded`}</p>
+        </> : <>
+          <strong className="an-outlook-value">{risk}<small>%</small></strong>
+          <p>{observed} completed booking outcomes in this period.</p>
+        </>}
+      </article>
+    </div>
+    <div className="an-outlook-ai">
+      <div className="an-outlook-ai-head">
+        <span className="an-outlook-ai-icon"><Sparkle size={18} weight="fill" /></span>
+        <span><strong>AI insight</strong><small>A short summary of the selected analytics period</small></span>
+        <button className="an-ai-button" disabled={summary.isPending} onClick={() => summary.mutate()}>
+          {summary.isPending ? <><ArrowClockwise className="an-spin" size={17} /> Preparing</> : <><Sparkle size={17} /> Generate summary</>}
+        </button>
+      </div>
+      {summary.data && <p className="an-outlook-summary" role="status">{summary.data.summary}</p>}
+      {summary.isError && <div className="an-outlook-error" role="alert"><span>AI summary unavailable. The forecast and booking figures remain available.</span><button onClick={() => summary.mutate()}>Try again</button></div>}
+    </div>
+  </section>
+}
 
 export default function Analytics() {
   const { view } = useView()
@@ -210,6 +276,7 @@ export default function Analytics() {
         {d.bookings === 0
           ? <div className="dh-panel p-4"><Empty icon={<ChartBar size={18} />} title="No bookings in this period">Choose a longer period, or check back after rooms are used.</Empty></div>
           : <>
+            <BookingInsights key={JSON.stringify([scope,range.from,range.to,dept])} d={d} department={campus && dept ? dept : null} />
             <Activity d={d} />
             {view !== 'admin' && <Rooms d={d} campus={campus} />}
             <Mix d={d} />

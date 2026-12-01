@@ -170,7 +170,7 @@ try {
   assert.equal(await main.getByLabel('Start time').inputValue(), '14:00')
   assert.equal(await main.getByLabel('End time').inputValue(), '16:00')
 
-  // The floor directory is the default for both roles and filters stay in place across views.
+  // The floor plan picker is the default for both roles and filters stay in place across views.
   const launcher = main.getByRole('button', { name: 'Ask the assistant' })
   const dialog = page.getByRole('dialog', { name: 'Room booking assistant' })
   const composer = dialog.getByLabel('Describe the room you need')
@@ -181,13 +181,15 @@ try {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(base + '/book')
     await main.getByRole('button', { name: 'Find rooms' }).waitFor()
-    await main.getByRole('heading', { name: 'Browse by floor' }).waitFor()
+    await main.getByRole('heading', { name: 'Choose a campus' }).waitFor()
+    assert.equal(await main.getByRole('button', { name: 'Floor directory' }).count() + await main.getByRole('button', { name: 'Room list' }).count(), 0)
     assert.equal(await main.getByRole('grid').count(), 0)
     assert.equal(await composer.count(), 0)
     await noOverflow(width)
     await page.screenshot({ path: `${out}/directory-${width}.png`, animations: 'disabled' })
+    await main.getByRole('button', { name: /^Building A/ }).click()
     await main.getByRole('button', { name: /^Floor 3/ }).click()
-    await main.getByRole('heading', { name: 'Building A · Floor 3' }).waitFor()
+    await main.getByText('Floor plan not published').waitFor()
     await main.getByLabel('Start time').fill('13:00')
     await main.getByLabel('End time').fill('14:00')
     const chemistry = main.getByRole('button', { name: /GA-304.*Chemistry/ })
@@ -217,13 +219,13 @@ try {
     await openCalendar()
     await main.locator(faculty ? '.rt-row:not(.rt-row--head)' : '.rt-card').first().waitFor()
     assert.equal(await main.locator(faculty ? '.rt-row:not(.rt-row--head)' : '.rt-card').count(), 1)
-    await main.getByRole('button', { name: 'Room list', exact: true }).click()
-    await main.getByRole('heading', { name: 'Room list' }).waitFor()
+    await main.getByRole('button', { name: 'Floor plan', exact: true }).click()
+    await main.getByText('Floor plan not published').waitFor()
     assert.equal(await main.getByLabel('Building', { exact: true }).inputValue(), 'A')
     assert.equal(await main.getByLabel('Floor', { exact: true }).inputValue(), 'A3')
     assert.equal(await main.getByLabel('Start time').inputValue(), '14:00')
-    assert.equal(await main.locator('.directory-room').count(), 1)
-    await main.locator('.directory-room').click()
+    assert.equal(await main.locator('.floor-plan-unplaced button').count(), 1)
+    await main.locator('.floor-plan-unplaced button').click()
     await details.getByText('40 seats', { exact: true }).waitFor()
     await details.getByText('projector', { exact: true }).waitFor()
     await page.screenshot({ path: `${out}/directory-details-${width}.png`, animations: 'disabled' })
@@ -235,8 +237,8 @@ try {
     await main.getByRole('button', { name: 'Free now', exact: true }).click()
     await main.getByLabel('Date', { exact: true }).fill('2026-11-25')
     await main.getByRole('button', { name: 'Find rooms' }).click()
-    await main.getByRole('heading', { name: 'Room list' }).waitFor()
-    assert.equal(await main.locator('.directory-room').count(), 1)
+    await main.locator('.directory-summary').waitFor()
+    assert.equal(await main.locator('.floor-plan-unplaced button').count(), 1)
     await launcher.click()
     await composer.waitFor()
     assert.match(await composer.inputValue(), /November 25, 2026/)
@@ -276,11 +278,10 @@ try {
 
   extraInventory = true
   await page.goto(base + '/book')
-  await main.getByRole('button', { name: 'Room list', exact: true }).click()
-  await main.locator('.directory-room').first().waitFor()
-  assert.equal(await main.locator('.directory-room').count(), 8)
-  await main.getByRole('button', { name: 'Show more rooms' }).click()
-  assert.equal(await main.locator('.directory-room').count(), 9)
+  await main.getByRole('button', { name: /^Building A/ }).click()
+  await main.getByRole('button', { name: /^Floor 4/ }).click()
+  await main.locator('.floor-plan-unplaced button').first().waitFor()
+  assert.equal(await main.locator('.floor-plan-unplaced button').count(), 6)
 
   // A recurring request prefills the review and uses the existing series confirmation.
   await page.goto(base + '/book')
@@ -298,7 +299,7 @@ try {
 
   // Time-only links still search for the requested slot when the page opens.
   await page.goto(base + '/book?' + new URLSearchParams({ start: at('2026-11-25', '08:30'), end: at('2026-11-25', '09:30') }))
-  await main.getByRole('heading', { name: 'Room list' }).waitFor()
+  await main.locator('.directory-summary').waitFor()
   assert.equal(await main.getByLabel('Start time').inputValue(), '08:30')
   assert.equal(await main.getByLabel('End time').inputValue(), '09:30')
 

@@ -7,10 +7,10 @@ import { Button, ErrorState, Skeleton, cx } from './ui'
 
 /** Find a room: every room's day on one timeline (migration 0016). Free gaps are clicked or dragged to book. */
 
-export interface BookingExtras { source: 'nlp'; title: string; repeat: 'none' | 'daily' | 'weekly'; until: string | null; attendees?: number }
+export interface BookingExtras { suggestionId?: string; source: 'nlp'; title: string; repeat: 'none' | 'daily' | 'weekly'; until: string | null; attendees?: number }
 export interface Slot { roomId: string; date: string; start: string; end: string; needsApproval: boolean; extras?: BookingExtras }
 /** What the assistant asked for: the timeline jumps there, ranks rooms and highlights the time. */
-export interface Focus { key: number; date: string; start: string; end: string; summary: string; ranked: string[]; extras: BookingExtras }
+export interface Focus { key: number; date: string; start: string; end: string; summary: string; reasons?: Record<string,string[]>; ranked: string[]; extras: BookingExtras }
 
 interface TimelineScope {
   date: string; start: string; end: string; roomIds: ReadonlySet<string>
@@ -122,7 +122,7 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
 
     {focus && <div className="rt-focus" role="status">
       <Sparkle size={15} weight="fill" aria-hidden="true" />
-      <span>{focus.summary}{narrowed && <small> · Best {rank.size === 1 ? 'match' : `${rank.size} matches`} first</small>}</span>
+      <span>{focus.summary}{selection && <small>{focus.reasons?.[selection.room.id]?.join(' · ')}</small>}{narrowed && <small> · Best {rank.size === 1 ? 'match' : `${rank.size} matches`} first</small>}</span>
       {rank.size > 0 && <button type="button" className="rt-chip" aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>Show all rooms</button>}
       <button type="button" className="rt-nav" aria-label="Clear assistant search" onClick={onClearFocus}><X size={14} /></button>
     </div>}
@@ -177,7 +177,7 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
       <span className={cx('book-tag', selection.room.needs_approval ? 'is-approval' : 'is-instant')}>{selection.room.needs_approval ? 'Needs approval' : 'Instant'}</span>
       <span className="rt-pick-actions">
         <button type="button" className="rt-link" onClick={() => setSel(null)}>Clear</button>
-        <Button onClick={() => onPick({ roomId: selection.room.id, date, start: toHhmm(selection.from), end: toHhmm(selection.to), needsApproval: selection.room.needs_approval, extras: focus?.date === date ? focus.extras : undefined })}>Continue</Button>
+        <Button onClick={() => onPick({ roomId: selection.room.id, date, start: toHhmm(selection.from), end: toHhmm(selection.to), needsApproval: selection.room.needs_approval, extras: focus?.date === date && rank.has(selection.room.id) ? focus.extras : undefined })}>Continue</Button>
       </span>
     </div>}
 

@@ -5,7 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import { handleCreateUser } from '../_shared/credentials.ts'
 import { isActiveAdmin } from '../_shared/guard.ts'
 import { corsFor, responder } from '../_shared/http.ts'
-import { sendTemporaryPassword } from '../_shared/mail.ts'
+import { sendTrackedTemporaryPassword } from '../_shared/mail.ts'
 
 const env = (k: string) => Deno.env.get(k)
 const cors = corsFor(env('ALLOWED_ORIGIN'))
@@ -37,11 +37,16 @@ Deno.serve(async (req) => {
       deleteAuthUser: async (id) => { await service.auth.admin.deleteUser(id) },
     })
     if (out.status === 200 && body && typeof body === 'object') {
-      const b = body as { email?: string; full_name?: string }
-      const pw = (out.body as { temporary_password?: string }).temporary_password
+      const b = body as { email?: string; full_name?: string; department_id?: string | null }
+      const created = out.body as { id?: string; temporary_password?: string }
+      const pw = created.temporary_password
       // Still returned to the admin as a fallback in case the email never arrives.
-      const emailed = !!pw && !!b.email && await sendTemporaryPassword(env, { email: b.email.trim().toLowerCase(), name: (b.full_name ?? '').trim() }, pw, 'new')
-      return reply({ ...(out.body as object), emailed }, 200)
+      const mail = pw && b.email ? await sendTrackedTemporaryPassword(env, { email: b.email.trim().toLowerCase(), name: (b.full_name ?? '').trim() }, pw, 'new') : { status: 'declined' as const, provider: 'none' as const, providerEmailId: null }
+      if (created.id) {
+        await service.from('account_email_deliveries').insert({ profile_id: created.id, department_id: b.department_id ?? null, status: mail.status, provider: mail.provider, provider_email_id: mail.providerEmailId })
+        await service.from('profiles').update({ email_status: mail.status }).eq('id', created.id)
+      }
+      return reply({ ...(out.body as object), emailed: mail.status !== 'declined', email_status: mail.status }, 200)
     }
     return reply(out.body, out.status)
   } catch (e) {

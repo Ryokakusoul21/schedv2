@@ -3,9 +3,9 @@ import { Check, Copy, Key } from '@phosphor-icons/react'
 import { Button, Card } from './ui'
 
 /**
- * Shows a temporary password ONCE. It is not stored anywhere we can look it up again, so if it is lost the admin issues a new one.
+ * Shows a temporary password ONCE. It is not stored anywhere we can look it up again, so if it is lost the Super Administrator issues a new one.
  */
-export function TempPasswordCard({ name, password, emailedTo, onDone }: { name: string; password: string; emailedTo?: string; onDone: () => void }) {
+export function TempPasswordCard({ name, password, emailedTo, emailStatus, onDone }: { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; onDone: () => void }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(password); setCopied(true) } catch { setCopied(false) }
@@ -16,9 +16,11 @@ export function TempPasswordCard({ name, password, emailedTo, onDone }: { name: 
         <div className="flex items-center gap-2 font-semibold"><Key size={22} className="text-warning" />Temporary password for {name}</div>
         <div className="select-all break-all rounded-xl bg-surface-muted px-4 py-3 text-center font-mono text-lg font-semibold tracking-wide" data-testid="temp-password">{password}</div>
         <p className="text-sm text-ink-soft">
-          {emailedTo
-            ? <><span className="font-semibold text-success">Emailed to {emailedTo}.</span> Shown here once as a backup if it doesn’t arrive.</>
-            : <><span className="font-semibold text-ink">Not emailed. Shown only once:</span> give it to {name} privately.</>}
+          {emailStatus === 'success'
+            ? <><span className="font-semibold text-success">Delivered to {emailedTo}.</span> Shown here once as a backup.</>
+            : emailStatus === 'pending'
+              ? <><span className="font-semibold text-warning">Accepted by the email provider for {emailedTo}; delivery is pending.</span> Shown here once as a backup.</>
+              : <><span className="font-semibold text-ink">Not delivered. Shown only once:</span> give it to {name} privately.</>}
         </p>
       </div>
       <div className="flex gap-2">

@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Buildings, CalendarBlank, CaretDown, ChatCircleText, Check, Clock, DoorOpen, ListBullets, MagnifyingGlass, UsersThree } from '@phosphor-icons/react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Buildings, CalendarBlank, CalendarPlus, CaretDown, ChatCircleText, Check, Clock, Cube, DoorOpen, MagnifyingGlass, MapTrifold, UsersThree } from '@phosphor-icons/react'
 import { useRoomsNow } from '../hooks/useData'
 import { useEquipmentOptions, useFindRooms, type FoundRoom } from '../hooks/useBooking'
-import { useBuildings, useFloors, useRoomList, type Floor } from '../hooks/useStaffData'
+import { useBuildings, useFloors, usePublishedFloorPlans, useRoomList, type Floor } from '../hooks/useStaffData'
 import { AssistantChat } from '../components/AssistantChat'
 import { BookConfirm } from '../components/BookConfirm'
 import { Dialog } from '../components/Dialog'
-import { DirectoryRoomDetails, DirectoryRoomList, FloorDirectory, canReserve, roomAvailability, type DirectoryRoom } from '../components/RoomDirectory'
+import { DirectoryRoomDetails, canReserve, roomAvailability, type DirectoryRoom } from '../components/RoomDirectory'
+import { CampusFloorPicker, FloorPlanView } from '../components/FloorPlan'
 import { RoomResults } from '../components/RoomResults'
 import { RoomTimeline, type BookingExtras, type Focus, type Slot } from '../components/RoomTimeline'
 import { Button, Card, ErrorState, Skeleton, cx } from '../components/ui'
 import { Field, inputCls } from '../components/form'
-import { fmtDay, fmtRange, fmtTime, manilaDate, manilaTime } from '../lib/format'
+import { fmtRange, fmtTime, manilaDate, manilaTime } from '../lib/format'
 import { busyFor, currentMinute, roomDisplayName, toMin, useRoomDay, type Busy } from '../lib/roomDay'
 import type { RoomNow } from '../lib/types'
 import { useView } from '../lib/view'
@@ -22,8 +23,7 @@ const toIso = (date: string, time: string) => `${date}T${time}:00+08:00`
 const validInstant = (value: string | null) => value && Number.isFinite(Date.parse(value)) ? value : null
 const ROOM_PAGE_SIZE = 6
 const DISCOVERY_VIEWS = [
-  { id: 'directory', label: 'Floor directory', icon: Buildings },
-  { id: 'list', label: 'Room list', icon: ListBullets },
+  { id: 'map', label: 'Floor plan', icon: MapTrifold },
   { id: 'timeline', label: 'Timeline', icon: CalendarBlank },
 ] as const
 
@@ -36,23 +36,23 @@ export default function Book() {
   const compact = view === 'faculty' || view === 'dept_head'
   const [tab, setTab] = useState<'chat' | 'form'>('chat')
   const [browse, setBrowse] = useState<'search' | 'now'>('search')
-  const [discoveryView, setDiscoveryView] = useState<(typeof DISCOVERY_VIEWS)[number]['id']>('directory')
+  const [discoveryView, setDiscoveryView] = useState<(typeof DISCOVERY_VIEWS)[number]['id']>('map')
   const [timelineView, setTimelineView] = useState<'day' | 'week'>('day')
   const [selectedRoom, setSelectedRoom] = useState('')
   const [inspectedBlock, setInspectedBlock] = useState<Busy>()
   const [reviewRoom, setReviewRoom] = useState(false)
-  const [assistantOpen, setAssistantOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const savingRef = useRef(false)
   const detailsOpener = useRef<HTMLElement | null>(null)
+  const searchFormRef = useRef<HTMLFormElement>(null)
   const setBookingPending = (pending: boolean) => { savingRef.current = pending; setSaving(pending) }
-  const closeAssistant = useCallback(() => { if (!savingRef.current) setAssistantOpen(false) }, [])
   const closeReview = useCallback(() => { if (!savingRef.current) setReviewRoom(false) }, [])
 
   const buildings = useBuildings()
   const loadDirectory = compact && !directRoom
   const floorQuery = useFloors(loadDirectory)
   const catalog = useRoomList(loadDirectory)
+  const floorPlans = usePublishedFloorPlans(loadDirectory)
   const equipOptions = useEquipmentOptions()
   const rooms = useRoomsNow(!compact || Boolean(directRoom) || browse === 'now')
   const find = useFindRooms()
@@ -81,7 +81,10 @@ export default function Book() {
   const [picked, setPicked] = useState<FoundRoom | null>(null)
   const [searched, setSearched] = useState<{ start: string; end: string; capacity?: number } | null>(null)
   const [slotApproval, setSlotApproval] = useState<boolean | null>(null)
-  const [extras, setExtras] = useState<BookingExtras | null>(null)
+  const location = useLocation()
+  const incoming = location.state?.assistant
+  const [extras, setExtras] = useState<BookingExtras | null>(() =>
+    incoming && incoming.room === directRoom && incoming.start === pStart && incoming.end === pEnd ? incoming.extras : null)
   const [focus, setFocus] = useState<Focus | null>(null)
   const clearSearch = () => { find.reset(); setSearched(null); setPicked(null); setInspectedBlock(undefined) }
   const inspectRoom = (id: string, block?: Busy) => {
@@ -102,7 +105,7 @@ export default function Book() {
     if (!d || !s || !e || e <= s) return
     const a = { start: toIso(d, s), end: toIso(d, e) }
     setBrowse('search')
-    if (compact) setDiscoveryView('list')
+    if (compact) setDiscoveryView('map')
     setPicked(null); setSearched({ ...a, capacity: cap })
     find.mutate({ ...a, capacity: cap, equipment, accessible, building: building || undefined })
   }
@@ -129,7 +132,7 @@ export default function Book() {
         ) : (
           <>
             <DirectTimes date={date} start={start} end={end} setDate={setDate} setStart={setStart} setEnd={setEnd} invalid={invalidRange} />
-            {!invalidRange && <BookConfirm key={`${r.room_id}${date}${start}${end}`} roomId={r.room_id} roomName={r.name} building={r.building} needsApproval={slotApproval ?? r.status === 'needs_approval'} start={toIso(date, start)} end={toIso(date, end)} attendees={extras?.attendees} source={extras?.source} initialTitle={extras?.title} initialRepeat={extras?.repeat} initialUntil={extras?.until} />}
+            {!invalidRange && <BookConfirm key={`${r.room_id}${date}${start}${end}`} roomId={r.room_id} roomName={r.name} building={r.building} needsApproval={slotApproval ?? r.status === 'needs_approval'} start={toIso(date, start)} end={toIso(date, end)} attendees={extras?.attendees} source={extras?.source} suggestionId={extras?.suggestionId} initialTitle={extras?.title} initialRepeat={extras?.repeat} initialUntil={extras?.until} />}
             <button className="text-sm font-semibold text-primary" onClick={() => { setSlotApproval(null); setExtras(null); setParams({}) }}>Search other rooms instead</button>
           </>
         )}
@@ -154,10 +157,6 @@ export default function Book() {
     }
     setParams({ room: r.room_id })
   }
-  const assistantDraft = timeSelected && !invalidRange
-    ? `On ${fmtDay(date)}, ${date.slice(0, 4)}, from ${fmtTime(new Date(toIso(date, start)))} to ${fmtTime(new Date(toIso(date, end)))}, `
-    : ''
-
   const activeBuildings = (buildings.data ?? []).filter(b => b.active && (!building || b.id === building))
   const buildingsById = new Map(activeBuildings.map(b => [b.id, b]))
   const floors = floorQuery.data ?? []
@@ -180,9 +179,15 @@ export default function Book() {
     if (!searched) return byCode
     return Number(canReserve(b.status)) - Number(canReserve(a.status)) || (rank.get(a.room.id) ?? 1000) - (rank.get(b.room.id) ?? 1000) || byCode
   })
+  const freeCount = entries.filter(entry => entry.status === 'available').length
+  const approvalCount = entries.filter(entry => entry.status === 'approval').length
   const scopedRoomIds = new Set(entries.map(entry => entry.room.id))
   const currentRoom = entries.find(entry => entry.room.id === selectedRoom)
   const selectedFloor = floorsById.get(floorId)
+  const selectedFloorBuilding = selectedFloor && buildings.data?.find(item => item.id === selectedFloor.building_id)
+  const selectedFloorLayout = floorPlans.data?.find(plan => plan.floor_id === selectedFloor?.id)?.layout
+  const activeCatalogRoomIds = catalog.data ? new Set(catalog.data.filter(room => room.active).map(room => room.id)) : undefined
+  const selectedFloorLayoutWithoutArchived = selectedFloorLayout?.filter(item => !('room_id' in item) || !item.room_id || !activeCatalogRoomIds || activeCatalogRoomIds.has(item.room_id))
   const referenceQueries = [buildings, floorQuery, catalog]
   const referenceError = referenceQueries.find(query => query.isError)
   const roomRange = invalidRange ? undefined : { start: toIso(date, start), end: toIso(date, end) }
@@ -205,7 +210,7 @@ export default function Book() {
   </Field>
   const floorField = <Field label="Floor">
     <select aria-label="Floor" value={floorId} disabled={!building || floorQuery.isLoading} onChange={e => setFloorId(e.target.value)} className={inputCls}>
-      <option value="">{building ? 'All floors' : 'Choose a building'}</option>
+      <option value="">All floors</option>
       {floorOptions.map(floor => <option key={floor.id} value={floor.id}>{floor.name}</option>)}
     </select>
   </Field>
@@ -233,23 +238,28 @@ export default function Book() {
           <h1>Find a room</h1>
           <p>{compact ? 'Browse campus rooms and check a time before you reserve.' : 'Nothing is booked until you confirm.'}</p>
         </div>
-        {compact ? <button type="button" className="book-switch" aria-haspopup="dialog" onClick={() => setAssistantOpen(true)}><ChatCircleText size={17} aria-hidden="true" />Ask the assistant</button>
-          : tab === 'chat'
+        {compact && <div className="book-head-actions">
+          <Link className="book-switch" to="/book/venue"><CalendarPlus size={15} aria-hidden="true" />Book a court or stage</Link>
+          <Link className="book-switch" to="/campus-3d?mode=find"><Cube size={15} aria-hidden="true" />3D campus view</Link>
+        </div>}
+        {!compact && (tab === 'chat'
           ? <button type="button" className="book-switch" onClick={() => setTab('form')}><MagnifyingGlass size={15} aria-hidden="true" />Search by date and time instead</button>
-          : <button type="button" className="book-switch" onClick={() => setTab('chat')}><ChatCircleText size={15} aria-hidden="true" />Ask the assistant instead</button>}
+          : <button type="button" className="book-switch" onClick={() => setTab('chat')}><ChatCircleText size={15} aria-hidden="true" />Book with the copilot</button>)}
       </header>
 
-      <Link className="timetable-link" to="/book/venue">Book a court or stage</Link>
+      {!compact && <div className="flex flex-wrap gap-x-5 gap-y-1">
+        <Link className="timetable-link" to="/book/venue">Book a court or stage</Link>
+        <Link className="timetable-link" to="/campus-3d?mode=find">Find a room in 3D campus view</Link>
+      </div>}
       {!showSearch ? <div className="book-stack">
         <AssistantChat onUseForm={() => setTab('form')} onFocus={(f) => setFocus({ ...f, key: Date.now() })} />
         <RoomTimeline onPick={pickSlot} focus={focus} onClearFocus={() => setFocus(null)} />
       </div> : <div className={compact ? 'book-search-layout' : 'book-grid'}>
         <aside className="book-search" aria-label="Search filters">
-          <form onSubmit={submit} onChange={clearSearch} className="book-form">
+          <form ref={searchFormRef} id="booking-search" onSubmit={submit} onChange={clearSearch} className="book-form">
             {compact ? <>
-              <div className="book-search-fields">{whenFields}{seatsField}{submitButton}</div>
+              <div className="book-search-fields">{whenFields}{seatsField}{buildingField}{floorField}{submitButton}</div>
               {rangeError}
-              <div className="directory-location-fields">{buildingField}{floorField}</div>
               <div className="book-tools">
                 <details className="book-filters">
                   <summary className="book-utility"><CaretDown size={14} aria-hidden="true" />More filters{advancedCount > 0 && <span className="book-count">{advancedCount}</span>}</summary>
@@ -268,31 +278,41 @@ export default function Book() {
         </aside>
 
         {compact ? <>
-          <div className="directory-views" role="group" aria-label="Room view">
+          <div className="directory-toolbar"><div className="directory-views" role="group" aria-label="Room view">
             {DISCOVERY_VIEWS.map(({ id, label, icon: Icon }) => <button type="button" key={id} aria-pressed={browse !== 'now' && discoveryView === id}
               onClick={() => { setBrowse('search'); setDiscoveryView(id) }}><Icon size={17} aria-hidden="true" />{label}</button>)}
+          </div>
+          {searched && browse !== 'now' && discoveryView === 'map' && find.data && <p className="directory-summary" role="status">
+            <strong>{freeCount}</strong> free{approvalCount > 0 && <> · <strong>{approvalCount}</strong> need approval</>}</p>}
           </div>
           {referenceError ? <ErrorState message={(referenceError.error as Error).message} onRetry={() => referenceError.refetch()} />
             : referenceQueries.some(query => query.isLoading) ? <Skeleton className="h-40" />
             : browse === 'now' ? <FreeNow compact rooms={rooms} roomIds={scopedRoomIds} seats={cap} building={buildingName} onPick={pickFreeRoom} />
+            : discoveryView === 'map' && floorPlans.isLoading ? <Skeleton className="h-80" />
             : !date ? <div className="directory-empty"><h2>Choose a date</h2><p>Select the day you want to check.</p></div>
             : discoveryView !== 'timeline' && schedule.isError ? <ErrorState message={schedule.error.message} onRetry={() => schedule.refetch()} />
             : discoveryView !== 'timeline' && schedule.isLoading ? <Skeleton className="h-40" />
-            : <div className={cx('directory-workspace', currentRoom && 'has-details', discoveryView === 'timeline' && 'has-timeline')}>
+            : <div className={cx('directory-workspace', currentRoom && 'has-details', discoveryView === 'timeline' && 'has-timeline', discoveryView === 'map' && 'has-floor-plan')}>
               <div className="room-discovery-content">
                 {discoveryView === 'timeline' ? <RoomTimeline scope={{ date, start, end, roomIds: scopedRoomIds, view: timelineView, onViewChange: setTimelineView,
                   onDateChange: value => { setSearchTime(setDate, value); clearSearch() }, onInspect: inspectRoom }} onPick={pickSlot} />
-                  : discoveryView === 'directory' && !selectedFloor ? <FloorDirectory buildings={activeBuildings} floors={floors} entries={entries} onChooseFloor={chooseFloor} onChooseRoom={inspectRoom} />
-                  : <DirectoryRoomList key={selectedFloor?.id ?? discoveryView} entries={sortedEntries} title={discoveryView === 'directory' && selectedFloor ? `${buildingName} · ${selectedFloor.name}` : 'Room list'}
-                    selected={selectedRoom} onChoose={inspectRoom} />}
-                {discoveryView === 'list' && searched && find.data && !entries.some(entry => canReserve(entry.status)) && (
+                  : floorPlans.isError ? <div className="directory-empty" role="status"><h2>Floor plans unavailable</h2><p>Check the Timeline while the layout is unavailable.</p>
+                    <div className="flex gap-4"><button type="button" className="book-link" onClick={() => floorPlans.refetch()}>Retry</button><button type="button" className="book-link" onClick={() => setDiscoveryView('timeline')}>Open timeline</button></div></div>
+                  : selectedFloor && selectedFloorBuilding ? <FloorPlanView building={selectedFloorBuilding} floor={selectedFloor}
+                    floors={floors.filter(item => item.building_id === selectedFloor.building_id)} onChooseFloor={chooseFloor}
+                    entries={sortedEntries.filter(entry => entry.floor?.id === selectedFloor.id)} layout={selectedFloorLayoutWithoutArchived}
+                    selectedRoom={selectedRoom} onChooseRoom={inspectRoom} onBack={() => setFloorId('')} />
+                  : <CampusFloorPicker buildings={activeBuildings} floors={floors} entries={sortedEntries} buildingId={building}
+                    onChooseBuilding={id => { setBuilding(id); setFloorId(''); clearSearch() }} onChooseFloor={chooseFloor}
+                    onBackToCampuses={() => { setBuilding(''); setFloorId(''); clearSearch() }} />}
+                {discoveryView === 'map' && searched && find.data && !entries.some(entry => canReserve(entry.status)) && (
                   <details className="directory-panel directory-alternatives"><summary>Other options and waitlist</summary>
                     <RoomResults data={find.data.relaxed_building ? find.data : { ...find.data, results: [] }} searched={searched}
                       onPick={room => { setBuilding(room.building_id); setFloorId(''); clearSearch(); inspectRoom(room.room_id) }}
                       onRetime={(d, s, e) => { setDate(d); setStart(s); setEnd(e); run(d, s, e) }} pageSize={ROOM_PAGE_SIZE} />
                   </details>
                 )}
-                {discoveryView === 'list' && searched && find.isError && <ErrorState message={find.error.message} onRetry={() => run()} />}
+                {discoveryView === 'map' && searched && find.isError && <ErrorState message={find.error.message} onRetry={() => run()} />}
               </div>
               {currentRoom && schedule.data && <DirectoryRoomDetails entry={currentRoom} range={roomRange && fmtRange(`[${roomRange.start},${roomRange.end})`)} inspectedBlock={inspectedBlock}
                 onClose={closeDetails} onReserve={() => setReviewRoom(true)} />}
@@ -311,9 +331,6 @@ export default function Book() {
             ) : <FreeNow rooms={rooms} seats={cap} building={buildingName} onPick={pickFreeRoom} />}
         </section>}
       </div>}
-      {compact && assistantOpen && <Dialog title="Room booking assistant" onClose={closeAssistant} closeDisabled={saving}>
-        <AssistantChat guided initialText={assistantDraft} onUseForm={() => { closeAssistant(); setBrowse('search') }} onBookingPending={setBookingPending} />
-      </Dialog>}
       {compact && reviewRoom && currentRoom && roomRange && <Dialog title="Reserve a room" onClose={closeReview} closeDisabled={saving}>
         <BookConfirm roomId={currentRoom.room.id} roomName={[currentRoom.room.code, roomDisplayName(currentRoom.room)].filter(Boolean).join(' · ')} building={currentRoom.building.name}
           needsApproval={roomsById.get(currentRoom.room.id)?.needs_approval === true} {...roomRange} attendees={cap}

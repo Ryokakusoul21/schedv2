@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Dept Head workspace: scoped palette, sidebar, top bar and dashboard.
+   Head of Department workspace: scoped palette, sidebar, top bar and dashboard.
    Decision 2026-11-22 (docs/DECISIONS.md): brief palette applies to the
-   Dept Head workspace only; other roles keep the global tokens.
+   Head of Department workspace only; other roles keep the global tokens.
    ========================================================================== */
 :is(.workspace-shell--dept_head,.workspace-shell--registrar) {
   --dh-primary: #2453D4; --dh-primary-hover: #1C45B8; --dh-primary-soft: #EDF2FE;
