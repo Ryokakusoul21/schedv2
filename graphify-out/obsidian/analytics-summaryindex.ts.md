@@ -12,7 +12,7 @@ tags:
 # analytics-summary/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]

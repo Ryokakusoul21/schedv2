@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AdminDashboard()]] - `calls` [EXTRACTED]
 - [[AdminDashboard.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_3]] - `calls` [EXTRACTED]
+- [[rpc()_4]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_121

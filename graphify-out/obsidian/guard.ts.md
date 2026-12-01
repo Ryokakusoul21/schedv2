@@ -12,7 +12,7 @@ tags:
 # guard.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[admin-create-userindex.ts]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `contains` [EXTRACTED]
 - [[change-passwordindex.ts]] - `imports_from` [EXTRACTED]

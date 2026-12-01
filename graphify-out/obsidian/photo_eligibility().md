@@ -13,8 +13,8 @@ tags:
 
 ## Connections
 - [[0005_ai_features.sql]] - `contains` [EXTRACTED]
-- [[b]] - `writes_to` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[b_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 69"
+community: "Community 10"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_10
 ---
 
 # fmtDay()
@@ -18,4 +18,4 @@ tags:
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
 - [[format.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_10

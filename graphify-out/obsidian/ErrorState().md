@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 121"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_121
 ---
 
 # ErrorState()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AdminDashboard()]] - `calls` [EXTRACTED]
 - [[AdminDashboard.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Book()]] - `calls` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]
@@ -54,4 +54,4 @@ tags:
 - [[WeekGrid()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_121

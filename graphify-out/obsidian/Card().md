@@ -12,7 +12,7 @@ tags:
 # Card()
 
 ## Connections
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Book()]] - `calls` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]

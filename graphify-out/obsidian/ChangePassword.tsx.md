@@ -33,6 +33,8 @@ tags:
 - [[password.ts]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
+- [[supabase]] - `imports` [EXTRACTED]
+- [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[validateNewPassword()]] - `imports` [EXTRACTED]
 

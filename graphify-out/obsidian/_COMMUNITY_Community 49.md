@@ -20,7 +20,7 @@ members: 13
 - [[Svg()]] - code - src/pages/SignIn.tsx
 - [[friendly()_1]] - code - src/pages/SignIn.tsx
 - [[requestReset()]] - code - src/pages/SignIn.tsx
-- [[submit()_1]] - code - src/pages/SignIn.tsx
+- [[submit()_4]] - code - src/pages/SignIn.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,8 +32,8 @@ SORT file.name ASC
 ## Connections to other communities
 - 2 edges to [[_COMMUNITY_Community 21]]
 - 2 edges to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 71]]
 
 ## Top bridge nodes
 - [[SignIn.tsx]] - degree 16, connects to 4 communities

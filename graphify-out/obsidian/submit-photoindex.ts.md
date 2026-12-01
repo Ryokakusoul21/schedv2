@@ -12,7 +12,7 @@ tags:
 # submit-photo/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[AiUnavailable]] - `imports` [EXTRACTED]
 - [[MAX_PHOTO_BYTES]] - `imports` [EXTRACTED]

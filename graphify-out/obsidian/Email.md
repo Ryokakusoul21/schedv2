@@ -12,7 +12,7 @@ tags:
 # Email
 
 ## Connections
-- [[mail.ts]] - `imports` [EXTRACTED]
+- [[gmail.ts]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

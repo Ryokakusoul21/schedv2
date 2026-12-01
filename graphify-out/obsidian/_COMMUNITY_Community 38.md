@@ -1,26 +1,42 @@
 ---
 type: community
-members: 13
+members: 29
 ---
 
 # Community 38
 
-**Members:** 13 nodes
+**Members:** 29 nodes
 
 ## Members
-- [[caps_1]] - code - scripts/test-import-review.mjs
-- [[caps50]] - code - scripts/test-import-review.mjs
-- [[check()_7]] - code - scripts/test-import-review.mjs
-- [[eq()_5]] - code - scripts/test-import-review.mjs
-- [[find()_1]] - code - scripts/test-import-review.mjs
-- [[m_1]] - code - scripts/test-import-review.mjs
-- [[pages_1]] - code - scripts/test-import-review.mjs
-- [[refs_1]] - code - scripts/test-import-review.mjs
-- [[rows_1]] - code - scripts/test-import-review.mjs
-- [[start]] - code - scripts/test-import-review.mjs
-- [[start50]] - code - scripts/test-import-review.mjs
-- [[task_1]] - code - scripts/test-import-review.mjs
-- [[test-import-review.mjs]] - code - scripts/test-import-review.mjs
+- [[BuildingDetail()]] - code - src/pages/BuildingDetail.tsx
+- [[BuildingDetail.tsx]] - code - src/pages/BuildingDetail.tsx
+- [[QrPanel()]] - code - src/components/RoomExtras.tsx
+- [[ReferencePhoto()]] - code - src/components/RoomExtras.tsx
+- [[Room]] - code - src/hooks/useStaffData.ts
+- [[RoomDialog()]] - code - src/components/RoomDialog.tsx
+- [[RoomDialog.tsx]] - code - src/components/RoomDialog.tsx
+- [[RoomQrDialog()]] - code - src/components/RoomQrDialog.tsx
+- [[RoomQrDialog.tsx]] - code - src/components/RoomQrDialog.tsx
+- [[STATUS_CHIPS]] - code - src/pages/BuildingDetail.tsx
+- [[designationLabel()]] - code - src/lib/campus.ts
+- [[filterRooms()]] - code - src/lib/campus.ts
+- [[floorName()_1]] - code - src/lib/campus.ts
+- [[lookup()]] - code - src/lib/campus.ts
+- [[nameWithoutCode()]] - code - src/lib/printRows.ts
+- [[printStatus()]] - code - src/pages/BuildingDetail.tsx
+- [[purposeLabel()]] - code - src/lib/campus.ts
+- [[roomIsOpen()]] - code - src/lib/campus.ts
+- [[roomStatusLabel()]] - code - src/lib/campus.ts
+- [[roomsCsv()]] - code - src/lib/campus.ts
+- [[toggle()]] - code - src/pages/BuildingDetail.tsx
+- [[typeLabel()]] - code - src/lib/campus.ts
+- [[upload()]] - code - src/components/RoomExtras.tsx
+- [[useBuildings]] - code - src/hooks/useStaffData.ts
+- [[useDepartments]] - code - src/hooks/useStaffData.ts
+- [[useFloors]] - code - src/hooks/useStaffData.ts
+- [[usePublishFloorPlan()]] - code - src/hooks/useStaffData.ts
+- [[useRefreshCampus()]] - code - src/hooks/useCampus.ts
+- [[useSaveFloorPlanDraft()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,12 +46,32 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 12]]
-- 2 edges to [[_COMMUNITY_Community 22]]
-- 2 edges to [[_COMMUNITY_Community 36]]
-- 2 edges to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 45]]
+- 34 edges to [[_COMMUNITY_Community 71]]
+- 24 edges to [[_COMMUNITY_Community 10]]
+- 22 edges to [[_COMMUNITY_Community 18]]
+- 17 edges to [[_COMMUNITY_Community 90]]
+- 14 edges to [[_COMMUNITY_Community 121]]
+- 10 edges to [[_COMMUNITY_Community 1]]
+- 10 edges to [[_COMMUNITY_Community 37]]
+- 9 edges to [[_COMMUNITY_Community 19]]
+- 9 edges to [[_COMMUNITY_Community 69]]
+- 8 edges to [[_COMMUNITY_Community 64]]
+- 6 edges to [[_COMMUNITY_Community 32]]
+- 6 edges to [[_COMMUNITY_Community 53]]
+- 5 edges to [[_COMMUNITY_Community 85]]
+- 3 edges to [[_COMMUNITY_Community 89]]
+- 3 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 27]]
+- 2 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 66]]
+- 1 edge to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[test-import-review.mjs]] - degree 23, connects to 6 communities
+- [[BuildingDetail.tsx]] - degree 70, connects to 16 communities
+- [[BuildingDetail()]] - degree 46, connects to 12 communities
+- [[Room]] - degree 17, connects to 7 communities
+- [[useDepartments]] - degree 17, connects to 7 communities
+- [[useBuildings]] - degree 15, connects to 7 communities

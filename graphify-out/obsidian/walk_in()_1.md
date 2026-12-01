@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0024_registrar_facilities.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[cur]] - `writes_to` [EXTRACTED]
 - [[me]] - `writes_to` [EXTRACTED]
 - [[nxt]] - `writes_to` [EXTRACTED]

@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0006_lock_down_functions.sql"
 type: "code"
-community: "Community 15"
+community: "Community 129"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_129
 ---
 
 # 0006_lock_down_functions.sql
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[lock_down_functions()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_129

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/image.ts"
 type: "code"
-community: "Community 73"
+community: "Community 60"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_60
 ---
 
 # toJpeg()
@@ -22,4 +22,4 @@ tags:
 - [[upload()]] - `calls` [EXTRACTED]
 - [[useAvatarActions()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_60

@@ -17,6 +17,7 @@ tags:
 - [[@supabasesupabase-js@2.119.1]] - `contains` [EXTRACTED]
 - [[@tanstackreact-query@5.108.0]] - `contains` [EXTRACTED]
 - [[imagescript@3.20.4]] - `contains` [EXTRACTED]
+- [[nodemailer@6.9.16]] - `contains` [EXTRACTED]
 - [[package.json]] - `contains` [EXTRACTED]
 - [[pdfjs-dist@6.5.438]] - `contains` [EXTRACTED]
 - [[qr-scanner@1.4.2]] - `contains` [EXTRACTED]

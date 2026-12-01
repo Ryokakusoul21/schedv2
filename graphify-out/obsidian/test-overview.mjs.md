@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[activityTotal()]] - `imports` [EXTRACTED]
 - [[facilityIssues()]] - `imports` [EXTRACTED]
-- [[issues_1]] - `contains` [EXTRACTED]
+- [[issues]] - `contains` [EXTRACTED]
 - [[leastUsedRooms()]] - `imports` [EXTRACTED]
 - [[liveRooms]] - `contains` [EXTRACTED]
 - [[occupancySummary()]] - `imports` [EXTRACTED]

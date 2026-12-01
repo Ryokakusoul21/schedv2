@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 18"
+community: "Community 71"
 location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # filterBuildings()
@@ -18,4 +18,4 @@ tags:
 - [[campus.ts]] - `contains` [EXTRACTED]
 - [[norm()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_71

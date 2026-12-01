@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Scan.tsx"
 type: "code"
-community: "Community 56"
+community: "Community 92"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_92
 ---
 
 # Scan.tsx
@@ -28,4 +28,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[venueTypedCode]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_92

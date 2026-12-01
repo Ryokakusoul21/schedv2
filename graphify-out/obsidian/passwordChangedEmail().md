@@ -12,10 +12,10 @@ tags:
 # passwordChangedEmail()
 
 ## Connections
+- [[POST()_2]] - `calls` [EXTRACTED]
 - [[esc()_1]] - `calls` [EXTRACTED]
 - [[linkOf()]] - `calls` [EXTRACTED]
-- [[mail.ts]] - `imports` [EXTRACTED]
-- [[sendPasswordChanged()]] - `calls` [EXTRACTED]
+- [[send-password-notice.ts]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

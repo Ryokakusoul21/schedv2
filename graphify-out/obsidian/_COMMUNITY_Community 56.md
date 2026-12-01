@@ -1,22 +1,32 @@
 ---
 type: community
-members: 9
+members: 19
 ---
 
 # Community 56
 
-**Members:** 9 nodes
+**Members:** 19 nodes
 
 ## Members
-- [[Scan()]] - code - src/pages/Scan.tsx
-- [[Scan.tsx]] - code - src/pages/Scan.tsx
-- [[qr-scanner]] - code - qr-scanner
-- [[qr-scanner_1]] - concept - package.json
-- [[qr.ts]] - code - src/lib/qr.ts
-- [[routeFromQr()]] - code - src/lib/qr.ts
-- [[submit()_5]] - code - src/pages/Scan.tsx
-- [[venueToken]] - code - src/lib/qr.ts
-- [[venueTypedCode]] - code - src/lib/qr.ts
+- [[dot-constructor()_2]] - code - src/lib/functions.ts
+- [[AssistantChat.tsx]] - code - src/components/AssistantChat.tsx
+- [[AssistantReply]] - code - src/hooks/useAssistant.ts
+- [[BookingExtras]] - code - src/components/RoomTimeline.tsx
+- [[EXAMPLES_1]] - code - src/components/AssistantChat.tsx
+- [[FindResult]] - code - src/hooks/useBooking.ts
+- [[Focus]] - code - src/components/RoomTimeline.tsx
+- [[FoundRoom]] - code - src/hooks/useBooking.ts
+- [[FunctionError]] - code - src/lib/functions.ts
+- [[Msg]] - code - src/components/AssistantChat.tsx
+- [[Props]] - code - src/components/AssistantChat.tsx
+- [[Props_1]] - code - src/components/RoomResults.tsx
+- [[ResolvedQuery_1]] - code - src/hooks/useAssistant.ts
+- [[Turn]] - code - src/hooks/useAssistant.ts
+- [[askAssistant()]] - code - src/hooks/useAssistant.ts
+- [[callFunction()]] - code - src/lib/functions.ts
+- [[functions.ts]] - code - src/lib/functions.ts
+- [[toWindow()]] - code - src/components/AssistantChat.tsx
+- [[useAssistant.ts]] - code - src/hooks/useAssistant.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,17 +36,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 71]]
-- 4 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 13 edges to [[_COMMUNITY_Community 10]]
+- 7 edges to [[_COMMUNITY_Community 53]]
+- 6 edges to [[_COMMUNITY_Community 58]]
+- 5 edges to [[_COMMUNITY_Community 7]]
+- 5 edges to [[_COMMUNITY_Community 66]]
+- 4 edges to [[_COMMUNITY_Community 85]]
+- 4 edges to [[_COMMUNITY_Community 24]]
+- 3 edges to [[_COMMUNITY_Community 2]]
+- 3 edges to [[_COMMUNITY_Community 27]]
+- 3 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 23]]
+- 2 edges to [[_COMMUNITY_Community 90]]
+- 2 edges to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 60]]
 
 ## Top bridge nodes
-- [[Scan.tsx]] - degree 15, connects to 4 communities
-- [[Scan()]] - degree 7, connects to 2 communities
-- [[qr.ts]] - degree 6, connects to 2 communities
-- [[qr-scanner_1]] - degree 4, connects to 2 communities
-- [[routeFromQr()]] - degree 4, connects to 1 community
+- [[AssistantChat.tsx]] - degree 37, connects to 9 communities
+- [[functions.ts]] - degree 15, connects to 7 communities
+- [[callFunction()]] - degree 14, connects to 7 communities
+- [[FunctionError]] - degree 7, connects to 3 communities
+- [[FoundRoom]] - degree 6, connects to 3 communities

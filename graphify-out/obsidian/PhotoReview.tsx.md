@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/PhotoReview.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_66
 ---
 
 # PhotoReview.tsx
@@ -29,7 +29,7 @@ tags:
 - [[cx()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
-- [[label]] - `contains` [EXTRACTED]
+- [[label_1]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
@@ -37,4 +37,4 @@ tags:
 - [[useReviewQueue()]] - `imports` [EXTRACTED]
 - [[useSignedUrl()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_66

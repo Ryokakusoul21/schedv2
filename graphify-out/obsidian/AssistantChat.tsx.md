@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 69"
+community: "Community 56"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # AssistantChat.tsx
@@ -50,4 +50,4 @@ tags:
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useFindRooms()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_56

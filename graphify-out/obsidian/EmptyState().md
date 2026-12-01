@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 121"
 location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_121
 ---
 
 # EmptyState()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[App()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Bookings()]] - `calls` [EXTRACTED]
 - [[Bookings.tsx]] - `imports` [EXTRACTED]
@@ -37,4 +37,4 @@ tags:
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_121

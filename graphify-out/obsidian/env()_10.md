@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/deliver-notifications/index.ts"
 type: "code"
-community: "Community 44"
-location: "L9"
+community: "Community 54"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_54
 ---
 
 # env()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[deliver-notificationsindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_54

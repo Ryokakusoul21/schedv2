@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueDetail.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 53"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_53
 ---
 
 # DayTimetable()
@@ -22,4 +22,4 @@ tags:
 - [[manilaDate()]] - `calls` [EXTRACTED]
 - [[useVenueDay()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_53

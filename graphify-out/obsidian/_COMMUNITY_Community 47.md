@@ -10,14 +10,14 @@ members: 21
 ## Members
 - [[allRooms()]] - code - scripts/test-room-timeline-browser.mjs
 - [[at()_1]] - code - scripts/test-room-timeline-browser.mjs
-- [[bookings_2]] - code - scripts/test-room-timeline-browser.mjs
+- [[bookings_1]] - code - scripts/test-room-timeline-browser.mjs
 - [[buildings_2]] - code - scripts/test-room-timeline-browser.mjs
 - [[catalog()]] - code - scripts/test-room-timeline-browser.mjs
 - [[clickAt()]] - code - scripts/test-room-timeline-browser.mjs
 - [[day()_1]] - code - scripts/test-room-timeline-browser.mjs
 - [[errors_1]] - code - scripts/test-room-timeline-browser.mjs
 - [[extraRooms]] - code - scripts/test-room-timeline-browser.mjs
-- [[floors_1]] - code - scripts/test-room-timeline-browser.mjs
+- [[floors_2]] - code - scripts/test-room-timeline-browser.mjs
 - [[found()]] - code - scripts/test-room-timeline-browser.mjs
 - [[main_1]] - code - scripts/test-room-timeline-browser.mjs
 - [[noOverflow()_1]] - code - scripts/test-room-timeline-browser.mjs

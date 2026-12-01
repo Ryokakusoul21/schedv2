@@ -12,7 +12,6 @@ tags:
 # INSTITUTION
 
 ## Connections
-- [[mail.ts]] - `re_exports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

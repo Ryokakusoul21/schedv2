@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
 - [[approval_requests]] - `writes_to` [EXTRACTED]
-- [[b]] - `writes_to` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[b_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[hit]] - `reads_from` [EXTRACTED]
 - [[n]] - `writes_to` [EXTRACTED]
 

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 45"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_45
 ---
 
 # PhotoRow()
@@ -20,4 +20,4 @@ tags:
 - [[finalResult()]] - `calls` [EXTRACTED]
 - [[useContestPhoto()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_45

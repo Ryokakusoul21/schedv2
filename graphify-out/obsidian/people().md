@@ -12,7 +12,7 @@ tags:
 # people()
 
 ## Connections
-- [[add()]] - `contains` [EXTRACTED]
+- [[add()_1]] - `contains` [EXTRACTED]
 - [[buildImport()]] - `calls` [EXTRACTED]
 - [[cleanText()_1]] - `calls` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]

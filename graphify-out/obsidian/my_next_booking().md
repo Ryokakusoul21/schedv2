@@ -15,7 +15,7 @@ tags:
 - [[0028_assistant_suggestions.sql]] - `contains` [EXTRACTED]
 - [[anon]] - `reads_from` [EXTRACTED]
 - [[authenticated]] - `reads_from` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]
 

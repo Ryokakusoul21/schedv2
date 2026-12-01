@@ -12,10 +12,10 @@ tags:
 # notificationEmail()
 
 ## Connections
+- [[POST()]] - `calls` [EXTRACTED]
 - [[appUrl()]] - `calls` [EXTRACTED]
+- [[deliver-notification-emails.ts]] - `imports` [EXTRACTED]
 - [[esc()_1]] - `calls` [EXTRACTED]
-- [[mail.ts]] - `imports` [EXTRACTED]
-- [[sendNotification()]] - `calls` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

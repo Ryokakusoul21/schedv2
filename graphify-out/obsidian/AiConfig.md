@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/ai.ts"
 type: "code"
-community: "Community 14"
+community: "Community 13"
 location: "L102"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_13
 ---
 
 # AiConfig
@@ -23,4 +23,4 @@ tags:
 - [[test-nlp-accuracy.mjs]] - `imports` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_13

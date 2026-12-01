@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 71"
-location: "L25"
+community: "Community 10"
+location: "L26"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_10
 ---
 
 # react
@@ -81,4 +81,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_71
+#graphify/concept #graphify/EXTRACTED #community/Community_10

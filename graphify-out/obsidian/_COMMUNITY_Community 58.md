@@ -1,31 +1,39 @@
 ---
 type: community
-members: 19
+members: 27
 ---
 
 # Community 58
 
-**Members:** 19 nodes
+**Members:** 27 nodes
 
 ## Members
+- [[AssistantChat()]] - code - src/components/AssistantChat.tsx
 - [[Book()]] - code - src/pages/Book.tsx
-- [[Book.tsx]] - code - src/pages/Book.tsx
 - [[CampusFloorPicker()]] - code - src/components/FloorPlan.tsx
-- [[DISCOVERY_VIEWS]] - code - src/pages/Book.tsx
 - [[DirectTimes()]] - code - src/pages/Book.tsx
-- [[FloorPlanView()]] - code - src/components/FloorPlan.tsx
+- [[RoomResults()]] - code - src/components/RoomResults.tsx
 - [[canReserve()]] - code - src/components/RoomDirectory.tsx
 - [[chooseFloor()]] - code - src/pages/Book.tsx
 - [[clearSearch()]] - code - src/pages/Book.tsx
 - [[closeDetails()]] - code - src/pages/Book.tsx
+- [[currentMinute()]] - code - src/lib/roomDay.ts
+- [[extrasFor()]] - code - src/components/AssistantChat.tsx
 - [[inspectRoom()]] - code - src/pages/Book.tsx
+- [[manilaDate()]] - code - src/lib/format.ts
+- [[manilaTime()]] - code - src/lib/format.ts
+- [[parts()]] - code - src/lib/format.ts
+- [[pickFreeRoom()]] - code - src/pages/Book.tsx
 - [[pickSlot()]] - code - src/pages/Book.tsx
-- [[run()_1]] - code - src/pages/Book.tsx
+- [[retime()]] - code - src/components/AssistantChat.tsx
+- [[run()_2]] - code - src/pages/Book.tsx
+- [[say()_1]] - code - src/components/AssistantChat.tsx
+- [[search()]] - code - src/components/AssistantChat.tsx
+- [[send()_2]] - code - src/components/AssistantChat.tsx
 - [[setBookingPending()]] - code - src/pages/Book.tsx
 - [[setSearchTime()]] - code - src/pages/Book.tsx
-- [[submit()_6]] - code - src/pages/Book.tsx
-- [[toIso()_1]] - code - src/pages/Book.tsx
-- [[useEquipmentOptions()]] - code - src/hooks/useBooking.ts
+- [[submit()_5]] - code - src/pages/Book.tsx
+- [[toIso()]] - code - src/pages/Book.tsx
 - [[validInstant()]] - code - src/pages/Book.tsx
 
 ## Live Query (requires Dataview plugin)
@@ -36,26 +44,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 25 edges to [[_COMMUNITY_Community 2]]
-- 22 edges to [[_COMMUNITY_Community 69]]
-- 12 edges to [[_COMMUNITY_Community 10]]
-- 8 edges to [[_COMMUNITY_Community 32]]
-- 8 edges to [[_COMMUNITY_Community 71]]
-- 6 edges to [[_COMMUNITY_Community 1]]
-- 6 edges to [[_COMMUNITY_Community 53]]
+- 18 edges to [[_COMMUNITY_Community 10]]
+- 16 edges to [[_COMMUNITY_Community 2]]
+- 15 edges to [[_COMMUNITY_Community 85]]
+- 7 edges to [[_COMMUNITY_Community 45]]
+- 6 edges to [[_COMMUNITY_Community 121]]
+- 6 edges to [[_COMMUNITY_Community 56]]
+- 5 edges to [[_COMMUNITY_Community 32]]
 - 4 edges to [[_COMMUNITY_Community 24]]
-- 3 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 18]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 54]]
-- 1 edge to [[_COMMUNITY_Community 85]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 69]]
+- 3 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 71]]
+- 2 edges to [[_COMMUNITY_Community 38]]
 - 1 edge to [[_COMMUNITY_Community 90]]
 
 ## Top bridge nodes
-- [[Book.tsx]] - degree 69, connects to 16 communities
-- [[Book()]] - degree 47, connects to 10 communities
-- [[canReserve()]] - degree 7, connects to 2 communities
-- [[CampusFloorPicker()]] - degree 6, connects to 2 communities
-- [[DirectTimes()]] - degree 4, connects to 2 communities
+- [[Book()]] - degree 47, connects to 12 communities
+- [[manilaDate()]] - degree 23, connects to 7 communities
+- [[AssistantChat()]] - degree 19, connects to 7 communities
+- [[manilaTime()]] - degree 15, connects to 6 communities
+- [[RoomResults()]] - degree 13, connects to 6 communities

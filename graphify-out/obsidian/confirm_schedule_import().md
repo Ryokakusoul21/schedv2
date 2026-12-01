@@ -15,7 +15,7 @@ tags:
 - [[0005_ai_features.sql]] - `contains` [EXTRACTED]
 - [[academic_calendar]] - `reads_from` [EXTRACTED]
 - [[approval_requests]] - `writes_to` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[imp]] - `writes_to` [EXTRACTED]
 - [[n_other]] - `writes_to` [EXTRACTED]
 - [[n_other, n_adhoc]] - `writes_to` [EXTRACTED]

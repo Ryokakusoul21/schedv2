@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 1"
+community: "Community 38"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_38
 ---
 
 # BuildingDetail()
@@ -59,4 +59,4 @@ tags:
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 - [[useSaveFloorPlanDraft()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_38

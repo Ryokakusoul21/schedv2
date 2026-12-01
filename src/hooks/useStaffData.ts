@@ -156,11 +156,32 @@ export function useUpdateProfile() {
 }
 const refreshPeople = (qc: ReturnType<typeof useQueryClient>) => { qc.invalidateQueries({ queryKey: ['people'] }); qc.invalidateQueries({ queryKey: ['admin-users'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) }
 
+async function sendAccountEmail(profileId: string, password: string, kind: 'new' | 'reset') {
+  try {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session?.access_token) return { emailed: false, email_status: 'declined' as const }
+    const response = await fetch('/api/send-account-email', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile_id: profileId, password, kind }),
+    })
+    const result = await response.json().catch(() => ({})) as { emailed?: boolean; email_status?: 'success' | 'pending' | 'declined'; email?: string }
+    if (!response.ok) return { emailed: false, email_status: 'declined' as const }
+    return { emailed: result.emailed === true, email_status: result.email_status ?? 'declined' as const, email: result.email }
+  } catch {
+    return { emailed: false, email_status: 'declined' as const }
+  }
+}
+
 /** Creates the account with a generated temporary password, returned ONCE and emailed to the person when mail is configured. */
 export function useCreateUser() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => callFunction<{ id: string; temporary_password: string; emailed?: boolean; email_status?: 'success' | 'pending' | 'declined' }>('admin-create-user', b),
+    mutationFn: async (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => {
+      const created = await callFunction<{ id: string; temporary_password: string }>('admin-create-user', b)
+      const mail = await sendAccountEmail(created.id, created.temporary_password, 'new')
+      return { ...created, ...mail }
+    },
     onSuccess: () => refreshPeople(qc),
   })
 }
@@ -169,7 +190,11 @@ export function useCreateUser() {
 export function useResetPassword() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (userId: string) => callFunction<{ temporary_password: string; name: string; emailed?: boolean; email?: string; email_status?: 'success' | 'pending' | 'declined' }>('reset-user-password', { user_id: userId }),
+    mutationFn: async (userId: string) => {
+      const reset = await callFunction<{ temporary_password: string; name: string; profile_id: string }>('reset-user-password', { user_id: userId })
+      const mail = await sendAccountEmail(reset.profile_id, reset.temporary_password, 'reset')
+      return { ...reset, ...mail }
+    },
     onSuccess: () => refreshPeople(qc),
   })
 }

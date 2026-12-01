@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 69"
 location: "L86"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_69
 ---
 
 # set()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Campus3D()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_69

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/view.tsx"
 type: "code"
-community: "Community 85"
+community: "Community 60"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_85
+  - community/Community_60
 ---
 
 # setView()
@@ -15,4 +15,4 @@ tags:
 - [[ViewProvider()]] - `contains` [EXTRACTED]
 - [[write()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_85
+#graphify/code #graphify/EXTRACTED #community/Community_60

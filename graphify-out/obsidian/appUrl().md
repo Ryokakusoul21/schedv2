@@ -13,7 +13,6 @@ tags:
 
 ## Connections
 - [[linkOf()]] - `calls` [EXTRACTED]
-- [[mail.ts]] - `re_exports` [EXTRACTED]
 - [[notificationEmail()]] - `calls` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 

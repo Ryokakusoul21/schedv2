@@ -1,12 +1,12 @@
 ---
 source_file: "docs/DECISIONS.md"
 type: "document"
-community: "Community 24"
-location: "L356"
+community: "Community 60"
+location: "L358"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_60
 ---
 
 # 2026-11-24 AI Scheduling floating assistant
@@ -15,4 +15,4 @@ tags:
 - [[RoomWise decisions]] - `contains` [EXTRACTED]
 - [[useMyBookings()]] - `references` [INFERRED]
 
-#graphify/document #graphify/EXTRACTED #community/Community_24
+#graphify/document #graphify/EXTRACTED #community/Community_60

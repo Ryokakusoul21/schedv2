@@ -1,18 +1,18 @@
 ---
 source_file: "supabase/migrations/0003_dashboards_admin.sql"
 type: "code"
-community: "Community 66"
+community: "Community 8"
 location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_8
 ---
 
 # util_pct()
 
 ## Connections
 - [[0003_dashboards_admin.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_8

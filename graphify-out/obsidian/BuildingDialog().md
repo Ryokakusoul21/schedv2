@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BuildingDialog.tsx"
 type: "code"
-community: "Community 1"
+community: "Community 71"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_71
 ---
 
 # BuildingDialog()
@@ -23,8 +23,8 @@ tags:
 - [[buildingCampus()]] - `calls` [EXTRACTED]
 - [[hhmm()_1]] - `calls` [EXTRACTED]
 - [[save()]] - `contains` [EXTRACTED]
-- [[take()]] - `contains` [EXTRACTED]
+- [[take()_1]] - `contains` [EXTRACTED]
 - [[useBuildingPhotoUrls()]] - `calls` [EXTRACTED]
 - [[useRefreshCampus()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_71

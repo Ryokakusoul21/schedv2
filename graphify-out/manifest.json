@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1795947773.572354,
-    "seen": 1796018472.9975321,
-    "ast_hash": "f1de69ba9098a7793acbc21ab4e19e4f",
+    "mtime": 1796130915.1800435,
+    "seen": 1796134323.7685044,
+    "ast_hash": "aa61fb179f9987e94aea1ed0057e2105",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useStaffData.ts": {
-    "mtime": 1796085658.8552964,
-    "seen": 1796127914.6092844,
-    "ast_hash": "ea30c1af2bb5bde12c021d21d51b4f8b",
+    "mtime": 1796134847.3408163,
+    "seen": 1796134915.6701584,
+    "ast_hash": "8f0b55edfcd34490e06d157847523b7f",
     "semantic_hash": ""
   },
   "src/hooks/useVenues.ts": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "src/pages/ChangePassword.tsx": {
-    "mtime": 1795684177.2845614,
-    "seen": 1796018472.9975321,
-    "ast_hash": "0ac22d336ac0ec26c8a17c52fa3a0131",
+    "mtime": 1796135148.411621,
+    "seen": 1796135242.203403,
+    "ast_hash": "19ef24ae2efa14c9f10fa4094f94f01c",
     "semantic_hash": ""
   },
   "src/pages/Departments.tsx": {
@@ -1086,9 +1086,9 @@
     "semantic_hash": ""
   },
   "supabase/cron.sql": {
-    "mtime": 1795071709.343433,
-    "seen": 1796018472.9975321,
-    "ast_hash": "7cbd9585853f02231ab6acd6c93f5018",
+    "mtime": 1796135188.4654562,
+    "seen": 1796135242.203403,
+    "ast_hash": "76033121bc5a09e549b744a687515bcc",
     "semantic_hash": ""
   },
   "supabase/departments.sql": {
@@ -1139,12 +1139,6 @@
     "ast_hash": "4db22fd479cf5ad41133db74529070f0",
     "semantic_hash": ""
   },
-  "supabase/functions/_shared/mail.ts": {
-    "mtime": 1796127856.6168828,
-    "seen": 1796127914.6092844,
-    "ast_hash": "67250901006f72d8b50e5c7b7e755a37",
-    "semantic_hash": ""
-  },
   "supabase/functions/_shared/nlp.ts": {
     "mtime": 1796013149.8432405,
     "seen": 1796018472.9975321,
@@ -1182,9 +1176,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/admin-create-user/index.ts": {
-    "mtime": 1796085290.8555112,
-    "seen": 1796127914.6092844,
-    "ast_hash": "28cbb9f91d0ece03ce21542789b93e6b",
+    "mtime": 1796134825.4391105,
+    "seen": 1796134915.6701584,
+    "ast_hash": "664caa098ba7a77af5b38eafcffe34ab",
     "semantic_hash": ""
   },
   "supabase/functions/analytics-summary/deno.json": {
@@ -1206,15 +1200,15 @@
     "semantic_hash": ""
   },
   "supabase/functions/change-password/index.ts": {
-    "mtime": 1796127871.2501812,
-    "seen": 1796127914.6092844,
-    "ast_hash": "1f749e114328e87781a254aa4484f338",
+    "mtime": 1796135127.335319,
+    "seen": 1796135242.203403,
+    "ast_hash": "543530e7e2e07758b498276417f278f9",
     "semantic_hash": ""
   },
   "supabase/functions/deliver-notifications/index.ts": {
-    "mtime": 1796127863.8239365,
-    "seen": 1796127914.6092844,
-    "ast_hash": "b140523c4204c6e08a2383009d4ae9c3",
+    "mtime": 1796135188.4664593,
+    "seen": 1796135242.203403,
+    "ast_hash": "3e9bc231a08b258ac4a128166d7e7163",
     "semantic_hash": ""
   },
   "supabase/functions/import-chat/index.ts": {
@@ -1266,9 +1260,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/reset-user-password/index.ts": {
-    "mtime": 1796085301.2214222,
-    "seen": 1796127914.6092844,
-    "ast_hash": "88d1c3521bb0286232944a119bd88559",
+    "mtime": 1796134825.4391105,
+    "seen": 1796134915.6701584,
+    "ast_hash": "8984565bbcf57a64063d42336e828da7",
     "semantic_hash": ""
   },
   "supabase/functions/set-user-active/deno.json": {
@@ -1530,9 +1524,9 @@
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1796127227.6267517,
-    "seen": 1796127914.6092844,
-    "ast_hash": "aeec748d9336e2af85d72cf35a09b7b8",
+    "mtime": 1796135188.4710999,
+    "seen": 1796135242.203403,
+    "ast_hash": "6407dd6ab5a37f072c208e93d37ef783",
     "semantic_hash": ""
   },
   "docs/PROJECT_MAP.md": {
@@ -1542,9 +1536,9 @@
     "semantic_hash": ""
   },
   "docs/SETUP.md": {
-    "mtime": 1796127227.6257534,
-    "seen": 1796127914.6092844,
-    "ast_hash": "c13d2feee96e43b5c287c4117675dd19",
+    "mtime": 1796135188.4674575,
+    "seen": 1796135242.203403,
+    "ast_hash": "2abec18a919a1c03de2a12885511eb52",
     "semantic_hash": ""
   },
   "docs/activity-log.md": {
@@ -1560,9 +1554,9 @@
     "semantic_hash": ""
   },
   "docs/staging-checklist.md": {
-    "mtime": 1796087530.294485,
-    "seen": 1796127914.6092844,
-    "ast_hash": "66ae3fd7774fdb924b3fb9778cab4216",
+    "mtime": 1796135232.9390004,
+    "seen": 1796135242.203403,
+    "ast_hash": "43cd6ae5b271e81fade91bfff6cc3989",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1662,15 +1656,9 @@
     "semantic_hash": ""
   },
   "src/pages/RecoverPassword.tsx": {
-    "mtime": 1796127189.2299397,
-    "seen": 1796127914.6092844,
-    "ast_hash": "abadc8733c82a0b5b6199f21b3da09bc",
-    "semantic_hash": ""
-  },
-  "supabase/functions/_shared/password-notice.ts": {
-    "mtime": 1796127871.056366,
-    "seen": 1796127914.6092844,
-    "ast_hash": "4496c2c50b40bc3b702f5806214e23d5",
+    "mtime": 1796135127.3653252,
+    "seen": 1796135242.203403,
+    "ast_hash": "e9ef918e174fcbe38d11010b58b1d441",
     "semantic_hash": ""
   },
   "supabase/functions/_shared/templates.ts": {
@@ -1698,9 +1686,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/recover-password/index.ts": {
-    "mtime": 1796127871.5209768,
-    "seen": 1796127914.6092844,
-    "ast_hash": "79d4567fdaf340650cedaa117b77f130",
+    "mtime": 1796135127.3363197,
+    "seen": 1796135242.203403,
+    "ast_hash": "e2a33c0fd346bbe5d46aca7cfbb2ba9f",
     "semantic_hash": ""
   },
   "supabase/migrations/0030_account_email_delivery.sql": {
@@ -1716,15 +1704,45 @@
     "semantic_hash": ""
   },
   "vercel.json": {
-    "mtime": 1796091754.9523897,
-    "seen": 1796127914.6092844,
-    "ast_hash": "01410593d63e75d3300a0f85325bf45c",
+    "mtime": 1796130899.1436436,
+    "seen": 1796134323.7695038,
+    "ast_hash": "68e52a8808038faeb7716cf0e1f04726",
+    "semantic_hash": ""
+  },
+  "supabase/functions/recover-password/deno.json": {
+    "mtime": 1796132962.3071241,
+    "seen": 1796134323.7695038,
+    "ast_hash": "2639ebc895a8cf8ace81b30cdd5ee4e6",
+    "semantic_hash": ""
+  },
+  "api/send-account-email.ts": {
+    "mtime": 1796135272.7740052,
+    "seen": 1796135289.1231604,
+    "ast_hash": "0240241e62f0dbd9e941da746283c074",
+    "semantic_hash": ""
+  },
+  "api/_lib/gmail.ts": {
+    "mtime": 1796135088.958252,
+    "seen": 1796135242.203403,
+    "ast_hash": "6bc54ce12b4195bbe06189ee1c9a0d81",
+    "semantic_hash": ""
+  },
+  "api/deliver-notification-emails.ts": {
+    "mtime": 1796135088.9632604,
+    "seen": 1796135242.203403,
+    "ast_hash": "4c6e37bed1ef2c2ced4ba30c0bcaa137",
+    "semantic_hash": ""
+  },
+  "api/send-password-notice.ts": {
+    "mtime": 1796135088.9632604,
+    "seen": 1796135242.203403,
+    "ast_hash": "e7805bab03f92bf12d4038e0f82a83ed",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795947773.8981571,
-    "seen": 1796018472.9975321,
-    "ast_hash": "ceead26e6c68127b6583e94635710ab7",
+    "mtime": 1796130915.333902,
+    "seen": 1796134323.7695038,
+    "ast_hash": "8a7e0304ceb31c80f9bc87e4b91a22b5",
     "semantic_hash": ""
   }
 }

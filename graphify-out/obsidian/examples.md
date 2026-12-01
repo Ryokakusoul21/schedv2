@@ -1,0 +1,17 @@
+---
+source_file: "scripts/data/nlp-blind-time-eval-v1.mjs"
+type: "code"
+community: "Community 41"
+location: "L3"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_41
+---
+
+# examples
+
+## Connections
+- [[nlp-blind-time-eval-v1.mjs]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_41

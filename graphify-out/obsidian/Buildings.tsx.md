@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 71"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # Buildings.tsx
@@ -80,4 +80,4 @@ tags:
 - [[useWrite()]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_71

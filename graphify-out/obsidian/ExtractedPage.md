@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/pdfGrid.ts"
 type: "code"
-community: "Community 36"
+community: "Community 7"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_7
 ---
 
 # ExtractedPage
@@ -27,4 +27,4 @@ tags:
 - [[pdfGrid.ts]] - `contains` [EXTRACTED]
 - [[pdfRead.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_7

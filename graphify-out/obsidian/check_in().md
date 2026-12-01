@@ -1,18 +1,18 @@
 ---
 source_file: "supabase/migrations/0001_core.sql"
 type: "code"
-community: "Community 66"
+community: "Community 8"
 location: "L307"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_8
 ---
 
 # check_in()
 
 ## Connections
 - [[0001_core.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_8

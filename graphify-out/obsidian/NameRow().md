@@ -16,7 +16,7 @@ tags:
 - [[AccountTab()]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
-- [[submit()]] - `contains` [EXTRACTED]
+- [[submit()_2]] - `contains` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_33

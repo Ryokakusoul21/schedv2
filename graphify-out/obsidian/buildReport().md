@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importReport.ts"
 type: "code"
-community: "Community 45"
+community: "Community 4"
 location: "L27"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_4
 ---
 
 # buildReport()
@@ -22,4 +22,4 @@ tags:
 - [[test-import-report.mjs]] - `imports` [EXTRACTED]
 - [[where()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_4

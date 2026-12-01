@@ -1,29 +1,34 @@
 ---
 type: community
-members: 16
+members: 21
 ---
 
 # Community 19
 
-**Members:** 16 nodes
+**Members:** 21 nodes
 
 ## Members
-- [[KIND_1]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog()]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog.tsx]] - code - src/components/TimetableDialog.tsx
-- [[addDaysKey()]] - code - src/lib/campus.ts
-- [[dayLabel()]] - code - src/components/TimetableDialog.tsx
-- [[hhmm()_1]] - code - src/lib/campus.ts
-- [[layoutBlocks()]] - code - src/lib/campus.ts
-- [[manilaParts()]] - code - src/lib/campus.ts
-- [[pad()]] - code - src/lib/campus.ts
-- [[shiftWeek()]] - code - src/lib/campus.ts
-- [[to12()]] - code - src/components/TimetableDialog.tsx
-- [[to12()_1]] - code - src/lib/campus.ts
-- [[todayKey()]] - code - src/components/TimetableDialog.tsx
-- [[useBusyBlocks()]] - code - src/hooks/useStaffData.ts
-- [[weekDays()]] - code - src/lib/campus.ts
-- [[weekStart()]] - code - src/lib/campus.ts
+- [[ActionsMenu()]] - code - src/components/ActionsMenu.tsx
+- [[ActionsMenu.tsx]] - code - src/components/ActionsMenu.tsx
+- [[BuildingIdentity()]] - code - src/pages/Buildings.tsx
+- [[BuildingMetrics()]] - code - src/pages/Buildings.tsx
+- [[Buildings()]] - code - src/pages/Buildings.tsx
+- [[OperatingHours()]] - code - src/pages/Buildings.tsx
+- [[VenueIdentity()]] - code - src/pages/Buildings.tsx
+- [[actions()]] - code - src/pages/Buildings.tsx
+- [[clear()]] - code - src/pages/Buildings.tsx
+- [[compactVenue()]] - code - src/pages/Buildings.tsx
+- [[fmtHours()]] - code - src/lib/campus.ts
+- [[openBuilding()]] - code - src/pages/Buildings.tsx
+- [[photo()]] - code - src/pages/Buildings.tsx
+- [[readView()]] - code - src/pages/Buildings.tsx
+- [[rowOpen()]] - code - src/pages/Buildings.tsx
+- [[s()]] - code - src/lib/campus.ts
+- [[setView()]] - code - src/pages/Buildings.tsx
+- [[sortBuildings()]] - code - src/lib/campus.ts
+- [[statsFor()]] - code - src/lib/campus.ts
+- [[summarize()]] - code - src/lib/campus.ts
+- [[venueActions()]] - code - src/pages/Buildings.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,17 +38,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_Community 18]]
-- 8 edges to [[_COMMUNITY_Community 71]]
-- 5 edges to [[_COMMUNITY_Community 1]]
+- 20 edges to [[_COMMUNITY_Community 71]]
+- 9 edges to [[_COMMUNITY_Community 38]]
+- 6 edges to [[_COMMUNITY_Community 18]]
+- 6 edges to [[_COMMUNITY_Community 60]]
 - 4 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 90]]
-- 1 edge to [[_COMMUNITY_Community 32]]
-- 1 edge to [[_COMMUNITY_Community 64]]
+- 4 edges to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 20]]
+- 3 edges to [[_COMMUNITY_Community 69]]
+- 3 edges to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 37]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 90]]
 
 ## Top bridge nodes
-- [[TimetableDialog.tsx]] - degree 24, connects to 6 communities
-- [[TimetableDialog()]] - degree 16, connects to 3 communities
-- [[hhmm()_1]] - degree 8, connects to 2 communities
-- [[useBusyBlocks()]] - degree 4, connects to 2 communities
-- [[layoutBlocks()]] - degree 6, connects to 1 community
+- [[Buildings()]] - degree 45, connects to 10 communities
+- [[ActionsMenu.tsx]] - degree 8, connects to 5 communities
+- [[ActionsMenu()]] - degree 13, connects to 4 communities
+- [[fmtHours()]] - degree 7, connects to 3 communities
+- [[statsFor()]] - degree 5, connects to 3 communities

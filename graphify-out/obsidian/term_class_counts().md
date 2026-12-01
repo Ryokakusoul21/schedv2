@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[0012_term_class_counts.sql]] - `contains` [EXTRACTED]
 - [[academic_calendar]] - `reads_from` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_29

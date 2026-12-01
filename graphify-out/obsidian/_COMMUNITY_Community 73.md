@@ -1,20 +1,26 @@
 ---
 type: community
-members: 7
+members: 13
 ---
 
 # Community 73
 
-**Members:** 7 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[avatar.ts]] - code - src/lib/avatar.ts
-- [[done()_1]] - code - src/lib/avatar.ts
-- [[image.ts]] - code - src/lib/image.ts
-- [[toJpeg()]] - code - src/lib/image.ts
-- [[upload()]] - code - src/components/RoomExtras.tsx
-- [[useAvatarActions()]] - code - src/lib/avatar.ts
-- [[useAvatarUrl()]] - code - src/lib/avatar.ts
+- [[before]] - code - scripts/test-import-report.mjs
+- [[before50]] - code - scripts/test-import-report.mjs
+- [[check()_10]] - code - scripts/test-import-report.mjs
+- [[diffs]] - code - scripts/test-import-report.mjs
+- [[eq()_7]] - code - scripts/test-import-report.mjs
+- [[issues_1]] - code - scripts/test-import-report.mjs
+- [[m_3]] - code - scripts/test-import-report.mjs
+- [[pages_4]] - code - scripts/test-import-report.mjs
+- [[rooms_11]] - code - scripts/test-import-report.mjs
+- [[rooms50]] - code - scripts/test-import-report.mjs
+- [[rows_4]] - code - scripts/test-import-report.mjs
+- [[task_4]] - code - scripts/test-import-report.mjs
+- [[test-import-report.mjs]] - code - scripts/test-import-report.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,18 +30,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 71]]
-- 6 edges to [[_COMMUNITY_Community 53]]
-- 4 edges to [[_COMMUNITY_Community 18]]
-- 3 edges to [[_COMMUNITY_Community 1]]
-- 3 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 60]]
-- 1 edge to [[_COMMUNITY_Community 54]]
+- 4 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 12]]
+- 2 edges to [[_COMMUNITY_Community 22]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 31]]
+- 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[image.ts]] - degree 11, connects to 5 communities
-- [[avatar.ts]] - degree 10, connects to 4 communities
-- [[toJpeg()]] - degree 9, connects to 4 communities
-- [[useAvatarUrl()]] - degree 4, connects to 3 communities
-- [[useAvatarActions()]] - degree 6, connects to 2 communities
+- [[test-import-report.mjs]] - degree 25, connects to 6 communities

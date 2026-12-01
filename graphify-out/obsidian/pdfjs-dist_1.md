@@ -1,32 +1,16 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 45"
-location: "L22"
+source_file: "pdfjs-dist"
+type: "code"
+community: "Community 7"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_7
 ---
 
 # pdfjs-dist
 
 ## Connections
-- [[import-accuracy.mjs]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[pdfjs-dist@6.5.438]] - `declares` [EXTRACTED]
-- [[readSchedulePdf()]] - `imports_from` [EXTRACTED]
-- [[renderPageImages()]] - `imports_from` [EXTRACTED]
-- [[test-import-check.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-command.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-diff.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-layout.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-learning.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-match.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-questions.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-report-browser.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-report.mjs]] - `imports_from` [EXTRACTED]
-- [[test-import-review.mjs]] - `imports_from` [EXTRACTED]
-- [[test-pdf-reader.mjs]] - `imports_from` [EXTRACTED]
+- [[pdfRead.ts]] - `dynamic_import` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_7

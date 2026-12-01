@@ -12,7 +12,7 @@ tags:
 # nlp-booking/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[BOOKER_ROLES]] - `imports` [EXTRACTED]
 - [[ModelQuery]] - `imports` [EXTRACTED]

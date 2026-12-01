@@ -1,51 +1,43 @@
 ---
 type: community
-members: 38
+members: 30
 ---
 
 # Community 45
 
-**Members:** 38 nodes
+**Members:** 30 nodes
 
 ## Members
-- [[2026-11-27 · Schedule import accuracy Stage 7 (automatic comparison)]] - document - docs/activity-log.md
-- [[DAY_5]] - code - src/lib/importReport.ts
-- [[FIELD]] - code - src/lib/importReport.ts
-- [[ImportReportPrint()]] - code - src/components/ImportReportPrint.tsx
-- [[PrintColumn]] - code - src/components/PrintSheet.tsx
-- [[PrintRow]] - code - src/lib/printRows.ts
-- [[PrintSheet()]] - code - src/components/PrintSheet.tsx
-- [[PrintSheet.tsx]] - code - src/components/PrintSheet.tsx
-- [[ReportChange]] - code - src/lib/importReport.ts
-- [[ReportIssue]] - code - src/lib/importReport.ts
-- [[ReportItem]] - code - src/lib/importReport.ts
-- [[ReportSection]] - code - src/lib/importReport.ts
-- [[ReviewResult]] - code - src/components/ImportReview.tsx
-- [[STATUS_2]] - code - src/lib/importReport.ts
-- [[at()]] - code - src/components/ScheduleImport.tsx
-- [[buildReport()]] - code - src/lib/importReport.ts
-- [[cellMarks()]] - code - src/lib/importDiff.ts
-- [[clock()_3]] - code - src/lib/importReport.ts
-- [[codeOf()]] - code - src/components/ScheduleImport.tsx
-- [[fmtDate()]] - code - src/components/PrintSheet.tsx
-- [[import-report-harness.tsx]] - code - scripts/import-report-harness.tsx
-- [[import-review-harness.tsx]] - code - scripts/import-review-harness.tsx
-- [[importReport.ts]] - code - src/lib/importReport.ts
-- [[mount()]] - code - scripts/import-report-harness.tsx
-- [[mount()_1]] - code - scripts/import-review-harness.tsx
-- [[nameOf()]] - code - src/components/ScheduleImport.tsx
-- [[pdfRead.ts]] - code - src/lib/pdfRead.ts
-- [[pdfjs-dist]] - code - pdfjs-dist
-- [[pdfjs-dist_1]] - concept - package.json
-- [[printApproved()]] - code - src/components/ScheduleImport.tsx
-- [[printReport()]] - code - src/components/ImportReview.tsx
-- [[put()]] - code - src/lib/importDiff.ts
-- [[react-dom]] - concept - package.json
-- [[react-dom@18.3.1]] - code - package.json
-- [[readSchedulePdf()]] - code - src/lib/pdfRead.ts
-- [[renderPageImages()]] - code - src/lib/pdfRead.ts
-- [[src_styles_index]] - concept
-- [[where()]] - code - src/lib/importReport.ts
+- [[Bookings()]] - code - src/pages/Bookings.tsx
+- [[Bookings.tsx]] - code - src/pages/Bookings.tsx
+- [[ConfirmButton()]] - code - src/components/form.tsx
+- [[CreateUserForm()]] - code - src/pages/Users.tsx
+- [[EntryDialog()]] - code - src/pages/Calendar.tsx
+- [[FormError()]] - code - src/components/form.tsx
+- [[LIVE_1]] - code - src/pages/Bookings.tsx
+- [[PhotoRow()]] - code - src/pages/Bookings.tsx
+- [[RolePicker()]] - code - src/pages/Users.tsx
+- [[UserEditor()]] - code - src/pages/Users.tsx
+- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
+- [[VenueReservations.tsx]] - code - src/components/VenueReservations.tsx
+- [[finalResult()]] - code - src/hooks/usePhotos.ts
+- [[fmtRange()]] - code - src/lib/format.ts
+- [[format.ts]] - code - src/lib/format.ts
+- [[instant()]] - code - src/lib/format.ts
+- [[parseRange()]] - code - src/lib/format.ts
+- [[refreshPeople()]] - code - src/hooks/useStaffData.ts
+- [[save()_5]] - code - src/pages/Calendar.tsx
+- [[save()_6]] - code - src/pages/Users.tsx
+- [[sendAccountEmail()]] - code - src/hooks/useStaffData.ts
+- [[submit()_3]] - code - src/pages/Users.tsx
+- [[test-format.mjs]] - code - scripts/test-format.mjs
+- [[tone_2]] - code - src/pages/Bookings.tsx
+- [[upcomingInSeries()]] - code - src/pages/Bookings.tsx
+- [[useCreateUser()]] - code - src/hooks/useStaffData.ts
+- [[useMyPhotos()]] - code - src/hooks/usePhotos.ts
+- [[useMyWaitlist()]] - code - src/hooks/useBooking.ts
+- [[useResetPassword()]] - code - src/hooks/useStaffData.ts
+- [[useSetActive()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -55,31 +47,34 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 19 edges to [[_COMMUNITY_Community 5]]
-- 15 edges to [[_COMMUNITY_Community 31]]
-- 11 edges to [[_COMMUNITY_Community 4]]
-- 11 edges to [[_COMMUNITY_Community 7]]
-- 9 edges to [[_COMMUNITY_Community 12]]
-- 5 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 1]]
-- 4 edges to [[_COMMUNITY_Community 11]]
-- 4 edges to [[_COMMUNITY_Community 22]]
-- 3 edges to [[_COMMUNITY_Community 37]]
-- 3 edges to [[_COMMUNITY_Community 18]]
-- 3 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 46]]
-- 2 edges to [[_COMMUNITY_Community 35]]
-- 2 edges to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 90]]
-- 1 edge to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 55]]
-- 1 edge to [[_COMMUNITY_Community 87]]
+- 54 edges to [[_COMMUNITY_Community 10]]
+- 20 edges to [[_COMMUNITY_Community 121]]
+- 14 edges to [[_COMMUNITY_Community 53]]
+- 10 edges to [[_COMMUNITY_Community 66]]
+- 7 edges to [[_COMMUNITY_Community 58]]
+- 7 edges to [[_COMMUNITY_Community 90]]
+- 6 edges to [[_COMMUNITY_Community 24]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 5 edges to [[_COMMUNITY_Community 60]]
+- 5 edges to [[_COMMUNITY_Community 72]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 3 edges to [[_COMMUNITY_Community 38]]
+- 3 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 56]]
+- 3 edges to [[_COMMUNITY_Community 85]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 2]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 69]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[pdfjs-dist_1]] - degree 16, connects to 11 communities
-- [[importReport.ts]] - degree 25, connects to 8 communities
-- [[import-report-harness.tsx]] - degree 19, connects to 5 communities
-- [[PrintSheet.tsx]] - degree 11, connects to 5 communities
-- [[pdfRead.ts]] - degree 12, connects to 4 communities
+- [[FormError()]] - degree 40, connects to 12 communities
+- [[format.ts]] - degree 29, connects to 10 communities
+- [[Bookings.tsx]] - degree 37, connects to 7 communities
+- [[fmtRange()]] - degree 21, connects to 6 communities
+- [[Bookings()]] - degree 20, connects to 5 communities

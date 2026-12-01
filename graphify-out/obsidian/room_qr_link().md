@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0002_qr_walkin.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[c]] - `writes_to` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]

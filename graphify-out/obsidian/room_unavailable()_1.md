@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/migrations/0004_find_waitlist_recurrence_notify.sql"
+source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
 community: "Community 8"
-location: "L149"
+location: "L128"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,8 +12,7 @@ tags:
 # room_unavailable()
 
 ## Connections
-- [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
-- [[room_unavailable_t_1]] - `executes` [EXTRACTED]
+- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0028_assistant_suggestions.sql"
 type: "code"
-community: "Community 80"
+community: "Community 34"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/Community_34
 ---
 
 # assistant_outcomes
@@ -15,4 +15,4 @@ tags:
 - [[0028_assistant_suggestions.sql]] - `contains` [EXTRACTED]
 - [[assistant_suggestions]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/Community_34

@@ -2,7 +2,7 @@
 source_file: "supabase/functions/reset-user-password/index.ts"
 type: "code"
 community: "Community 17"
-location: "L11"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED

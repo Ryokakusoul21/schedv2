@@ -2,7 +2,6 @@ import { createClient } from '@supabase/supabase-js'
 import { handleRecoverPassword } from '../_shared/credentials.ts'
 import { bearerOf } from '../_shared/guard.ts'
 import { corsFor, responder } from '../_shared/http.ts'
-import { notifyChanged } from '../_shared/password-notice.ts'
 
 const env = (k: string) => Deno.env.get(k)
 const cors = corsFor(env('ALLOWED_ORIGIN'))
@@ -35,7 +34,6 @@ Deno.serve(async (req) => {
     })
     if (out.status === 200) {
       await service.auth.admin.signOut(bearerOf(req), 'others').catch(() => undefined)
-      await notifyChanged(service, env, user)
     }
     return reply(out.body, out.status)
   } catch (e) {

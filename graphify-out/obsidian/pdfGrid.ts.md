@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[Box]] - `contains` [EXTRACTED]
-- [[DAYS]] - `contains` [EXTRACTED]
+- [[DAYS_1]] - `contains` [EXTRACTED]
 - [[DAY_WORDS]] - `contains` [EXTRACTED]
 - [[Day]] - `contains` [EXTRACTED]
 - [[ExtractedClass]] - `contains` [EXTRACTED]

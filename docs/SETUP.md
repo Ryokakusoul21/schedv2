@@ -58,9 +58,13 @@ npx supabase secrets set CRON_SECRET=<long random string> APP_URL=http://localho
 npx supabase secrets set SCHOOL_LAT=<lat> SCHOOL_LNG=<lng> SCHOOL_RADIUS_M=150 SCHOOL_IP_PREFIXES=<school wifi public IP prefix, comma separated>
 # AI features:
 npx supabase secrets set GEMINI_API_KEY=<key>
-# Email: Edge Functions only call the Vercel relay (api/send-mail.ts), which sends through Gmail SMTP.
-# On Vercel set SMTP_USER, SMTP_PASSWORD (Gmail app password), EMAIL_FROM, MAIL_RELAY_SECRET; optional SMTP_HOST, SMTP_PORT.
-npx supabase secrets set MAIL_RELAY_URL=https://your-app-address/api/send-mail MAIL_RELAY_SECRET=<same secret as Vercel> APP_URL=https://your-app-address
+# All application email is sent by Vercel API routes, not Supabase Functions.
+# On Vercel set SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY for admin checks and delivery tracking,
+# SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER (full Workspace mailbox), SMTP_PASSWORD (its Google App Password),
+# EMAIL_FROM (same verified mailbox), APP_URL and CRON_SECRET (same value as the Supabase Vault cron_secret).
+# Google App Passwords require 2-Step Verification and may be restricted by Workspace administrator policy.
+# Update supabase/cron.sql with your Vercel hostname. The existing Vault cron_secret authorizes notification email delivery.
+# Supabase Auth recovery emails are sent by Supabase Auth itself, not by an Edge Function; configure its custom SMTP separately if needed.
 # For Resend delivery analytics, configure a webhook for email.sent, email.delivered, email.bounced, email.failed,
 # email.complained, and email.suppressed at https://<project-ref>.supabase.co/functions/v1/account-email-webhook.
 # Store its signing secret as RESEND_WEBHOOK_SECRET and deploy this endpoint with --no-verify-jwt (Svix signature is its authentication).

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importReviewState.ts"
 type: "code"
-community: "Community 5"
+community: "Community 36"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_36
 ---
 
 # Choice
@@ -16,4 +16,4 @@ tags:
 - [[ReviewChat.tsx]] - `imports` [EXTRACTED]
 - [[importReviewState.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_36

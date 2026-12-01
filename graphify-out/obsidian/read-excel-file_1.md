@@ -1,10 +1,9 @@
 ---
-source_file: "package.json"
-type: "concept"
+source_file: "read-excel-file"
+type: "code"
 community: "Community 71"
-location: "L28"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
   - community/Community_71
 ---
@@ -12,10 +11,7 @@ tags:
 # read-excel-file
 
 ## Connections
-- [[onFile()_1]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[read-excel-file@9.3.17]] - `declares` [EXTRACTED]
-- [[readFile()]] - `imports_from` [EXTRACTED]
-- [[test-ai.mjs]] - `imports_from` [EXTRACTED]
+- [[ImportRoomsDialog.tsx]] - `dynamic_import` [EXTRACTED]
+- [[Users.tsx]] - `dynamic_import` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_71

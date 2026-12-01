@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 53"
+community: "Community 91"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_91
 ---
 
 # MIN_PASSWORD_LENGTH
@@ -16,4 +16,4 @@ tags:
 - [[RecoverPassword.tsx]] - `imports` [EXTRACTED]
 - [[password.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_91

@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-ui.mjs"
+source_file: "scripts/test-room-timeline-browser.mjs"
 type: "code"
-community: "Community 48"
+community: "Community 47"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_47
 ---
 
 # floors
 
 ## Connections
-- [[test-ui.mjs]] - `contains` [EXTRACTED]
+- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_47

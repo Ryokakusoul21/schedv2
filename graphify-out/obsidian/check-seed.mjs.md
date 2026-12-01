@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[@electric-sqlpglite]] - `imports_from` [EXTRACTED]
 - [[boot]] - `contains` [EXTRACTED]
-- [[db_1]] - `contains` [EXTRACTED]
+- [[db]] - `contains` [EXTRACTED]
 - [[dev]] - `contains` [EXTRACTED]
 - [[n()]] - `contains` [EXTRACTED]
 - [[ok()]] - `contains` [EXTRACTED]

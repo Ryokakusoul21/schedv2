@@ -1,12 +1,12 @@
 ---
 source_file: "docs/DECISIONS.md"
 type: "document"
-community: "Community 72"
-location: "L173"
+community: "Community 0"
+location: "L175"
 tags:
   - graphify/document
   - graphify/INFERRED
-  - community/Community_72
+  - community/Community_0
 ---
 
 # 2026-11-22 · Department Head dashboard redesign
@@ -16,4 +16,4 @@ tags:
 - [[useDecide()]] - `references` [INFERRED]
 - [[useDeptRoomBookings()]] - `references` [INFERRED]
 
-#graphify/document #graphify/INFERRED #community/Community_72
+#graphify/document #graphify/INFERRED #community/Community_0

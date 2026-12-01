@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 45"
 location: "L64"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_45
 ---
 
 # upcomingInSeries()
@@ -15,4 +15,4 @@ tags:
 - [[Bookings()]] - `contains` [EXTRACTED]
 - [[parseRange()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_45

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 21
+members: 20
 ---
 
 # Community 40
 
-**Members:** 21 nodes
+**Members:** 20 nodes
 
 ## Members
 - [[addRoute()]] - code - scripts/test-import-browser.mjs
@@ -16,7 +16,6 @@ members: 21
 - [[errors]] - code - scripts/test-import-browser.mjs
 - [[expectError()]] - code - scripts/test-import-browser.mjs
 - [[expectPreview()]] - code - scripts/test-import-browser.mjs
-- [[file()]] - code - scripts/test-import-browser.mjs
 - [[files]] - code - scripts/test-import-browser.mjs
 - [[main]] - code - scripts/test-import-browser.mjs
 - [[noOverflow()]] - code - scripts/test-import-browser.mjs
@@ -41,11 +40,9 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_Community 67]]
 - 2 edges to [[_COMMUNITY_Community 52]]
 - 1 edge to [[_COMMUNITY_Community 6]]
-- 1 edge to [[_COMMUNITY_Community 53]]
 - 1 edge to [[_COMMUNITY_Community 35]]
 
 ## Top bridge nodes
-- [[test-import-browser.mjs]] - degree 23, connects to 2 communities
-- [[file()]] - degree 3, connects to 2 communities
+- [[test-import-browser.mjs]] - degree 23, connects to 3 communities
 - [[ref_node_os]] - degree 2, connects to 1 community
 - [[ref_node_path]] - degree 2, connects to 1 community

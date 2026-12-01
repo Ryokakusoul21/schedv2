@@ -22,6 +22,7 @@ tags:
 - [[public.regenerate_venue_qr()]] - `reads_from` [EXTRACTED]
 - [[public.venue_bookings]] - `references` [EXTRACTED]
 - [[public.venue_day()]] - `reads_from` [EXTRACTED]
+- [[publish_floor_plan()]] - `reads_from` [EXTRACTED]
 - [[rank_rooms()]] - `reads_from` [EXTRACTED]
 - [[rank_rooms()_1]] - `reads_from` [EXTRACTED]
 - [[record_photo()]] - `reads_from` [EXTRACTED]

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 11
+members: 12
 ---
 
 # Community 3
 
-**Members:** 11 nodes
+**Members:** 12 nodes
 
 ## Members
 - [[activeDeps()]] - code - scripts/test-auth.mjs
@@ -13,6 +13,7 @@ members: 11
 - [[changeDeps()]] - code - scripts/test-auth.mjs
 - [[good]] - code - scripts/test-auth.mjs
 - [[handleChangePassword()]] - code - supabase/functions/_shared/credentials.ts
+- [[handleResetPassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[recoverDeps()]] - code - scripts/test-auth.mjs
 - [[reset()]] - code - scripts/test-auth.mjs
 - [[resetDeps()]] - code - scripts/test-auth.mjs
@@ -28,15 +29,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 43]]
-- 2 edges to [[_COMMUNITY_Community 74]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 17]]
+- 6 edges to [[_COMMUNITY_Community 43]]
+- 3 edges to [[_COMMUNITY_Community 74]]
+- 2 edges to [[_COMMUNITY_Community 91]]
+- 2 edges to [[_COMMUNITY_Community 17]]
 - 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 91]]
 
 ## Top bridge nodes
 - [[test-auth.mjs]] - degree 14, connects to 4 communities
 - [[handleChangePassword()]] - degree 5, connects to 4 communities
-- [[reset()]] - degree 3, connects to 1 community
+- [[handleResetPassword()]] - degree 5, connects to 3 communities
 - [[setActive()_1]] - degree 3, connects to 1 community

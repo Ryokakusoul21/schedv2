@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_4]] - `calls` [EXTRACTED]
+- [[rpc()_3]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_7

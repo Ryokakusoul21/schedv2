@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0003_dashboards_admin.sql"
 type: "code"
-community: "Community 66"
+community: "Community 16"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_16
 ---
 
 # profiles_audit()
@@ -17,4 +17,4 @@ tags:
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[profiles_audit_t]] - `executes` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_16

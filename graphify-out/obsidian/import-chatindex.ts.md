@@ -12,7 +12,7 @@ tags:
 # import-chat/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[AiUnavailable]] - `imports` [EXTRACTED]
 - [[ImportCommand]] - `imports` [EXTRACTED]

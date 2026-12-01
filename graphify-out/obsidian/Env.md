@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/_shared/mail.ts"
+source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
 community: "Community 44"
-location: "L11"
+location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # Env
 
 ## Connections
-- [[mail.ts]] - `contains` [EXTRACTED]
+- [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

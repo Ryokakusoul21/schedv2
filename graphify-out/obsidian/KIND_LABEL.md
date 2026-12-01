@@ -1,18 +1,17 @@
 ---
-source_file: "src/lib/fileKind.ts"
+source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 52"
-location: "L4"
+community: "Community 10"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_10
 ---
 
 # KIND_LABEL
 
 ## Connections
-- [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[fileKind.ts]] - `contains` [EXTRACTED]
+- [[SavedAnswers.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_10

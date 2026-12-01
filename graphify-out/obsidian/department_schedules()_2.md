@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0015_department_schedule_utilization.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[buildings_1]] - `reads_from` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]

@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/RecoverPassword.tsx"
+source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 53"
-location: "L30"
+community: "Community 7"
+location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_7
 ---
 
 # finish()
 
 ## Connections
-- [[RecoverPassword()]] - `contains` [EXTRACTED]
+- [[ScheduleImport()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_7

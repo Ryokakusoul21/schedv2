@@ -13,15 +13,18 @@ tags:
 
 ## Connections
 - [[Email]] - `contains` [EXTRACTED]
-- [[Env_1]] - `contains` [EXTRACTED]
+- [[Env]] - `contains` [EXTRACTED]
 - [[INSTITUTION]] - `contains` [EXTRACTED]
 - [[SENDER_NAME]] - `contains` [EXTRACTED]
 - [[appUrl()]] - `contains` [EXTRACTED]
+- [[deliver-notification-emails.ts]] - `imports_from` [EXTRACTED]
 - [[esc()_1]] - `contains` [EXTRACTED]
+- [[gmail.ts]] - `imports_from` [EXTRACTED]
 - [[linkOf()]] - `contains` [EXTRACTED]
-- [[mail.ts]] - `re_exports` [EXTRACTED]
 - [[notificationEmail()]] - `contains` [EXTRACTED]
 - [[passwordChangedEmail()]] - `contains` [EXTRACTED]
+- [[send-account-email.ts]] - `imports_from` [EXTRACTED]
+- [[send-password-notice.ts]] - `imports_from` [EXTRACTED]
 - [[temporaryPasswordEmail()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

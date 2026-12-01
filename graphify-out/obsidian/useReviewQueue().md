@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 10"
+community: "Community 66"
 location: "L66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_66
 ---
 
 # useReviewQueue()
@@ -16,4 +16,4 @@ tags:
 - [[PhotoReview.tsx]] - `imports` [EXTRACTED]
 - [[usePhotos.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_66

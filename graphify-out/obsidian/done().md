@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/NotificationPanel.tsx"
+source_file: "src/lib/avatar.ts"
 type: "code"
-community: "Community 63"
-location: "L39"
+community: "Community 60"
+location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_60
 ---
 
 # done()
 
 ## Connections
-- [[NotificationPanel()]] - `contains` [EXTRACTED]
+- [[useAvatarActions()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_60

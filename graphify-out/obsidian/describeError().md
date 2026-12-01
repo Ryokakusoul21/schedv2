@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ErrorBoundary.tsx"
 type: "code"
-community: "Community 92"
+community: "Community 21"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_21
 ---
 
 # describeError()
@@ -15,4 +15,4 @@ tags:
 - [[dot-render()]] - `calls` [EXTRACTED]
 - [[ErrorBoundary.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_21

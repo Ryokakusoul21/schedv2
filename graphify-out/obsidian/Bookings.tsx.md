@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_45
 ---
 
 # Bookings.tsx
@@ -22,7 +22,7 @@ tags:
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
-- [[LIVE]] - `contains` [EXTRACTED]
+- [[LIVE_1]] - `contains` [EXTRACTED]
 - [[MyPhoto]] - `imports` [EXTRACTED]
 - [[PhotoRow()]] - `contains` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useMyWaitlist()]] - `imports` [EXTRACTED]
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_45

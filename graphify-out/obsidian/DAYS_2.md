@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/ScheduleImport.tsx"
+source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 7"
-location: "L25"
+community: "Community 27"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_27
 ---
 
 # DAYS
 
 ## Connections
-- [[ScheduleImport.tsx]] - `contains` [EXTRACTED]
+- [[Analytics.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_27

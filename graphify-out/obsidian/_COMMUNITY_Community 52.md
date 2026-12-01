@@ -9,7 +9,7 @@ members: 24
 
 ## Members
 - [[FileKind]] - code - src/lib/fileKind.ts
-- [[KIND_LABEL]] - code - src/lib/fileKind.ts
+- [[KIND_LABEL_1]] - code - src/lib/fileKind.ts
 - [[Schema]] - code - scripts/test-ai.mjs
 - [[TUE_10AM]] - code - scripts/test-ai.mjs
 - [[at()_2]] - code - scripts/test-ai.mjs
@@ -41,22 +41,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 71]]
 - 4 edges to [[_COMMUNITY_Community 13]]
+- 3 edges to [[_COMMUNITY_Community 128]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 14]]
 - 2 edges to [[_COMMUNITY_Community 23]]
 - 2 edges to [[_COMMUNITY_Community 41]]
-- 2 edges to [[_COMMUNITY_Community 56]]
-- 2 edges to [[_COMMUNITY_Community 14]]
+- 2 edges to [[_COMMUNITY_Community 92]]
 - 2 edges to [[_COMMUNITY_Community 6]]
 - 2 edges to [[_COMMUNITY_Community 40]]
-- 2 edges to [[_COMMUNITY_Community 7]]
 - 1 edge to [[_COMMUNITY_Community 35]]
 - 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 71]]
 
 ## Top bridge nodes
-- [[test-ai.mjs]] - degree 39, connects to 11 communities
-- [[fileKind.ts]] - degree 9, connects to 2 communities
+- [[test-ai.mjs]] - degree 39, connects to 10 communities
+- [[fileKind.ts]] - degree 9, connects to 3 communities
 - [[sniffKind()]] - degree 4, connects to 1 community
 - [[reason()]] - degree 3, connects to 1 community
-- [[KIND_LABEL]] - degree 2, connects to 1 community
+- [[KIND_LABEL_1]] - degree 2, connects to 1 community

@@ -1,34 +1,36 @@
 ---
 type: community
-members: 21
+members: 23
 ---
 
 # Community 66
 
-**Members:** 21 nodes
+**Members:** 23 nodes
 
 ## Members
-- [[0001_core.sql]] - code - supabase/migrations/0001_core.sql
-- [[0003_dashboards_admin.sql]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[admin_dashboard()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[audit()]] - code - supabase/migrations/0001_core.sql
-- [[audit_log]] - code - supabase/migrations/0001_core.sql
-- [[bookings_room_idx]] - code - supabase/migrations/0001_core.sql
-- [[bookings_user_idx]] - code - supabase/migrations/0001_core.sql
-- [[check_in()]] - code - supabase/migrations/0001_core.sql
-- [[escalate_overdue()]] - code - supabase/migrations/0001_core.sql
-- [[has_role()_2]] - code - supabase/migrations/0001_core.sql
-- [[no_show_pct()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[notifications_1]] - code - supabase/migrations/0001_core.sql
-- [[notifications_outbox_idx]] - code - supabase/migrations/0004_find_waitlist_recurrence_notify.sql
-- [[notifications_user_idx]] - code - supabase/migrations/0001_core.sql
-- [[notify()]] - code - supabase/migrations/0001_core.sql
-- [[other_admins]] - code
-- [[profiles_audit()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[profiles_audit_t]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[unread_notifications()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[util_by_dow()_1]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[util_pct()_1]] - code - supabase/migrations/0003_dashboards_admin.sql
+- [[MyPhoto]] - code - src/hooks/usePhotos.ts
+- [[PhotoReview()]] - code - src/pages/PhotoReview.tsx
+- [[PhotoReview.tsx]] - code - src/pages/PhotoReview.tsx
+- [[Picture()]] - code - src/pages/PhotoReview.tsx
+- [[Result]] - code - src/hooks/usePhotos.ts
+- [[ReviewCard()]] - code - src/pages/PhotoReview.tsx
+- [[ReviewRow]] - code - src/hooks/usePhotos.ts
+- [[RoomPhoto()]] - code - src/pages/RoomPhoto.tsx
+- [[RoomPhoto.tsx]] - code - src/pages/RoomPhoto.tsx
+- [[SectionTitle()]] - code - src/components/ui.tsx
+- [[canvasToJpegBase64()]] - code - src/hooks/usePhotos.ts
+- [[capture()_1]] - code - src/pages/RoomPhoto.tsx
+- [[decide()]] - code - src/pages/PhotoReview.tsx
+- [[label_1]] - code - src/pages/PhotoReview.tsx
+- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
+- [[rpc()_2]] - code - src/hooks/usePhotos.ts
+- [[send()_3]] - code - src/pages/RoomPhoto.tsx
+- [[useContestPhoto()]] - code - src/hooks/usePhotos.ts
+- [[usePhotos.ts]] - code - src/hooks/usePhotos.ts
+- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
+- [[useReviewQueue()]] - code - src/hooks/usePhotos.ts
+- [[useSignedUrl()]] - code - src/hooks/usePhotos.ts
+- [[useSubmitPhoto()]] - code - src/hooks/usePhotos.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,14 +40,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 34]]
-- 12 edges to [[_COMMUNITY_Community 16]]
-- 4 edges to [[_COMMUNITY_Community 8]]
-- 2 edges to [[_COMMUNITY_Community 29]]
+- 26 edges to [[_COMMUNITY_Community 10]]
+- 15 edges to [[_COMMUNITY_Community 121]]
+- 10 edges to [[_COMMUNITY_Community 45]]
+- 5 edges to [[_COMMUNITY_Community 56]]
+- 5 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 3 edges to [[_COMMUNITY_Community 92]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 38]]
 
 ## Top bridge nodes
-- [[0001_core.sql]] - degree 25, connects to 4 communities
-- [[notifications_1]] - degree 7, connects to 2 communities
-- [[0003_dashboards_admin.sql]] - degree 9, connects to 1 community
-- [[audit_log]] - degree 5, connects to 1 community
-- [[profiles_audit()]] - degree 4, connects to 1 community
+- [[SectionTitle()]] - degree 21, connects to 7 communities
+- [[RoomPhoto.tsx]] - degree 19, connects to 6 communities
+- [[usePhotos.ts]] - degree 24, connects to 5 communities
+- [[PhotoReview.tsx]] - degree 24, connects to 4 communities
+- [[RoomPhoto()]] - degree 10, connects to 2 communities

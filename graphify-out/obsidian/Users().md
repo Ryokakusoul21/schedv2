@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 10"
 location: "L210"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_10
 ---
 
 # Users()
@@ -31,4 +31,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_10

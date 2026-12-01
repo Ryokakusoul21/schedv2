@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 53"
-location: "L27"
+community: "Community 92"
+location: "L28"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_92
 ---
 
 # react-router-dom
@@ -44,4 +44,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[react-router-dom@6.30.6]] - `declares` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_53
+#graphify/concept #graphify/EXTRACTED #community/Community_92

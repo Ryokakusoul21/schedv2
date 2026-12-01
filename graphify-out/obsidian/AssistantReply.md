@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useAssistant.ts"
 type: "code"
-community: "Community 69"
+community: "Community 56"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # AssistantReply
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[useAssistant.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_56

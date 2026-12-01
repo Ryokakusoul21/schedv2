@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[0019_remove_holidays.sql]] - `contains` [EXTRACTED]
 - [[academic_calendar]] - `reads_from` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[imp]] - `writes_to` [EXTRACTED]
 - [[n_other]] - `writes_to` [EXTRACTED]

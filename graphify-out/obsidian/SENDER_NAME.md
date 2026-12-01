@@ -12,7 +12,6 @@ tags:
 # SENDER_NAME
 
 ## Connections
-- [[mail.ts]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

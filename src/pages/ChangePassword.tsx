@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { CheckCircle, Circle, Info } from '@phosphor-icons/react'
 import { callFunction } from '../lib/functions'
+import { supabase } from '../lib/supabase'
 import { MIN_PASSWORD_LENGTH, validateNewPassword } from '../../supabase/functions/_shared/password.ts'
 import { Button, Card, SectionTitle } from '../components/ui'
 import { Field, FormError, PasswordInput } from '../components/form'
@@ -20,7 +21,12 @@ export default function ChangePassword({ forced = false, embedded = false }: { f
   const [local, setLocal] = useState<string | null>(null)
 
   const change = useMutation({
-    mutationFn: () => callFunction<{ ok: true }>('change-password', { current_password: current, new_password: next }),
+    mutationFn: async () => {
+      const result = await callFunction<{ ok: true }>('change-password', { current_password: current, new_password: next })
+      const { data: { session } } = await supabase.auth.getSession()
+      if (session?.access_token) await fetch('/api/send-password-notice', { method: 'POST', headers: { Authorization: `Bearer ${session.access_token}` } }).catch(() => undefined)
+      return result
+    },
     // refetching the profile drops the "must change" flag, which is what lets the app through
     onSuccess: () => qc.invalidateQueries({ queryKey: ['profile'] }),
   })

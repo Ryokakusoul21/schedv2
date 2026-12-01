@@ -1,22 +1,32 @@
 ---
-source_file: "src/hooks/useSchedule.ts"
+source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 7"
+community: "Community 90"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_90
 ---
 
 # rpc()
 
 ## Connections
-- [[useCancelImport()]] - `calls` [EXTRACTED]
-- [[useConfirmImport()]] - `calls` [EXTRACTED]
-- [[useLearningActions()]] - `calls` [EXTRACTED]
-- [[useSaveReview()]] - `calls` [EXTRACTED]
-- [[useSchedule.ts]] - `contains` [EXTRACTED]
-- [[useStageImport()]] - `calls` [EXTRACTED]
+- [[revokeRoomQr()]] - `calls` [EXTRACTED]
+- [[roomQrLink()]] - `calls` [EXTRACTED]
+- [[useAccountAnalytics()]] - `calls` [EXTRACTED]
+- [[useAdminDash()]] - `calls` [EXTRACTED]
+- [[useAdminUsers()]] - `calls` [EXTRACTED]
+- [[useAnalytics()]] - `calls` [EXTRACTED]
+- [[useBusyBlocks()]] - `calls` [EXTRACTED]
+- [[useDepartmentSchedules()]] - `calls` [EXTRACTED]
+- [[useDepartmentTimetable()]] - `calls` [EXTRACTED]
+- [[useHeadDash()]] - `calls` [EXTRACTED]
+- [[usePublishFloorPlan()]] - `calls` [EXTRACTED]
+- [[useRegistrarDash()]] - `calls` [EXTRACTED]
+- [[useRevokeProvisional()]] - `calls` [EXTRACTED]
+- [[useSaveFloorPlanDraft()]] - `calls` [EXTRACTED]
+- [[useStaffData.ts]] - `contains` [EXTRACTED]
+- [[useUnread()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_90

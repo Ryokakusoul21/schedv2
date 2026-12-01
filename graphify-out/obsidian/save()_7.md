@@ -1,17 +1,19 @@
 ---
-source_file: "src/pages/Users.tsx"
+source_file: "src/components/VenueEditor.tsx"
 type: "code"
-community: "Community 90"
-location: "L48"
+community: "Community 53"
+location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_53
 ---
 
 # save()
 
 ## Connections
-- [[UserEditor()]] - `contains` [EXTRACTED]
+- [[VenueEditor()]] - `contains` [EXTRACTED]
+- [[file()]] - `indirect_call` [INFERRED]
+- [[photoData()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_53

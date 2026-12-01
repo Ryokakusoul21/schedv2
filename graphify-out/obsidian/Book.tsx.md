@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 58"
+community: "Community 85"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_85
 ---
 
 # Book.tsx
@@ -63,7 +63,7 @@ tags:
 - [[roomAvailability()]] - `imports` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomDisplayName()]] - `imports` [EXTRACTED]
-- [[toIso()_1]] - `contains` [EXTRACTED]
+- [[toIso()]] - `contains` [EXTRACTED]
 - [[toMin()]] - `imports` [EXTRACTED]
 - [[types.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
@@ -82,4 +82,4 @@ tags:
 - [[validInstant()]] - `contains` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_85

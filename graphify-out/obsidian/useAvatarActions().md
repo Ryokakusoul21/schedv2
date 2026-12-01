@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/avatar.ts"
 type: "code"
-community: "Community 73"
+community: "Community 60"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_60
 ---
 
 # useAvatarActions()
@@ -15,8 +15,8 @@ tags:
 - [[AvatarEditor.tsx]] - `imports` [EXTRACTED]
 - [[PhotoMenu()]] - `calls` [EXTRACTED]
 - [[avatar.ts]] - `contains` [EXTRACTED]
-- [[done()_1]] - `contains` [EXTRACTED]
+- [[done()]] - `contains` [EXTRACTED]
 - [[toJpeg()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_60

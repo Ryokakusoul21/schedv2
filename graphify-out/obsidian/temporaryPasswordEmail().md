@@ -12,10 +12,10 @@ tags:
 # temporaryPasswordEmail()
 
 ## Connections
+- [[POST()_1]] - `calls` [EXTRACTED]
 - [[esc()_1]] - `calls` [EXTRACTED]
 - [[linkOf()]] - `calls` [EXTRACTED]
-- [[mail.ts]] - `imports` [EXTRACTED]
-- [[sendTrackedTemporaryPassword()]] - `calls` [EXTRACTED]
+- [[send-account-email.ts]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

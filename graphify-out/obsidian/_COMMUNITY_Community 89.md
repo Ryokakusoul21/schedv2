@@ -1,18 +1,22 @@
 ---
 type: community
-members: 5
+members: 9
 ---
 
 # Community 89
 
-**Members:** 5 nodes
+**Members:** 9 nodes
 
 ## Members
-- [[SchedulingCopilot()]] - code - src/components/SchedulingCopilot.tsx
-- [[SchedulingCopilot.tsx]] - code - src/components/SchedulingCopilot.tsx
-- [[readOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[saveOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[toggle()_1]] - code - src/components/SchedulingCopilot.tsx
+- [[BuildingQrExportDialog()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[createRoomQrSheet()]] - code - src/lib/roomQrExport.ts
+- [[print()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[print.ts]] - code - src/lib/print.ts
+- [[printDocument()]] - code - src/lib/print.ts
+- [[printRoomQr()]] - code - src/lib/print.ts
+- [[sheet()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[text()_1]] - code - src/lib/print.ts
+- [[text()_2]] - code - src/lib/roomQrExport.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -22,13 +26,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 69]]
-- 2 edges to [[_COMMUNITY_Community 24]]
-- 2 edges to [[_COMMUNITY_Community 71]]
-- 1 edge to [[_COMMUNITY_Community 121]]
-- 1 edge to [[_COMMUNITY_Community 53]]
+- 6 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 38]]
+- 3 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 25]]
 
 ## Top bridge nodes
-- [[SchedulingCopilot.tsx]] - degree 11, connects to 6 communities
-- [[SchedulingCopilot()]] - degree 7, connects to 3 communities
+- [[BuildingQrExportDialog()]] - degree 9, connects to 4 communities
+- [[print.ts]] - degree 5, connects to 3 communities
+- [[printDocument()]] - degree 6, connects to 2 communities
+- [[printRoomQr()]] - degree 5, connects to 2 communities
+- [[createRoomQrSheet()]] - degree 4, connects to 2 communities

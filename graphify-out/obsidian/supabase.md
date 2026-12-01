@@ -18,6 +18,7 @@ tags:
 - [[BookConfirm.tsx]] - `imports` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
 - [[BuildingDialog.tsx]] - `imports` [EXTRACTED]
+- [[ChangePassword.tsx]] - `imports` [EXTRACTED]
 - [[FloorDialog.tsx]] - `imports` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports` [EXTRACTED]

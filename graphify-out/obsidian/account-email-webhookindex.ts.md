@@ -12,7 +12,7 @@ tags:
 # account-email-webhook/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[decode64()]] - `contains` [EXTRACTED]
 - [[env()_12]] - `contains` [EXTRACTED]
 - [[verified()]] - `contains` [EXTRACTED]

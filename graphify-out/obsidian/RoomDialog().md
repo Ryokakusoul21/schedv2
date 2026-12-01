@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomDialog.tsx"
 type: "code"
-community: "Community 1"
+community: "Community 38"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_38
 ---
 
 # RoomDialog()
@@ -26,4 +26,4 @@ tags:
 - [[useFloors]] - `calls` [EXTRACTED]
 - [[useRefreshCampus()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_38

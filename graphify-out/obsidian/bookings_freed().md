@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[rn]] - `writes_to` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]
 - [[waitlist]] - `writes_to` [EXTRACTED]

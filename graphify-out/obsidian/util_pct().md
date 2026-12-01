@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[buildings_1]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]
 

@@ -2,7 +2,7 @@
 source_file: "docs/DECISIONS.md"
 type: "document"
 community: "Community 0"
-location: "L450"
+location: "L452"
 tags:
   - graphify/document
   - graphify/EXTRACTED

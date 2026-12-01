@@ -12,7 +12,7 @@ tags:
 # recover-password/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `imports` [EXTRACTED]
 - [[cors_6]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
@@ -21,8 +21,6 @@ tags:
 - [[guard.ts]] - `imports_from` [EXTRACTED]
 - [[handleRecoverPassword()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
-- [[notifyChanged()]] - `imports` [EXTRACTED]
-- [[password-notice.ts]] - `imports_from` [EXTRACTED]
 - [[reply_7]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 

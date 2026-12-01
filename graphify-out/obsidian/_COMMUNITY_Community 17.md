@@ -1,18 +1,15 @@
 ---
 type: community
-members: 42
+members: 37
 ---
 
 # Community 17
 
-**Members:** 42 nodes
+**Members:** 37 nodes
 
 ## Members
-- [[dot-from()]] - code - supabase/functions/_shared/password-notice.ts
-- [[@supabasesupabase-js_8]] - concept - package.json
-- [[@supabasesupabase-js@2.119.1]] - code - package.json
+- [[@supabasesupabase-js_9]] - concept - package.json
 - [[BOOKER_ROLES]] - code - supabase/functions/_shared/http.ts
-- [[Db]] - code - supabase/functions/_shared/password-notice.ts
 - [[ModelQuery]] - code - supabase/functions/_shared/nlp.ts
 - [[admin-create-userindex.ts]] - code - supabase/functions/admin-create-user/index.ts
 - [[bearerOf()]] - code - supabase/functions/_shared/guard.ts
@@ -36,8 +33,6 @@ members: 42
 - [[http.ts]] - code - supabase/functions/_shared/http.ts
 - [[isActiveAdmin()]] - code - supabase/functions/_shared/guard.ts
 - [[nlp-bookingindex.ts]] - code - supabase/functions/nlp-booking/index.ts
-- [[notifyChanged()]] - code - supabase/functions/_shared/password-notice.ts
-- [[password-notice.ts]] - code - supabase/functions/_shared/password-notice.ts
 - [[plain()]] - code - supabase/functions/_shared/guard.ts
 - [[purge-photosindex.ts]] - code - supabase/functions/purge-photos/index.ts
 - [[recover-passwordindex.ts]] - code - supabase/functions/recover-password/index.ts
@@ -59,25 +54,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 13]]
-- 7 edges to [[_COMMUNITY_Community 44]]
-- 6 edges to [[_COMMUNITY_Community 14]]
+- 13 edges to [[_COMMUNITY_Community 13]]
+- 5 edges to [[_COMMUNITY_Community 14]]
 - 5 edges to [[_COMMUNITY_Community 74]]
 - 4 edges to [[_COMMUNITY_Community 6]]
-- 4 edges to [[_COMMUNITY_Community 43]]
 - 3 edges to [[_COMMUNITY_Community 23]]
+- 3 edges to [[_COMMUNITY_Community 43]]
+- 3 edges to [[_COMMUNITY_Community 44]]
+- 2 edges to [[_COMMUNITY_Community 3]]
 - 1 edge to [[_COMMUNITY_Community 30]]
 - 1 edge to [[_COMMUNITY_Community 41]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 61]]
 - 1 edge to [[_COMMUNITY_Community 35]]
 - 1 edge to [[_COMMUNITY_Community 53]]
 - 1 edge to [[_COMMUNITY_Community 49]]
 - 1 edge to [[_COMMUNITY_Community 96]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[@supabasesupabase-js_8]] - degree 17, connects to 7 communities
-- [[nlp-bookingindex.ts]] - degree 16, connects to 3 communities
+- [[@supabasesupabase-js_9]] - degree 20, connects to 9 communities
 - [[http.ts]] - degree 14, connects to 3 communities
-- [[admin-create-userindex.ts]] - degree 13, connects to 3 communities
-- [[reset-user-passwordindex.ts]] - degree 13, connects to 3 communities
+- [[corsFor()]] - degree 11, connects to 3 communities
+- [[responder()]] - degree 11, connects to 3 communities
+- [[ModelQuery]] - degree 4, connects to 3 communities

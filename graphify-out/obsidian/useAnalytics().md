@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 64"
-location: "L223"
+community: "Community 90"
+location: "L248"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_90
 ---
 
 # useAnalytics()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[Analytics()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_3]] - `calls` [EXTRACTED]
+- [[rpc()_4]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_90

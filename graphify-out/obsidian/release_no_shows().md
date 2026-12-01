@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0001_core.sql]] - `contains` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[waitlist]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

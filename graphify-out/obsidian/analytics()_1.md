@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0010_analytics.sql"
 type: "code"
-community: "Community 34"
+community: "Community 16"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_16
 ---
 
 # analytics()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[0010_analytics.sql]] - `contains` [EXTRACTED]
 - [[approval_requests]] - `reads_from` [EXTRACTED]
-- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[buildings_1]] - `reads_from` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[v_rooms]] - `writes_to` [EXTRACTED]
 - [[waitlist]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_16

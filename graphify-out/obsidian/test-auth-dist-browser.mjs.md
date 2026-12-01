@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-auth-dist-browser.mjs"
 type: "code"
-community: "Community 35"
+community: "Community 80"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_80
 ---
 
 # test-auth-dist-browser.mjs
@@ -15,4 +15,4 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[vite]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_35
+#graphify/code #graphify/EXTRACTED #community/Community_80

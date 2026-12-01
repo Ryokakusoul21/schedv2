@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 5"
+community: "Community 4"
 location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_4
 ---
 
 # ImportReview()
@@ -38,12 +38,12 @@ tags:
 - [[layoutSheet()]] - `calls` [EXTRACTED]
 - [[learnedNotes()]] - `calls` [EXTRACTED]
 - [[mount()_1]] - `calls` [EXTRACTED]
-- [[pick()]] - `contains` [EXTRACTED]
+- [[pick()_1]] - `contains` [EXTRACTED]
 - [[printReport()]] - `contains` [EXTRACTED]
 - [[renderPageImages()]] - `calls` [EXTRACTED]
 - [[reviewIssues()]] - `calls` [EXTRACTED]
 - [[say()]] - `contains` [EXTRACTED]
-- [[send()]] - `contains` [EXTRACTED]
+- [[send()_1]] - `contains` [EXTRACTED]
 - [[sheetSvg()]] - `calls` [EXTRACTED]
 - [[step()]] - `contains` [EXTRACTED]
 - [[undo()]] - `contains` [EXTRACTED]
@@ -51,4 +51,4 @@ tags:
 - [[useLearning()]] - `calls` [EXTRACTED]
 - [[where()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_4

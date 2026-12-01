@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0028_assistant_suggestions.sql"
 type: "code"
-community: "Community 80"
+community: "Community 34"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/Community_34
 ---
 
 # assistant_suggestions
@@ -21,4 +21,4 @@ tags:
 - [[rank_rooms()_3]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/Community_34

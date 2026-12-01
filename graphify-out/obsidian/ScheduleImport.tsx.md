@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_10
 ---
 
 # ScheduleImport.tsx
@@ -15,7 +15,7 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Card()]] - `imports` [EXTRACTED]
-- [[DAYS_2]] - `contains` [EXTRACTED]
+- [[DAYS]] - `contains` [EXTRACTED]
 - [[ExtractedPage]] - `imports` [EXTRACTED]
 - [[FileDrop()]] - `imports` [EXTRACTED]
 - [[FileDrop.tsx]] - `imports_from` [EXTRACTED]
@@ -26,7 +26,7 @@ tags:
 - [[ImportResult_1]] - `imports` [EXTRACTED]
 - [[ImportReview()]] - `imports` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
-- [[KIND_LABEL]] - `imports` [EXTRACTED]
+- [[KIND_LABEL_1]] - `imports` [EXTRACTED]
 - [[Kind]] - `contains` [EXTRACTED]
 - [[LEVELS]] - `imports` [EXTRACTED]
 - [[PreviewRow]] - `imports` [EXTRACTED]
@@ -72,4 +72,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useStageImport()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_10

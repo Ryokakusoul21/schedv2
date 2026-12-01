@@ -12,7 +12,7 @@ tags:
 # buildQuery()
 
 ## Connections
-- [[addDays()_1]] - `calls` [EXTRACTED]
+- [[addDays()_2]] - `calls` [EXTRACTED]
 - [[ask()]] - `contains` [EXTRACTED]
 - [[cleanText()]] - `calls` [EXTRACTED]
 - [[describeDate()]] - `calls` [EXTRACTED]

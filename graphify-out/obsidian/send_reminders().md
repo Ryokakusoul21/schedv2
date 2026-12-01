@@ -16,7 +16,7 @@ tags:
 - [[anon]] - `reads_from` [EXTRACTED]
 - [[approval_requests]] - `writes_to` [EXTRACTED]
 - [[authenticated]] - `reads_from` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]
 

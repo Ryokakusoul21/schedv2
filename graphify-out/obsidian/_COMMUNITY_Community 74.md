@@ -1,11 +1,11 @@
 ---
 type: community
-members: 9
+members: 11
 ---
 
 # Community 74
 
-**Members:** 9 nodes
+**Members:** 11 nodes
 
 ## Members
 - [[ActiveBody]] - code - supabase/functions/_shared/credentials.ts
@@ -17,6 +17,8 @@ members: 9
 - [[Reply]] - code - supabase/functions/_shared/credentials.ts
 - [[ResetBody]] - code - supabase/functions/_shared/credentials.ts
 - [[credentials.ts]] - code - supabase/functions/_shared/credentials.ts
+- [[generateTempPassword()]] - code - supabase/functions/_shared/password.ts
+- [[pick()_3]] - code - supabase/functions/_shared/password.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,16 +28,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 43]]
+- 5 edges to [[_COMMUNITY_Community 43]]
 - 5 edges to [[_COMMUNITY_Community 17]]
-- 2 edges to [[_COMMUNITY_Community 3]]
-- 2 edges to [[_COMMUNITY_Community 91]]
+- 3 edges to [[_COMMUNITY_Community 3]]
+- 3 edges to [[_COMMUNITY_Community 91]]
 - 1 edge to [[_COMMUNITY_Community 76]]
 - 1 edge to [[_COMMUNITY_Community 83]]
 - 1 edge to [[_COMMUNITY_Community 94]]
 - 1 edge to [[_COMMUNITY_Community 95]]
-- 1 edge to [[_COMMUNITY_Community 53]]
 - 1 edge to [[_COMMUNITY_Community 13]]
 
 ## Top bridge nodes
-- [[credentials.ts]] - degree 29, connects to 10 communities
+- [[credentials.ts]] - degree 29, connects to 9 communities
+- [[generateTempPassword()]] - degree 3, connects to 1 community

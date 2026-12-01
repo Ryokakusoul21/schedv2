@@ -8,14 +8,14 @@ members: 8
 **Members:** 8 nodes
 
 ## Members
-- [[0028_assistant_suggestions.sql]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[assistant_find_rooms()]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[assistant_outcomes]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[assistant_suggestions]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[assistant_suggestions_owner]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[book_suggestion()]] - code - supabase/migrations/0028_assistant_suggestions.sql
-- [[s]] - code
-- [[suggestion]] - code
+- [[@vitejsplugin-react]] - concept - package.json
+- [[@vitejsplugin-react@6.3.0]] - code - package.json
+- [[test-auth-dist-browser.mjs]] - code - scripts/test-auth-dist-browser.mjs
+- [[vite]] - concept - package.json
+- [[vite-plugin-pwa]] - concept - package.json
+- [[vite-plugin-pwa@2.0.0]] - code - package.json
+- [[vite.config.ts]] - code - vite.config.ts
+- [[vite@8.3.8]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,11 +25,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 34]]
-- 1 edge to [[_COMMUNITY_Community 15]]
-- 1 edge to [[_COMMUNITY_Community 16]]
+- 6 edges to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[assistant_suggestions]] - degree 8, connects to 2 communities
-- [[0028_assistant_suggestions.sql]] - degree 7, connects to 2 communities
-- [[book_suggestion()]] - degree 5, connects to 1 community
+- [[vite]] - degree 4, connects to 1 community
+- [[vite-plugin-pwa]] - degree 3, connects to 1 community
+- [[@vitejsplugin-react]] - degree 3, connects to 1 community
+- [[vite@8.3.8]] - degree 2, connects to 1 community
+- [[vite-plugin-pwa@2.0.0]] - degree 2, connects to 1 community

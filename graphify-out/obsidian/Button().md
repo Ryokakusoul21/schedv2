@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 10"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_10
 ---
 
 # Button()
@@ -15,7 +15,7 @@ tags:
 - [[Account.tsx]] - `imports` [EXTRACTED]
 - [[App()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[AssistantChat()]] - `calls` [EXTRACTED]
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]
@@ -109,4 +109,4 @@ tags:
 - [[form.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_10

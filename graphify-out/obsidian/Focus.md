@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomTimeline.tsx"
 type: "code"
-community: "Community 69"
+community: "Community 56"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_56
 ---
 
 # Focus
@@ -17,4 +17,4 @@ tags:
 - [[Props]] - `references` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_56

@@ -21,6 +21,8 @@ export default function RecoverPassword() {
     setBusy(true); setError(null)
     try {
       await callFunction<{ ok: true }>('recover-password', { new_password: password })
+      const { data: { session } } = await supabase.auth.getSession()
+      if (session?.access_token) await fetch('/api/send-password-notice', { method: 'POST', headers: { Authorization: `Bearer ${session.access_token}` } }).catch(() => undefined)
       setComplete(true)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'We couldn’t update your password. Please try again.')

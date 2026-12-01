@@ -12,7 +12,7 @@ tags:
 # resolveDate()
 
 ## Connections
-- [[addDays()_1]] - `calls` [EXTRACTED]
+- [[addDays()_2]] - `calls` [EXTRACTED]
 - [[buildQuery()]] - `calls` [EXTRACTED]
 - [[iso()]] - `calls` [EXTRACTED]
 - [[isoDow()]] - `calls` [EXTRACTED]

@@ -45,20 +45,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 71]]
-- 8 edges to [[_COMMUNITY_Community 53]]
+- 10 edges to [[_COMMUNITY_Community 10]]
 - 5 edges to [[_COMMUNITY_Community 90]]
-- 5 edges to [[_COMMUNITY_Community 72]]
-- 4 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 18]]
+- 5 edges to [[_COMMUNITY_Community 78]]
+- 5 edges to [[_COMMUNITY_Community 45]]
+- 3 edges to [[_COMMUNITY_Community 19]]
+- 3 edges to [[_COMMUNITY_Community 71]]
+- 2 edges to [[_COMMUNITY_Community 121]]
 - 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 7]]
 - 1 edge to [[_COMMUNITY_Community 0]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[Calendar.tsx]] - degree 38, connects to 7 communities
-- [[Calendar()]] - degree 20, connects to 6 communities
-- [[useCalendar]] - degree 5, connects to 2 communities
+- [[Calendar.tsx]] - degree 38, connects to 9 communities
+- [[Calendar()]] - degree 20, connects to 7 communities
+- [[useCalendar]] - degree 5, connects to 3 communities
 - [[academic.ts]] - degree 13, connects to 1 community
 - [[test-academic.mjs]] - degree 11, connects to 1 community

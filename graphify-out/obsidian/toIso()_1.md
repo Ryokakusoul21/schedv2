@@ -1,20 +1,19 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 58"
-location: "L22"
+community: "Community 69"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_69
 ---
 
 # toIso()
 
 ## Connections
-- [[Book()]] - `calls` [EXTRACTED]
-- [[Book.tsx]] - `contains` [EXTRACTED]
-- [[pickFreeRoom()]] - `calls` [EXTRACTED]
-- [[run()_1]] - `calls` [EXTRACTED]
+- [[Campus3D()]] - `calls` [EXTRACTED]
+- [[Campus3D.tsx]] - `contains` [EXTRACTED]
+- [[defaultWindow()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_69

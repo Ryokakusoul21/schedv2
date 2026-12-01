@@ -1,22 +1,31 @@
 ---
 type: community
-members: 9
+members: 18
 ---
 
 # Community 85
 
-**Members:** 9 nodes
+**Members:** 18 nodes
 
 ## Members
-- [[Ctx_4]] - code - src/lib/view.tsx
-- [[View]] - code - src/lib/view.tsx
-- [[ViewProvider()]] - code - src/lib/view.tsx
-- [[ViewState]] - code - src/lib/view.tsx
-- [[read()_1]] - code - src/lib/view.tsx
-- [[setView()_1]] - code - src/lib/view.tsx
-- [[view.tsx]] - code - src/lib/view.tsx
-- [[viewLabel]] - code - src/lib/view.tsx
-- [[write()]] - code - src/lib/view.tsx
+- [[Availability]] - code - src/components/RoomDirectory.tsx
+- [[AvailabilityLabel()]] - code - src/components/RoomDirectory.tsx
+- [[Book.tsx]] - code - src/pages/Book.tsx
+- [[Busy]] - code - src/lib/roomDay.ts
+- [[DISCOVERY_VIEWS]] - code - src/pages/Book.tsx
+- [[DirectoryRoom]] - code - src/components/RoomDirectory.tsx
+- [[DirectoryRoomDetails()]] - code - src/components/RoomDirectory.tsx
+- [[Floor]] - code - src/hooks/useStaffData.ts
+- [[Reservation()]] - code - src/components/RoomDirectory.tsx
+- [[RoomDirectory.tsx]] - code - src/components/RoomDirectory.tsx
+- [[Slot_1]] - code - src/components/RoomTimeline.tsx
+- [[TimelineScope]] - code - src/components/RoomTimeline.tsx
+- [[floorName()_2]] - code - src/components/RoomDirectory.tsx
+- [[isRoomFree()]] - code - src/lib/roomDay.ts
+- [[label()_1]] - code - src/lib/roomDay.ts
+- [[overlaps()]] - code - src/lib/roomDay.ts
+- [[roomAvailability()]] - code - src/components/RoomDirectory.tsx
+- [[statusLabel]] - code - src/components/RoomDirectory.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,23 +35,29 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 31 edges to [[_COMMUNITY_Community 2]]
+- 18 edges to [[_COMMUNITY_Community 10]]
+- 15 edges to [[_COMMUNITY_Community 58]]
+- 8 edges to [[_COMMUNITY_Community 32]]
+- 8 edges to [[_COMMUNITY_Community 121]]
+- 5 edges to [[_COMMUNITY_Community 38]]
+- 5 edges to [[_COMMUNITY_Community 71]]
+- 4 edges to [[_COMMUNITY_Community 56]]
+- 4 edges to [[_COMMUNITY_Community 90]]
+- 3 edges to [[_COMMUNITY_Community 24]]
+- 3 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 131]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 132]]
 - 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 54]]
-- 1 edge to [[_COMMUNITY_Community 58]]
-- 1 edge to [[_COMMUNITY_Community 71]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[view.tsx]] - degree 22, connects to 14 communities
-- [[viewLabel]] - degree 4, connects to 3 communities
-- [[ViewProvider()]] - degree 5, connects to 2 communities
-- [[View]] - degree 2, connects to 1 community
+- [[Book.tsx]] - degree 69, connects to 16 communities
+- [[RoomDirectory.tsx]] - degree 33, connects to 9 communities
+- [[Floor]] - degree 8, connects to 5 communities
+- [[DirectoryRoomDetails()]] - degree 12, connects to 3 communities
+- [[DirectoryRoom]] - degree 9, connects to 3 communities

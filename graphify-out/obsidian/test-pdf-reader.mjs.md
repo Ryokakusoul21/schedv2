@@ -12,10 +12,10 @@ tags:
 # test-pdf-reader.mjs
 
 ## Connections
-- [[check()_3]] - `contains` [EXTRACTED]
+- [[check()_1]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[splitCell()]] - `imports` [EXTRACTED]

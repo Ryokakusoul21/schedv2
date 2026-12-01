@@ -1,14 +1,13 @@
-// Edge Function: delivers in-app notifications by email and Web Push. Triggered every minute by pg_cron (see supabase/cron.sql).
-// Server-side only. Secrets (set with `supabase secrets set`): CRON_SECRET, APP_URL, MAIL_RELAY_URL + MAIL_RELAY_SECRET (mail is sent by api/send-mail.ts on Vercel),
+// Edge Function: delivers Web Push notifications. Triggered every minute by pg_cron (see supabase/cron.sql).
+// Server-side only. Secrets (set with `supabase secrets set`): CRON_SECRET,
 // VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT. A channel whose secrets are missing is skipped, and nothing is
 // marked delivered, so it catches up (within 24 h) once configured.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
-import { mailConfigured, sendNotification } from '../_shared/mail.ts'
 
 const env = (k: string) => Deno.env.get(k) ?? ''
 
-interface Note { id: string; user_id: string; type: string; title: string; body: string | null; payload: Record<string, string>; emailed_at: string | null; pushed_at: string | null }
+interface Note { id: string; user_id: string; type: string; title: string; body: string | null; payload: Record<string, string>; pushed_at: string | null }
 
 function pathFor(n: Note): string {
   const p = n.payload ?? {}
@@ -29,34 +28,19 @@ Deno.serve(async (req) => {
   if (!secret || req.headers.get('x-cron-secret') !== secret) return new Response('forbidden', { status: 403 })
 
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
-  const { data: notes, error } = await db.from('notifications').select('id,user_id,type,title,body,payload,emailed_at,pushed_at')
-    .or('emailed_at.is.null,pushed_at.is.null').gte('created_at', new Date(Date.now() - 24 * 3600_000).toISOString()).order('created_at').limit(50)
+  const { data: notes, error } = await db.from('notifications').select('id,user_id,type,title,body,payload,pushed_at')
+    .is('pushed_at', null).gte('created_at', new Date(Date.now() - 24 * 3600_000).toISOString()).order('created_at').limit(50)
   if (error) return new Response(error.message, { status: 500 })
-  if (!notes?.length) return Response.json({ emailed: 0, pushed: 0 })
+  if (!notes?.length) return Response.json({ pushed: 0 })
 
   const userIds = [...new Set(notes.map((n) => n.user_id))]
-  const { data: profs } = await db.from('profiles').select('id,email,email_notifications,active').in('id', userIds)
   const { data: subs } = await db.from('push_subscriptions').select('id,user_id,endpoint,p256dh,auth').in('user_id', userIds)
-  const prof = new Map((profs ?? []).map((p) => [p.id, p]))
 
-  const mailOn = mailConfigured(env)
   const pushOn = !!env('VAPID_PUBLIC_KEY') && !!env('VAPID_PRIVATE_KEY') && !!env('VAPID_SUBJECT')
   if (pushOn) webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
-  let emailed = 0, pushed = 0
+  let pushed = 0
 
   for (const n of notes as Note[]) {
-    const u = prof.get(n.user_id)
-
-    if (!n.emailed_at && mailOn) {
-      if (!u?.active || !u.email || !u.email_notifications) {
-        await db.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', n.id) // opted out: nothing to send
-      } else {
-        const ok = await sendNotification(env, u.email, n, pathFor(n))
-        if (ok) { emailed++; await db.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', n.id) }
-        // On failure leave emailed_at null so the next run retries (bounded by the 24 h window).
-      }
-    }
-
     if (!n.pushed_at && pushOn) {
       const mine = (subs ?? []).filter((s) => s.user_id === n.user_id)
       let allOk = true
@@ -74,5 +58,5 @@ Deno.serve(async (req) => {
       if (allOk) await db.from('notifications').update({ pushed_at: new Date().toISOString() }).eq('id', n.id)
     }
   }
-  return Response.json({ emailed, pushed })
+  return Response.json({ pushed })
 })

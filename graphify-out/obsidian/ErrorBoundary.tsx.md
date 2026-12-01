@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ErrorBoundary.tsx"
 type: "code"
-community: "Community 92"
+community: "Community 21"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_21
 ---
 
 # ErrorBoundary.tsx
@@ -18,4 +18,4 @@ tags:
 - [[httpErrors]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_21

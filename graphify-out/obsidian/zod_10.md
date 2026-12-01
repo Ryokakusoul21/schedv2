@@ -1,12 +1,12 @@
 ---
-source_file: "supabase/functions/purge-photos/deno.json"
+source_file: "supabase/functions/parse-schedule/deno.json"
 type: "code"
-community: "Community 99"
+community: "Community 98"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_99
+  - community/Community_98
 ---
 
 # zod
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[imports_10]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_99
+#graphify/code #graphify/EXTRACTED #community/Community_98

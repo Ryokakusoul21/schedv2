@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/dash.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 78"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_78
 ---
 
 # InlineError()
@@ -29,4 +29,4 @@ tags:
 - [[Utilization()]] - `calls` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_78

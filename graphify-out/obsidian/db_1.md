@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-seed.mjs"
+source_file: "scripts/test-db.mjs"
 type: "code"
-community: "Community 62"
-location: "L9"
+community: "Community 9"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_9
 ---
 
 # db
 
 ## Connections
-- [[check-seed.mjs]] - `contains` [EXTRACTED]
+- [[test-db.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_9

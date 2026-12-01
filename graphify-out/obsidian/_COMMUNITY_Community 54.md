@@ -1,24 +1,26 @@
 ---
 type: community
-members: 11
+members: 13
 ---
 
 # Community 54
 
-**Members:** 11 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[AdminUser]] - code - src/lib/types.ts
-- [[AuthState]] - code - src/lib/auth.tsx
-- [[Booking]] - code - src/lib/types.ts
-- [[Ctx_3]] - code - src/lib/auth.tsx
-- [[FacultyDash]] - code - src/lib/types.ts
-- [[Profile]] - code - src/lib/types.ts
-- [[Role]] - code - src/lib/types.ts
-- [[RoomStatus]] - code - src/lib/types.ts
-- [[auth.tsx]] - code - src/lib/auth.tsx
-- [[configured]] - code - src/lib/supabase.ts
-- [[types.ts]] - code - src/lib/types.ts
+- [[Note]] - code - supabase/functions/deliver-notifications/index.ts
+- [[cors_9]] - code - supabase/functions/walk-in/index.ts
+- [[deliver-notificationsindex.ts]] - code - supabase/functions/deliver-notifications/index.ts
+- [[env()_10]] - code - supabase/functions/deliver-notifications/index.ts
+- [[json()_2]] - code - supabase/functions/walk-in/index.ts
+- [[metres()]] - code - supabase/functions/walk-in/index.ts
+- [[onCampus()]] - code - supabase/functions/walk-in/index.ts
+- [[onSchoolNetwork()]] - code - supabase/functions/walk-in/index.ts
+- [[pathFor()_1]] - code - supabase/functions/deliver-notifications/index.ts
+- [[rad()]] - code - supabase/functions/walk-in/index.ts
+- [[ref_https]] - concept
+- [[ref_npm_web_push_3_6_7]] - concept
+- [[walk-inindex.ts]] - code - supabase/functions/walk-in/index.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,30 +28,3 @@ members: 11
 TABLE source_file, type FROM #community/Community_54
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 71]]
-- 5 edges to [[_COMMUNITY_Community 121]]
-- 4 edges to [[_COMMUNITY_Community 21]]
-- 4 edges to [[_COMMUNITY_Community 53]]
-- 3 edges to [[_COMMUNITY_Community 90]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 72]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 42]]
-- 1 edge to [[_COMMUNITY_Community 60]]
-- 1 edge to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 73]]
-- 1 edge to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 58]]
-
-## Top bridge nodes
-- [[auth.tsx]] - degree 29, connects to 15 communities
-- [[types.ts]] - degree 14, connects to 6 communities
-- [[Role]] - degree 5, connects to 2 communities
-- [[AdminUser]] - degree 4, connects to 2 communities
-- [[configured]] - degree 3, connects to 2 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 69"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_69
 ---
 
 # Campus3D.tsx
@@ -33,7 +33,7 @@ tags:
 - [[manilaTime()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
-- [[toIso()]] - `contains` [EXTRACTED]
+- [[toIso()_1]] - `contains` [EXTRACTED]
 - [[typeLabel()]] - `imports` [EXTRACTED]
 - [[useBuildings]] - `imports` [EXTRACTED]
 - [[useData.ts]] - `imports_from` [EXTRACTED]
@@ -44,4 +44,4 @@ tags:
 - [[useVenues()]] - `imports` [EXTRACTED]
 - [[useVenues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_69

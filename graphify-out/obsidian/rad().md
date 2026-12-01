@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/walk-in/index.ts"
 type: "code"
-community: "Community 44"
+community: "Community 54"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_54
 ---
 
 # rad()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[metres()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_54

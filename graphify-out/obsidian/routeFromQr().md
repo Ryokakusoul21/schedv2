@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/qr.ts"
 type: "code"
-community: "Community 56"
+community: "Community 92"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_92
 ---
 
 # routeFromQr()
@@ -17,4 +17,4 @@ tags:
 - [[qr.ts]] - `contains` [EXTRACTED]
 - [[test-ai.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_92

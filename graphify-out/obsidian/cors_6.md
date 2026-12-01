@@ -2,7 +2,7 @@
 source_file: "supabase/functions/recover-password/index.ts"
 type: "code"
 community: "Community 17"
-location: "L8"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED

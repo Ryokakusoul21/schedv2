@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/qr.ts"
 type: "code"
-community: "Community 56"
+community: "Community 92"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_92
 ---
 
 # venueToken
@@ -15,4 +15,4 @@ tags:
 - [[VenueScan.tsx]] - `imports` [EXTRACTED]
 - [[qr.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_92

@@ -22,7 +22,16 @@ select cron.schedule('rw-escalate-overdue', '*/10 * * * *', $$ select public.esc
 -- Booking reminders (10-30 min before start) and approver deadline reminders.
 select cron.schedule('rw-send-reminders', '* * * * *', $$ select public.send_reminders() $$);
 
--- Deliver new notifications by email and push.
+-- Deliver in-app notification emails through the authenticated Vercel API route.
+select cron.schedule('rw-deliver-notification-emails', '* * * * *', $$
+  select net.http_post(
+    url     := 'https://<VERCEL_APP_HOST>/api/deliver-notification-emails',
+    headers := jsonb_build_object('x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'cron_secret')),
+    body    := '{}'::jsonb
+  )
+$$);
+
+-- Deliver Web Push notifications through the Supabase Edge Function.
 select cron.schedule('rw-deliver-notifications', '* * * * *', $$
   select net.http_post(
     url     := 'https://<PROJECT_REF>.supabase.co/functions/v1/deliver-notifications',

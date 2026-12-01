@@ -38,14 +38,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 5]]
 - 4 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 45]]
 - 4 edges to [[_COMMUNITY_Community 12]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 4]]
 - 3 edges to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 7]]
 - 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 31]]
 
 ## Top bridge nodes
-- [[test-import-questions.mjs]] - degree 21, connects to 6 communities
-- [[importQuestions.ts]] - degree 18, connects to 5 communities
+- [[importQuestions.ts]] - degree 18, connects to 7 communities
+- [[test-import-questions.mjs]] - degree 21, connects to 5 communities
 - [[questionFor()]] - degree 11, connects to 2 communities

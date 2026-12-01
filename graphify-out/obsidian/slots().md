@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importCheck.ts"
 type: "code"
-community: "Community 36"
+community: "Community 42"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_42
 ---
 
 # slots()
@@ -15,4 +15,4 @@ tags:
 - [[checkImport()]] - `calls` [EXTRACTED]
 - [[importCheck.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_42

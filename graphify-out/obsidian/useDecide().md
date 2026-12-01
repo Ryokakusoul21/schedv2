@@ -1,19 +1,19 @@
 ---
 source_file: "src/hooks/useData.ts"
 type: "code"
-community: "Community 72"
+community: "Community 121"
 location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_121
 ---
 
 # useDecide()
 
 ## Connections
 - [[2026-11-22 · Department Head dashboard redesign]] - `references` [INFERRED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
 - [[Notifications()]] - `calls` [EXTRACTED]
@@ -22,4 +22,4 @@ tags:
 - [[rpc()]] - `calls` [EXTRACTED]
 - [[useData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_121

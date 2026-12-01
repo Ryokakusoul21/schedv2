@@ -2,7 +2,7 @@
 source_file: "package.json"
 type: "code"
 community: "Community 35"
-location: "L37"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED

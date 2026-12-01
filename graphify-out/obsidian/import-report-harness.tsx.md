@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/import-report-harness.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_4
 ---
 
 # import-report-harness.tsx
@@ -32,4 +32,4 @@ tags:
 - [[renderPageImages()]] - `imports` [EXTRACTED]
 - [[src_styles_print]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_4

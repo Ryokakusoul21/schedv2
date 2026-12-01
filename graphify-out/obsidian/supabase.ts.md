@@ -12,7 +12,7 @@ tags:
 # supabase.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[Account.tsx]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[AppShell.tsx]] - `imports_from` [EXTRACTED]
@@ -20,6 +20,7 @@ tags:
 - [[BookConfirm.tsx]] - `imports_from` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports_from` [EXTRACTED]
 - [[BuildingDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
 - [[FloorDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
@@ -39,7 +40,7 @@ tags:
 - [[avatar.ts]] - `imports_from` [EXTRACTED]
 - [[configured]] - `contains` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
-- [[key_1]] - `contains` [EXTRACTED]
+- [[key]] - `contains` [EXTRACTED]
 - [[push.ts]] - `imports_from` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]

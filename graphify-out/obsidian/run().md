@@ -1,18 +1,17 @@
 ---
-source_file: "src/components/ImportRoomsDialog.tsx"
+source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 1"
-location: "L42"
+community: "Community 10"
+location: "L170"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_10
 ---
 
 # run()
 
 ## Connections
-- [[ImportRoomsDialog()]] - `contains` [EXTRACTED]
-- [[campusError()]] - `calls` [EXTRACTED]
+- [[BulkImport()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_10

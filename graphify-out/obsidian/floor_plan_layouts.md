@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0029_floor_plan_layouts.sql]] - `contains` [EXTRACTED]
-- [[floors]] - `references` [EXTRACTED]
+- [[floors_1]] - `references` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 - [[publish_floor_plan()]] - `writes_to` [EXTRACTED]
 

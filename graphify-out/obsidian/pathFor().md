@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/deliver-notifications/index.ts"
+source_file: "api/deliver-notification-emails.ts"
 type: "code"
 community: "Community 44"
-location: "L13"
+location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,7 @@ tags:
 # pathFor()
 
 ## Connections
-- [[deliver-notificationsindex.ts]] - `contains` [EXTRACTED]
+- [[POST()]] - `calls` [EXTRACTED]
+- [[deliver-notification-emails.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

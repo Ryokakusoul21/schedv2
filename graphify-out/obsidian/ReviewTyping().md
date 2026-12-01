@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ReviewTyping.tsx"
 type: "code"
-community: "Community 5"
+community: "Community 10"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_10
 ---
 
 # ReviewTyping()
@@ -17,6 +17,6 @@ tags:
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `contains` [EXTRACTED]
 - [[cx()]] - `calls` [EXTRACTED]
-- [[send()_1]] - `contains` [EXTRACTED]
+- [[send()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_10

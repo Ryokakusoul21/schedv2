@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/import-review-harness.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_7
 ---
 
 # import-review-harness.tsx
@@ -24,4 +24,4 @@ tags:
 - [[src_styles_index]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_7

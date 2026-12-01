@@ -12,7 +12,7 @@ tags:
 # reset-user-password/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[cors_7]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
@@ -21,9 +21,7 @@ tags:
 - [[handleResetPassword()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[isActiveAdmin()]] - `imports` [EXTRACTED]
-- [[mail.ts]] - `imports_from` [EXTRACTED]
 - [[reply_8]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
-- [[sendTrackedTemporaryPassword()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

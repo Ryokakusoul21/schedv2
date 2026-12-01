@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[findPages()]] - `calls` [EXTRACTED]
 - [[importCommand.ts]] - `contains` [EXTRACTED]
-- [[label()_1]] - `calls` [EXTRACTED]
+- [[label()]] - `calls` [EXTRACTED]
 - [[planCommand()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_36

@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0003_dashboards_admin.sql"
 type: "code"
-community: "Community 66"
+community: "Community 8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_8
 ---
 
 # 0003_dashboards_admin.sql
@@ -21,4 +21,4 @@ tags:
 - [[util_by_dow()_1]] - `contains` [EXTRACTED]
 - [[util_pct()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_8

@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[importCommand.ts]] - `contains` [EXTRACTED]
-- [[label()_1]] - `calls` [EXTRACTED]
+- [[label()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_36

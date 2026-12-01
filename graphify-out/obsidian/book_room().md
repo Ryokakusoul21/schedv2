@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[apply-0006-0008.sql]] - `contains` [EXTRACTED]
 - [[approval_requests]] - `writes_to` [EXTRACTED]
-- [[bookings_1]] - `writes_to` [EXTRACTED]
+- [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[rooms_2]] - `reads_from` [EXTRACTED]

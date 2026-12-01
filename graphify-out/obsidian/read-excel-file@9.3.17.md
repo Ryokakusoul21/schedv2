@@ -2,7 +2,7 @@
 source_file: "package.json"
 type: "code"
 community: "Community 61"
-location: "L28"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[dependencies]] - `contains` [EXTRACTED]
-- [[read-excel-file_1]] - `declares` [EXTRACTED]
+- [[read-excel-file]] - `declares` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_61

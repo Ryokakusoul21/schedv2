@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importReport.ts"
 type: "code"
-community: "Community 45"
+community: "Community 4"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_4
 ---
 
 # ReportSection
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[importReport.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_4
