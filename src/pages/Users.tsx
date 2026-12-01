@@ -175,7 +175,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
       const row = ready[i]; setProgress(`Creating ${i + 1} of ${ready.length}`)
       try {
         const result = await create.mutateAsync({ email: row.email, full_name: row.name, department_id: departments.find(d => d.name.toLowerCase() === row.department.toLowerCase())!.id, roles: row.roles })
-        output.push({ row, password: result.temporary_password, emailStatus: result.email_status ?? (result.emailed ? 'pending' : 'declined') })
+        output.push({ row, password: result.temporary_password, emailStatus: result.email_status })
       } catch (e) { output.push({ row, emailStatus: 'declined', error: (e as Error).message }) }
     }
     setResults(output); setRunning(false); onCreated()
