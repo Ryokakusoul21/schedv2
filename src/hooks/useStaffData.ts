@@ -191,8 +191,8 @@ export function useResetPassword() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (userId: string) => {
-      const reset = await callFunction<{ temporary_password: string; name: string; profile_id: string }>('reset-user-password', { user_id: userId })
-      const mail = await sendAccountEmail(reset.profile_id, reset.temporary_password, 'reset')
+      const reset = await callFunction<{ temporary_password: string; name: string; profile_id?: string }>('reset-user-password', { user_id: userId })
+      const mail = await sendAccountEmail(reset.profile_id ?? userId,reset.temporary_password, 'reset')
       return { ...reset, ...mail }
     },
     onSuccess: () => refreshPeople(qc),
