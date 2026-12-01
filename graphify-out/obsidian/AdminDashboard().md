@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/AdminDashboard.tsx"
 type: "code"
-community: "Community 11"
+community: "Community 121"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_121
 ---
 
 # AdminDashboard()
@@ -19,4 +19,4 @@ tags:
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[useAdminDash()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_121

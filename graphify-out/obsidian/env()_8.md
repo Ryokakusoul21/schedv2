@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/set-user-active/index.ts"
+source_file: "supabase/functions/reset-user-password/index.ts"
 type: "code"
 community: "Community 17"
 location: "L9"
@@ -12,6 +12,6 @@ tags:
 # env()
 
 ## Connections
-- [[set-user-activeindex.ts]] - `contains` [EXTRACTED]
+- [[reset-user-passwordindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

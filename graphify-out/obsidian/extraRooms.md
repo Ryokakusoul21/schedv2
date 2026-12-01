@@ -12,7 +12,7 @@ tags:
 # extraRooms
 
 ## Connections
-- [[room()_2]] - `calls` [EXTRACTED]
+- [[room()_1]] - `calls` [EXTRACTED]
 - [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_47

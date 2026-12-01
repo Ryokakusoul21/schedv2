@@ -8,11 +8,11 @@ members: 5
 **Members:** 5 nodes
 
 ## Members
-- [[@supabasesupabase-js_8]] - code - supabase/functions/parse-schedule/deno.json
+- [[@supabasesupabase-js_10]] - code - supabase/functions/parse-schedule/deno.json
 - [[imagescript_3]] - code - supabase/functions/parse-schedule/deno.json
-- [[imports_7]] - code - supabase/functions/parse-schedule/deno.json
+- [[imports_9]] - code - supabase/functions/parse-schedule/deno.json
 - [[parse-scheduledeno.json]] - code - supabase/functions/parse-schedule/deno.json
-- [[zod_8]] - code - supabase/functions/parse-schedule/deno.json
+- [[zod_9]] - code - supabase/functions/parse-schedule/deno.json
 
 ## Live Query (requires Dataview plugin)
 

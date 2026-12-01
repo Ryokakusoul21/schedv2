@@ -1,21 +1,20 @@
 ---
 type: community
-members: 8
+members: 7
 ---
 
 # Community 75
 
-**Members:** 8 nodes
+**Members:** 7 nodes
 
 ## Members
-- [[@vitejsplugin-react]] - concept - package.json
-- [[@vitejsplugin-react@6.3.0]] - code - package.json
-- [[test-auth-dist-browser.mjs]] - code - scripts/test-auth-dist-browser.mjs
-- [[vite]] - concept - package.json
-- [[vite-plugin-pwa]] - concept - package.json
-- [[vite-plugin-pwa@2.0.0]] - code - package.json
-- [[vite.config.ts]] - code - vite.config.ts
-- [[vite@8.3.8]] - code - package.json
+- [[ProgramEditor()]] - code - src/pages/Departments.tsx
+- [[addMany()]] - code - src/pages/Departments.tsx
+- [[clean()]] - code - src/pages/Departments.tsx
+- [[has()_1]] - code - src/pages/Departments.tsx
+- [[remove()]] - code - src/pages/Departments.tsx
+- [[rename()]] - code - src/pages/Departments.tsx
+- [[restore()]] - code - src/pages/Departments.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,12 +24,8 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 67]]
+- 3 edges to [[_COMMUNITY_Community 90]]
 
 ## Top bridge nodes
-- [[vite]] - degree 4, connects to 1 community
-- [[vite-plugin-pwa]] - degree 3, connects to 1 community
-- [[@vitejsplugin-react]] - degree 3, connects to 1 community
-- [[vite@8.3.8]] - degree 2, connects to 1 community
-- [[vite-plugin-pwa@2.0.0]] - degree 2, connects to 1 community
+- [[ProgramEditor()]] - degree 7, connects to 1 community
+- [[clean()]] - degree 3, connects to 1 community

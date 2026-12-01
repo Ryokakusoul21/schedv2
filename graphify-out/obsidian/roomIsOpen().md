@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 53"
+community: "Community 1"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_1
 ---
 
 # roomIsOpen()
@@ -18,4 +18,4 @@ tags:
 - [[printStatus()]] - `calls` [EXTRACTED]
 - [[statsFor()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_1

@@ -1,17 +1,18 @@
 ---
-source_file: "src/pages/VenueBooking.tsx"
+source_file: "src/pages/ChangePassword.tsx"
 type: "code"
-community: "Community 18"
-location: "L34"
+community: "Community 53"
+location: "L36"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_53
 ---
 
 # submit()
 
 ## Connections
-- [[VenueBooking()]] - `contains` [EXTRACTED]
+- [[ChangePassword()]] - `contains` [EXTRACTED]
+- [[validateNewPassword()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_53

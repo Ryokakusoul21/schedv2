@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 24"
+community: "Community 6"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_6
 ---
 
 # ref_node_timers
@@ -16,4 +16,4 @@ tags:
 - [[test-nlp-accuracy.mjs]] - `imports_from` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_24
+#graphify/concept #graphify/EXTRACTED #community/Community_6

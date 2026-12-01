@@ -64,7 +64,7 @@ Full detail: `CLAUDE.md` section 3.
 - Never put access control only in the UI or a prompt.
 - Never remove existing features or routes without explicit approval.
 - Never store or show photos beyond the retention window.
-- **Auth screens: only Sign in and Change password.** No registration, forgot-password, email reset, magic link or social login. No student accounts. After any change near auth, run a production build and confirm no other auth screen appears in `dist/`.
+- **Auth screens: Sign in, password recovery, and Change password.** Accounts remain admin-created; no registration, magic link or social login. Forgotten passwords use Supabase email recovery and a verified recovery session. No student accounts. After any change near auth, run a production build and confirm no unapproved auth screen appears in `dist/`.
 - No credentials, API keys, tokens or connection strings in code. Never put secrets in `VITE_*` variables. Fictional local demo logins are fine.
 - No real personal data. Exemption: schedule import stores instructor names and section codes for checking only, visible only to the importing head. `scripts/fixtures/` (real PDF, expected result) is never committed.
 - Never commit secrets. **Never push or deploy unless the user asks.**

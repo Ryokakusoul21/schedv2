@@ -12,11 +12,11 @@ members: 15
 - [[NODE]] - code - scripts/test-import-all.mjs
 - [[boot]] - code - scripts/check-seed.mjs
 - [[check-seed.mjs]] - code - scripts/check-seed.mjs
-- [[db]] - code - scripts/check-seed.mjs
+- [[db_1]] - code - scripts/check-seed.mjs
 - [[dev]] - code - scripts/check-seed.mjs
 - [[failed]] - code - scripts/test-import-all.mjs
 - [[n()]] - code - scripts/check-seed.mjs
-- [[ok()_1]] - code - scripts/check-seed.mjs
+- [[ok()]] - code - scripts/check-seed.mjs
 - [[ref_node_child_process]] - concept
 - [[results_1]] - code - scripts/test-import-all.mjs
 - [[run()_2]] - code - scripts/test-import-all.mjs

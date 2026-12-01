@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Departments.tsx"
+source_file: "src/lib/importDiff.ts"
 type: "code"
-community: "Community 10"
-location: "L12"
+community: "Community 4"
+location: "L49"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_4
 ---
 
 # RANK
 
 ## Connections
-- [[Departments.tsx]] - `contains` [EXTRACTED]
+- [[importDiff.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_4

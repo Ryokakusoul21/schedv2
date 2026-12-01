@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0001_core.sql"
 type: "code"
-community: "Community 29"
+community: "Community 34"
 location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_34
 ---
 
 # room_photos
@@ -28,7 +28,7 @@ tags:
 - [[registrar_dashboard()]] - `reads_from` [EXTRACTED]
 - [[review_photo()]] - `writes_to` [EXTRACTED]
 - [[room_photos_booking_uq]] - `indexes` [EXTRACTED]
-- [[rooms_4]] - `references` [EXTRACTED]
+- [[rooms_2]] - `references` [EXTRACTED]
 - [[send_photo_reminders()]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_34

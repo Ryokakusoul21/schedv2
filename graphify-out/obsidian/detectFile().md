@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/fileKind.ts"
 type: "code"
-community: "Community 52"
+community: "Community 71"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_71
 ---
 
 # detectFile()
@@ -14,9 +14,11 @@ tags:
 ## Connections
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
+- [[Users.tsx]] - `imports` [EXTRACTED]
 - [[fileKind.ts]] - `contains` [EXTRACTED]
-- [[onFile()]] - `calls` [EXTRACTED]
 - [[onFile()_1]] - `calls` [EXTRACTED]
+- [[onFile()]] - `calls` [EXTRACTED]
+- [[readFile()]] - `calls` [EXTRACTED]
 - [[sniffKind()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_71

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_72
 ---
 
 # Approvals.tsx
@@ -15,7 +15,7 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Approvals]] - `imports_from` [EXTRACTED]
-- [[Approvals()]] - `contains` [EXTRACTED]
+- [[Approvals()_1]] - `contains` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Card()]] - `imports` [EXTRACTED]
 - [[ConfirmButton()]] - `imports` [EXTRACTED]
@@ -24,7 +24,7 @@ tags:
 - [[SectionTitle()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[fmtDate()]] - `imports` [EXTRACTED]
+- [[fmtDate()_1]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[useRevokeProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_72

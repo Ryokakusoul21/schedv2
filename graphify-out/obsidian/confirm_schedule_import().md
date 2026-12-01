@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0005_ai_features.sql"
 type: "code"
-community: "Community 54"
+community: "Community 29"
 location: "L273"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_29
 ---
 
 # confirm_schedule_import()
@@ -19,9 +19,9 @@ tags:
 - [[imp]] - `writes_to` [EXTRACTED]
 - [[n_other]] - `writes_to` [EXTRACTED]
 - [[n_other, n_adhoc]] - `writes_to` [EXTRACTED]
-- [[rooms_4]] - `reads_from` [EXTRACTED]
+- [[rooms_2]] - `reads_from` [EXTRACTED]
 - [[schedule_imports]] - `writes_to` [EXTRACTED]
 - [[sem]] - `writes_to` [EXTRACTED]
 - [[v_room]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_29

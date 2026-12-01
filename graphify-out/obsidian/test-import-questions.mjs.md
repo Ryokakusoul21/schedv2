@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-questions.mjs"
 type: "code"
-community: "Community 38"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_11
 ---
 
 # test-import-questions.mjs
@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[buildImport()]] - `imports` [EXTRACTED]
 - [[caps]] - `contains` [EXTRACTED]
-- [[check()_5]] - `contains` [EXTRACTED]
+- [[check()]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
-- [[eq()_3]] - `contains` [EXTRACTED]
+- [[eq()]] - `contains` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[importQuestions.ts]] - `imports_from` [EXTRACTED]
 - [[importReviewState.ts]] - `imports_from` [EXTRACTED]
@@ -32,6 +32,6 @@ tags:
 - [[reviewIssues()]] - `imports` [EXTRACTED]
 - [[rows]] - `contains` [EXTRACTED]
 - [[task]] - `contains` [EXTRACTED]
-- [[text()_2]] - `contains` [EXTRACTED]
+- [[text()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_11

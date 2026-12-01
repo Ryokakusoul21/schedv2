@@ -2,7 +2,7 @@
 source_file: "src/App.tsx"
 type: "code"
 community: "Community 21"
-location: "L69"
+location: "L70"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -23,8 +23,9 @@ tags:
 - [[BuildingDetail]] - `calls` [EXTRACTED]
 - [[Buildings]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
+- [[Campus3D]] - `calls` [EXTRACTED]
 - [[ChangePassword]] - `calls` [EXTRACTED]
-- [[Departments]] - `calls` [EXTRACTED]
+- [[Departments_1]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorBoundary]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
@@ -33,6 +34,7 @@ tags:
 - [[NoAccess()]] - `calls` [EXTRACTED]
 - [[Notifications]] - `calls` [EXTRACTED]
 - [[PhotoReview]] - `calls` [EXTRACTED]
+- [[RecoverPassword]] - `calls` [EXTRACTED]
 - [[RoomPhoto]] - `calls` [EXTRACTED]
 - [[RoomScan]] - `calls` [EXTRACTED]
 - [[Scan_1]] - `calls` [EXTRACTED]

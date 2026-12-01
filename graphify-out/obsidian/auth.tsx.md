@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/auth.tsx"
 type: "code"
-community: "Community 11"
+community: "Community 54"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_54
 ---
 
 # auth.tsx
@@ -20,7 +20,7 @@ tags:
 - [[AuthProvider()]] - `contains` [EXTRACTED]
 - [[AuthState]] - `contains` [EXTRACTED]
 - [[AvatarEditor.tsx]] - `imports_from` [EXTRACTED]
-- [[Ctx_1]] - `contains` [EXTRACTED]
+- [[Ctx_3]] - `contains` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_54

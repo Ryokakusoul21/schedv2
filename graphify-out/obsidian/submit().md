@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Users.tsx"
+source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 10"
-location: "L90"
+community: "Community 33"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_33
 ---
 
 # submit()
 
 ## Connections
-- [[CreateUserForm()]] - `contains` [EXTRACTED]
+- [[NameRow()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_33

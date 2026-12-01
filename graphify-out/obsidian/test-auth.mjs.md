@@ -20,10 +20,11 @@ tags:
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
 - [[good]] - `contains` [EXTRACTED]
 - [[password.ts]] - `imports_from` [EXTRACTED]
+- [[recoverDeps()]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[reset()]] - `contains` [EXTRACTED]
 - [[resetDeps()]] - `contains` [EXTRACTED]
-- [[setActive()]] - `contains` [EXTRACTED]
+- [[setActive()_1]] - `contains` [EXTRACTED]
 - [[test()_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

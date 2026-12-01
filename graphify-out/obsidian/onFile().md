@@ -1,22 +1,21 @@
 ---
-source_file: "src/components/ImportRoomsDialog.tsx"
+source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 6"
-location: "L28"
+community: "Community 7"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_7
 ---
 
 # onFile()
 
 ## Connections
-- [[ImportRoomsDialog()]] - `contains` [EXTRACTED]
-- [[cellsToTable()]] - `calls` [EXTRACTED]
+- [[ScheduleImport()]] - `contains` [EXTRACTED]
+- [[ai()]] - `contains` [EXTRACTED]
 - [[detectFile()]] - `calls` [EXTRACTED]
-- [[parseCsv()]] - `calls` [EXTRACTED]
-- [[read-excel-file_1]] - `imports_from` [EXTRACTED]
-- [[rowsFromRoomTable()]] - `calls` [EXTRACTED]
+- [[looksScanned()]] - `calls` [EXTRACTED]
+- [[readSchedulePdf()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_7

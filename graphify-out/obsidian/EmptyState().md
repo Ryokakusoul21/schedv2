@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[App()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Bookings()]] - `calls` [EXTRACTED]
 - [[Bookings.tsx]] - `imports` [EXTRACTED]

@@ -2,7 +2,7 @@
 source_file: "supabase/functions/deliver-notifications/index.ts"
 type: "code"
 community: "Community 44"
-location: "L12"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED

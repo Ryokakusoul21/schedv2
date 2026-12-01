@@ -12,12 +12,12 @@ members: 22
 - [[cases_2]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
 - [[check-gemini-model.mjs]] - code - scripts/check-gemini-model.mjs
 - [[checkGeminiModel()]] - code - scripts/check-gemini-model.mjs
-- [[client_2]] - code - scripts/test-nlp-blind-time.mjs
+- [[client_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[config_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[context]] - code - scripts/test-nlp-blind-time.mjs
 - [[envPath]] - code - scripts/load-local-ai-env.mjs
 - [[evaluated_1]] - code - scripts/test-nlp-blind-time.mjs
-- [[examples_1]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
+- [[examples]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
 - [[failures]] - code - scripts/test-nlp-blind-time.mjs
 - [[languages_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[load-local-ai-env.mjs]] - code - scripts/load-local-ai-env.mjs
@@ -41,7 +41,7 @@ SORT file.name ASC
 ## Connections to other communities
 - 4 edges to [[_COMMUNITY_Community 13]]
 - 3 edges to [[_COMMUNITY_Community 14]]
-- 3 edges to [[_COMMUNITY_Community 24]]
+- 3 edges to [[_COMMUNITY_Community 6]]
 - 2 edges to [[_COMMUNITY_Community 23]]
 - 2 edges to [[_COMMUNITY_Community 52]]
 - 2 edges to [[_COMMUNITY_Community 30]]

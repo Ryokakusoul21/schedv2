@@ -2,7 +2,7 @@
 source_file: "src/App.tsx"
 type: "code"
 community: "Community 20"
-location: "L31"
+location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED

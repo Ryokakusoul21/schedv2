@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/dash.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 72"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # Panel()
@@ -15,7 +15,7 @@ tags:
 - [[Accounts()]] - `calls` [EXTRACTED]
 - [[Activity()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Attention()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
 - [[Mix()]] - `calls` [EXTRACTED]
@@ -28,4 +28,4 @@ tags:
 - [[cx()]] - `calls` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

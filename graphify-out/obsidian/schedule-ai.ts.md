@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/schedule-ai.ts"
 type: "code"
-community: "Community 24"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_6
 ---
 
 # schedule-ai.ts
@@ -32,6 +32,6 @@ tags:
 - [[submit-photoindex.ts]] - `imports_from` [EXTRACTED]
 - [[test-ai.mjs]] - `imports_from` [EXTRACTED]
 - [[test-live-schedule.mjs]] - `imports_from` [EXTRACTED]
-- [[zod_6]] - `imports_from` [EXTRACTED]
+- [[zod_7]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_6

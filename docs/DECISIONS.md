@@ -6,6 +6,7 @@ Read at the start of every session. Append whenever a decision is made or the sp
 
 | Date | Decision |
 |---|---|
+| 2026-12-01 | **Password recovery (amends the 2026-11-19 auth rule):** add a Forgot password action to Sign in, send a Supabase recovery email without revealing whether an account exists, and let the user set a new password only within a verified recovery session. Keep accounts admin-created and retain admin-issued temporary password resets; no registration, magic link or social login. |
 | 2026-12-01 | **Fixed room capacity:** all existing rooms, including inactive/demo rooms, and all newly created or bulk-imported rooms must have capacity 55. The Registrar cannot override the fixed capacity in the room editor; a database migration updates existing records. |
 | 2026-12-01 | **Booking outlook redesign:** show demand and no-show estimates in separate metric cards, explain sample thresholds in empty states, and isolate the AI summary action/result/error beneath them. Keep existing analytics calculations and summary endpoint; on AI failure, preserve the metrics and offer a retry. Stack the cards on narrow screens. |
 | 2026-12-01 | **SMTP configuration:** read the existing `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, and `EMAIL_FROM` variables in the shared mailer for SMTP delivery. Production Edge Functions need the same values configured as Supabase secrets; Vite's `.env.local` does not populate deployed function secrets. SMTP provider acceptance remains Pending in delivery analytics without a delivery webhook. |
@@ -465,3 +466,7 @@ Phone bar is Dashboard, Find a room, Scan QR (raised, always in the middle), My 
 ## 2026-12-01: Book from the 3D campus view
 
 In Find a room mode, picking a room (list or 3D window) shows a "Book this room" bar ("Request approval" for rooms that need it); rooms not free show their status instead. The button opens the normal Reserve dialog over the 3D view with date and times editable, defaulting to the next half hour for one hour. It uses BookConfirm and the shared booking function, so the double-booking check and approval hold apply as everywhere else.
+
+## 2026-12-01: Email structure
+
+Mailer follows a core plus templates split: `_shared/mail.ts` sends (SMTP, then Resend; never throws; `[mail:dev]` console log when unconfigured, body shown on a local stack only), `_shared/templates.ts` builds subject, HTML and plain text. New "password changed" email after change-password and recover-password (ignores the notification opt-out). Account emails keep the tracked success, pending, declined status. Not adopted: verification tokens, resend cooldowns, queues (no registration; Supabase Auth owns recovery links).

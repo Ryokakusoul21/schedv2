@@ -1,33 +1,40 @@
 ---
 type: community
-members: 20
+members: 27
 ---
 
 # Community 4
 
-**Members:** 20 nodes
+**Members:** 27 nodes
 
 ## Members
 - [[2026-11-27 · After Stage 14 model, GA Complab, capacity 55]] - document - docs/activity-log.md
-- [[2026-11-27 · Schedule import accuracy Stage 7 (automatic comparison)]] - document - docs/activity-log.md
 - [[CellMark]] - code - src/lib/importDiff.ts
-- [[DAY_3]] - code - src/lib/importDiff.ts
+- [[DAY_4]] - code - src/lib/importDiff.ts
 - [[DAY_NUM_2]] - code - src/lib/importDiff.ts
 - [[Diff]] - code - src/lib/importDiff.ts
 - [[DiffField]] - code - src/lib/importDiff.ts
 - [[DiffKind]] - code - src/lib/importDiff.ts
-- [[RANK_1]] - code - src/lib/importDiff.ts
-- [[cellMarks()]] - code - src/lib/importDiff.ts
-- [[check()_6]] - code - scripts/test-import-diff.mjs
+- [[RANK]] - code - src/lib/importDiff.ts
+- [[before]] - code - scripts/test-import-report.mjs
+- [[before50]] - code - scripts/test-import-report.mjs
+- [[check()_8]] - code - scripts/test-import-report.mjs
 - [[days()]] - code - src/lib/importDiff.ts
 - [[diffImport()]] - code - src/lib/importDiff.ts
-- [[eq()_4]] - code - scripts/test-import-diff.mjs
+- [[diffs]] - code - scripts/test-import-report.mjs
+- [[eq()_6]] - code - scripts/test-import-report.mjs
 - [[importDiff.ts]] - code - src/lib/importDiff.ts
+- [[issues]] - code - scripts/test-import-report.mjs
+- [[m_2]] - code - scripts/test-import-report.mjs
+- [[pages_2]] - code - scripts/test-import-report.mjs
 - [[personWords()]] - code - src/lib/importDiff.ts
-- [[put()]] - code - src/lib/importDiff.ts
+- [[rooms_3]] - code - scripts/test-import-report.mjs
+- [[rooms50]] - code - scripts/test-import-report.mjs
+- [[rows_2]] - code - scripts/test-import-report.mjs
 - [[span()]] - code - src/lib/importDiff.ts
 - [[squash()_2]] - code - src/lib/importDiff.ts
-- [[test-import-diff.mjs]] - code - scripts/test-import-diff.mjs
+- [[task_2]] - code - scripts/test-import-report.mjs
+- [[test-import-report.mjs]] - code - scripts/test-import-report.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,19 +44,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 45]]
-- 5 edges to [[_COMMUNITY_Community 5]]
+- 11 edges to [[_COMMUNITY_Community 45]]
 - 5 edges to [[_COMMUNITY_Community 22]]
+- 4 edges to [[_COMMUNITY_Community 36]]
 - 4 edges to [[_COMMUNITY_Community 12]]
-- 3 edges to [[_COMMUNITY_Community 31]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 46]]
+- 3 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 31]]
+- 2 edges to [[_COMMUNITY_Community 7]]
 - 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 46]]
 
 ## Top bridge nodes
-- [[importDiff.ts]] - degree 24, connects to 6 communities
+- [[importDiff.ts]] - degree 24, connects to 7 communities
+- [[test-import-report.mjs]] - degree 25, connects to 5 communities
 - [[diffImport()]] - degree 16, connects to 5 communities
-- [[test-import-diff.mjs]] - degree 15, connects to 5 communities
-- [[cellMarks()]] - degree 10, connects to 3 communities
-- [[2026-11-27 · Schedule import accuracy Stage 7 (automatic comparison)]] - degree 3, connects to 1 community
+- [[Diff]] - degree 2, connects to 1 community
+- [[2026-11-27 · After Stage 14 model, GA Complab, capacity 55]] - degree 2, connects to 1 community

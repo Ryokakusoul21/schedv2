@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/TempPassword.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 71"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_71
 ---
 
 # TempPasswordCard()
@@ -19,4 +19,4 @@ tags:
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[copy()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_71

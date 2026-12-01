@@ -4,10 +4,9 @@
 // marked delivered, so it catches up (within 24 h) once configured.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
-import { mailConfigured, sendMail } from '../_shared/mail.ts'
+import { mailConfigured, sendNotification } from '../_shared/mail.ts'
 
 const env = (k: string) => Deno.env.get(k) ?? ''
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 interface Note { id: string; user_id: string; type: string; title: string; body: string | null; payload: Record<string, string>; emailed_at: string | null; pushed_at: string | null }
 
@@ -43,19 +42,16 @@ Deno.serve(async (req) => {
   const mailOn = mailConfigured(env)
   const pushOn = !!env('VAPID_PUBLIC_KEY') && !!env('VAPID_PRIVATE_KEY') && !!env('VAPID_SUBJECT')
   if (pushOn) webpush.setVapidDetails(env('VAPID_SUBJECT'), env('VAPID_PUBLIC_KEY'), env('VAPID_PRIVATE_KEY'))
-  const base = env('APP_URL').replace(/\/$/, '')
   let emailed = 0, pushed = 0
 
   for (const n of notes as Note[]) {
     const u = prof.get(n.user_id)
-    const link = base + pathFor(n)
 
     if (!n.emailed_at && mailOn) {
       if (!u?.active || !u.email || !u.email_notifications) {
         await db.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', n.id) // opted out: nothing to send
       } else {
-        const ok = await sendMail(env, u.email, n.title,
-          `<p><strong>${esc(n.title)}</strong></p>${n.body ? `<p>${esc(n.body)}</p>` : ''}<p><a href="${esc(link)}">Open</a></p>`)
+        const ok = await sendNotification(env, u.email, n, pathFor(n))
         if (ok) { emailed++; await db.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', n.id) }
         // On failure leave emailed_at null so the next run retries (bounded by the 24 h window).
       }

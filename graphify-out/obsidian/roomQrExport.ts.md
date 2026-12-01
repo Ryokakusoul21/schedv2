@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/roomQrExport.ts"
 type: "code"
-community: "Community 1"
+community: "Community 25"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_25
 ---
 
 # roomQrExport.ts
@@ -25,4 +25,4 @@ tags:
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_25

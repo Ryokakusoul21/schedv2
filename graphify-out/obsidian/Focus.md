@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomTimeline.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 69"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_69
 ---
 
 # Focus
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]
-- [[Props_2]] - `references` [EXTRACTED]
+- [[Props]] - `references` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_69

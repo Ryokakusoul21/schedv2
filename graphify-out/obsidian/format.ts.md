@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 2"
+community: "Community 69"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_69
 ---
 
 # format.ts
@@ -17,6 +17,7 @@ tags:
 - [[Book.tsx]] - `imports_from` [EXTRACTED]
 - [[BookConfirm.tsx]] - `imports_from` [EXTRACTED]
 - [[Bookings.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[Hero.tsx]] - `imports_from` [EXTRACTED]
@@ -29,7 +30,7 @@ tags:
 - [[VenueBooking.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueDetail.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueReservations.tsx]] - `imports_from` [EXTRACTED]
-- [[fmtDate()]] - `contains` [EXTRACTED]
+- [[fmtDate()_1]] - `contains` [EXTRACTED]
 - [[fmtDay()]] - `contains` [EXTRACTED]
 - [[fmtRange()]] - `contains` [EXTRACTED]
 - [[fmtTime()]] - `contains` [EXTRACTED]
@@ -41,4 +42,4 @@ tags:
 - [[test-format.mjs]] - `imports_from` [EXTRACTED]
 - [[todayLong()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_69

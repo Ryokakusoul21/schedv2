@@ -14,12 +14,11 @@ tags:
 ## Connections
 - [[Note]] - `contains` [EXTRACTED]
 - [[env()_10]] - `contains` [EXTRACTED]
-- [[esc()_1]] - `contains` [EXTRACTED]
 - [[mail.ts]] - `imports_from` [EXTRACTED]
 - [[mailConfigured()]] - `imports` [EXTRACTED]
 - [[pathFor()]] - `contains` [EXTRACTED]
 - [[ref_https]] - `imports_from` [EXTRACTED]
 - [[ref_npm_web_push_3_6_7]] - `imports_from` [EXTRACTED]
-- [[sendMail()]] - `imports` [EXTRACTED]
+- [[sendNotification()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

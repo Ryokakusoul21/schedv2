@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/printRows.ts"
 type: "code"
-community: "Community 53"
+community: "Community 1"
 location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_1
 ---
 
 # roomRows()
@@ -18,4 +18,4 @@ tags:
 - [[printRows.ts]] - `contains` [EXTRACTED]
 - [[test-print-rows.mjs]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_1

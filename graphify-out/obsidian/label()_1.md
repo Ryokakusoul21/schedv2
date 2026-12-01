@@ -12,7 +12,7 @@ tags:
 # label()
 
 ## Connections
-- [[clock()_1]] - `calls` [EXTRACTED]
+- [[clock()_2]] - `calls` [EXTRACTED]
 - [[importCommand.ts]] - `contains` [EXTRACTED]
 - [[planCommand()]] - `calls` [EXTRACTED]
 - [[secCode()]] - `calls` [EXTRACTED]

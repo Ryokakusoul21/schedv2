@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 124"
+community: "Community 18"
 location: "L119"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_124
+  - community/Community_18
 ---
 
 # ROOM_IMPORT_TEMPLATE
@@ -15,4 +15,4 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_124
+#graphify/code #graphify/EXTRACTED #community/Community_18

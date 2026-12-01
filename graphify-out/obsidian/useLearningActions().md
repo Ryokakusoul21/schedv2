@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[SavedAnswers()]] - `calls` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_2]] - `calls` [EXTRACTED]
+- [[rpc()_4]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_7

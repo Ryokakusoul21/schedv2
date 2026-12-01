@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/view.tsx"
+source_file: "src/lib/auth.tsx"
 type: "code"
-community: "Community 60"
-location: "L10"
+community: "Community 54"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_54
 ---
 
 # Ctx
 
 ## Connections
-- [[view.tsx]] - `contains` [EXTRACTED]
+- [[auth.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_54

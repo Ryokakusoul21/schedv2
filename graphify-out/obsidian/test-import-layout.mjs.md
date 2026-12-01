@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[buildImport()]] - `imports` [EXTRACTED]
-- [[check()_4]] - `contains` [EXTRACTED]
+- [[check()_6]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
 - [[importLayout.ts]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]

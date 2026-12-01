@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[AppShell()]] - `calls` [EXTRACTED]
 - [[AppShell.tsx]] - `contains` [EXTRACTED]
+- [[MoreSheet()]] - `calls` [EXTRACTED]
 - [[useApprovals()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_60

@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useVenues.ts"
 type: "code"
-community: "Community 18"
+community: "Community 53"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_53
 ---
 
 # useVenues.ts
@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[DetailKey]] - `contains` [EXTRACTED]
 - [[Venue]] - `contains` [EXTRACTED]
 - [[VenueBooking.tsx]] - `imports_from` [EXTRACTED]
@@ -28,4 +29,4 @@ tags:
 - [[useVenueDay()]] - `contains` [EXTRACTED]
 - [[useVenues()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_53

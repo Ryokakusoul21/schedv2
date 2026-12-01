@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 72"
 location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # Issue
@@ -15,4 +15,4 @@ tags:
 - [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
 - [[Tone_1]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

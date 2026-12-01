@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importCheck.ts"
+source_file: "scripts/import-accuracy.mjs"
 type: "code"
-community: "Community 64"
-location: "L12"
+community: "Community 55"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_55
 ---
 
 # DAY
 
 ## Connections
-- [[importCheck.ts]] - `contains` [EXTRACTED]
+- [[import-accuracy.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_55

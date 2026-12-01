@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/types.ts"
 type: "code"
-community: "Community 11"
+community: "Community 54"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_54
 ---
 
 # Booking
@@ -15,4 +15,4 @@ tags:
 - [[types.ts]] - `contains` [EXTRACTED]
 - [[useData.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_54

@@ -12,7 +12,7 @@ tags:
 # Card()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Book()]] - `calls` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]
@@ -24,9 +24,9 @@ tags:
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
 - [[Buildings()]] - `calls` [EXTRACTED]
 - [[Buildings.tsx]] - `imports` [EXTRACTED]
+- [[BulkImport()]] - `calls` [EXTRACTED]
 - [[ChangePassword()]] - `calls` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports` [EXTRACTED]
-- [[CreateUserForm()]] - `calls` [EXTRACTED]
 - [[DayTimetable()]] - `calls` [EXTRACTED]
 - [[Departments()]] - `calls` [EXTRACTED]
 - [[Departments.tsx]] - `imports` [EXTRACTED]

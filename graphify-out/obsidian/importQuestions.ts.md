@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importQuestions.ts"
 type: "code"
-community: "Community 38"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_11
 ---
 
 # importQuestions.ts
@@ -20,7 +20,7 @@ tags:
 - [[Question]] - `contains` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
 - [[b()]] - `contains` [EXTRACTED]
-- [[clock()_2]] - `contains` [EXTRACTED]
+- [[clock()]] - `contains` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[importReport.ts]] - `imports_from` [EXTRACTED]
 - [[importReviewState.ts]] - `imports_from` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[test-import-questions.mjs]] - `imports_from` [EXTRACTED]
 - [[where()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_11

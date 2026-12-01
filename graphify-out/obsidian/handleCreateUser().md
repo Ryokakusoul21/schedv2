@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 3"
-location: "L85"
+community: "Community 43"
+location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # handleCreateUser()
@@ -18,4 +18,4 @@ tags:
 - [[credentials.ts]] - `contains` [EXTRACTED]
 - [[reply()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

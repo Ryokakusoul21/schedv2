@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-report.mjs"
+source_file: "scripts/test-import-learning.mjs"
 type: "code"
-community: "Community 64"
+community: "Community 5"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_5
 ---
 
 # task
 
 ## Connections
-- [[test-import-report.mjs]] - `contains` [EXTRACTED]
+- [[test-import-learning.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_5

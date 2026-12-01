@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useApprovals.ts"
 type: "code"
-community: "Community 18"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_72
 ---
 
 # useApprovals.ts
@@ -21,4 +21,4 @@ tags:
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[useApprovals()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_72

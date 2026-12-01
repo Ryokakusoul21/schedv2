@@ -1,11 +1,11 @@
 ---
 type: community
-members: 24
+members: 32
 ---
 
 # Community 35
 
-**Members:** 24 nodes
+**Members:** 32 nodes
 
 ## Members
 - [[@electric-sqlpglite]] - concept - package.json
@@ -16,6 +16,8 @@ members: 24
 - [[@typesreact-dom]] - concept - package.json
 - [[@typesreact-dom@18.3.7]] - code - package.json
 - [[@typesreact@18.3.31]] - code - package.json
+- [[@vitejsplugin-react]] - concept - package.json
+- [[@vitejsplugin-react@6.3.0]] - code - package.json
 - [[autoprefixer]] - concept - package.json
 - [[autoprefixer@10.6.2]] - code - package.json
 - [[devDependencies]] - code - package.json
@@ -26,10 +28,16 @@ members: 24
 - [[private]] - code - package.json
 - [[tailwindcss_1]] - concept - package.json
 - [[tailwindcss@3.4.19]] - code - package.json
+- [[test-auth-dist-browser.mjs]] - code - scripts/test-auth-dist-browser.mjs
 - [[type]] - code - package.json
 - [[typescript]] - concept - package.json
 - [[typescript@7.0.2]] - code - package.json
 - [[version]] - code - package.json
+- [[vite]] - concept - package.json
+- [[vite-plugin-pwa]] - concept - package.json
+- [[vite-plugin-pwa@2.0.0]] - code - package.json
+- [[vite.config.ts]] - code - vite.config.ts
+- [[vite@8.3.8]] - code - package.json
 - [[write-excel-file]] - concept - package.json
 - [[write-excel-file@4.1.1]] - code - package.json
 
@@ -41,16 +49,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 75]]
-- 3 edges to [[_COMMUNITY_Community 18]]
-- 3 edges to [[_COMMUNITY_Community 61]]
-- 2 edges to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 71]]
+- 2 edges to [[_COMMUNITY_Community 61]]
+- 2 edges to [[_COMMUNITY_Community 53]]
 - 2 edges to [[_COMMUNITY_Community 45]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 13]]
 - 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 48]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 56]]
 - 1 edge to [[_COMMUNITY_Community 77]]
+- 1 edge to [[_COMMUNITY_Community 67]]
 - 1 edge to [[_COMMUNITY_Community 62]]
 - 1 edge to [[_COMMUNITY_Community 9]]
 - 1 edge to [[_COMMUNITY_Community 52]]
@@ -60,4 +69,4 @@ SORT file.name ASC
 - [[package.json]] - degree 32, connects to 10 communities
 - [[@electric-sqlpglite]] - degree 4, connects to 2 communities
 - [[write-excel-file]] - degree 4, connects to 2 communities
-- [[devDependencies]] - degree 13, connects to 1 community
+- [[test-auth-dist-browser.mjs]] - degree 2, connects to 1 community

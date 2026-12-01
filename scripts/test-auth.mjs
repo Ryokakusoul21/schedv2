@@ -93,6 +93,25 @@ await test('change password: a failure to write the audit event does not undo a 
   const { r } = await change('Temp-Pass-9x!Q', 'river-Lamp-4821', { logEvent: async () => { throw new Error('log down') } }); assert.equal(r.status, 200)
 })
 
+// ============================ recover password ============================
+const recoverDeps = (over = {}) => {
+  const calls = []
+  return { calls, d: { user: { id: UUID, email: 'jane.cruz@school.edu' }, rateOk: async () => true,
+    setPassword: async (id, pw) => { calls.push(['set', id, pw]) }, clearMustChange: async (id) => { calls.push(['clear', id]) },
+    logEvent: async (a) => { calls.push(['log', a]) }, ...over } }
+}
+await test('recover password: success sets the password, clears the temporary flag and logs recovery', async () => {
+  const { calls, d } = recoverDeps(); const r = await C.handleRecoverPassword({ new_password: 'river-Lamp-4821' }, d)
+  assert.equal(r.status, 200); assert.deepEqual(calls, [['set', UUID, 'river-Lamp-4821'], ['clear', UUID], ['log', 'password_recovered']])
+})
+await test('recover password: weak password, malformed request and rate limit are refused', async () => {
+  for (const body of [null, {}, { new_password: 'short1' }, { new_password: 'jane.cruz-9999-xx' }]) {
+    const { calls, d } = recoverDeps(); const r = await C.handleRecoverPassword(body, d); assert.equal(r.status, 400); assert.deepEqual(calls, [])
+  }
+  let set = 0; const { d } = recoverDeps({ rateOk: async () => false, setPassword: async () => { set++ } })
+  assert.equal((await C.handleRecoverPassword({ new_password: 'river-Lamp-4821' }, d)).status, 429); assert.equal(set, 0)
+})
+
 // ============================ admin: reset password ============================
 const resetDeps = (over = {}) => {
   const calls = []

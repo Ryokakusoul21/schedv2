@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importCommand.ts"
 type: "code"
-community: "Community 36"
+community: "Community 5"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_5
 ---
 
 # Rule
@@ -15,4 +15,4 @@ tags:
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[importCommand.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_5

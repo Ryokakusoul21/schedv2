@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 70"
+community: "Community 69"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_69
 ---
 
 # fmtTime()
@@ -15,6 +15,8 @@ tags:
 - [[Book.tsx]] - `imports` [EXTRACTED]
 - [[BookConfirm()]] - `calls` [EXTRACTED]
 - [[BookConfirm.tsx]] - `imports` [EXTRACTED]
+- [[Campus3D()]] - `calls` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports` [EXTRACTED]
 - [[DayTimetable()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
@@ -32,4 +34,4 @@ tags:
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[format.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_69

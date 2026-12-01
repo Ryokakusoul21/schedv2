@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 3"
-location: "L111"
+community: "Community 43"
+location: "L135"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # .setBanned()
@@ -15,4 +15,4 @@ tags:
 - [[ActiveDeps]] - `method` [EXTRACTED]
 - [[handleSetActive()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

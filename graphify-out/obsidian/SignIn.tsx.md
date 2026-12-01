@@ -12,7 +12,7 @@ tags:
 # SignIn.tsx
 
 ## Connections
-- [[@supabasesupabase-js_6]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[CalI()]] - `indirect_call` [INFERRED]
 - [[DoorI()]] - `indirect_call` [INFERRED]

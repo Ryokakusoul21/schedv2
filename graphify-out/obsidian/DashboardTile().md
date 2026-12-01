@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DashboardFrame.tsx"
 type: "code"
-community: "Community 11"
+community: "Community 121"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_121
 ---
 
 # DashboardTile()
@@ -20,4 +20,4 @@ tags:
 - [[FacultyDashboard()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_121

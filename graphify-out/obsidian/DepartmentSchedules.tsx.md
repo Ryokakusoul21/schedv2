@@ -1,19 +1,19 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 78"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_78
 ---
 
 # DepartmentSchedules.tsx
 
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
-- [[DAYS_1]] - `contains` [EXTRACTED]
+- [[DAYS_3]] - `contains` [EXTRACTED]
 - [[DepartmentSchedules()]] - `contains` [EXTRACTED]
 - [[DeptCard()]] - `contains` [EXTRACTED]
 - [[DeptSchedule]] - `imports` [EXTRACTED]
@@ -25,7 +25,7 @@ tags:
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[TimetableModal()]] - `contains` [EXTRACTED]
-- [[addDays()_3]] - `contains` [EXTRACTED]
+- [[addDays()_4]] - `contains` [EXTRACTED]
 - [[band()]] - `contains` [EXTRACTED]
 - [[cx()]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
@@ -37,10 +37,10 @@ tags:
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
 - [[time()]] - `contains` [EXTRACTED]
-- [[todayKey()_1]] - `contains` [EXTRACTED]
+- [[todayKey()_2]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useDepartmentSchedules()]] - `imports` [EXTRACTED]
 - [[useDepartmentTimetable()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_78

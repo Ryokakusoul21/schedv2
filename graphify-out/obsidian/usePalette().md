@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[Account.tsx]] - `imports` [EXTRACTED]
 - [[Appearance()]] - `calls` [EXTRACTED]
-- [[choose()_1]] - `contains` [EXTRACTED]
+- [[choose()]] - `contains` [EXTRACTED]
 - [[readPalette()]] - `indirect_call` [INFERRED]
 - [[theme.ts]] - `contains` [EXTRACTED]
 

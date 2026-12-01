@@ -1,20 +1,24 @@
 ---
 type: community
-members: 7
+members: 11
 ---
 
 # Community 43
 
-**Members:** 7 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[SavedAnswers()]] - code - src/components/SavedAnswers.tsx
-- [[aliasRow()]] - code - src/components/SavedAnswers.tsx
-- [[day()]] - code - src/components/SavedAnswers.tsx
-- [[roomCode()]] - code - src/components/SavedAnswers.tsx
-- [[ruleRow()]] - code - src/components/SavedAnswers.tsx
-- [[save()_4]] - code - src/components/SavedAnswers.tsx
-- [[shown()]] - code - src/components/SavedAnswers.tsx
+- [[dot-callerIsAdmin()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-setBanned()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-updateActiveAsCaller()]] - code - supabase/functions/_shared/credentials.ts
+- [[ActiveDeps]] - code - supabase/functions/_shared/credentials.ts
+- [[create()_2]] - code - scripts/test-auth.mjs
+- [[createDeps()]] - code - scripts/test-auth.mjs
+- [[handleCreateUser()]] - code - supabase/functions/_shared/credentials.ts
+- [[handleRecoverPassword()]] - code - supabase/functions/_shared/credentials.ts
+- [[handleResetPassword()]] - code - supabase/functions/_shared/credentials.ts
+- [[handleSetActive()]] - code - supabase/functions/_shared/credentials.ts
+- [[reply()]] - code - supabase/functions/_shared/credentials.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,14 +28,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 18]]
-- 2 edges to [[_COMMUNITY_Community 7]]
+- 6 edges to [[_COMMUNITY_Community 74]]
+- 5 edges to [[_COMMUNITY_Community 3]]
+- 4 edges to [[_COMMUNITY_Community 17]]
 - 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 70]]
 
 ## Top bridge nodes
-- [[SavedAnswers()]] - degree 13, connects to 5 communities
-- [[aliasRow()]] - degree 6, connects to 1 community
-- [[day()]] - degree 3, connects to 1 community
-- [[ruleRow()]] - degree 3, connects to 1 community
+- [[handleSetActive()]] - degree 7, connects to 3 communities
+- [[handleResetPassword()]] - degree 5, connects to 3 communities
+- [[handleRecoverPassword()]] - degree 4, connects to 3 communities
+- [[reply()]] - degree 6, connects to 2 communities
+- [[handleCreateUser()]] - degree 5, connects to 2 communities

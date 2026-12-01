@@ -1,32 +1,44 @@
 ---
 type: community
-members: 19
+members: 31
 ---
 
 # Community 24
 
-**Members:** 19 nodes
+**Members:** 31 nodes
 
 ## Members
-- [[MAX_SCHEDULE_BYTES]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[MAX_SHEET_CHARS]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[ParsedSchedule]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[RoomRef]] - code - supabase/functions/_shared/schedule.ts
-- [[SCHEDULE_SYSTEM]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[ScheduleKind]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[cfg_1]] - code - scripts/test-live-schedule.mjs
-- [[client_1]] - code - scripts/test-live-schedule.mjs
-- [[cors_8]] - code - supabase/functions/parse-schedule/index.ts
-- [[decodeBase64()]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[env()_9]] - code - supabase/functions/parse-schedule/index.ts
-- [[parse-scheduleindex.ts]] - code - supabase/functions/parse-schedule/index.ts
-- [[ref_node_timers]] - concept
-- [[reply_9]] - code - supabase/functions/parse-schedule/index.ts
-- [[rooms_2]] - code - scripts/test-live-schedule.mjs
-- [[s()_1]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[schedule-ai.ts]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[sniffScheduleFile()]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[test-live-schedule.mjs]] - code - scripts/test-live-schedule.mjs
+- [[2026-11-24 AI Scheduling floating assistant]] - document - docs/DECISIONS.md
+- [[BookArgs]] - code - src/hooks/useBooking.ts
+- [[Bookings()]] - code - src/pages/Bookings.tsx
+- [[Bookings.tsx]] - code - src/pages/Bookings.tsx
+- [[FindArgs]] - code - src/hooks/useBooking.ts
+- [[LIVE]] - code - src/pages/Bookings.tsx
+- [[MyPhoto]] - code - src/hooks/usePhotos.ts
+- [[PhotoRow()]] - code - src/pages/Bookings.tsx
+- [[Result]] - code - src/hooks/usePhotos.ts
+- [[ReviewRow]] - code - src/hooks/usePhotos.ts
+- [[SeriesResult]] - code - src/hooks/useBooking.ts
+- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
+- [[WaitRow]] - code - src/hooks/useBooking.ts
+- [[finalResult()]] - code - src/hooks/usePhotos.ts
+- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
+- [[rpc()_1]] - code - src/hooks/useBooking.ts
+- [[rpc()_2]] - code - src/hooks/usePhotos.ts
+- [[tone_2]] - code - src/pages/Bookings.tsx
+- [[upcomingInSeries()]] - code - src/pages/Bookings.tsx
+- [[useBook()]] - code - src/hooks/useBooking.ts
+- [[useBooking.ts]] - code - src/hooks/useBooking.ts
+- [[useCancelBooking()]] - code - src/hooks/useBooking.ts
+- [[useContestPhoto()]] - code - src/hooks/usePhotos.ts
+- [[useFindRooms()]] - code - src/hooks/useBooking.ts
+- [[useJoinWaitlist()]] - code - src/hooks/useBooking.ts
+- [[useLeaveWaitlist()]] - code - src/hooks/useBooking.ts
+- [[useMyBookings()]] - code - src/hooks/useData.ts
+- [[useMyPhotos()]] - code - src/hooks/usePhotos.ts
+- [[useMyWaitlist()]] - code - src/hooks/useBooking.ts
+- [[usePhotos.ts]] - code - src/hooks/usePhotos.ts
+- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,22 +48,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 13]]
-- 8 edges to [[_COMMUNITY_Community 6]]
-- 6 edges to [[_COMMUNITY_Community 14]]
-- 4 edges to [[_COMMUNITY_Community 17]]
-- 3 edges to [[_COMMUNITY_Community 41]]
-- 2 edges to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 40]]
-- 1 edge to [[_COMMUNITY_Community 52]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 30]]
+- 18 edges to [[_COMMUNITY_Community 10]]
+- 17 edges to [[_COMMUNITY_Community 53]]
+- 16 edges to [[_COMMUNITY_Community 69]]
+- 13 edges to [[_COMMUNITY_Community 71]]
+- 6 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 25]]
+- 4 edges to [[_COMMUNITY_Community 58]]
+- 3 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 0]]
+- 2 edges to [[_COMMUNITY_Community 89]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 54]]
 
 ## Top bridge nodes
-- [[schedule-ai.ts]] - degree 21, connects to 6 communities
-- [[test-live-schedule.mjs]] - degree 20, connects to 6 communities
-- [[parse-scheduleindex.ts]] - degree 20, connects to 4 communities
-- [[ref_node_timers]] - degree 4, connects to 3 communities
-- [[RoomRef]] - degree 3, connects to 2 communities
+- [[Bookings.tsx]] - degree 37, connects to 7 communities
+- [[usePhotos.ts]] - degree 24, connects to 6 communities
+- [[Bookings()]] - degree 20, connects to 6 communities
+- [[VenueReservations()]] - degree 8, connects to 5 communities
+- [[useBooking.ts]] - degree 22, connects to 3 communities

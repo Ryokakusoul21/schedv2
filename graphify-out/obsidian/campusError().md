@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useCampus.ts"
 type: "code"
-community: "Community 53"
+community: "Community 1"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_1
 ---
 
 # campusError()
@@ -18,11 +18,11 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports` [EXTRACTED]
 - [[deleteFloor()]] - `calls` [EXTRACTED]
-- [[run()_1]] - `calls` [EXTRACTED]
-- [[save()_5]] - `calls` [EXTRACTED]
-- [[save()_6]] - `calls` [EXTRACTED]
-- [[save()_7]] - `calls` [EXTRACTED]
-- [[setActive()_1]] - `calls` [EXTRACTED]
+- [[run()]] - `calls` [EXTRACTED]
+- [[save()]] - `calls` [EXTRACTED]
+- [[save()_1]] - `calls` [EXTRACTED]
+- [[save()_2]] - `calls` [EXTRACTED]
+- [[setActive()]] - `calls` [EXTRACTED]
 - [[useCampus.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_1

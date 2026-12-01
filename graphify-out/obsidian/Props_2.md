@@ -1,20 +1,17 @@
 ---
-source_file: "src/components/AssistantChat.tsx"
+source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 2"
-location: "L24"
+community: "Community 69"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_69
 ---
 
 # Props
 
 ## Connections
-- [[AssistantChat.tsx]] - `contains` [EXTRACTED]
-- [[BookingExtras]] - `references` [EXTRACTED]
-- [[Focus]] - `references` [EXTRACTED]
-- [[FoundRoom]] - `references` [EXTRACTED]
+- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_69

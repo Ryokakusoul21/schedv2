@@ -1,18 +1,18 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 71"
 location: "L86"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_71
 ---
 
 # SectionTitle()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Bookings()]] - `calls` [EXTRACTED]
 - [[Bookings.tsx]] - `imports` [EXTRACTED]
@@ -34,4 +34,4 @@ tags:
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_71

@@ -1,18 +1,19 @@
 ---
-source_file: "src/pages/Analytics.tsx"
+source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 78"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_78
 ---
 
 # addDays()
 
 ## Connections
-- [[Analytics()]] - `calls` [EXTRACTED]
-- [[Analytics.tsx]] - `contains` [EXTRACTED]
+- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
+- [[TimetableModal()]] - `calls` [EXTRACTED]
+- [[mondayOf()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_78

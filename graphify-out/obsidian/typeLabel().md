@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 124"
+community: "Community 1"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_124
+  - community/Community_1
 ---
 
 # typeLabel()
@@ -14,9 +14,11 @@ tags:
 ## Connections
 - [[BuildingDetail()]] - `calls` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
+- [[Campus3D()]] - `calls` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `contains` [EXTRACTED]
 - [[filterRooms()]] - `calls` [EXTRACTED]
 - [[lookup()]] - `calls` [EXTRACTED]
 - [[roomsCsv()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_124
+#graphify/code #graphify/EXTRACTED #community/Community_1

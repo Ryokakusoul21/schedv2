@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomDialog.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 1"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_1
 ---
 
 # RoomDialog()
@@ -20,10 +20,10 @@ tags:
 - [[QrPanel()]] - `calls` [EXTRACTED]
 - [[ReferencePhoto()]] - `calls` [EXTRACTED]
 - [[RoomDialog.tsx]] - `contains` [EXTRACTED]
-- [[save()_7]] - `contains` [EXTRACTED]
+- [[save()_2]] - `contains` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 - [[useFloors]] - `calls` [EXTRACTED]
 - [[useRefreshCampus()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_1

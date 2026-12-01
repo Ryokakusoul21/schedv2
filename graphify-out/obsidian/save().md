@@ -1,17 +1,19 @@
 ---
-source_file: "src/pages/Users.tsx"
+source_file: "src/components/BuildingDialog.tsx"
 type: "code"
-community: "Community 10"
-location: "L42"
+community: "Community 1"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_1
 ---
 
 # save()
 
 ## Connections
-- [[UserEditor()]] - `contains` [EXTRACTED]
+- [[BuildingDialog()]] - `contains` [EXTRACTED]
+- [[campusError()]] - `calls` [EXTRACTED]
+- [[toJpeg()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_1

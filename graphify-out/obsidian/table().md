@@ -1,18 +1,17 @@
 ---
-source_file: "src/hooks/useStaffData.ts"
+source_file: "scripts/test-ui.mjs"
 type: "code"
-community: "Community 25"
-location: "L66"
+community: "Community 48"
+location: "L88"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_48
 ---
 
 # table()
 
 ## Connections
-- [[ok()]] - `calls` [EXTRACTED]
-- [[useStaffData.ts]] - `contains` [EXTRACTED]
+- [[test-ui.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_48

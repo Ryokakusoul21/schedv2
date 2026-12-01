@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[Analytics()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `contains` [EXTRACTED]
+- [[BookingInsights()]] - `calls` [EXTRACTED]
 - [[Trend()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_27

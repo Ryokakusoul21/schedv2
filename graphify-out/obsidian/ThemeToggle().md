@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AppShell.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 33"
 location: "L81"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_33
 ---
 
 # ThemeToggle()
@@ -16,4 +16,4 @@ tags:
 - [[AppShell.tsx]] - `contains` [EXTRACTED]
 - [[useTheme()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_33

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/VenueReservations.tsx"
 type: "code"
-community: "Community 70"
+community: "Community 24"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_24
 ---
 
 # VenueReservations()
@@ -21,4 +21,4 @@ tags:
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[parseRange()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_24

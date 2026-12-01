@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/FacultyDashboard.tsx"
 type: "code"
-community: "Community 11"
+community: "Community 121"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_121
 ---
 
 # FacultyDashboard.tsx
@@ -22,7 +22,7 @@ tags:
 - [[FacultyDashboard()]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[StatusDot()]] - `imports` [EXTRACTED]
-- [[fmtDate()]] - `imports` [EXTRACTED]
+- [[fmtDate()_1]] - `imports` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[parseRange()]] - `imports` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[useLatestFlaggedPhoto()]] - `imports` [EXTRACTED]
 - [[useRoomsNow()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_121

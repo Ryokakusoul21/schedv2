@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[NotificationPanel()]] - `calls` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_1]] - `calls` [EXTRACTED]
+- [[rpc()_3]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_63

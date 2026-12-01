@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AvatarEditor.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 71"
 location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_71
 ---
 
 # use()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[CameraDialog()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_71

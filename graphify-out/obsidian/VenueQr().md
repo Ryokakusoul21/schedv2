@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/VenueQr.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 25"
 location: "L36"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_25
 ---
 
 # VenueQr()
@@ -24,4 +24,4 @@ tags:
 - [[readVenueSign()]] - `calls` [EXTRACTED]
 - [[useView()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_25

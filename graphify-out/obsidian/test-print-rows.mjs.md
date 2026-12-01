@@ -20,7 +20,7 @@ tags:
 - [[nameWithoutCode()]] - `calls` [EXTRACTED]
 - [[printRows.ts]] - `imports_from` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
-- [[room()_1]] - `contains` [EXTRACTED]
+- [[room()]] - `contains` [EXTRACTED]
 - [[roomRows()]] - `calls` [EXTRACTED]
 - [[test()_2]] - `contains` [EXTRACTED]
 

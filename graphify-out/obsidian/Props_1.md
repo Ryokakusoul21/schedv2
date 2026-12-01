@@ -1,17 +1,19 @@
 ---
-source_file: "src/components/BookConfirm.tsx"
+source_file: "src/components/RoomResults.tsx"
 type: "code"
-community: "Community 18"
-location: "L11"
+community: "Community 69"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_69
 ---
 
 # Props
 
 ## Connections
-- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
+- [[FindResult]] - `references` [EXTRACTED]
+- [[FoundRoom]] - `references` [EXTRACTED]
+- [[RoomResults.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_69

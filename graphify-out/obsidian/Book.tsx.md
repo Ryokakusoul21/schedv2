@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_58
 ---
 
 # Book.tsx
@@ -31,11 +31,9 @@ tags:
 - [[DirectTimes()]] - `contains` [EXTRACTED]
 - [[DirectoryRoom]] - `imports` [EXTRACTED]
 - [[DirectoryRoomDetails()]] - `imports` [EXTRACTED]
-- [[DirectoryRoomList()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[Field()]] - `imports` [EXTRACTED]
 - [[Floor]] - `imports` [EXTRACTED]
-- [[FloorDirectory()]] - `imports` [EXTRACTED]
 - [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
 - [[FloorPlanView()]] - `imports` [EXTRACTED]
 - [[Focus]] - `imports` [EXTRACTED]
@@ -65,7 +63,7 @@ tags:
 - [[roomAvailability()]] - `imports` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomDisplayName()]] - `imports` [EXTRACTED]
-- [[toIso()]] - `contains` [EXTRACTED]
+- [[toIso()_1]] - `contains` [EXTRACTED]
 - [[toMin()]] - `imports` [EXTRACTED]
 - [[types.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
@@ -84,4 +82,4 @@ tags:
 - [[validInstant()]] - `contains` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_58

@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[onFile()_1]] - `calls` [EXTRACTED]
+- [[onFile()]] - `calls` [EXTRACTED]
 - [[pdfRead.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_7

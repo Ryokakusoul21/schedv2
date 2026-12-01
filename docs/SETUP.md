@@ -37,7 +37,7 @@ Use the CLI migration history for staging. The full sequence creates the no-doub
 - **Authentication -> URL Configuration:** set **Site URL** to where the app runs (`http://localhost:5173` while testing).
 
 ### How people sign in (decided 2026-11-19)
-There are exactly two authentication screens: **Sign in**, and **Change password** (forced at first sign-in). There is no registration and no "forgot password" screen.
+Authentication includes **Sign in**, **password recovery**, and **Change password** (forced at first sign-in). Accounts are created by an administrator; users can request a reset link on the sign-in screen. Configure Supabase Auth's Site URL and Redirect URLs to include the deployed app origin, and enable the password recovery email template. There is no registration.
 1. An **admin** opens **Users -> Add user**. The app creates the account with a generated temporary password. With email configured, the user receives it by email. The administrator can also copy it when it is shown once.
 2. The admin gives that password to the person privately. The person signs in, is asked to **choose their own password**, and only then can use the app (the database refuses everything until they do).
 3. If someone forgets their password, the admin opens their row and chooses **Issue a new temporary password**.

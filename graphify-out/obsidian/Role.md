@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/types.ts"
 type: "code"
-community: "Community 11"
+community: "Community 54"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_54
 ---
 
 # Role
@@ -18,4 +18,4 @@ tags:
 - [[auth.tsx]] - `imports` [EXTRACTED]
 - [[types.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_54

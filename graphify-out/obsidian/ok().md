@@ -1,26 +1,17 @@
 ---
-source_file: "src/hooks/useStaffData.ts"
+source_file: "scripts/check-seed.mjs"
 type: "code"
-community: "Community 25"
-location: "L12"
+community: "Community 62"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_62
 ---
 
 # ok()
 
 ## Connections
-- [[table()]] - `calls` [EXTRACTED]
-- [[useDeptClasses()]] - `calls` [EXTRACTED]
-- [[useDeptRoomBookings()]] - `calls` [EXTRACTED]
-- [[useFloorPlanDrafts()]] - `calls` [EXTRACTED]
-- [[usePeople()]] - `calls` [EXTRACTED]
-- [[useProvisional()]] - `calls` [EXTRACTED]
-- [[usePublishedFloorPlans()]] - `calls` [EXTRACTED]
-- [[useStaffData.ts]] - `contains` [EXTRACTED]
-- [[useUpdateProfile()]] - `calls` [EXTRACTED]
-- [[useWrite()]] - `calls` [EXTRACTED]
+- [[check-seed.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_62

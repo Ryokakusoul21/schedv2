@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 96"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_24
 ---
 
 # usePhotos.ts
@@ -26,7 +26,7 @@ tags:
 - [[finalResult()]] - `contains` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[photoEligibility()]] - `contains` [EXTRACTED]
-- [[rpc()_4]] - `contains` [EXTRACTED]
+- [[rpc()_2]] - `contains` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[useAuth()]] - `imports` [EXTRACTED]
@@ -37,4 +37,4 @@ tags:
 - [[useSignedUrl()]] - `contains` [EXTRACTED]
 - [[useSubmitPhoto()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_24

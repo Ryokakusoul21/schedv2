@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 72"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # relTime()
@@ -17,4 +17,4 @@ tags:
 - [[PendingApprovals()]] - `calls` [EXTRACTED]
 - [[RecentActivity()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

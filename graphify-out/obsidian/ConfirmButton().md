@@ -1,18 +1,18 @@
 ---
 source_file: "src/components/form.tsx"
 type: "code"
-community: "Community 70"
+community: "Community 25"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_25
 ---
 
 # ConfirmButton()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Bookings()]] - `calls` [EXTRACTED]
 - [[Bookings.tsx]] - `imports` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[VenueReservations.tsx]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_25

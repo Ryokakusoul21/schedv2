@@ -1,16 +1,17 @@
 ---
 source_file: "read-excel-file"
 type: "code"
-community: "Community 18"
+community: "Community 71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # read-excel-file
 
 ## Connections
 - [[ImportRoomsDialog.tsx]] - `dynamic_import` [EXTRACTED]
+- [[Users.tsx]] - `dynamic_import` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_71

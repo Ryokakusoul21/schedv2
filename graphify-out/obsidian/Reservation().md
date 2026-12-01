@@ -2,7 +2,7 @@
 source_file: "src/components/RoomDirectory.tsx"
 type: "code"
 community: "Community 2"
-location: "L127"
+location: "L72"
 tags:
   - graphify/code
   - graphify/EXTRACTED

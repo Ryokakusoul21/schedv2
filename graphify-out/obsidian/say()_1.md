@@ -1,18 +1,19 @@
 ---
-source_file: "src/components/ImportReview.tsx"
+source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 45"
-location: "L130"
+community: "Community 69"
+location: "L63"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_69
 ---
 
 # say()
 
 ## Connections
-- [[ImportReview()]] - `contains` [EXTRACTED]
+- [[AssistantChat()]] - `contains` [EXTRACTED]
+- [[retime()]] - `calls` [EXTRACTED]
 - [[send()_2]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_69

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 90"
 location: "L127"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_90
 ---
 
 # Departments()
@@ -22,11 +22,11 @@ tags:
 - [[ProgramEditor()]] - `calls` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[add()]] - `contains` [EXTRACTED]
-- [[pick()]] - `contains` [EXTRACTED]
+- [[add()_2]] - `contains` [EXTRACTED]
+- [[pick()_2]] - `contains` [EXTRACTED]
 - [[statusOf()]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 - [[usePeople()]] - `calls` [EXTRACTED]
 - [[useWrite()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_90

@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 3"
-location: "L114"
+community: "Community 43"
+location: "L138"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # handleSetActive()
@@ -18,6 +18,6 @@ tags:
 - [[credentials.ts]] - `contains` [EXTRACTED]
 - [[reply()]] - `calls` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports` [EXTRACTED]
-- [[setActive()]] - `calls` [EXTRACTED]
+- [[setActive()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

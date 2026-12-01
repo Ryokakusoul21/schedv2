@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 2"
-location: "L53"
+community: "Community 69"
+location: "L61"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_69
 ---
 
 # extrasFor()
@@ -15,4 +15,4 @@ tags:
 - [[AssistantChat()]] - `contains` [EXTRACTED]
 - [[search()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_69

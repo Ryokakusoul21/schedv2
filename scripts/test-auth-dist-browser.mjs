@@ -20,6 +20,7 @@ try {
     if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'password') {
       return route.fulfill({ json: { user, access_token: 'fixture-token', refresh_token: 'fixture-refresh', expires_in: 3600, token_type: 'bearer' } })
     }
+    if (url.pathname === '/auth/v1/recover' && route.request().method() === 'POST') return route.fulfill({ status: 200, json: {} })
     if (url.pathname === '/rest/v1/profiles' && route.request().method() === 'GET') return route.fulfill({ json: profile })
     unexpected.push(url.pathname)
     return route.abort()
@@ -27,14 +28,19 @@ try {
   for (const path of ['/', '/account/password', '/register', '/forgot-password', '/reset-password', '/magic-link', '/#type=recovery']) {
     await page.goto(origin + path)
     await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
-    const otherAuth = /forgot|recover|reset|sign\s?up|register|create (?:an? )?account|magic link|sign.in link|with (?:Google|Microsoft|Facebook|Apple|GitHub)/i
+    const otherAuth = /sign\s?up|register|create (?:an? )?account|magic link|sign.in link|with (?:Google|Microsoft|Facebook|Apple|GitHub)/i
     for (const role of ['link', 'button']) {
       assert.equal(await page.getByRole(role, { name: otherAuth }).count(), 0, path)
     }
     await page.getByRole('button', { name: 'Show password' }).click()
     await page.getByRole('button', { name: 'Hide password' }).click()
     assert.ok(await page.getByRole('button', { name: /^Sign in/ }).isVisible(), path)
+    assert.ok(await page.getByRole('button', { name: 'Forgot password?' }).isVisible(), path)
   }
+  await page.locator('input[autocomplete="username"]').fill(user.email)
+  await page.getByRole('button', { name: 'Forgot password?' }).click()
+  await page.getByRole('status').getByText(/If an account exists/).waitFor()
+  await page.getByRole('button', { name: 'Back to sign in' }).click()
   await page.locator('input[autocomplete="username"]').fill(user.email)
   await page.locator('input[autocomplete="current-password"]').fill('Fixture-password1')
   await page.getByRole('button', { name: /^Sign in/ }).click()

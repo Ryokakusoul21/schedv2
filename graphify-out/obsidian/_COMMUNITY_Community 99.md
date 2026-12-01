@@ -8,11 +8,11 @@ members: 5
 **Members:** 5 nodes
 
 ## Members
-- [[@supabasesupabase-js_9]] - code - supabase/functions/purge-photos/deno.json
+- [[@supabasesupabase-js_11]] - code - supabase/functions/purge-photos/deno.json
 - [[imagescript_4]] - code - supabase/functions/purge-photos/deno.json
-- [[imports_8]] - code - supabase/functions/purge-photos/deno.json
+- [[imports_10]] - code - supabase/functions/purge-photos/deno.json
 - [[purge-photosdeno.json]] - code - supabase/functions/purge-photos/deno.json
-- [[zod_9]] - code - supabase/functions/purge-photos/deno.json
+- [[zod_10]] - code - supabase/functions/purge-photos/deno.json
 
 ## Live Query (requires Dataview plugin)
 

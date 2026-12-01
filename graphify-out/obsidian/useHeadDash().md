@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 27"
+community: "Community 72"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # useHeadDash()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[HeadDashboard()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_1]] - `calls` [EXTRACTED]
+- [[rpc()_3]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

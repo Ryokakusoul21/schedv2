@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-print-browser.mjs"
+source_file: "scripts/test-ui.mjs"
 type: "code"
-community: "Community 42"
-location: "L22"
+community: "Community 48"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_48
 ---
 
 # rooms
 
 ## Connections
-- [[test-print-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-ui.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_48

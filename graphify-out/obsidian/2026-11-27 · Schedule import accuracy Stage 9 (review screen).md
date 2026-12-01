@@ -1,12 +1,12 @@
 ---
 source_file: "docs/activity-log.md"
 type: "document"
-community: "Community 45"
+community: "Community 46"
 location: "L49"
 tags:
   - graphify/document
   - graphify/INFERRED
-  - community/Community_45
+  - community/Community_46
 ---
 
 # 2026-11-27 · Schedule import accuracy: Stage 9 (review screen)
@@ -16,4 +16,4 @@ tags:
 - [[ImportReview()]] - `references` [INFERRED]
 - [[useSaveReview()]] - `references` [INFERRED]
 
-#graphify/document #graphify/INFERRED #community/Community_45
+#graphify/document #graphify/INFERRED #community/Community_46

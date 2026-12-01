@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useVenues.ts"
 type: "code"
-community: "Community 18"
+community: "Community 53"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_53
 ---
 
 # DetailKey
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[useVenues.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_53

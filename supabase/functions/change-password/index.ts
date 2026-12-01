@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js'
 import { handleChangePassword } from '../_shared/credentials.ts'
 import { bearerOf } from '../_shared/guard.ts'
 import { corsFor, responder } from '../_shared/http.ts'
+import { notifyChanged } from '../_shared/password-notice.ts'
 
 const env = (k: string) => Deno.env.get(k)
 const cors = corsFor(env('ALLOWED_ORIGIN'))
@@ -40,7 +41,10 @@ Deno.serve(async (req) => {
       clearMustChange: async (id) => { const { error } = await service.from('profiles').update({ must_change_password: false }).eq('id', id); if (error) throw error },
       logEvent: async (action) => { await service.from('audit_log').insert({ actor_id: user.id, action, entity: 'profile', entity_id: user.id, detail: {} }) },
     })
-    if (out.status === 200) await service.auth.admin.signOut(bearerOf(req), 'others').catch(() => undefined) // best effort: end other sessions
+    if (out.status === 200) {
+      await service.auth.admin.signOut(bearerOf(req), 'others').catch(() => undefined) // best effort: end other sessions
+      await notifyChanged(service, env, user)
+    }
     return reply(out.body, out.status)
   } catch (e) {
     console.error('[change-password] unexpected', (e as Error).name)

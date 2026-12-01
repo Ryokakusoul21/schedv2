@@ -2,7 +2,7 @@
 source_file: "src/components/AppShell.tsx"
 type: "code"
 community: "Community 60"
-location: "L126"
+location: "L150"
 tags:
   - graphify/code
   - graphify/EXTRACTED

@@ -8,33 +8,33 @@ members: 27
 **Members:** 27 nodes
 
 ## Members
-- [[CheckCode]] - code - src/lib/importCheck.ts
-- [[CheckIssue]] - code - src/lib/importCheck.ts
-- [[DAY_6]] - code - src/lib/importCheck.ts
-- [[RoomCap]] - code - src/lib/importCheck.ts
-- [[Slot]] - code - src/lib/importCheck.ts
-- [[add()_2]] - code - src/lib/importCheck.ts
-- [[before]] - code - scripts/test-import-report.mjs
-- [[before50]] - code - scripts/test-import-report.mjs
-- [[check()_8]] - code - scripts/test-import-report.mjs
-- [[checkImport()]] - code - src/lib/importCheck.ts
-- [[clashes()]] - code - src/lib/importCheck.ts
-- [[describe()]] - code - src/lib/importCheck.ts
-- [[diffs]] - code - scripts/test-import-report.mjs
-- [[eq()_6]] - code - scripts/test-import-report.mjs
-- [[fmt()_1]] - code - src/lib/importCheck.ts
-- [[hours()]] - code - src/lib/importCheck.ts
-- [[importCheck.ts]] - code - src/lib/importCheck.ts
-- [[issues_1]] - code - scripts/test-import-report.mjs
-- [[m_2]] - code - scripts/test-import-report.mjs
-- [[min()_1]] - code - src/lib/importCheck.ts
-- [[pages_3]] - code - scripts/test-import-report.mjs
-- [[rooms_10]] - code - scripts/test-import-report.mjs
-- [[rooms50]] - code - scripts/test-import-report.mjs
-- [[rows_3]] - code - scripts/test-import-report.mjs
-- [[slots()]] - code - src/lib/importCheck.ts
-- [[task_3]] - code - scripts/test-import-report.mjs
-- [[test-import-report.mjs]] - code - scripts/test-import-report.mjs
+- [[Department]] - code - src/hooks/useStaffData.ts
+- [[Meter()]] - code - src/pages/RegistrarDashboard.tsx
+- [[Order]] - code - src/pages/RegistrarDashboard.tsx
+- [[PeakHours()]] - code - src/pages/RegistrarDashboard.tsx
+- [[RegistrarDashboard()]] - code - src/pages/RegistrarDashboard.tsx
+- [[RegistrarDashboard.tsx]] - code - src/pages/RegistrarDashboard.tsx
+- [[RoomNow]] - code - src/lib/types.ts
+- [[Stat()]] - code - src/pages/RegistrarDashboard.tsx
+- [[activityTotal()]] - code - src/lib/overview.ts
+- [[buildingPct()]] - code - src/pages/RegistrarDashboard.tsx
+- [[errMsg()]] - code - src/pages/RegistrarDashboard.tsx
+- [[facilityIssues()]] - code - src/lib/overview.ts
+- [[hourLabel()_1]] - code - src/pages/RegistrarDashboard.tsx
+- [[hourLong()]] - code - src/pages/RegistrarDashboard.tsx
+- [[issues_1]] - code - scripts/test-overview.mjs
+- [[leastUsedRooms()]] - code - src/lib/overview.ts
+- [[liveRooms]] - code - scripts/test-overview.mjs
+- [[occupancySummary()]] - code - src/lib/overview.ts
+- [[overview.ts]] - code - src/lib/overview.ts
+- [[refresh()_1]] - code - src/pages/RegistrarDashboard.tsx
+- [[room()_2]] - code - scripts/test-overview.mjs
+- [[rooms_10]] - code - scripts/test-overview.mjs
+- [[rpc()_3]] - code - src/hooks/useStaffData.ts
+- [[test-overview.mjs]] - code - scripts/test-overview.mjs
+- [[useAnalytics()]] - code - src/hooks/useStaffData.ts
+- [[useRegistrarDash()]] - code - src/hooks/useStaffData.ts
+- [[validPercent()]] - code - src/lib/overview.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -44,18 +44,28 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 5]]
-- 6 edges to [[_COMMUNITY_Community 12]]
-- 6 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 2 edges to [[_COMMUNITY_Community 36]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 2 edges to [[_COMMUNITY_Community 55]]
+- 10 edges to [[_COMMUNITY_Community 1]]
+- 10 edges to [[_COMMUNITY_Community 72]]
+- 8 edges to [[_COMMUNITY_Community 121]]
+- 7 edges to [[_COMMUNITY_Community 90]]
+- 7 edges to [[_COMMUNITY_Community 78]]
+- 6 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 18]]
+- 3 edges to [[_COMMUNITY_Community 27]]
+- 2 edges to [[_COMMUNITY_Community 32]]
+- 2 edges to [[_COMMUNITY_Community 54]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 63]]
+- 1 edge to [[_COMMUNITY_Community 53]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[importCheck.ts]] - degree 22, connects to 6 communities
-- [[test-import-report.mjs]] - degree 25, connects to 5 communities
-- [[checkImport()]] - degree 14, connects to 4 communities
-- [[RoomCap]] - degree 4, connects to 2 communities
-- [[CheckIssue]] - degree 2, connects to 1 community
+- [[RegistrarDashboard.tsx]] - degree 42, connects to 11 communities
+- [[rpc()_3]] - degree 16, connects to 10 communities
+- [[RegistrarDashboard()]] - degree 25, connects to 6 communities
+- [[overview.ts]] - degree 13, connects to 4 communities
+- [[RoomNow]] - degree 4, connects to 3 communities

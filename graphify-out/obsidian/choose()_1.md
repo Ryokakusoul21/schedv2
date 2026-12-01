@@ -2,7 +2,7 @@
 source_file: "src/lib/theme.ts"
 type: "code"
 community: "Community 33"
-location: "L40"
+location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # choose()
 
 ## Connections
-- [[usePalette()]] - `contains` [EXTRACTED]
+- [[useTheme()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_33

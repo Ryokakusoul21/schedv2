@@ -1,12 +1,12 @@
 ---
 source_file: "docs/DECISIONS.md"
 type: "document"
-community: "Community 2"
-location: "L190"
+community: "Community 0"
+location: "L196"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_0
 ---
 
 # 2026-11-22 · Find a room redesign
@@ -15,4 +15,4 @@ tags:
 - [[RoomWise decisions]] - `contains` [EXTRACTED]
 - [[useFindRooms()]] - `references` [INFERRED]
 
-#graphify/document #graphify/EXTRACTED #community/Community_2
+#graphify/document #graphify/EXTRACTED #community/Community_0

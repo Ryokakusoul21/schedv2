@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
 - [[room_unavailable()_1]] - `executes` [EXTRACTED]
-- [[rooms_4]] - `triggers` [EXTRACTED]
+- [[rooms_2]] - `triggers` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

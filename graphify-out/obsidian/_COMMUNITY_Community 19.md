@@ -1,34 +1,29 @@
 ---
 type: community
-members: 21
+members: 16
 ---
 
 # Community 19
 
-**Members:** 21 nodes
+**Members:** 16 nodes
 
 ## Members
-- [[BuildingIdentity()]] - code - src/pages/Buildings.tsx
-- [[BuildingMetrics()]] - code - src/pages/Buildings.tsx
-- [[Buildings()]] - code - src/pages/Buildings.tsx
-- [[OperatingHours()]] - code - src/pages/Buildings.tsx
-- [[VenueIdentity()]] - code - src/pages/Buildings.tsx
-- [[actions()]] - code - src/pages/Buildings.tsx
-- [[buildingCampus()]] - code - src/lib/campus.ts
-- [[campusName()]] - code - src/components/FloorPlan.tsx
-- [[clear()]] - code - src/pages/Buildings.tsx
-- [[compactVenue()]] - code - src/pages/Buildings.tsx
-- [[filterBuildings()]] - code - src/lib/campus.ts
-- [[fmtHours()]] - code - src/lib/campus.ts
-- [[openBuilding()]] - code - src/pages/Buildings.tsx
-- [[photo()]] - code - src/pages/Buildings.tsx
-- [[readView()]] - code - src/pages/Buildings.tsx
-- [[rowOpen()]] - code - src/pages/Buildings.tsx
-- [[s()]] - code - src/lib/campus.ts
-- [[setView()]] - code - src/pages/Buildings.tsx
-- [[sortBuildings()]] - code - src/lib/campus.ts
-- [[statsFor()]] - code - src/lib/campus.ts
-- [[summarize()]] - code - src/lib/campus.ts
+- [[KIND_1]] - code - src/components/TimetableDialog.tsx
+- [[TimetableDialog()]] - code - src/components/TimetableDialog.tsx
+- [[TimetableDialog.tsx]] - code - src/components/TimetableDialog.tsx
+- [[addDaysKey()]] - code - src/lib/campus.ts
+- [[dayLabel()]] - code - src/components/TimetableDialog.tsx
+- [[hhmm()_1]] - code - src/lib/campus.ts
+- [[layoutBlocks()]] - code - src/lib/campus.ts
+- [[manilaParts()]] - code - src/lib/campus.ts
+- [[pad()]] - code - src/lib/campus.ts
+- [[shiftWeek()]] - code - src/lib/campus.ts
+- [[to12()]] - code - src/components/TimetableDialog.tsx
+- [[to12()_1]] - code - src/lib/campus.ts
+- [[todayKey()]] - code - src/components/TimetableDialog.tsx
+- [[useBusyBlocks()]] - code - src/hooks/useStaffData.ts
+- [[weekDays()]] - code - src/lib/campus.ts
+- [[weekStart()]] - code - src/lib/campus.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,22 +33,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 20 edges to [[_COMMUNITY_Community 18]]
-- 11 edges to [[_COMMUNITY_Community 53]]
-- 10 edges to [[_COMMUNITY_Community 124]]
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 32]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 1 edge to [[_COMMUNITY_Community 11]]
-- 1 edge to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 58]]
-- 1 edge to [[_COMMUNITY_Community 45]]
-- 1 edge to [[_COMMUNITY_Community 70]]
-- 1 edge to [[_COMMUNITY_Community 25]]
+- 13 edges to [[_COMMUNITY_Community 18]]
+- 8 edges to [[_COMMUNITY_Community 71]]
+- 5 edges to [[_COMMUNITY_Community 1]]
+- 4 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 90]]
+- 1 edge to [[_COMMUNITY_Community 32]]
+- 1 edge to [[_COMMUNITY_Community 64]]
 
 ## Top bridge nodes
-- [[Buildings()]] - degree 45, connects to 9 communities
-- [[buildingCampus()]] - degree 8, connects to 4 communities
-- [[fmtHours()]] - degree 7, connects to 4 communities
-- [[statsFor()]] - degree 5, connects to 3 communities
-- [[filterBuildings()]] - degree 5, connects to 2 communities
+- [[TimetableDialog.tsx]] - degree 24, connects to 6 communities
+- [[TimetableDialog()]] - degree 16, connects to 3 communities
+- [[hhmm()_1]] - degree 8, connects to 2 communities
+- [[useBusyBlocks()]] - degree 4, connects to 2 communities
+- [[layoutBlocks()]] - degree 6, connects to 1 community

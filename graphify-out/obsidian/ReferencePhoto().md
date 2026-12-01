@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomExtras.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 1"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_1
 ---
 
 # ReferencePhoto()
@@ -18,4 +18,4 @@ tags:
 - [[upload()]] - `contains` [EXTRACTED]
 - [[useSignedUrl()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_1

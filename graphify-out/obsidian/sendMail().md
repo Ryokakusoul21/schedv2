@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/mail.ts"
 type: "code"
 community: "Community 44"
-location: "L17"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,8 +12,9 @@ tags:
 # sendMail()
 
 ## Connections
-- [[deliver-notificationsindex.ts]] - `imports` [EXTRACTED]
+- [[deliver()]] - `calls` [EXTRACTED]
 - [[mail.ts]] - `contains` [EXTRACTED]
-- [[sendTemporaryPassword()]] - `calls` [EXTRACTED]
+- [[sendNotification()]] - `calls` [EXTRACTED]
+- [[sendPasswordChanged()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

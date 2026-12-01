@@ -1,11 +1,11 @@
 ---
 type: community
-members: 34
+members: 36
 ---
 
 # Community 13
 
-**Members:** 34 nodes
+**Members:** 36 nodes
 
 ## Members
 - [[dot-constructor()]] - code - supabase/functions/_shared/ai.ts
@@ -42,6 +42,8 @@ members: 34
 - [[reply_2]] - code - supabase/functions/import-chat/index.ts
 - [[strs()]] - code - supabase/functions/_shared/import-chat.ts
 - [[toPart()]] - code - supabase/functions/_shared/ai.ts
+- [[zod_7]] - concept - package.json
+- [[zod@4.6.7]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -51,23 +53,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 16 edges to [[_COMMUNITY_Community 14]]
-- 12 edges to [[_COMMUNITY_Community 24]]
+- 17 edges to [[_COMMUNITY_Community 14]]
+- 14 edges to [[_COMMUNITY_Community 6]]
 - 12 edges to [[_COMMUNITY_Community 17]]
-- 5 edges to [[_COMMUNITY_Community 23]]
+- 6 edges to [[_COMMUNITY_Community 23]]
 - 4 edges to [[_COMMUNITY_Community 30]]
 - 4 edges to [[_COMMUNITY_Community 41]]
-- 3 edges to [[_COMMUNITY_Community 52]]
+- 4 edges to [[_COMMUNITY_Community 52]]
 - 3 edges to [[_COMMUNITY_Community 12]]
-- 3 edges to [[_COMMUNITY_Community 61]]
 - 2 edges to [[_COMMUNITY_Community 46]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 5]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 - 1 edge to [[_COMMUNITY_Community 36]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 74]]
 
 ## Top bridge nodes
-- [[ai.ts]] - degree 30, connects to 8 communities
+- [[ai.ts]] - degree 30, connects to 7 communities
 - [[askStructured()]] - degree 13, connects to 6 communities
 - [[makeClient()]] - degree 13, connects to 6 communities
+- [[zod_7]] - degree 10, connects to 6 communities
 - [[import-chat.ts]] - degree 13, connects to 5 communities
-- [[aiConfig()]] - degree 10, connects to 5 communities

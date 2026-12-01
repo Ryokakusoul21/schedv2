@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 90"
+community: "Community 75"
 location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_75
 ---
 
 # ProgramEditor()
@@ -20,4 +20,4 @@ tags:
 - [[rename()]] - `contains` [EXTRACTED]
 - [[restore()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_75

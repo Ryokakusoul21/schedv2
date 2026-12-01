@@ -12,7 +12,7 @@ tags:
 # analytics-summary/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_6]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]
@@ -26,6 +26,6 @@ tags:
 - [[makeClient()]] - `imports` [EXTRACTED]
 - [[reply_1]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
-- [[zod_6]] - `imports_from` [EXTRACTED]
+- [[zod_7]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_13

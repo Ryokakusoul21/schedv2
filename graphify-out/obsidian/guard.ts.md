@@ -12,12 +12,13 @@ tags:
 # guard.ts
 
 ## Connections
-- [[@supabasesupabase-js_6]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[admin-create-userindex.ts]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `contains` [EXTRACTED]
 - [[change-passwordindex.ts]] - `imports_from` [EXTRACTED]
 - [[isActiveAdmin()]] - `contains` [EXTRACTED]
 - [[plain()]] - `contains` [EXTRACTED]
+- [[recover-passwordindex.ts]] - `imports_from` [EXTRACTED]
 - [[reset-user-passwordindex.ts]] - `imports_from` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports_from` [EXTRACTED]
 

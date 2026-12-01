@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0005_ai_features.sql"
 type: "code"
-community: "Community 15"
+community: "Community 59"
 location: "L439"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_59
 ---
 
 # send_photo_reminders()
@@ -20,7 +20,7 @@ tags:
 - [[public]] - `reads_from` [EXTRACTED]
 - [[public.room_photos]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_4]] - `reads_from` [EXTRACTED]
+- [[rooms_2]] - `reads_from` [EXTRACTED]
 - [[storage.buckets]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_59

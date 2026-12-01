@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_2]] - `calls` [EXTRACTED]
+- [[rpc()_4]] - `calls` [EXTRACTED]
 - [[toRpcRows()]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 

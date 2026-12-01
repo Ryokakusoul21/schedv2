@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/deliver-notifications/index.ts"
+source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
 community: "Community 44"
-location: "L10"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,9 @@ tags:
 # esc()
 
 ## Connections
-- [[deliver-notificationsindex.ts]] - `contains` [EXTRACTED]
+- [[notificationEmail()]] - `calls` [EXTRACTED]
+- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
+- [[templates.ts]] - `contains` [EXTRACTED]
+- [[temporaryPasswordEmail()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

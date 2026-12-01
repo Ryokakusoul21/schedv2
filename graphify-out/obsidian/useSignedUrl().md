@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 18"
+community: "Community 10"
 location: "L94"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_10
 ---
 
 # useSignedUrl()
@@ -18,4 +18,4 @@ tags:
 - [[RoomExtras.tsx]] - `imports` [EXTRACTED]
 - [[usePhotos.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_10

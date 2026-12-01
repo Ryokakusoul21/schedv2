@@ -24,6 +24,7 @@ tags:
 - [[AvatarEditor.tsx]] - `imports_from` [EXTRACTED]
 - [[Dialog()]] - `imports` [EXTRACTED]
 - [[Dialog.tsx]] - `imports_from` [EXTRACTED]
+- [[MoreSheet()]] - `contains` [EXTRACTED]
 - [[NavItem]] - `contains` [EXTRACTED]
 - [[NotificationPanel()]] - `imports` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]

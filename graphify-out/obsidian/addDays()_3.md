@@ -1,19 +1,18 @@
 ---
-source_file: "src/components/DepartmentSchedules.tsx"
+source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 27"
-location: "L14"
+community: "Community 69"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_69
 ---
 
 # addDays()
 
 ## Connections
-- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
-- [[TimetableModal()]] - `calls` [EXTRACTED]
-- [[mondayOf()_1]] - `calls` [EXTRACTED]
+- [[BookConfirm()]] - `calls` [EXTRACTED]
+- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_69

@@ -22,17 +22,17 @@ members: 44
 - [[VLine]] - code - src/lib/pdfGrid.ts
 - [[Word]] - code - src/lib/pdfGrid.ts
 - [[above()]] - code - src/lib/pdfGrid.ts
-- [[check()]] - code - scripts/test-import-check.mjs
-- [[check()_1]] - code - scripts/test-import-command.mjs
-- [[check()_2]] - code - scripts/test-pdf-reader.mjs
+- [[check()_1]] - code - scripts/test-import-check.mjs
+- [[check()_2]] - code - scripts/test-import-command.mjs
+- [[check()_3]] - code - scripts/test-pdf-reader.mjs
 - [[cls()]] - code - scripts/test-import-check.mjs
 - [[cmd()]] - code - scripts/test-import-command.mjs
 - [[codes()]] - code - scripts/test-import-check.mjs
 - [[collectPage()]] - code - src/lib/pdfGrid.ts
 - [[cx()_1]] - code - src/lib/pdfGrid.ts
 - [[cy()]] - code - src/lib/pdfGrid.ts
-- [[eq()]] - code - scripts/test-import-check.mjs
-- [[eq()_1]] - code - scripts/test-import-command.mjs
+- [[eq()_1]] - code - scripts/test-import-check.mjs
+- [[eq()_2]] - code - scripts/test-import-command.mjs
 - [[find()]] - code - src/lib/pdfGrid.ts
 - [[get()]] - code - src/lib/pdfGrid.ts
 - [[hasWall()]] - code - src/lib/pdfGrid.ts
@@ -61,24 +61,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 5]]
 - 9 edges to [[_COMMUNITY_Community 22]]
+- 9 edges to [[_COMMUNITY_Community 31]]
+- 9 edges to [[_COMMUNITY_Community 36]]
 - 9 edges to [[_COMMUNITY_Community 45]]
-- 6 edges to [[_COMMUNITY_Community 31]]
-- 6 edges to [[_COMMUNITY_Community 64]]
+- 7 edges to [[_COMMUNITY_Community 5]]
+- 4 edges to [[_COMMUNITY_Community 11]]
 - 4 edges to [[_COMMUNITY_Community 4]]
-- 4 edges to [[_COMMUNITY_Community 38]]
 - 3 edges to [[_COMMUNITY_Community 55]]
-- 3 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 38]]
 - 3 edges to [[_COMMUNITY_Community 13]]
-- 3 edges to [[_COMMUNITY_Community 36]]
 - 3 edges to [[_COMMUNITY_Community 67]]
 - 1 edge to [[_COMMUNITY_Community 46]]
 - 1 edge to [[_COMMUNITY_Community 7]]
 
 ## Top bridge nodes
-- [[pdfGrid.ts]] - degree 49, connects to 11 communities
-- [[readPage()]] - degree 27, connects to 9 communities
-- [[collectPage()]] - degree 16, connects to 9 communities
+- [[pdfGrid.ts]] - degree 49, connects to 10 communities
+- [[readPage()]] - degree 27, connects to 8 communities
+- [[collectPage()]] - degree 16, connects to 8 communities
 - [[test-import-command.mjs]] - degree 19, connects to 7 communities
 - [[test-import-check.mjs]] - degree 15, connects to 4 communities

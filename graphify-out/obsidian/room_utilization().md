@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
 - [[pg_namespace]] - `reads_from` [EXTRACTED]
-- [[rooms_4]] - `reads_from` [EXTRACTED]
+- [[rooms_2]] - `reads_from` [EXTRACTED]
 - [[storage.buckets]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_59

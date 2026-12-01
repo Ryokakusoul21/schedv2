@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/mail.ts"
 type: "code"
 community: "Community 44"
-location: "L6"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED

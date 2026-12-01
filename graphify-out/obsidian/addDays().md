@@ -1,18 +1,22 @@
 ---
-source_file: "src/components/BookConfirm.tsx"
+source_file: "src/lib/roomDay.ts"
 type: "code"
-community: "Community 18"
-location: "L29"
+community: "Community 2"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_2
 ---
 
 # addDays()
 
 ## Connections
-- [[BookConfirm()]] - `calls` [EXTRACTED]
-- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
+- [[RoomTimeline()]] - `calls` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[WeekGrid()]] - `calls` [EXTRACTED]
+- [[mondayOf()]] - `calls` [EXTRACTED]
+- [[roomDay.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_2

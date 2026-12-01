@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueScan.tsx"
 type: "code"
-community: "Community 121"
+community: "Community 53"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_53
 ---
 
 # VenueScan.tsx
@@ -27,4 +27,4 @@ tags:
 - [[venueToken]] - `imports` [EXTRACTED]
 - [[venueTypedCode]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_121
+#graphify/code #graphify/EXTRACTED #community/Community_53

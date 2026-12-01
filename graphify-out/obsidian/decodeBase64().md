@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/schedule-ai.ts"
 type: "code"
-community: "Community 24"
+community: "Community 6"
 location: "L74"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_6
 ---
 
 # decodeBase64()
@@ -16,4 +16,4 @@ tags:
 - [[schedule-ai.ts]] - `contains` [EXTRACTED]
 - [[submit-photoindex.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_6

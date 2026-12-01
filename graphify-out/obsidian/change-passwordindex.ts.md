@@ -12,7 +12,7 @@ tags:
 # change-password/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_6]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `imports` [EXTRACTED]
 - [[cors_4]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
@@ -21,6 +21,8 @@ tags:
 - [[guard.ts]] - `imports_from` [EXTRACTED]
 - [[handleChangePassword()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
+- [[notifyChanged()]] - `imports` [EXTRACTED]
+- [[password-notice.ts]] - `imports_from` [EXTRACTED]
 - [[reply_5]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 

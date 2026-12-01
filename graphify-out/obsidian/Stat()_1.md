@@ -1,18 +1,19 @@
 ---
-source_file: "src/pages/RegistrarDashboard.tsx"
+source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
-location: "L27"
+community: "Community 72"
+location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # Stat()
 
 ## Connections
-- [[RegistrarDashboard()]] - `calls` [EXTRACTED]
-- [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
+- [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
+- [[Stats()]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 78"
 location: "L83"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_78
 ---
 
 # DepartmentSchedules()
@@ -23,7 +23,7 @@ tags:
 - [[longDay()]] - `calls` [EXTRACTED]
 - [[missing()]] - `calls` [EXTRACTED]
 - [[mondayOf()_1]] - `calls` [EXTRACTED]
-- [[todayKey()_1]] - `calls` [EXTRACTED]
+- [[todayKey()_2]] - `calls` [EXTRACTED]
 - [[useDepartmentSchedules()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_78

@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 25"
+community: "Community 90"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_90
 ---
 
 # useStaffData.ts
@@ -33,6 +33,7 @@ tags:
 - [[BusyBlock]] - `contains` [EXTRACTED]
 - [[Calendar.tsx]] - `imports_from` [EXTRACTED]
 - [[CalendarEntry]] - `contains` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[ClassRow]] - `contains` [EXTRACTED]
 - [[Department]] - `contains` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
@@ -73,16 +74,16 @@ tags:
 - [[campus.ts]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[import-review-harness.tsx]] - `imports_from` [EXTRACTED]
-- [[ok()]] - `contains` [EXTRACTED]
+- [[ok()_3]] - `contains` [EXTRACTED]
 - [[overview.ts]] - `imports_from` [EXTRACTED]
 - [[refreshPeople()]] - `contains` [EXTRACTED]
 - [[revokeRoomQr()]] - `contains` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]
 - [[roomQrLink()]] - `contains` [EXTRACTED]
-- [[rpc()_1]] - `contains` [EXTRACTED]
+- [[rpc()_3]] - `contains` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
-- [[table()]] - `contains` [EXTRACTED]
+- [[table()_1]] - `contains` [EXTRACTED]
 - [[types.ts]] - `imports_from` [EXTRACTED]
 - [[useAccountAnalytics()]] - `contains` [EXTRACTED]
 - [[useAdminDash()]] - `contains` [EXTRACTED]
@@ -116,4 +117,4 @@ tags:
 - [[useUpdateProfile()]] - `contains` [EXTRACTED]
 - [[useWrite()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_90

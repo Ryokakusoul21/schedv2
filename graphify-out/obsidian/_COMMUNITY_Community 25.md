@@ -1,43 +1,42 @@
 ---
 type: community
-members: 30
+members: 29
 ---
 
 # Community 25
 
-**Members:** 30 nodes
+**Members:** 29 nodes
 
 ## Members
-- [[AcademicLevel]] - code - src/hooks/useStaffData.ts
-- [[AccountAnalytics]] - code - src/hooks/useStaffData.ts
-- [[AdminDash]] - code - src/hooks/useStaffData.ts
-- [[BuildingPurpose]] - code - src/hooks/useStaffData.ts
-- [[BuildingStatus]] - code - src/hooks/useStaffData.ts
-- [[BusyBlock]] - code - src/hooks/useStaffData.ts
-- [[CalendarEntry]] - code - src/hooks/useStaffData.ts
-- [[ClassRow]] - code - src/hooks/useStaffData.ts
-- [[Department]] - code - src/hooks/useStaffData.ts
-- [[DeptBookingRow]] - code - src/hooks/useStaffData.ts
-- [[DeptClass]] - code - src/hooks/useStaffData.ts
-- [[FloorPlanGeometry]] - code - src/hooks/useStaffData.ts
-- [[FloorPlanRecord]] - code - src/hooks/useStaffData.ts
-- [[HeadDash]] - code - src/hooks/useStaffData.ts
-- [[ProvisionalRow]] - code - src/hooks/useStaffData.ts
-- [[RegistrarDash]] - code - src/hooks/useStaffData.ts
-- [[done()]] - code - src/hooks/useStaffData.ts
-- [[ok()]] - code - src/hooks/useStaffData.ts
-- [[refreshPeople()]] - code - src/hooks/useStaffData.ts
-- [[table()]] - code - src/hooks/useStaffData.ts
-- [[useCreateUser()]] - code - src/hooks/useStaffData.ts
-- [[useDeptClasses()]] - code - src/hooks/useStaffData.ts
-- [[useDeptRoomBookings()]] - code - src/hooks/useStaffData.ts
-- [[usePeople()]] - code - src/hooks/useStaffData.ts
-- [[useProvisional()]] - code - src/hooks/useStaffData.ts
-- [[useResetPassword()]] - code - src/hooks/useStaffData.ts
-- [[useSetActive()]] - code - src/hooks/useStaffData.ts
-- [[useStaffData.ts]] - code - src/hooks/useStaffData.ts
-- [[useUpdateProfile()]] - code - src/hooks/useStaffData.ts
-- [[useWrite()]] - code - src/hooks/useStaffData.ts
+- [[BuildingQrExportDialog()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[ConfirmButton()]] - code - src/components/form.tsx
+- [[ExportRoom]] - code - src/lib/roomQrExport.ts
+- [[QrPanel()]] - code - src/components/RoomExtras.tsx
+- [[RoomExtras.tsx]] - code - src/components/RoomExtras.tsx
+- [[RoomQrExport]] - code - src/lib/roomQrExport.ts
+- [[RoomQrLabel]] - code - src/lib/roomQrExport.ts
+- [[VenueQr()]] - code - src/components/VenueQr.tsx
+- [[VenueQr.tsx]] - code - src/components/VenueQr.tsx
+- [[VenueQrDialog()]] - code - src/components/VenueQr.tsx
+- [[allActiveRooms()]] - code - src/lib/roomQrExport.ts
+- [[createRoomQrSheet()]] - code - src/lib/roomQrExport.ts
+- [[generate()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[load()]] - code - src/components/RoomExtras.tsx
+- [[loadBuildingQrExport()]] - code - src/lib/roomQrExport.ts
+- [[print()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[print.ts]] - code - src/lib/print.ts
+- [[printDocument()]] - code - src/lib/print.ts
+- [[printRoomQr()]] - code - src/lib/print.ts
+- [[printVenueQr()]] - code - src/components/VenueQr.tsx
+- [[qrcode]] - concept - package.json
+- [[readVenueSign()]] - code - src/components/VenueQr.tsx
+- [[revoke()]] - code - src/components/RoomExtras.tsx
+- [[revokeRoomQr()]] - code - src/hooks/useStaffData.ts
+- [[roomQrExport.ts]] - code - src/lib/roomQrExport.ts
+- [[roomQrLink()]] - code - src/hooks/useStaffData.ts
+- [[sheet()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[text()_1]] - code - src/lib/print.ts
+- [[text()_2]] - code - src/lib/roomQrExport.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -47,27 +46,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 24 edges to [[_COMMUNITY_Community 10]]
-- 23 edges to [[_COMMUNITY_Community 27]]
-- 12 edges to [[_COMMUNITY_Community 53]]
-- 12 edges to [[_COMMUNITY_Community 18]]
-- 6 edges to [[_COMMUNITY_Community 20]]
-- 6 edges to [[_COMMUNITY_Community 7]]
-- 5 edges to [[_COMMUNITY_Community 11]]
-- 5 edges to [[_COMMUNITY_Community 124]]
-- 3 edges to [[_COMMUNITY_Community 2]]
-- 3 edges to [[_COMMUNITY_Community 32]]
-- 3 edges to [[_COMMUNITY_Community 1]]
-- 2 edges to [[_COMMUNITY_Community 58]]
-- 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 19]]
-- 1 edge to [[_COMMUNITY_Community 0]]
-- 1 edge to [[_COMMUNITY_Community 45]]
+- 24 edges to [[_COMMUNITY_Community 71]]
+- 21 edges to [[_COMMUNITY_Community 53]]
+- 10 edges to [[_COMMUNITY_Community 1]]
+- 6 edges to [[_COMMUNITY_Community 18]]
+- 5 edges to [[_COMMUNITY_Community 10]]
+- 5 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 72]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 2 edges to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[useStaffData.ts]] - degree 103, connects to 15 communities
-- [[useWrite()]] - degree 10, connects to 4 communities
-- [[Department]] - degree 4, connects to 3 communities
-- [[useProvisional()]] - degree 6, connects to 2 communities
-- [[useCreateUser()]] - degree 5, connects to 2 communities
+- [[RoomExtras.tsx]] - degree 24, connects to 7 communities
+- [[VenueQr.tsx]] - degree 27, connects to 6 communities
+- [[ConfirmButton()]] - degree 14, connects to 5 communities
+- [[VenueQr()]] - degree 11, connects to 4 communities
+- [[roomQrExport.ts]] - degree 12, connects to 3 communities

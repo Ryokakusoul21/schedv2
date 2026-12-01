@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 18"
+community: "Community 71"
 location: "L25"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # react
@@ -28,6 +28,7 @@ tags:
 - [[BuildingQrExportDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
 - [[Calendar.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports_from` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
@@ -47,6 +48,7 @@ tags:
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[PrintSheet.tsx]] - `imports_from` [EXTRACTED]
+- [[RecoverPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports_from` [EXTRACTED]
@@ -79,4 +81,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_18
+#graphify/concept #graphify/EXTRACTED #community/Community_71

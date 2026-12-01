@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 2"
+community: "Community 69"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_69
 ---
 
 # FoundRoom
@@ -14,9 +14,9 @@ tags:
 ## Connections
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]
-- [[Props_2]] - `references` [EXTRACTED]
 - [[Props]] - `references` [EXTRACTED]
+- [[Props_1]] - `references` [EXTRACTED]
 - [[RoomResults.tsx]] - `imports` [EXTRACTED]
 - [[useBooking.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_69

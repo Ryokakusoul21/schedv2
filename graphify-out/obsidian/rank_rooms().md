@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0004_find_waitlist_recurrence_notify.sql"
 type: "code"
-community: "Community 15"
+community: "Community 34"
 location: "L163"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_34
 ---
 
 # rank_rooms()
@@ -21,6 +21,6 @@ tags:
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_4]] - `reads_from` [EXTRACTED]
+- [[rooms_2]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_34

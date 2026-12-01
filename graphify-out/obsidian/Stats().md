@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 72"
 location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # Stats()
@@ -15,7 +15,7 @@ tags:
 - [[HeadDashboard()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[Stat()]] - `calls` [EXTRACTED]
-- [[fmtDate()]] - `calls` [EXTRACTED]
+- [[Stat()_1]] - `calls` [EXTRACTED]
+- [[fmtDate()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

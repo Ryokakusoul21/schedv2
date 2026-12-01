@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importCheck.ts"
+source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 64"
-location: "L34"
+community: "Community 90"
+location: "L136"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_90
 ---
 
 # add()
 
 ## Connections
-- [[checkImport()]] - `contains` [EXTRACTED]
+- [[Departments()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_90

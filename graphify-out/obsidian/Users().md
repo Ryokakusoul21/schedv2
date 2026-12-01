@@ -1,17 +1,18 @@
 ---
 source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 10"
-location: "L118"
+community: "Community 71"
+location: "L210"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_71
 ---
 
 # Users()
 
 ## Connections
+- [[BulkImport()]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
 - [[Card()]] - `calls` [EXTRACTED]
 - [[CreateUserForm()]] - `calls` [EXTRACTED]
@@ -30,4 +31,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_71

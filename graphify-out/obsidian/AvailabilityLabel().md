@@ -13,7 +13,6 @@ tags:
 
 ## Connections
 - [[DirectoryRoomDetails()]] - `calls` [EXTRACTED]
-- [[DirectoryRoomList()]] - `calls` [EXTRACTED]
 - [[RoomDirectory.tsx]] - `contains` [EXTRACTED]
 - [[cx()]] - `calls` [EXTRACTED]
 

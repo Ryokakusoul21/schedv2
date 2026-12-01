@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 78"
 location: "L45"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_78
 ---
 
 # TimetableModal()
@@ -18,14 +18,14 @@ tags:
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[InlineError()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[addDays()_3]] - `calls` [EXTRACTED]
+- [[addDays()_4]] - `calls` [EXTRACTED]
 - [[cx()]] - `calls` [EXTRACTED]
 - [[localDay()]] - `calls` [EXTRACTED]
 - [[longDay()]] - `calls` [EXTRACTED]
 - [[missing()]] - `calls` [EXTRACTED]
 - [[mondayOf()_1]] - `calls` [EXTRACTED]
 - [[time()]] - `calls` [EXTRACTED]
-- [[todayKey()_1]] - `calls` [EXTRACTED]
+- [[todayKey()_2]] - `calls` [EXTRACTED]
 - [[useDepartmentTimetable()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_78

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-format.mjs"
 type: "code"
-community: "Community 70"
+community: "Community 69"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_69
 ---
 
 # test-format.mjs
@@ -17,4 +17,4 @@ tags:
 - [[parseRange()]] - `imports` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_69

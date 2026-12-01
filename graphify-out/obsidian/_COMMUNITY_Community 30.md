@@ -19,7 +19,7 @@ members: 26
 - [[evaluated]] - code - scripts/test-nlp-accuracy.mjs
 - [[inventory]] - code - scripts/test-nlp-accuracy.mjs
 - [[languages]] - code - scripts/test-nlp-accuracy.mjs
-- [[live]] - code - scripts/test-nlp-accuracy.mjs
+- [[live_1]] - code - scripts/test-nlp-accuracy.mjs
 - [[mismatches]] - code - scripts/test-nlp-accuracy.mjs
 - [[modelFailures]] - code - scripts/test-nlp-accuracy.mjs
 - [[nlp-booking-cases.mjs]] - code - scripts/data/nlp-booking-cases.mjs
@@ -48,7 +48,7 @@ SORT file.name ASC
 - 2 edges to [[_COMMUNITY_Community 41]]
 - 1 edge to [[_COMMUNITY_Community 14]]
 - 1 edge to [[_COMMUNITY_Community 17]]
-- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 6]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes

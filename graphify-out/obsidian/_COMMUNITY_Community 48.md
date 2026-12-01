@@ -1,15 +1,24 @@
 ---
 type: community
-members: 2
+members: 11
 ---
 
 # Community 48
 
-**Members:** 2 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[@fontsource-variableinter]] - concept - package.json
-- [[@fontsource-variableinter@5.3.0]] - code - package.json
+- [[B()_1]] - code - scripts/test-ui.mjs
+- [[D_1]] - code - scripts/test-ui.mjs
+- [[F()]] - code - scripts/test-ui.mjs
+- [[R()]] - code - scripts/test-ui.mjs
+- [[buildings_3]] - code - scripts/test-ui.mjs
+- [[ctx_1]] - code - scripts/test-ui.mjs
+- [[floors_2]] - code - scripts/test-ui.mjs
+- [[rooms_5]] - code - scripts/test-ui.mjs
+- [[table()]] - code - scripts/test-ui.mjs
+- [[test()_3]] - code - scripts/test-ui.mjs
+- [[test-ui.mjs]] - code - scripts/test-ui.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -19,9 +28,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 6]]
 
 ## Top bridge nodes
-- [[@fontsource-variableinter@5.3.0]] - degree 2, connects to 1 community
-- [[@fontsource-variableinter]] - degree 2, connects to 1 community
+- [[test-ui.mjs]] - degree 13, connects to 3 communities

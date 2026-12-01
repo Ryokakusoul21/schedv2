@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-live-schedule.mjs"
+source_file: "scripts/test-nlp-blind-time.mjs"
 type: "code"
-community: "Community 24"
-location: "L9"
+community: "Community 41"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_41
 ---
 
 # client
 
 ## Connections
-- [[test-live-schedule.mjs]] - `contains` [EXTRACTED]
+- [[test-nlp-blind-time.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_41

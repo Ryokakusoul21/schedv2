@@ -2,7 +2,7 @@
 source_file: "src/components/AppShell.tsx"
 type: "code"
 community: "Community 60"
-location: "L113"
+location: "L132"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -20,6 +20,7 @@ tags:
 - [[ApprovalsBadge()]] - `calls` [EXTRACTED]
 - [[Avatar()]] - `calls` [EXTRACTED]
 - [[Dialog()]] - `calls` [EXTRACTED]
+- [[MoreSheet()]] - `calls` [EXTRACTED]
 - [[NotificationPanel()]] - `calls` [EXTRACTED]
 - [[ProfileLinks()]] - `calls` [EXTRACTED]
 - [[ProfileMenuBody()]] - `calls` [EXTRACTED]

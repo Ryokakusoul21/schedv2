@@ -1,17 +1,18 @@
 ---
-source_file: "supabase/functions/_shared/nlp.ts"
+source_file: "src/hooks/useAssistant.ts"
 type: "code"
-community: "Community 23"
-location: "L66"
+community: "Community 69"
+location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_69
 ---
 
 # ResolvedQuery
 
 ## Connections
-- [[nlp.ts]] - `contains` [EXTRACTED]
+- [[AssistantChat.tsx]] - `imports` [EXTRACTED]
+- [[useAssistant.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_69

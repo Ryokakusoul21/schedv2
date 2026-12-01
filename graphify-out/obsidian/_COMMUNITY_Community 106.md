@@ -20,7 +20,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 71]]
 
 ## Top bridge nodes
 - [[BookingActivityChart.tsx]] - degree 3, connects to 1 community

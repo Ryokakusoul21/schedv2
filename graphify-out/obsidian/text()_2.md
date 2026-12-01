@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-questions.mjs"
+source_file: "src/lib/roomQrExport.ts"
 type: "code"
-community: "Community 38"
-location: "L24"
+community: "Community 25"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_25
 ---
 
 # text()
 
 ## Connections
-- [[test-import-questions.mjs]] - `contains` [EXTRACTED]
+- [[createRoomQrSheet()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_25

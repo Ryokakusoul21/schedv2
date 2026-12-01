@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0005_ai_features.sql"
 type: "code"
-community: "Community 16"
+community: "Community 8"
 location: "L86"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_8
 ---
 
 # find_rooms()
@@ -15,4 +15,4 @@ tags:
 - [[0005_ai_features.sql]] - `contains` [EXTRACTED]
 - [[res]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_8

@@ -38,6 +38,30 @@ export async function handleChangePassword(body: unknown, d: ChangeDeps): Promis
   return reply(200, { ok: true })
 }
 
+// ---------------- password reset from a verified Supabase recovery session ----------------
+const RecoverBody = z.object({ new_password: z.string().min(1).max(200) })
+export interface RecoverDeps {
+  user: { id: string; email: string }
+  rateOk(): Promise<boolean>
+  setPassword(userId: string, password: string): Promise<void>
+  clearMustChange(userId: string): Promise<void>
+  logEvent(action: string): Promise<void>
+}
+
+export async function handleRecoverPassword(body: unknown, d: RecoverDeps): Promise<Reply> {
+  const b = RecoverBody.safeParse(body)
+  if (!b.success) return reply(400, { code: 'bad_request', error: 'Enter your new password.' })
+  if (!(await d.rateOk())) return reply(429, { code: 'rate_limited', error: 'Too many attempts. Please wait a minute and try again.' })
+  const why = validateNewPassword(b.data.new_password, { email: d.user.email })
+  if (why) return reply(400, { code: 'weak_password', error: why })
+  await d.setPassword(d.user.id, b.data.new_password)
+  try { await d.clearMustChange(d.user.id) } catch {
+    return reply(500, { code: 'half_done', error: 'Your password was changed, but we could not finish. Please sign in and contact your administrator.' })
+  }
+  await d.logEvent('password_recovered').catch(() => undefined)
+  return reply(200, { ok: true })
+}
+
 // ---------------- admin: reset someone's password ----------------
 const ResetBody = z.object({ user_id: z.string().uuid() })
 

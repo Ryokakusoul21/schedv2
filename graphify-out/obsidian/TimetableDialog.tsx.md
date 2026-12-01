@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/TimetableDialog.tsx"
 type: "code"
-community: "Community 58"
+community: "Community 19"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_19
 ---
 
 # TimetableDialog.tsx
@@ -18,7 +18,7 @@ tags:
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Dialog()]] - `imports` [EXTRACTED]
 - [[Dialog.tsx]] - `imports_from` [EXTRACTED]
-- [[KIND_2]] - `contains` [EXTRACTED]
+- [[KIND_1]] - `contains` [EXTRACTED]
 - [[Room]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[TimetableDialog()]] - `contains` [EXTRACTED]
@@ -29,12 +29,12 @@ tags:
 - [[layoutBlocks()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[shiftWeek()]] - `imports` [EXTRACTED]
-- [[to12()_1]] - `contains` [EXTRACTED]
-- [[todayKey()_2]] - `contains` [EXTRACTED]
+- [[to12()]] - `contains` [EXTRACTED]
+- [[todayKey()]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useBusyBlocks()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[weekDays()]] - `imports` [EXTRACTED]
 - [[weekStart()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_19

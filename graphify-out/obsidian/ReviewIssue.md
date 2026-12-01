@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useSchedule.ts"
 type: "code"
-community: "Community 7"
+community: "Community 5"
 location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_5
 ---
 
 # ReviewIssue
@@ -15,4 +15,4 @@ tags:
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_5

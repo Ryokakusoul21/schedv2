@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RoomPhoto.tsx"
 type: "code"
-community: "Community 96"
+community: "Community 71"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_71
 ---
 
 # RoomPhoto.tsx
@@ -32,4 +32,4 @@ tags:
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 - [[useSubmitPhoto()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_71

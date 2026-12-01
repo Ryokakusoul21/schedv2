@@ -1,11 +1,11 @@
 ---
 type: community
-members: 75
+members: 79
 ---
 
 # Community 0
 
-**Members:** 75 nodes
+**Members:** 79 nodes
 
 ## Members
 - [[2026-11-20 Buildings campus directory approved]] - document - docs/DECISIONS.md
@@ -31,9 +31,9 @@ members: 75
 - [[2026-11-22 · Buildings list stat tiles]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Campus timetable redesign]] - document - docs/DECISIONS.md
 - [[2026-11-22 · College departments and Senior High School strands]] - document - docs/DECISIONS.md
-- [[2026-11-22 · Department Head dashboard redesign]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Department dashboard work area]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Dept Head Needs attention and Schedule status merged]] - document - docs/DECISIONS.md
+- [[2026-11-22 · Find a room redesign]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Find a room assistant first, form as fallback (amends the entry above)]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Full-width pages and Buildings list header]] - document - docs/DECISIONS.md
 - [[2026-11-22 · Head of Department dashboard width fix]] - document - docs/DECISIONS.md
@@ -50,7 +50,6 @@ members: 75
 - [[2026-11-23 Email goes through Gmail; password resets are emailed too]] - document - docs/DECISIONS.md
 - [[2026-11-23 New accounts get their temporary password by email (option A)]] - document - docs/DECISIONS.md
 - [[2026-11-23 Registrar Departments page redesign (steps 1 and 2)]] - document - docs/DECISIONS.md
-- [[2026-11-24 AI Scheduling floating assistant]] - document - docs/DECISIONS.md
 - [[2026-11-24 Assistant drives the room timeline (step 2 of 3)]] - document - docs/DECISIONS.md
 - [[2026-11-24 Department programs editable inline]] - document - docs/DECISIONS.md
 - [[2026-11-24 Find a room becomes a room timeline (step 1 of 3)]] - document - docs/DECISIONS.md
@@ -78,6 +77,11 @@ members: 75
 - [[2026-11-30 Floor-plan openings, stairs, and archived rooms]] - document - docs/DECISIONS.md
 - [[2026-11-30 Semantic floor-plan editor]] - document - docs/DECISIONS.md
 - [[2026-11-30 Single-frame booking prompt]] - document - docs/DECISIONS.md
+- [[2026-12-01 Assistant panel redesign reverted]] - document - docs/DECISIONS.md
+- [[2026-12-01 Book from the 3D campus view]] - document - docs/DECISIONS.md
+- [[2026-12-01 Find a room redesign (Head of Department and Faculty)]] - document - docs/DECISIONS.md
+- [[2026-12-01 Mobile bar for Faculty and Head of Department]] - document - docs/DECISIONS.md
+- [[2026-12-01 One assistant panel on every page]] - document - docs/DECISIONS.md
 - [[A. Decisions the user made]] - document - docs/DECISIONS.md
 - [[B. Defaults Claude chose without asking (ratified by the user on 2026-11-19; reverse any time)]] - document - docs/DECISIONS.md
 - [[C. Spec deviations and open items (need a ruling)]] - document - docs/DECISIONS.md
@@ -92,14 +96,11 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 2]]
+- 2 edges to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 72]]
 - 1 edge to [[_COMMUNITY_Community 20]]
 
 ## Top bridge nodes
-- [[RoomWise decisions]] - degree 76, connects to 2 communities
-- [[2026-11-22 · Department Head dashboard redesign]] - degree 3, connects to 2 communities
+- [[RoomWise decisions]] - degree 81, connects to 3 communities
+- [[2026-11-22 · Find a room redesign]] - degree 2, connects to 1 community
 - [[2026-11-22 · Sidebar navigation only, collapsible]] - degree 2, connects to 1 community
-- [[2026-11-24 AI Scheduling floating assistant]] - degree 2, connects to 1 community

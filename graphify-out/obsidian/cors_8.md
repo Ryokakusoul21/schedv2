@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/parse-schedule/index.ts"
+source_file: "supabase/functions/set-user-active/index.ts"
 type: "code"
-community: "Community 24"
+community: "Community 17"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_17
 ---
 
 # cors
 
 ## Connections
-- [[parse-scheduleindex.ts]] - `contains` [EXTRACTED]
+- [[set-user-activeindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_17

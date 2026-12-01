@@ -38,6 +38,15 @@ export default function SignIn() {
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [resetSent, setResetSent] = useState(false)
+
+  const requestReset = async () => {
+    setBusy(true); setErr(null)
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin })
+    if (error) setErr(/rate limit|too many/i.test(error.message) ? 'Too many attempts. Please wait a few minutes and try again.' : 'We couldn’t send the reset email. Check your connection and try again.')
+    else setResetSent(true)
+    setBusy(false)
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -83,7 +92,12 @@ export default function SignIn() {
           </div>
           <h1 className="text-5xl font-bold text-slate-900">Sign in</h1>
           <p className="mt-3 text-base text-slate-500">Welcome back. Enter your account details to manage schedules and rooms.</p>
-          <form onSubmit={submit} className="mt-8 space-y-5">
+          {resetSent ? (
+            <div role="status" className="mt-8 space-y-4 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
+              <p>If an account exists for that email, a password reset link is on its way.</p>
+              <button type="button" onClick={() => setResetSent(false)} className="font-semibold text-blue-800 underline underline-offset-4">Back to sign in</button>
+            </div>
+          ) : <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-base font-medium text-slate-800">Email address
               <div className="relative mt-1.5">
                 <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-500"><MailI /></span>
@@ -97,12 +111,14 @@ export default function SignIn() {
                 <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-500 hover:text-slate-800"><EyeI off={show} /></button>
               </div>
             </label>
-            {err && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
             <button type="submit" disabled={busy} className="flex min-h-16 w-full text-lg items-center justify-center gap-2 rounded-xl bg-blue-700 font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600/40 focus:ring-offset-2 disabled:opacity-70">
               {busy ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Signing in…</>) : 'Sign in →'}
             </button>
-          </form>
-          <p className="mt-4 text-sm text-slate-600">Forgot your password? Ask your Super Administrator to reset it.</p>
+            <div className="flex justify-end">
+              <button type="button" disabled={busy || !email.trim()} onClick={requestReset} className="text-sm font-medium text-blue-700 underline-offset-4 hover:underline disabled:opacity-50">Forgot password?</button>
+            </div>
+          </form>}
+          {err && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
         </div>
       </main>
     </div>

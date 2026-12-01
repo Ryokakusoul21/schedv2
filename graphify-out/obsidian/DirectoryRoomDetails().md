@@ -2,7 +2,7 @@
 source_file: "src/components/RoomDirectory.tsx"
 type: "code"
 community: "Community 2"
-location: "L96"
+location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -19,7 +19,7 @@ tags:
 - [[Reservation()]] - `calls` [EXTRACTED]
 - [[RoomDirectory.tsx]] - `contains` [EXTRACTED]
 - [[canReserve()]] - `calls` [EXTRACTED]
-- [[floorName()_1]] - `calls` [EXTRACTED]
+- [[floorName()_2]] - `calls` [EXTRACTED]
 - [[label()]] - `calls` [EXTRACTED]
 - [[roomDisplayName()]] - `calls` [EXTRACTED]
 - [[roomTypeLabel()]] - `calls` [EXTRACTED]

@@ -1,20 +1,19 @@
 ---
-source_file: "supabase/functions/nlp-booking/deno.json"
+source_file: "supabase/functions/import-chat/deno.json"
 type: "code"
-community: "Community 97"
+community: "Community 122"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_97
+  - community/Community_122
 ---
 
 # imports
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `contains` [EXTRACTED]
-- [[imagescript_2]] - `contains` [EXTRACTED]
-- [[nlp-bookingdeno.json]] - `contains` [EXTRACTED]
-- [[zod_7]] - `contains` [EXTRACTED]
+- [[@supabasesupabase-js_6]] - `contains` [EXTRACTED]
+- [[import-chatdeno.json]] - `contains` [EXTRACTED]
+- [[zod_6]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_97
+#graphify/code #graphify/EXTRACTED #community/Community_122

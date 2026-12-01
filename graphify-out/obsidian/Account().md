@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 33"
 location: "L140"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_33
 ---
 
 # Account()
@@ -17,6 +17,6 @@ tags:
 - [[Appearance()]] - `calls` [EXTRACTED]
 - [[ChangePassword()]] - `calls` [EXTRACTED]
 - [[ProfileCard()]] - `calls` [EXTRACTED]
-- [[go()_1]] - `contains` [EXTRACTED]
+- [[go()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_33

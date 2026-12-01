@@ -19,6 +19,6 @@ tags:
 - [[ImportReportPrint()]] - `calls` [EXTRACTED]
 - [[ImportReportPrint.tsx]] - `imports` [EXTRACTED]
 - [[PrintSheet.tsx]] - `contains` [EXTRACTED]
-- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_45

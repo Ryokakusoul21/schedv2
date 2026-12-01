@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 10"
-location: "L14"
+community: "Community 71"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_71
 ---
 
 # roleText()
@@ -15,4 +15,4 @@ tags:
 - [[Users()]] - `calls` [EXTRACTED]
 - [[Users.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_71

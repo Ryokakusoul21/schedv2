@@ -2,7 +2,7 @@
 source_file: "src/pages/Analytics.tsx"
 type: "code"
 community: "Community 27"
-location: "L193"
+location: "L237"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -15,7 +15,7 @@ tags:
 - [[Accounts()]] - `calls` [EXTRACTED]
 - [[Activity()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `contains` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[BookingInsights()]] - `calls` [EXTRACTED]
 - [[Empty()]] - `calls` [EXTRACTED]
 - [[InlineError()]] - `calls` [EXTRACTED]
@@ -23,7 +23,7 @@ tags:
 - [[Overview()]] - `calls` [EXTRACTED]
 - [[Rooms()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[addDays()_4]] - `calls` [EXTRACTED]
+- [[addDays()_2]] - `calls` [EXTRACTED]
 - [[longDate()_1]] - `calls` [EXTRACTED]
 - [[missingMigration()]] - `calls` [EXTRACTED]
 - [[today()]] - `calls` [EXTRACTED]

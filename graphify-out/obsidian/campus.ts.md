@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 124"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_124
+  - community/Community_18
 ---
 
 # campus.ts
@@ -21,6 +21,7 @@ tags:
 - [[BuildingStats]] - `contains` [EXTRACTED]
 - [[BuildingStatus]] - `imports` [EXTRACTED]
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[CampusSummary]] - `contains` [EXTRACTED]
 - [[Department]] - `imports` [EXTRACTED]
 - [[Designation]] - `imports` [EXTRACTED]
@@ -41,6 +42,7 @@ tags:
 - [[RoomImportRow]] - `contains` [EXTRACTED]
 - [[RoomStatusValue]] - `imports` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[addDaysKey()]] - `contains` [EXTRACTED]
 - [[buildingCampus()]] - `contains` [EXTRACTED]
 - [[buildingStatusLabel()]] - `contains` [EXTRACTED]
@@ -50,7 +52,7 @@ tags:
 - [[filterBuildings()]] - `contains` [EXTRACTED]
 - [[filterRooms()]] - `contains` [EXTRACTED]
 - [[floorLevelFromText()]] - `contains` [EXTRACTED]
-- [[floorName()_2]] - `contains` [EXTRACTED]
+- [[floorName()]] - `contains` [EXTRACTED]
 - [[fmtHours()]] - `contains` [EXTRACTED]
 - [[headKey()]] - `contains` [EXTRACTED]
 - [[hhmm()_1]] - `contains` [EXTRACTED]
@@ -70,11 +72,11 @@ tags:
 - [[statsFor()]] - `contains` [EXTRACTED]
 - [[summarize()]] - `contains` [EXTRACTED]
 - [[test-ui.mjs]] - `imports_from` [EXTRACTED]
-- [[to12()_2]] - `contains` [EXTRACTED]
+- [[to12()_1]] - `contains` [EXTRACTED]
 - [[toCsv()]] - `contains` [EXTRACTED]
 - [[typeLabel()]] - `contains` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[weekDays()]] - `contains` [EXTRACTED]
 - [[weekStart()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_124
+#graphify/code #graphify/EXTRACTED #community/Community_18

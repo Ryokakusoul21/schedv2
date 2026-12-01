@@ -14,10 +14,10 @@ tags:
 ## Connections
 - [[@electric-sqlpglite]] - `imports_from` [EXTRACTED]
 - [[boot]] - `contains` [EXTRACTED]
-- [[db]] - `contains` [EXTRACTED]
+- [[db_1]] - `contains` [EXTRACTED]
 - [[dev]] - `contains` [EXTRACTED]
 - [[n()]] - `contains` [EXTRACTED]
-- [[ok()_1]] - `contains` [EXTRACTED]
+- [[ok()]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[secret]] - `contains` [EXTRACTED]

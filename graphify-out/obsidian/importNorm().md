@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importMatch.ts"
 type: "code"
-community: "Community 22"
+community: "Community 36"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_36
 ---
 
 # importNorm()
@@ -27,4 +27,4 @@ tags:
 - [[tokens()]] - `calls` [EXTRACTED]
 - [[words()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_36

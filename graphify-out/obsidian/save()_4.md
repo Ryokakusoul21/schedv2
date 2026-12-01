@@ -1,18 +1,18 @@
 ---
-source_file: "src/components/SavedAnswers.tsx"
+source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 43"
-location: "L26"
+community: "Community 32"
+location: "L345"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_32
 ---
 
 # save()
 
 ## Connections
-- [[SavedAnswers()]] - `contains` [EXTRACTED]
-- [[aliasRow()]] - `calls` [EXTRACTED]
+- [[FloorPlanEditor()]] - `contains` [EXTRACTED]
+- [[handleEditorKey()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_32

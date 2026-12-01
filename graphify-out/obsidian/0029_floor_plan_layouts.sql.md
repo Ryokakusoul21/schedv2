@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0029_floor_plan_layouts.sql"
 type: "code"
-community: "Community 56"
+community: "Community 34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_34
 ---
 
 # 0029_floor_plan_layouts.sql
@@ -16,4 +16,4 @@ tags:
 - [[publish_floor_plan()]] - `contains` [EXTRACTED]
 - [[save_floor_plan_draft()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_34

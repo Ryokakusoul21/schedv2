@@ -2,7 +2,7 @@
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
 community: "Community 32"
-location: "L189"
+location: "L190"
 tags:
   - graphify/code
   - graphify/EXTRACTED

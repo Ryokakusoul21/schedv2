@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/AvatarEditor.tsx"
+source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 60"
-location: "L73"
+community: "Community 91"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_91
 ---
 
 # pick()
 
 ## Connections
-- [[PhotoMenu()]] - `contains` [EXTRACTED]
+- [[generateTempPassword()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_91

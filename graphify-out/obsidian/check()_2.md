@@ -1,8 +1,8 @@
 ---
-source_file: "scripts/test-pdf-reader.mjs"
+source_file: "scripts/test-import-command.mjs"
 type: "code"
 community: "Community 12"
-location: "L7"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # check()
 
 ## Connections
-- [[test-pdf-reader.mjs]] - `contains` [EXTRACTED]
+- [[test-import-command.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_12

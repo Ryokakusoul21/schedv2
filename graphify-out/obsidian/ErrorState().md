@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[AdminDashboard()]] - `calls` [EXTRACTED]
 - [[AdminDashboard.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Book()]] - `calls` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]

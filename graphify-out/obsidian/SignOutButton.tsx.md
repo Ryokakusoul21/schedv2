@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SignOutButton.tsx"
 type: "code"
-community: "Community 21"
+community: "Community 53"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_21
+  - community/Community_53
 ---
 
 # SignOutButton.tsx
@@ -18,4 +18,4 @@ tags:
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_21
+#graphify/code #graphify/EXTRACTED #community/Community_53

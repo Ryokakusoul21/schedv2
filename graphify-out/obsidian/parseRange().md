@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 70"
+community: "Community 121"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_121
 ---
 
 # parseRange()
@@ -26,4 +26,4 @@ tags:
 - [[test-format.mjs]] - `imports` [EXTRACTED]
 - [[upcomingInSeries()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_121

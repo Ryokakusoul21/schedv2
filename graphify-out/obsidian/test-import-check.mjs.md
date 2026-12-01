@@ -13,12 +13,12 @@ tags:
 
 ## Connections
 - [[buildImport()]] - `imports` [EXTRACTED]
-- [[check()]] - `contains` [EXTRACTED]
+- [[check()_1]] - `contains` [EXTRACTED]
 - [[checkImport()]] - `imports` [EXTRACTED]
 - [[cls()]] - `contains` [EXTRACTED]
 - [[codes()]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
-- [[eq()]] - `contains` [EXTRACTED]
+- [[eq()_1]] - `contains` [EXTRACTED]
 - [[importCheck.ts]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]

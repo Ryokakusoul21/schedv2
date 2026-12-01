@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 58"
+community: "Community 19"
 location: "L185"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_19
 ---
 
 # addDaysKey()
@@ -17,4 +17,4 @@ tags:
 - [[weekDays()]] - `calls` [EXTRACTED]
 - [[weekStart()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_19

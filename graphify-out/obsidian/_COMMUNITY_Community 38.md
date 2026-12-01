@@ -1,34 +1,26 @@
 ---
 type: community
-members: 21
+members: 13
 ---
 
 # Community 38
 
-**Members:** 21 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[Action_1]] - code - src/lib/importQuestions.ts
-- [[Part]] - code - src/lib/importQuestions.ts
-- [[Question]] - code - src/lib/importQuestions.ts
-- [[b()]] - code - src/lib/importQuestions.ts
-- [[caps]] - code - scripts/test-import-questions.mjs
-- [[check()_5]] - code - scripts/test-import-questions.mjs
-- [[clock()_2]] - code - src/lib/importQuestions.ts
-- [[eq()_3]] - code - scripts/test-import-questions.mjs
-- [[importQuestions.ts]] - code - src/lib/importQuestions.ts
-- [[m]] - code - scripts/test-import-questions.mjs
-- [[p()]] - code - src/lib/importQuestions.ts
-- [[pages]] - code - scripts/test-import-questions.mjs
-- [[qs]] - code - scripts/test-import-questions.mjs
-- [[questionFor()]] - code - src/lib/importQuestions.ts
-- [[refs]] - code - scripts/test-import-questions.mjs
-- [[rows]] - code - scripts/test-import-questions.mjs
-- [[sec()]] - code - src/lib/importQuestions.ts
-- [[suggest()]] - code - src/lib/importQuestions.ts
-- [[task]] - code - scripts/test-import-questions.mjs
-- [[test-import-questions.mjs]] - code - scripts/test-import-questions.mjs
-- [[text()_2]] - code - scripts/test-import-questions.mjs
+- [[caps_1]] - code - scripts/test-import-review.mjs
+- [[caps50]] - code - scripts/test-import-review.mjs
+- [[check()_7]] - code - scripts/test-import-review.mjs
+- [[eq()_5]] - code - scripts/test-import-review.mjs
+- [[find()_1]] - code - scripts/test-import-review.mjs
+- [[m_1]] - code - scripts/test-import-review.mjs
+- [[pages_1]] - code - scripts/test-import-review.mjs
+- [[refs_1]] - code - scripts/test-import-review.mjs
+- [[rows_1]] - code - scripts/test-import-review.mjs
+- [[start]] - code - scripts/test-import-review.mjs
+- [[start50]] - code - scripts/test-import-review.mjs
+- [[task_1]] - code - scripts/test-import-review.mjs
+- [[test-import-review.mjs]] - code - scripts/test-import-review.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,13 +30,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 5]]
-- 4 edges to [[_COMMUNITY_Community 12]]
-- 4 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 22]]
+- 3 edges to [[_COMMUNITY_Community 12]]
+- 2 edges to [[_COMMUNITY_Community 22]]
+- 2 edges to [[_COMMUNITY_Community 36]]
+- 2 edges to [[_COMMUNITY_Community 5]]
 - 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 45]]
 
 ## Top bridge nodes
-- [[test-import-questions.mjs]] - degree 21, connects to 5 communities
-- [[importQuestions.ts]] - degree 18, connects to 4 communities
-- [[questionFor()]] - degree 11, connects to 2 communities
+- [[test-import-review.mjs]] - degree 23, connects to 6 communities

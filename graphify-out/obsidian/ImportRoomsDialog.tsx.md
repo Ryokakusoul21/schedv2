@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportRoomsDialog.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 71"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # ImportRoomsDialog.tsx
@@ -46,4 +46,4 @@ tags:
 - [[useRoomList]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_71

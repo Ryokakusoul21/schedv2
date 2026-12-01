@@ -1,24 +1,33 @@
 ---
 type: community
-members: 11
+members: 20
 ---
 
 # Community 121
 
-**Members:** 11 nodes
+**Members:** 20 nodes
 
 ## Members
-- [[Scan()]] - code - src/pages/Scan.tsx
-- [[Scan.tsx]] - code - src/pages/Scan.tsx
-- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
-- [[qr-scanner]] - code - qr-scanner
-- [[qr-scanner_1]] - concept - package.json
-- [[qr.ts]] - code - src/lib/qr.ts
-- [[react-router-dom]] - concept - package.json
-- [[routeFromQr()]] - code - src/lib/qr.ts
-- [[submit()_1]] - code - src/pages/Scan.tsx
-- [[venueToken]] - code - src/lib/qr.ts
-- [[venueTypedCode]] - code - src/lib/qr.ts
+- [[Action]] - code - src/components/DashboardFrame.tsx
+- [[AdminDashboard()]] - code - src/pages/AdminDashboard.tsx
+- [[AdminDashboard.tsx]] - code - src/pages/AdminDashboard.tsx
+- [[DashboardFrame()]] - code - src/components/DashboardFrame.tsx
+- [[DashboardFrame.tsx]] - code - src/components/DashboardFrame.tsx
+- [[DashboardTile()]] - code - src/components/DashboardFrame.tsx
+- [[FacultyDashboard()]] - code - src/pages/FacultyDashboard.tsx
+- [[FacultyDashboard.tsx]] - code - src/pages/FacultyDashboard.tsx
+- [[actionText]] - code - src/pages/AdminDashboard.tsx
+- [[instant()]] - code - src/lib/format.ts
+- [[parseRange()]] - code - src/lib/format.ts
+- [[photoLabel]] - code - src/pages/FacultyDashboard.tsx
+- [[roleLabel]] - code - src/pages/AdminDashboard.tsx
+- [[rpc()]] - code - src/hooks/useData.ts
+- [[useAdminDash()]] - code - src/hooks/useStaffData.ts
+- [[useBookingLocation()]] - code - src/hooks/useData.ts
+- [[useData.ts]] - code - src/hooks/useData.ts
+- [[useFacultyDash()]] - code - src/hooks/useData.ts
+- [[useLatestFlaggedPhoto()]] - code - src/hooks/useData.ts
+- [[useRoomsNow()]] - code - src/hooks/useData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,25 +37,28 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 10]]
-- 9 edges to [[_COMMUNITY_Community 18]]
-- 6 edges to [[_COMMUNITY_Community 21]]
-- 3 edges to [[_COMMUNITY_Community 11]]
-- 3 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 27]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 35]]
-- 2 edges to [[_COMMUNITY_Community 61]]
-- 2 edges to [[_COMMUNITY_Community 63]]
-- 2 edges to [[_COMMUNITY_Community 70]]
-- 1 edge to [[_COMMUNITY_Community 28]]
-- 1 edge to [[_COMMUNITY_Community 2]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 96]]
+- 11 edges to [[_COMMUNITY_Community 72]]
+- 10 edges to [[_COMMUNITY_Community 53]]
+- 8 edges to [[_COMMUNITY_Community 64]]
+- 8 edges to [[_COMMUNITY_Community 10]]
+- 6 edges to [[_COMMUNITY_Community 63]]
+- 6 edges to [[_COMMUNITY_Community 24]]
+- 6 edges to [[_COMMUNITY_Community 69]]
+- 6 edges to [[_COMMUNITY_Community 71]]
+- 5 edges to [[_COMMUNITY_Community 54]]
+- 5 edges to [[_COMMUNITY_Community 1]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 3 edges to [[_COMMUNITY_Community 18]]
+- 3 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 90]]
+- 2 edges to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 89]]
+- 1 edge to [[_COMMUNITY_Community 42]]
 
 ## Top bridge nodes
-- [[react-router-dom]] - degree 30, connects to 14 communities
-- [[Scan.tsx]] - degree 15, connects to 3 communities
-- [[VenueScan.tsx]] - degree 14, connects to 3 communities
-- [[qr-scanner_1]] - degree 4, connects to 2 communities
-- [[Scan()]] - degree 7, connects to 1 community
+- [[useData.ts]] - degree 28, connects to 10 communities
+- [[DashboardFrame.tsx]] - degree 16, connects to 9 communities
+- [[FacultyDashboard.tsx]] - degree 22, connects to 7 communities
+- [[AdminDashboard.tsx]] - degree 15, connects to 5 communities
+- [[parseRange()]] - degree 13, connects to 4 communities

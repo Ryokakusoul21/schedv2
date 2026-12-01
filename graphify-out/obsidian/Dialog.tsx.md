@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/Dialog.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 71"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_71
 ---
 
 # Dialog.tsx
@@ -20,6 +20,7 @@ tags:
 - [[BuildingQrExportDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
 - [[Calendar.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
 - [[Dialog()]] - `contains` [EXTRACTED]
 - [[FloorDialog.tsx]] - `imports_from` [EXTRACTED]
@@ -27,8 +28,9 @@ tags:
 - [[RoomDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomQrDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueEditor.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueQr.tsx]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_71

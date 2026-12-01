@@ -8,12 +8,12 @@ members: 6
 **Members:** 6 nodes
 
 ## Members
-- [[0006_lock_down_functions.sql]] - code - supabase/migrations/0006_lock_down_functions.sql
-- [[lock_down_functions()]] - code - supabase/apply-0006-0008.sql
-- [[lock_down_functions()_1]] - code - supabase/migrations/0006_lock_down_functions.sql
-- [[lock_down_functions()_2]] - code - supabase/migrations/0009_campus_structure.sql
-- [[pg_depend]] - code
-- [[pg_proc]] - code
+- [[COMMON]] - code - supabase/functions/_shared/password.ts
+- [[MAX_PASSWORD_BYTES]] - code - supabase/functions/_shared/password.ts
+- [[generateTempPassword()]] - code - supabase/functions/_shared/password.ts
+- [[password.ts]] - code - supabase/functions/_shared/password.ts
+- [[pick()_3]] - code - supabase/functions/_shared/password.ts
+- [[secureRandomInt()]] - code - supabase/functions/_shared/password.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -23,11 +23,10 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 15]]
-- 1 edge to [[_COMMUNITY_Community 16]]
-- 1 edge to [[_COMMUNITY_Community 34]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 3]]
 
 ## Top bridge nodes
-- [[lock_down_functions()]] - degree 4, connects to 2 communities
-- [[lock_down_functions()_2]] - degree 4, connects to 2 communities
-- [[lock_down_functions()_1]] - degree 4, connects to 1 community
+- [[password.ts]] - degree 10, connects to 3 communities
+- [[generateTempPassword()]] - degree 3, connects to 1 community

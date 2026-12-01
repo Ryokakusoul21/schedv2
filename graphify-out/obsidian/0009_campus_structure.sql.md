@@ -24,7 +24,7 @@ tags:
 - [[room_utilization()]] - `contains` [EXTRACTED]
 - [[rooms_sync()]] - `contains` [EXTRACTED]
 - [[rooms_sync_t]] - `contains` [EXTRACTED]
-- [[util_by_dow()_1]] - `contains` [EXTRACTED]
-- [[util_pct()_1]] - `contains` [EXTRACTED]
+- [[util_by_dow()]] - `contains` [EXTRACTED]
+- [[util_pct()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

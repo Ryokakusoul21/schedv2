@@ -12,6 +12,6 @@ tags:
 # imagescript
 
 ## Connections
-- [[imports_6]] - `contains` [EXTRACTED]
+- [[imports_8]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_97

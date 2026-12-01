@@ -1,22 +1,19 @@
 ---
-source_file: "src/lib/roomDay.ts"
+source_file: "supabase/functions/_shared/nlp.ts"
 type: "code"
-community: "Community 2"
-location: "L16"
+community: "Community 23"
+location: "L90"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_23
 ---
 
 # addDays()
 
 ## Connections
-- [[RoomTimeline()]] - `calls` [EXTRACTED]
-- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
-- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
-- [[WeekGrid()]] - `calls` [EXTRACTED]
-- [[mondayOf()]] - `calls` [EXTRACTED]
-- [[roomDay.ts]] - `contains` [EXTRACTED]
+- [[buildQuery()]] - `calls` [EXTRACTED]
+- [[nlp.ts]] - `contains` [EXTRACTED]
+- [[resolveDate()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_23

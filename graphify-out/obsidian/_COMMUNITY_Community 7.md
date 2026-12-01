@@ -1,21 +1,17 @@
 ---
 type: community
-members: 39
+members: 31
 ---
 
 # Community 7
 
-**Members:** 39 nodes
+**Members:** 31 nodes
 
 ## Members
-- [[dot-constructor()_2]] - code - src/lib/functions.ts
-- [[DAYS_3]] - code - src/components/ScheduleImport.tsx
-- [[FunctionError]] - code - src/lib/functions.ts
+- [[DAYS_2]] - code - src/components/ScheduleImport.tsx
 - [[ImportResult_1]] - code - src/hooks/useSchedule.ts
 - [[Kind]] - code - src/components/ScheduleImport.tsx
 - [[PreviewRow]] - code - supabase/functions/_shared/schedule.ts
-- [[ReviewAnswer]] - code - src/hooks/useSchedule.ts
-- [[ReviewIssue]] - code - src/hooks/useSchedule.ts
 - [[Row]] - code - src/components/ScheduleImport.tsx
 - [[RowAnalysis]] - code - src/hooks/useSchedule.ts
 - [[ScheduleImport()]] - code - src/components/ScheduleImport.tsx
@@ -23,24 +19,20 @@ members: 39
 - [[StagedImport]] - code - src/hooks/useSchedule.ts
 - [[ai()]] - code - src/components/ScheduleImport.tsx
 - [[begin()]] - code - src/components/ScheduleImport.tsx
-- [[callFunction()]] - code - src/lib/functions.ts
-- [[check()_9]] - code - src/components/ScheduleImport.tsx
+- [[check()_10]] - code - src/components/ScheduleImport.tsx
 - [[edit()_1]] - code - src/components/ScheduleImport.tsx
-- [[finish()_1]] - code - src/components/ScheduleImport.tsx
-- [[fmtDay()]] - code - src/lib/format.ts
-- [[functions.ts]] - code - src/lib/functions.ts
+- [[finish()_2]] - code - src/components/ScheduleImport.tsx
 - [[keyed()]] - code - src/components/ScheduleImport.tsx
 - [[loadLearning()]] - code - src/hooks/useSchedule.ts
 - [[looksScanned()]] - code - src/lib/pdfRead.ts
-- [[onFile()_1]] - code - src/components/ScheduleImport.tsx
+- [[onFile()]] - code - src/components/ScheduleImport.tsx
 - [[roomLabel()]] - code - src/components/ScheduleImport.tsx
-- [[rpc()_2]] - code - src/hooks/useSchedule.ts
+- [[rpc()_4]] - code - src/hooks/useSchedule.ts
 - [[saveAgain()]] - code - src/components/ScheduleImport.tsx
 - [[startOver()]] - code - src/components/ScheduleImport.tsx
 - [[toRpcRows()]] - code - src/hooks/useSchedule.ts
 - [[useCancelImport()]] - code - src/hooks/useSchedule.ts
 - [[useConfirmImport()]] - code - src/hooks/useSchedule.ts
-- [[useImportChat()]] - code - src/hooks/useSchedule.ts
 - [[useLearning()]] - code - src/hooks/useSchedule.ts
 - [[useLearningActions()]] - code - src/hooks/useSchedule.ts
 - [[useParseScheduleFile()]] - code - src/hooks/useSchedule.ts
@@ -56,33 +48,30 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 45]]
-- 13 edges to [[_COMMUNITY_Community 10]]
-- 13 edges to [[_COMMUNITY_Community 18]]
+- 13 edges to [[_COMMUNITY_Community 71]]
+- 12 edges to [[_COMMUNITY_Community 53]]
+- 11 edges to [[_COMMUNITY_Community 45]]
 - 10 edges to [[_COMMUNITY_Community 5]]
-- 7 edges to [[_COMMUNITY_Community 2]]
-- 6 edges to [[_COMMUNITY_Community 25]]
-- 5 edges to [[_COMMUNITY_Community 96]]
-- 4 edges to [[_COMMUNITY_Community 52]]
+- 9 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 6]]
 - 4 edges to [[_COMMUNITY_Community 20]]
-- 3 edges to [[_COMMUNITY_Community 6]]
-- 3 edges to [[_COMMUNITY_Community 21]]
-- 3 edges to [[_COMMUNITY_Community 27]]
 - 3 edges to [[_COMMUNITY_Community 31]]
-- 3 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 70]]
-- 2 edges to [[_COMMUNITY_Community 43]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 13]]
+- 3 edges to [[_COMMUNITY_Community 69]]
+- 2 edges to [[_COMMUNITY_Community 4]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 36]]
 - 1 edge to [[_COMMUNITY_Community 22]]
-- 1 edge to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 46]]
 - 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 54]]
+- 1 edge to [[_COMMUNITY_Community 90]]
 
 ## Top bridge nodes
-- [[ScheduleImport.tsx]] - degree 59, connects to 16 communities
-- [[functions.ts]] - degree 14, connects to 7 communities
-- [[ScheduleImport()]] - degree 27, connects to 6 communities
-- [[callFunction()]] - degree 16, connects to 5 communities
-- [[useSchedule.ts]] - degree 27, connects to 4 communities
+- [[ScheduleImport.tsx]] - degree 59, connects to 17 communities
+- [[ScheduleImport()]] - degree 27, connects to 9 communities
+- [[useSchedule.ts]] - degree 27, connects to 5 communities
+- [[PreviewRow]] - degree 6, connects to 3 communities
+- [[useLearning()]] - degree 6, connects to 3 communities

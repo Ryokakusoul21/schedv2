@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/avatar.ts"
 type: "code"
-community: "Community 60"
+community: "Community 73"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_73
 ---
 
 # avatar.ts
@@ -23,4 +23,4 @@ tags:
 - [[useAvatarActions()]] - `contains` [EXTRACTED]
 - [[useAvatarUrl()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_73

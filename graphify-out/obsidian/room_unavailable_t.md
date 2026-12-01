@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
-- [[rooms_4]] - `triggers` [EXTRACTED]
+- [[rooms_2]] - `triggers` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

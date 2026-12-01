@@ -1,28 +1,24 @@
 ---
 type: community
-members: 15
+members: 11
 ---
 
 # Community 54
 
-**Members:** 15 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[0012_term_class_counts.sql]] - code - supabase/migrations/0012_term_class_counts.sql
-- [[0019_remove_holidays.sql]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[academic_calendar]] - code - supabase/migrations/0001_core.sql
-- [[book_recurring()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[confirm_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
-- [[confirm_schedule_import()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[imp]] - code
-- [[n_other]] - code
-- [[n_other, n_adhoc]] - code
-- [[ovl]] - code
-- [[schedule_analyze()]] - code - supabase/migrations/0005_ai_features.sql
-- [[schedule_analyze()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[sem]] - code
-- [[term_class_counts()]] - code - supabase/migrations/0012_term_class_counts.sql
-- [[v_room]] - code
+- [[AdminUser]] - code - src/lib/types.ts
+- [[AuthState]] - code - src/lib/auth.tsx
+- [[Booking]] - code - src/lib/types.ts
+- [[Ctx_3]] - code - src/lib/auth.tsx
+- [[FacultyDash]] - code - src/lib/types.ts
+- [[Profile]] - code - src/lib/types.ts
+- [[Role]] - code - src/lib/types.ts
+- [[RoomStatus]] - code - src/lib/types.ts
+- [[auth.tsx]] - code - src/lib/auth.tsx
+- [[configured]] - code - src/lib/supabase.ts
+- [[types.ts]] - code - src/lib/types.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,17 +28,28 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 10 edges to [[_COMMUNITY_Community 34]]
-- 9 edges to [[_COMMUNITY_Community 16]]
-- 6 edges to [[_COMMUNITY_Community 68]]
-- 3 edges to [[_COMMUNITY_Community 15]]
-- 3 edges to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 8]]
+- 6 edges to [[_COMMUNITY_Community 71]]
+- 5 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 3 edges to [[_COMMUNITY_Community 90]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 72]]
+- 1 edge to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 33]]
+- 1 edge to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 58]]
 
 ## Top bridge nodes
-- [[schedule_analyze()]] - degree 13, connects to 4 communities
-- [[confirm_schedule_import()]] - degree 11, connects to 4 communities
-- [[academic_calendar]] - degree 9, connects to 4 communities
-- [[confirm_schedule_import()_1]] - degree 10, connects to 3 communities
-- [[schedule_analyze()_1]] - degree 12, connects to 2 communities
+- [[auth.tsx]] - degree 29, connects to 15 communities
+- [[types.ts]] - degree 14, connects to 6 communities
+- [[Role]] - degree 5, connects to 2 communities
+- [[AdminUser]] - degree 4, connects to 2 communities
+- [[configured]] - degree 3, connects to 2 communities

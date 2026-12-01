@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[clash]] - `contains` [EXTRACTED]
 - [[count()]] - `contains` [EXTRACTED]
-- [[ok()_2]] - `contains` [EXTRACTED]
+- [[ok()_1]] - `contains` [EXTRACTED]
 - [[open()]] - `contains` [EXTRACTED]
 - [[overflow()]] - `contains` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]

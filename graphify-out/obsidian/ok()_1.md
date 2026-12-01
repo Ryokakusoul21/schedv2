@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/check-seed.mjs"
+source_file: "scripts/test-import-review-browser.mjs"
 type: "code"
-community: "Community 62"
-location: "L18"
+community: "Community 79"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_62
+  - community/Community_79
 ---
 
 # ok()
 
 ## Connections
-- [[check-seed.mjs]] - `contains` [EXTRACTED]
+- [[test-import-review-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_62
+#graphify/code #graphify/EXTRACTED #community/Community_79

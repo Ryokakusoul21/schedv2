@@ -1,19 +1,18 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "src/components/ImportRoomsDialog.tsx"
 type: "code"
-community: "Community 2"
-location: "L106"
+community: "Community 1"
+location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_1
 ---
 
 # run()
 
 ## Connections
-- [[Book()]] - `contains` [EXTRACTED]
-- [[submit()_3]] - `calls` [EXTRACTED]
-- [[toIso()]] - `calls` [EXTRACTED]
+- [[ImportRoomsDialog()]] - `contains` [EXTRACTED]
+- [[campusError()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_1

@@ -1,37 +1,53 @@
 ---
 type: community
-members: 24
+members: 40
 ---
 
 # Community 6
 
-**Members:** 24 nodes
+**Members:** 40 nodes
 
 ## Members
 - [[2026-11-27 · Schedule import accuracy Stage 4 (cleaning and matching)]] - document - docs/activity-log.md
 - [[CSV_TEMPLATE]] - code - supabase/functions/_shared/schedule.ts
 - [[DAY_WORDS_1]] - code - supabase/functions/_shared/schedule.ts
 - [[HEADERS]] - code - supabase/functions/_shared/schedule.ts
+- [[MAX_SCHEDULE_BYTES]] - code - supabase/functions/_shared/schedule-ai.ts
+- [[MAX_SHEET_CHARS]] - code - supabase/functions/_shared/schedule-ai.ts
+- [[ParsedSchedule]] - code - supabase/functions/_shared/schedule-ai.ts
 - [[RFC-4180]] - concept - supabase/functions/_shared/schedule.ts
 - [[RoomMatch]] - code - supabase/functions/_shared/schedule.ts
+- [[RoomRef]] - code - supabase/functions/_shared/schedule.ts
+- [[SCHEDULE_SYSTEM]] - code - supabase/functions/_shared/schedule-ai.ts
+- [[ScheduleKind]] - code - supabase/functions/_shared/schedule-ai.ts
 - [[cellToString()]] - code - supabase/functions/_shared/schedule.ts
-- [[cellsToTable()]] - code - supabase/functions/_shared/schedule.ts
+- [[cfg_1]] - code - scripts/test-live-schedule.mjs
+- [[client_2]] - code - scripts/test-live-schedule.mjs
+- [[cors_10]] - code - supabase/functions/parse-schedule/index.ts
+- [[decodeBase64()]] - code - supabase/functions/_shared/schedule-ai.ts
+- [[env()_11]] - code - supabase/functions/parse-schedule/index.ts
 - [[get()_2]] - code - supabase/functions/_shared/schedule.ts
 - [[headerKey()]] - code - supabase/functions/_shared/schedule.ts
 - [[hhmm()_2]] - code - supabase/functions/_shared/schedule.ts
 - [[keys()]] - code - supabase/functions/_shared/schedule.ts
 - [[matchRoom()]] - code - supabase/functions/_shared/schedule.ts
 - [[normalizeTime()]] - code - supabase/functions/_shared/schedule.ts
-- [[onFile()]] - code - src/components/ImportRoomsDialog.tsx
 - [[pad()_1]] - code - supabase/functions/_shared/schedule.ts
+- [[parse-scheduleindex.ts]] - code - supabase/functions/parse-schedule/index.ts
 - [[parseCodes()]] - code - supabase/functions/_shared/schedule.ts
-- [[parseCsv()]] - code - supabase/functions/_shared/schedule.ts
 - [[parseDays()]] - code - supabase/functions/_shared/schedule.ts
+- [[ref_node_timers]] - concept
+- [[reply_10]] - code - supabase/functions/parse-schedule/index.ts
+- [[rooms_9]] - code - scripts/test-live-schedule.mjs
 - [[rowsFromParsed()]] - code - supabase/functions/_shared/schedule-ai.ts
 - [[rowsFromTable()]] - code - supabase/functions/_shared/schedule.ts
+- [[s()_1]] - code - supabase/functions/_shared/schedule-ai.ts
+- [[schedule-ai.ts]] - code - supabase/functions/_shared/schedule-ai.ts
 - [[schedule.ts]] - code - supabase/functions/_shared/schedule.ts
+- [[sniffScheduleFile()]] - code - supabase/functions/_shared/schedule-ai.ts
 - [[splitTimeRange()]] - code - supabase/functions/_shared/schedule.ts
 - [[squash()_3]] - code - supabase/functions/_shared/schedule.ts
+- [[test-live-schedule.mjs]] - code - scripts/test-live-schedule.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,23 +57,25 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 24]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 22]]
+- 14 edges to [[_COMMUNITY_Community 13]]
+- 6 edges to [[_COMMUNITY_Community 14]]
+- 5 edges to [[_COMMUNITY_Community 71]]
+- 4 edges to [[_COMMUNITY_Community 22]]
+- 4 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 17]]
 - 3 edges to [[_COMMUNITY_Community 23]]
-- 3 edges to [[_COMMUNITY_Community 18]]
+- 3 edges to [[_COMMUNITY_Community 41]]
 - 2 edges to [[_COMMUNITY_Community 52]]
-- 1 edge to [[_COMMUNITY_Community 124]]
-- 1 edge to [[_COMMUNITY_Community 13]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 2 edges to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 40]]
+- 1 edge to [[_COMMUNITY_Community 30]]
 - 1 edge to [[_COMMUNITY_Community 46]]
+- 1 edge to [[_COMMUNITY_Community 48]]
 - 1 edge to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 69]]
 
 ## Top bridge nodes
-- [[schedule.ts]] - degree 29, connects to 8 communities
-- [[onFile()]] - degree 6, connects to 4 communities
-- [[matchRoom()]] - degree 9, connects to 2 communities
-- [[normalizeTime()]] - degree 8, connects to 2 communities
-- [[rowsFromParsed()]] - degree 7, connects to 2 communities
+- [[schedule.ts]] - degree 30, connects to 7 communities
+- [[test-live-schedule.mjs]] - degree 20, connects to 5 communities
+- [[schedule-ai.ts]] - degree 21, connects to 4 communities
+- [[parse-scheduleindex.ts]] - degree 20, connects to 3 communities
+- [[ref_node_timers]] - degree 4, connects to 3 communities

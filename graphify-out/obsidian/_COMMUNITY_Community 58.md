@@ -1,29 +1,32 @@
 ---
 type: community
-members: 16
+members: 19
 ---
 
 # Community 58
 
-**Members:** 16 nodes
+**Members:** 19 nodes
 
 ## Members
-- [[KIND_2]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog()]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog.tsx]] - code - src/components/TimetableDialog.tsx
-- [[addDaysKey()]] - code - src/lib/campus.ts
-- [[dayLabel()]] - code - src/components/TimetableDialog.tsx
-- [[hhmm()_1]] - code - src/lib/campus.ts
-- [[layoutBlocks()]] - code - src/lib/campus.ts
-- [[manilaParts()]] - code - src/lib/campus.ts
-- [[pad()]] - code - src/lib/campus.ts
-- [[shiftWeek()]] - code - src/lib/campus.ts
-- [[to12()_1]] - code - src/components/TimetableDialog.tsx
-- [[to12()_2]] - code - src/lib/campus.ts
-- [[todayKey()_2]] - code - src/components/TimetableDialog.tsx
-- [[useBusyBlocks()]] - code - src/hooks/useStaffData.ts
-- [[weekDays()]] - code - src/lib/campus.ts
-- [[weekStart()]] - code - src/lib/campus.ts
+- [[Book()]] - code - src/pages/Book.tsx
+- [[Book.tsx]] - code - src/pages/Book.tsx
+- [[CampusFloorPicker()]] - code - src/components/FloorPlan.tsx
+- [[DISCOVERY_VIEWS]] - code - src/pages/Book.tsx
+- [[DirectTimes()]] - code - src/pages/Book.tsx
+- [[FloorPlanView()]] - code - src/components/FloorPlan.tsx
+- [[canReserve()]] - code - src/components/RoomDirectory.tsx
+- [[chooseFloor()]] - code - src/pages/Book.tsx
+- [[clearSearch()]] - code - src/pages/Book.tsx
+- [[closeDetails()]] - code - src/pages/Book.tsx
+- [[inspectRoom()]] - code - src/pages/Book.tsx
+- [[pickSlot()]] - code - src/pages/Book.tsx
+- [[run()_1]] - code - src/pages/Book.tsx
+- [[setBookingPending()]] - code - src/pages/Book.tsx
+- [[setSearchTime()]] - code - src/pages/Book.tsx
+- [[submit()_6]] - code - src/pages/Book.tsx
+- [[toIso()_1]] - code - src/pages/Book.tsx
+- [[useEquipmentOptions()]] - code - src/hooks/useBooking.ts
+- [[validInstant()]] - code - src/pages/Book.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,17 +36,26 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 124]]
-- 7 edges to [[_COMMUNITY_Community 10]]
-- 6 edges to [[_COMMUNITY_Community 18]]
-- 4 edges to [[_COMMUNITY_Community 53]]
-- 3 edges to [[_COMMUNITY_Community 27]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 19]]
+- 25 edges to [[_COMMUNITY_Community 2]]
+- 22 edges to [[_COMMUNITY_Community 69]]
+- 12 edges to [[_COMMUNITY_Community 10]]
+- 8 edges to [[_COMMUNITY_Community 32]]
+- 8 edges to [[_COMMUNITY_Community 71]]
+- 6 edges to [[_COMMUNITY_Community 1]]
+- 6 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 24]]
+- 3 edges to [[_COMMUNITY_Community 121]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 54]]
+- 1 edge to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 90]]
 
 ## Top bridge nodes
-- [[TimetableDialog.tsx]] - degree 24, connects to 6 communities
-- [[TimetableDialog()]] - degree 16, connects to 3 communities
-- [[hhmm()_1]] - degree 8, connects to 3 communities
-- [[useBusyBlocks()]] - degree 4, connects to 2 communities
-- [[to12()_2]] - degree 4, connects to 2 communities
+- [[Book.tsx]] - degree 69, connects to 16 communities
+- [[Book()]] - degree 47, connects to 10 communities
+- [[canReserve()]] - degree 7, connects to 2 communities
+- [[CampusFloorPicker()]] - degree 6, connects to 2 communities
+- [[DirectTimes()]] - degree 4, connects to 2 communities

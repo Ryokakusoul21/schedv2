@@ -1,22 +1,20 @@
 ---
-source_file: "src/hooks/useSchedule.ts"
+source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 7"
-location: "L6"
+community: "Community 24"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_24
 ---
 
 # rpc()
 
 ## Connections
-- [[useCancelImport()]] - `calls` [EXTRACTED]
-- [[useConfirmImport()]] - `calls` [EXTRACTED]
-- [[useLearningActions()]] - `calls` [EXTRACTED]
-- [[useSaveReview()]] - `calls` [EXTRACTED]
-- [[useSchedule.ts]] - `contains` [EXTRACTED]
-- [[useStageImport()]] - `calls` [EXTRACTED]
+- [[photoEligibility()]] - `calls` [EXTRACTED]
+- [[useContestPhoto()]] - `calls` [EXTRACTED]
+- [[usePhotos.ts]] - `contains` [EXTRACTED]
+- [[useReviewPhoto()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_24

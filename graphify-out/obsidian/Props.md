@@ -1,19 +1,20 @@
 ---
-source_file: "src/components/RoomResults.tsx"
+source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 70"
-location: "L9"
+community: "Community 69"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_69
 ---
 
 # Props
 
 ## Connections
-- [[FindResult]] - `references` [EXTRACTED]
+- [[AssistantChat.tsx]] - `contains` [EXTRACTED]
+- [[BookingExtras]] - `references` [EXTRACTED]
+- [[Focus]] - `references` [EXTRACTED]
 - [[FoundRoom]] - `references` [EXTRACTED]
-- [[RoomResults.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_69

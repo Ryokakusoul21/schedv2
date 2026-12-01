@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 121"
+community: "Community 53"
 location: "L27"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_53
 ---
 
 # react-router-dom
@@ -21,6 +21,7 @@ tags:
 - [[Bookings.tsx]] - `imports_from` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports_from` [EXTRACTED]
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports_from` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
@@ -43,4 +44,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[react-router-dom@6.30.6]] - `declares` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_121
+#graphify/concept #graphify/EXTRACTED #community/Community_53

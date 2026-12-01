@@ -1,20 +1,31 @@
 ---
-source_file: "src/pages/Analytics.tsx"
+source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 27"
-location: "L122"
+community: "Community 72"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_72
 ---
 
 # Approvals()
 
 ## Connections
-- [[Analytics()]] - `calls` [EXTRACTED]
-- [[Analytics.tsx]] - `contains` [EXTRACTED]
-- [[Panel()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[Approvals.tsx]] - `contains` [EXTRACTED]
+- [[Button()]] - `calls` [EXTRACTED]
+- [[Card()]] - `calls` [EXTRACTED]
+- [[ConfirmButton()]] - `calls` [EXTRACTED]
+- [[EmptyState()]] - `calls` [EXTRACTED]
+- [[ErrorState()]] - `calls` [EXTRACTED]
+- [[SectionTitle()]] - `calls` [EXTRACTED]
+- [[Skeleton()]] - `calls` [EXTRACTED]
+- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[fmtRange()]] - `calls` [EXTRACTED]
+- [[useApprovals()]] - `calls` [EXTRACTED]
+- [[useAuth()]] - `calls` [EXTRACTED]
+- [[useDecide()]] - `calls` [EXTRACTED]
+- [[useProvisional()]] - `calls` [EXTRACTED]
+- [[useRevokeProvisional()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_72

@@ -16,6 +16,7 @@ tags:
 - [[AppShell()]] - `calls` [EXTRACTED]
 - [[AppShell.tsx]] - `imports` [EXTRACTED]
 - [[AvatarEditor.tsx]] - `contains` [EXTRACTED]
+- [[MoreSheet()]] - `calls` [EXTRACTED]
 - [[ProfileCard()]] - `calls` [EXTRACTED]
 - [[ProfileMenuBody()]] - `calls` [EXTRACTED]
 - [[initials()]] - `calls` [EXTRACTED]

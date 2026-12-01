@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useData.ts"
 type: "code"
-community: "Community 60"
+community: "Community 24"
 location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_24
 ---
 
 # useMyBookings()
@@ -20,4 +20,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_24

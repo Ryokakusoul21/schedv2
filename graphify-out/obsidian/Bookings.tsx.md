@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 70"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_24
 ---
 
 # Bookings.tsx
@@ -22,7 +22,7 @@ tags:
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
-- [[LIVE_1]] - `contains` [EXTRACTED]
+- [[LIVE]] - `contains` [EXTRACTED]
 - [[MyPhoto]] - `imports` [EXTRACTED]
 - [[PhotoRow()]] - `contains` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
@@ -38,7 +38,7 @@ tags:
 - [[parseRange()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
-- [[tone_3]] - `contains` [EXTRACTED]
+- [[tone_2]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useCancelBooking()]] - `imports` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useMyWaitlist()]] - `imports` [EXTRACTED]
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_24

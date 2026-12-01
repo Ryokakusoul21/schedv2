@@ -19,6 +19,6 @@ tags:
 - [[book_suggestion()]] - `writes_to` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 - [[rank_rooms()_3]] - `reads_from` [EXTRACTED]
-- [[rooms_4]] - `references` [EXTRACTED]
+- [[rooms_2]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_80

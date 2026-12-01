@@ -19,6 +19,7 @@ tags:
 - [[import-chatindex.ts]] - `imports` [EXTRACTED]
 - [[nlp-bookingindex.ts]] - `imports` [EXTRACTED]
 - [[parse-scheduleindex.ts]] - `imports` [EXTRACTED]
+- [[recover-passwordindex.ts]] - `imports` [EXTRACTED]
 - [[reset-user-passwordindex.ts]] - `imports` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports` [EXTRACTED]
 - [[submit-photoindex.ts]] - `imports` [EXTRACTED]

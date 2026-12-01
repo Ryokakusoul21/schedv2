@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomExtras.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 25"
 location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_25
 ---
 
 # QrPanel()
@@ -24,4 +24,4 @@ tags:
 - [[printRoomQr()]] - `calls` [EXTRACTED]
 - [[revoke()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_25

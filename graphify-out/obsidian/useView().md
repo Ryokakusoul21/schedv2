@@ -23,6 +23,7 @@ tags:
 - [[DashboardFrame()]] - `calls` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
+- [[MoreSheet()]] - `calls` [EXTRACTED]
 - [[Notifications()]] - `calls` [EXTRACTED]
 - [[Notifications.tsx]] - `imports` [EXTRACTED]
 - [[RoomScan()]] - `calls` [EXTRACTED]

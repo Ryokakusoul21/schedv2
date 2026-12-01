@@ -1,18 +1,19 @@
 ---
-source_file: "src/components/TimetableDialog.tsx"
+source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 58"
+community: "Community 78"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_78
 ---
 
 # todayKey()
 
 ## Connections
-- [[TimetableDialog()]] - `calls` [EXTRACTED]
-- [[TimetableDialog.tsx]] - `contains` [EXTRACTED]
+- [[DepartmentSchedules()]] - `calls` [EXTRACTED]
+- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
+- [[TimetableModal()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_78

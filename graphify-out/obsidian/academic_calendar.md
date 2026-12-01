@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0001_core.sql"
 type: "code"
-community: "Community 54"
+community: "Community 29"
 location: "L55"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_29
 ---
 
 # academic_calendar
@@ -22,4 +22,4 @@ tags:
 - [[schedule_analyze()]] - `reads_from` [EXTRACTED]
 - [[term_class_counts()]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_29

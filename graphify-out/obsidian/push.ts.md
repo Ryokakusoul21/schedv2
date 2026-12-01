@@ -1,18 +1,18 @@
 ---
 source_file: "src/lib/push.ts"
 type: "code"
-community: "Community 63"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_42
 ---
 
 # push.ts
 
 ## Connections
-- [[KEY_1]] - `contains` [EXTRACTED]
+- [[KEY]] - `contains` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[PushState]] - `contains` [EXTRACTED]
 - [[disablePush()]] - `contains` [EXTRACTED]
@@ -24,4 +24,4 @@ tags:
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[toKey()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_42

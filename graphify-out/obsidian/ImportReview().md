@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 5"
 location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_5
 ---
 
 # ImportReview()
@@ -32,18 +32,18 @@ tags:
 - [[cx()]] - `calls` [EXTRACTED]
 - [[diffImport()]] - `calls` [EXTRACTED]
 - [[finish()]] - `contains` [EXTRACTED]
-- [[go()]] - `contains` [EXTRACTED]
+- [[go()_1]] - `contains` [EXTRACTED]
 - [[import-review-harness.tsx]] - `imports` [EXTRACTED]
 - [[issueKey()]] - `calls` [EXTRACTED]
 - [[layoutSheet()]] - `calls` [EXTRACTED]
 - [[learnedNotes()]] - `calls` [EXTRACTED]
 - [[mount()_1]] - `calls` [EXTRACTED]
-- [[pick()_2]] - `contains` [EXTRACTED]
+- [[pick()]] - `contains` [EXTRACTED]
 - [[printReport()]] - `contains` [EXTRACTED]
 - [[renderPageImages()]] - `calls` [EXTRACTED]
 - [[reviewIssues()]] - `calls` [EXTRACTED]
-- [[say()_1]] - `contains` [EXTRACTED]
-- [[send()_2]] - `contains` [EXTRACTED]
+- [[say()]] - `contains` [EXTRACTED]
+- [[send()]] - `contains` [EXTRACTED]
 - [[sheetSvg()]] - `calls` [EXTRACTED]
 - [[step()]] - `contains` [EXTRACTED]
 - [[undo()]] - `contains` [EXTRACTED]
@@ -51,4 +51,4 @@ tags:
 - [[useLearning()]] - `calls` [EXTRACTED]
 - [[where()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_5

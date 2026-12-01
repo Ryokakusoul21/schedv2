@@ -128,7 +128,7 @@ If the project already exists, **keep its current stack** and map these choices 
 
 ## 5. DESIGN SYSTEM (locked)
 
-- **Mobile layout reference = FIRST image**; **color reference = SECOND image only** (do not copy its layout, do not build sign-in or registration screens, keep existing auth backend untouched; the only approved auth screens are Sign in and Change password, see section 6).
+- **Mobile layout reference = FIRST image**; **color reference = SECOND image only** (do not build registration; authentication screens follow the current rule in section 6).
 - Font: **Inter**. Icons: **Phosphor Icons only. No emojis.**
 - No glassmorphism, no heavy gradients, no random decoration. Soft shadows, subtle borders.
 - Blue for brand and primary actions; yellow sparingly; mostly white and light gray.
@@ -166,7 +166,7 @@ If the project already exists, **keep its current stack** and map these choices 
 - Never put access control only in the UI or a prompt.
 - Never store or show photos beyond the retention window.
 - Never remove existing features or routes without explicit approval.
-- Authentication screens: **only two are allowed** (amended 2026-11-19): **Sign in** and **Change password** (forced at first sign-in). Accounts are created by an admin with a generated temporary password, and the admin resets forgotten passwords. Never add registration, forgot-password / email-reset, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no other auth screen appears in `dist/`.
+- Authentication screens: **Sign in**, **password recovery**, and **Change password** (forced at first sign-in). Accounts are created by an admin with a generated temporary password; users can request a reset email for their own forgotten password, and admins can still issue a temporary password. Recovery requires a verified Supabase recovery session. Never add registration, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no unapproved auth screen appears in `dist/`.
 - Never commit secrets; never push or deploy without being asked.
 
 ---

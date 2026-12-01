@@ -34,9 +34,9 @@ const Users = lazy(() => import('./pages/Users'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const RoomPhoto = lazy(() => import('./pages/RoomPhoto'))
 const PhotoReview = lazy(() => import('./pages/PhotoReview'))
-// The only two authentication screens (spec amendment 2026-11-19): Sign in, and Change password (forced at first sign-in).
-// There is deliberately no registration screen and no "forgot password" screen: administrators create accounts and reset passwords.
+// Accounts are admin-created; recovery requires a verified email recovery session.
 const SignIn = lazy(() => import('./pages/SignIn'))
+const RecoverPassword = lazy(() => import('./pages/RecoverPassword'))
 const ChangePassword = lazy(() => import('./pages/ChangePassword'))
 const Account = lazy(() => import('./pages/Account'))
 
@@ -68,10 +68,11 @@ function BookingAccess({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { loading, signedIn, profile, profileError, retryProfile } = useAuth()
+  const { loading, signedIn, passwordRecovery, profile, profileError, retryProfile } = useAuth()
   if (loading) return <Loading />
   if (!configured)
     return <EmptyState icon={<LockKey size={24} />} title="Backend not configured" hint="Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local (see .env.example)." />
+  if (passwordRecovery) return <Suspense fallback={<Loading />}><RecoverPassword /></Suspense>
   if (!signedIn) return <Suspense fallback={<Loading />}><SignIn /></Suspense>
   if (!profile && profileError && profileError.code !== 'PGRST116')
     // The database ANSWERED with an error (not "no such row"), so say so instead of blaming the account.

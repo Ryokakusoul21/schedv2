@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportRoomsDialog.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 18"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_18
 ---
 
 # ImportRoomsDialog()
@@ -20,12 +20,12 @@ tags:
 - [[FileDrop()]] - `calls` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `contains` [EXTRACTED]
 - [[downloadText()]] - `calls` [EXTRACTED]
-- [[onFile()]] - `contains` [EXTRACTED]
-- [[run()_1]] - `contains` [EXTRACTED]
+- [[onFile()_1]] - `contains` [EXTRACTED]
+- [[run()]] - `contains` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 - [[useFloors]] - `calls` [EXTRACTED]
 - [[useRefreshCampus()]] - `calls` [EXTRACTED]
 - [[useRoomList]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_18

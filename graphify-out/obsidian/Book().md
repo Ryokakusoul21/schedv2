@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 2"
-location: "L32"
+community: "Community 58"
+location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_58
 ---
 
 # Book()
@@ -21,10 +21,8 @@ tags:
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[DirectTimes()]] - `calls` [EXTRACTED]
 - [[DirectoryRoomDetails()]] - `calls` [EXTRACTED]
-- [[DirectoryRoomList()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[Field()]] - `calls` [EXTRACTED]
-- [[FloorDirectory()]] - `calls` [EXTRACTED]
 - [[FloorPlanView()]] - `calls` [EXTRACTED]
 - [[FreeNow()]] - `calls` [EXTRACTED]
 - [[RoomResults()]] - `calls` [EXTRACTED]
@@ -45,11 +43,11 @@ tags:
 - [[pickSlot()]] - `contains` [EXTRACTED]
 - [[roomAvailability()]] - `calls` [EXTRACTED]
 - [[roomDisplayName()]] - `calls` [EXTRACTED]
-- [[run()]] - `contains` [EXTRACTED]
+- [[run()_1]] - `contains` [EXTRACTED]
 - [[setBookingPending()]] - `contains` [EXTRACTED]
 - [[setSearchTime()]] - `contains` [EXTRACTED]
-- [[submit()_3]] - `contains` [EXTRACTED]
-- [[toIso()]] - `calls` [EXTRACTED]
+- [[submit()_6]] - `contains` [EXTRACTED]
+- [[toIso()_1]] - `calls` [EXTRACTED]
 - [[toMin()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
 - [[useEquipmentOptions()]] - `calls` [EXTRACTED]
@@ -62,4 +60,4 @@ tags:
 - [[useView()]] - `calls` [EXTRACTED]
 - [[validInstant()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_58

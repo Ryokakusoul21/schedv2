@@ -18,10 +18,10 @@ members: 30
 - [[NlpContext]] - code - supabase/functions/_shared/nlp.ts
 - [[NlpDeps]] - code - supabase/functions/_shared/nlp.ts
 - [[NlpRequest]] - code - supabase/functions/_shared/nlp.ts
-- [[ResolvedQuery_1]] - code - supabase/functions/_shared/nlp.ts
+- [[ResolvedQuery]] - code - supabase/functions/_shared/nlp.ts
 - [[SYNONYMS]] - code - supabase/functions/_shared/nlp.ts
 - [[TEXT]] - code - supabase/functions/_shared/nlp.ts
-- [[addDays()_2]] - code - supabase/functions/_shared/nlp.ts
+- [[addDays()_1]] - code - supabase/functions/_shared/nlp.ts
 - [[ask()]] - code - supabase/functions/_shared/nlp.ts
 - [[buildQuery()]] - code - supabase/functions/_shared/nlp.ts
 - [[describeDate()]] - code - supabase/functions/_shared/nlp.ts
@@ -37,7 +37,7 @@ members: 30
 - [[q()]] - code - scripts/test-ai.mjs
 - [[realDate()]] - code - supabase/functions/_shared/nlp.ts
 - [[resolveDate()]] - code - supabase/functions/_shared/nlp.ts
-- [[to12()]] - code - supabase/functions/_shared/nlp.ts
+- [[to12()_2]] - code - supabase/functions/_shared/nlp.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -47,17 +47,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 13]]
+- 6 edges to [[_COMMUNITY_Community 13]]
 - 3 edges to [[_COMMUNITY_Community 17]]
 - 3 edges to [[_COMMUNITY_Community 6]]
-- 2 edges to [[_COMMUNITY_Community 2]]
+- 2 edges to [[_COMMUNITY_Community 69]]
 - 2 edges to [[_COMMUNITY_Community 52]]
 - 2 edges to [[_COMMUNITY_Community 30]]
 - 2 edges to [[_COMMUNITY_Community 41]]
-- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[nlp.ts]] - degree 36, connects to 8 communities
+- [[nlp.ts]] - degree 36, connects to 7 communities
 - [[handleNlp()]] - degree 10, connects to 3 communities
 - [[buildQuery()]] - degree 14, connects to 2 communities
 - [[mapEquipment()]] - degree 4, connects to 1 community

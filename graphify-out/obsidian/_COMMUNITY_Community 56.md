@@ -1,21 +1,22 @@
 ---
 type: community
-members: 8
+members: 9
 ---
 
 # Community 56
 
-**Members:** 8 nodes
+**Members:** 9 nodes
 
 ## Members
-- [[0029_floor_plan_layouts.sql]] - code - supabase/migrations/0029_floor_plan_layouts.sql
-- [[anon_1]] - code
-- [[draft_1]] - code
-- [[floor_plan_drafts]] - code - supabase/migrations/0029_floor_plan_layouts.sql
-- [[floor_plan_layouts]] - code - supabase/migrations/0029_floor_plan_layouts.sql
-- [[public_1]] - code
-- [[publish_floor_plan()]] - code - supabase/migrations/0029_floor_plan_layouts.sql
-- [[save_floor_plan_draft()]] - code - supabase/migrations/0029_floor_plan_layouts.sql
+- [[Scan()]] - code - src/pages/Scan.tsx
+- [[Scan.tsx]] - code - src/pages/Scan.tsx
+- [[qr-scanner]] - code - qr-scanner
+- [[qr-scanner_1]] - concept - package.json
+- [[qr.ts]] - code - src/lib/qr.ts
+- [[routeFromQr()]] - code - src/lib/qr.ts
+- [[submit()_5]] - code - src/pages/Scan.tsx
+- [[venueToken]] - code - src/lib/qr.ts
+- [[venueTypedCode]] - code - src/lib/qr.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,11 +26,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 34]]
-- 2 edges to [[_COMMUNITY_Community 16]]
+- 7 edges to [[_COMMUNITY_Community 71]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 52]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[floor_plan_drafts]] - degree 5, connects to 2 communities
-- [[floor_plan_layouts]] - degree 4, connects to 2 communities
-- [[publish_floor_plan()]] - degree 7, connects to 1 community
-- [[save_floor_plan_draft()]] - degree 4, connects to 1 community
+- [[Scan.tsx]] - degree 15, connects to 4 communities
+- [[Scan()]] - degree 7, connects to 2 communities
+- [[qr.ts]] - degree 6, connects to 2 communities
+- [[qr-scanner_1]] - degree 4, connects to 2 communities
+- [[routeFromQr()]] - degree 4, connects to 1 community

@@ -16,7 +16,7 @@ Backend: Supabase (Postgres + `btree_gist`, RLS, Auth, Storage, Edge Functions o
 | `node scripts/check-seed.mjs` | checks `supabase/seed.sql` and `bootstrap.sql` run cleanly and repeatably |
 
 ## Routes (`src/App.tsx`; UI guards are cosmetic, the server enforces access)
-Auth screens (the only two allowed): `src/pages/SignIn.tsx` (shown when nobody is signed in) and `src/pages/ChangePassword.tsx` (forced at first sign-in; also `/account/password`). No registration or forgot-password screen exists.
+Auth screens: `src/pages/SignIn.tsx` (sign-in and reset-email request), `src/pages/RecoverPassword.tsx` (verified email recovery session), and `src/pages/ChangePassword.tsx` (forced at first sign-in; also `/account/password`). No registration exists.
 `/` (dashboard by active role) · `/book` · `/bookings` · `/scan` · `/r/:code` · `/notifications` · `/photo/:bookingId` ·
 Head of Department: `/approvals` `/schedule` `/photos` `/analytics` · Registrar: `/buildings` `/rooms` `/departments` `/calendar` `/photos` `/analytics` · Super Administrator: `/users` `/analytics` (analytics scope enforced by `analytics()` / `account_analytics()`, migration 0010).
 Nav per role (spec section 5): Faculty = Home, Book, Scan QR, My Bookings · Head = Home, Approvals, Schedule, Book, Scan QR, My Bookings · Registrar = Home, Buildings (rooms live inside each building; `/rooms` redirects), Departments · Admin = Home, Users. A user with several roles switches workspace in the top bar (`src/lib/view.tsx`).
