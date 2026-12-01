@@ -1,0 +1,86 @@
+---
+source_file: "src/pages/BuildingDetail.tsx"
+type: "code"
+community: "Community 53"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_53
+---
+
+# BuildingDetail.tsx
+
+## Connections
+- [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
+- [[ActionsMenu()]] - `imports` [EXTRACTED]
+- [[ActionsMenu.tsx]] - `imports_from` [EXTRACTED]
+- [[App.tsx]] - `dynamic_import` [EXTRACTED]
+- [[BuildingDetail]] - `imports_from` [EXTRACTED]
+- [[BuildingDetail()]] - `contains` [EXTRACTED]
+- [[BuildingDialog()]] - `imports` [EXTRACTED]
+- [[BuildingDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[BuildingQrExportDialog()]] - `imports` [EXTRACTED]
+- [[BuildingQrExportDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[Button()]] - `imports` [EXTRACTED]
+- [[Card()]] - `imports` [EXTRACTED]
+- [[EmptyState()]] - `imports` [EXTRACTED]
+- [[ErrorState()]] - `imports` [EXTRACTED]
+- [[Floor]] - `imports` [EXTRACTED]
+- [[FloorDialog()]] - `imports` [EXTRACTED]
+- [[FloorDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
+- [[FloorPlanEditor()]] - `imports` [EXTRACTED]
+- [[PrintSheet()]] - `imports` [EXTRACTED]
+- [[PrintSheet.tsx]] - `imports_from` [EXTRACTED]
+- [[Room]] - `imports` [EXTRACTED]
+- [[RoomDialog()]] - `imports` [EXTRACTED]
+- [[RoomDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[RoomFilter]] - `imports` [EXTRACTED]
+- [[RoomQrDialog()]] - `imports` [EXTRACTED]
+- [[RoomQrDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[STATUS_CHIPS]] - `contains` [EXTRACTED]
+- [[Skeleton()]] - `imports` [EXTRACTED]
+- [[StatusDot()]] - `imports` [EXTRACTED]
+- [[TimetableDialog()]] - `imports` [EXTRACTED]
+- [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[buildingStatusLabel()]] - `imports` [EXTRACTED]
+- [[campus.ts]] - `imports_from` [EXTRACTED]
+- [[campusError()]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
+- [[designationLabel()]] - `imports` [EXTRACTED]
+- [[downloadText()]] - `imports` [EXTRACTED]
+- [[filterRooms()]] - `imports` [EXTRACTED]
+- [[floorGroups()]] - `imports` [EXTRACTED]
+- [[fmtHours()]] - `imports` [EXTRACTED]
+- [[image.ts]] - `imports_from` [EXTRACTED]
+- [[nameWithoutCode()]] - `imports` [EXTRACTED]
+- [[printRows.ts]] - `imports_from` [EXTRACTED]
+- [[purposeLabel()]] - `imports` [EXTRACTED]
+- [[react]] - `imports_from` [EXTRACTED]
+- [[react-router-dom]] - `imports_from` [EXTRACTED]
+- [[roomIsOpen()]] - `imports` [EXTRACTED]
+- [[roomRows()]] - `imports` [EXTRACTED]
+- [[roomStatusLabel()]] - `imports` [EXTRACTED]
+- [[roomsCsv()]] - `imports` [EXTRACTED]
+- [[supabase]] - `imports` [EXTRACTED]
+- [[supabase.ts]] - `imports_from` [EXTRACTED]
+- [[typeLabel()]] - `imports` [EXTRACTED]
+- [[ui.tsx]] - `imports_from` [EXTRACTED]
+- [[useBuildingPhotoUrls()]] - `imports` [EXTRACTED]
+- [[useBuildings]] - `imports` [EXTRACTED]
+- [[useCampus.ts]] - `imports_from` [EXTRACTED]
+- [[useData.ts]] - `imports_from` [EXTRACTED]
+- [[useDepartments]] - `imports` [EXTRACTED]
+- [[useFloorPlanDrafts()]] - `imports` [EXTRACTED]
+- [[useFloors]] - `imports` [EXTRACTED]
+- [[usePublishFloorPlan()]] - `imports` [EXTRACTED]
+- [[usePublishedFloorPlans()]] - `imports` [EXTRACTED]
+- [[useRefreshCampus()]] - `imports` [EXTRACTED]
+- [[useRoomList]] - `imports` [EXTRACTED]
+- [[useRoomUtilization()]] - `imports` [EXTRACTED]
+- [[useRoomsNow()]] - `imports` [EXTRACTED]
+- [[useSaveFloorPlanDraft()]] - `imports` [EXTRACTED]
+- [[useStaffData.ts]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_53

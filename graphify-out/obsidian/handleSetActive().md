@@ -1,0 +1,23 @@
+---
+source_file: "supabase/functions/_shared/credentials.ts"
+type: "code"
+community: "Community 3"
+location: "L114"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_3
+---
+
+# handleSetActive()
+
+## Connections
+- [[dot-callerIsAdmin()]] - `calls` [INFERRED]
+- [[dot-setBanned()]] - `calls` [INFERRED]
+- [[dot-updateActiveAsCaller()]] - `calls` [INFERRED]
+- [[credentials.ts]] - `contains` [EXTRACTED]
+- [[reply()]] - `calls` [EXTRACTED]
+- [[set-user-activeindex.ts]] - `imports` [EXTRACTED]
+- [[setActive()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_3

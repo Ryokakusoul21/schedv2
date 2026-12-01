@@ -1,0 +1,29 @@
+---
+source_file: "src/components/DepartmentSchedules.tsx"
+type: "code"
+community: "Community 27"
+location: "L83"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_27
+---
+
+# DepartmentSchedules()
+
+## Connections
+- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
+- [[DeptCard()]] - `calls` [EXTRACTED]
+- [[Empty()]] - `calls` [EXTRACTED]
+- [[InlineError()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
+- [[Skeleton()]] - `calls` [EXTRACTED]
+- [[TimetableModal()]] - `calls` [EXTRACTED]
+- [[longDay()]] - `calls` [EXTRACTED]
+- [[missing()]] - `calls` [EXTRACTED]
+- [[mondayOf()_1]] - `calls` [EXTRACTED]
+- [[todayKey()_1]] - `calls` [EXTRACTED]
+- [[useDepartmentSchedules()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_27

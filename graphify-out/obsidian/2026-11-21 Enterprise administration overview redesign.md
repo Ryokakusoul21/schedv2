@@ -1,0 +1,17 @@
+---
+source_file: "docs/DECISIONS.md"
+type: "document"
+community: "Community 0"
+location: "L127"
+tags:
+  - graphify/document
+  - graphify/EXTRACTED
+  - community/Community_0
+---
+
+# 2026-11-21: Enterprise administration overview redesign
+
+## Connections
+- [[RoomWise decisions]] - `contains` [EXTRACTED]
+
+#graphify/document #graphify/EXTRACTED #community/Community_0

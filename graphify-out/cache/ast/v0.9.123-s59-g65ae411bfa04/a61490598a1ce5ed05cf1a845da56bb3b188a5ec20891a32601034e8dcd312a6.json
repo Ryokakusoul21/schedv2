@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_departments_sql", "label": "departments.sql", "file_type": "code", "source_file": "supabase/departments.sql", "source_location": null}], "edges": []}

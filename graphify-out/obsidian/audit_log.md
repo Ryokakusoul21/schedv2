@@ -1,0 +1,20 @@
+---
+source_file: "supabase/migrations/0001_core.sql"
+type: "code"
+community: "Community 66"
+location: "L137"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_66
+---
+
+# audit_log
+
+## Connections
+- [[0001_core.sql]] - `contains` [EXTRACTED]
+- [[account_analytics()]] - `reads_from` [EXTRACTED]
+- [[admin_dashboard()]] - `reads_from` [EXTRACTED]
+- [[audit()]] - `writes_to` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_66

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_bootstrap_sql", "label": "bootstrap.sql", "file_type": "code", "source_file": "supabase/bootstrap.sql", "source_location": null}], "edges": []}

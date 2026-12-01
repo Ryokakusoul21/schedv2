@@ -1,0 +1,29 @@
+---
+source_file: "src/pages/FacultyDashboard.tsx"
+type: "code"
+community: "Community 11"
+location: "L10"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_11
+---
+
+# FacultyDashboard()
+
+## Connections
+- [[DashboardFrame()]] - `calls` [EXTRACTED]
+- [[DashboardTile()]] - `calls` [EXTRACTED]
+- [[ErrorState()]] - `calls` [EXTRACTED]
+- [[FacultyDashboard.tsx]] - `contains` [EXTRACTED]
+- [[Skeleton()]] - `calls` [EXTRACTED]
+- [[StatusDot()]] - `calls` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
+- [[fmtTime()]] - `calls` [EXTRACTED]
+- [[parseRange()]] - `calls` [EXTRACTED]
+- [[useBookingLocation()]] - `calls` [EXTRACTED]
+- [[useFacultyDash()]] - `calls` [EXTRACTED]
+- [[useLatestFlaggedPhoto()]] - `calls` [EXTRACTED]
+- [[useRoomsNow()]] - `calls` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_11

@@ -1,0 +1,87 @@
+---
+source_file: "src/pages/Book.tsx"
+type: "code"
+community: "Community 2"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_2
+---
+
+# Book.tsx
+
+## Connections
+- [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
+- [[App.tsx]] - `dynamic_import` [EXTRACTED]
+- [[AssistantChat()]] - `imports` [EXTRACTED]
+- [[AssistantChat.tsx]] - `imports_from` [EXTRACTED]
+- [[Book]] - `imports_from` [EXTRACTED]
+- [[Book()]] - `contains` [EXTRACTED]
+- [[BookConfirm()]] - `imports` [EXTRACTED]
+- [[BookConfirm.tsx]] - `imports_from` [EXTRACTED]
+- [[BookingExtras]] - `imports` [EXTRACTED]
+- [[Busy]] - `imports` [EXTRACTED]
+- [[Button()]] - `imports` [EXTRACTED]
+- [[CampusFloorPicker()]] - `imports` [EXTRACTED]
+- [[Card()]] - `imports` [EXTRACTED]
+- [[DISCOVERY_VIEWS]] - `contains` [EXTRACTED]
+- [[Dialog()]] - `imports` [EXTRACTED]
+- [[Dialog.tsx]] - `imports_from` [EXTRACTED]
+- [[DirectTimes()]] - `contains` [EXTRACTED]
+- [[DirectoryRoom]] - `imports` [EXTRACTED]
+- [[DirectoryRoomDetails()]] - `imports` [EXTRACTED]
+- [[DirectoryRoomList()]] - `imports` [EXTRACTED]
+- [[ErrorState()]] - `imports` [EXTRACTED]
+- [[Field()]] - `imports` [EXTRACTED]
+- [[Floor]] - `imports` [EXTRACTED]
+- [[FloorDirectory()]] - `imports` [EXTRACTED]
+- [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
+- [[FloorPlanView()]] - `imports` [EXTRACTED]
+- [[Focus]] - `imports` [EXTRACTED]
+- [[FoundRoom]] - `imports` [EXTRACTED]
+- [[FreeNow()]] - `contains` [EXTRACTED]
+- [[RoomDirectory.tsx]] - `imports_from` [EXTRACTED]
+- [[RoomNow]] - `imports` [EXTRACTED]
+- [[RoomResults()]] - `imports` [EXTRACTED]
+- [[RoomResults.tsx]] - `imports_from` [EXTRACTED]
+- [[RoomTimeline()]] - `imports` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports_from` [EXTRACTED]
+- [[Skeleton()]] - `imports` [EXTRACTED]
+- [[Slot_1]] - `imports` [EXTRACTED]
+- [[busyFor()]] - `imports` [EXTRACTED]
+- [[canReserve()]] - `imports` [EXTRACTED]
+- [[currentMinute()]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
+- [[fmtRange()]] - `imports` [EXTRACTED]
+- [[fmtTime()]] - `imports` [EXTRACTED]
+- [[form.tsx]] - `imports_from` [EXTRACTED]
+- [[format.ts]] - `imports_from` [EXTRACTED]
+- [[inputCls]] - `imports` [EXTRACTED]
+- [[manilaDate()]] - `imports` [EXTRACTED]
+- [[manilaTime()]] - `imports` [EXTRACTED]
+- [[react]] - `imports_from` [EXTRACTED]
+- [[react-router-dom]] - `imports_from` [EXTRACTED]
+- [[roomAvailability()]] - `imports` [EXTRACTED]
+- [[roomDay.ts]] - `imports_from` [EXTRACTED]
+- [[roomDisplayName()]] - `imports` [EXTRACTED]
+- [[toIso()]] - `contains` [EXTRACTED]
+- [[toMin()]] - `imports` [EXTRACTED]
+- [[types.ts]] - `imports_from` [EXTRACTED]
+- [[ui.tsx]] - `imports_from` [EXTRACTED]
+- [[useBooking.ts]] - `imports_from` [EXTRACTED]
+- [[useBuildings]] - `imports` [EXTRACTED]
+- [[useData.ts]] - `imports_from` [EXTRACTED]
+- [[useEquipmentOptions()]] - `imports` [EXTRACTED]
+- [[useFindRooms()]] - `imports` [EXTRACTED]
+- [[useFloors]] - `imports` [EXTRACTED]
+- [[usePublishedFloorPlans()]] - `imports` [EXTRACTED]
+- [[useRoomDay()]] - `imports` [EXTRACTED]
+- [[useRoomList]] - `imports` [EXTRACTED]
+- [[useRoomsNow()]] - `imports` [EXTRACTED]
+- [[useStaffData.ts]] - `imports_from` [EXTRACTED]
+- [[useView()]] - `imports` [EXTRACTED]
+- [[validInstant()]] - `contains` [EXTRACTED]
+- [[view.tsx]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_2

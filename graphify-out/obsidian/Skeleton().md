@@ -1,0 +1,87 @@
+---
+source_file: "src/components/ui.tsx"
+type: "code"
+community: "Community 10"
+location: "L6"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_10
+---
+
+# Skeleton()
+
+## Connections
+- [[Accounts()]] - `calls` [EXTRACTED]
+- [[AdminDashboard()]] - `calls` [EXTRACTED]
+- [[AdminDashboard.tsx]] - `imports` [EXTRACTED]
+- [[Analytics()]] - `calls` [EXTRACTED]
+- [[Analytics.tsx]] - `imports` [EXTRACTED]
+- [[App.tsx]] - `imports` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals.tsx]] - `imports` [EXTRACTED]
+- [[AssistantChat()]] - `calls` [EXTRACTED]
+- [[AssistantChat.tsx]] - `imports` [EXTRACTED]
+- [[Attention()]] - `calls` [EXTRACTED]
+- [[Book()]] - `calls` [EXTRACTED]
+- [[Book.tsx]] - `imports` [EXTRACTED]
+- [[Bookings()]] - `calls` [EXTRACTED]
+- [[Bookings.tsx]] - `imports` [EXTRACTED]
+- [[BuildingDetail()]] - `calls` [EXTRACTED]
+- [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
+- [[Buildings()]] - `calls` [EXTRACTED]
+- [[Buildings.tsx]] - `imports` [EXTRACTED]
+- [[Calendar()]] - `calls` [EXTRACTED]
+- [[Calendar.tsx]] - `imports` [EXTRACTED]
+- [[DayTimetable()]] - `calls` [EXTRACTED]
+- [[DepartmentSchedules()]] - `calls` [EXTRACTED]
+- [[DepartmentSchedules.tsx]] - `imports` [EXTRACTED]
+- [[Departments()]] - `calls` [EXTRACTED]
+- [[Departments.tsx]] - `imports` [EXTRACTED]
+- [[FacultyDashboard()]] - `calls` [EXTRACTED]
+- [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
+- [[FreeNow()]] - `calls` [EXTRACTED]
+- [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
+- [[Hero()]] - `calls` [EXTRACTED]
+- [[Hero.tsx]] - `imports` [EXTRACTED]
+- [[Loading()]] - `calls` [EXTRACTED]
+- [[NotificationPanel()]] - `calls` [EXTRACTED]
+- [[NotificationPanel.tsx]] - `imports` [EXTRACTED]
+- [[Notifications()]] - `calls` [EXTRACTED]
+- [[Notifications.tsx]] - `imports` [EXTRACTED]
+- [[PendingApprovals()]] - `calls` [EXTRACTED]
+- [[PhotoReview()]] - `calls` [EXTRACTED]
+- [[PhotoReview.tsx]] - `imports` [EXTRACTED]
+- [[Picture()]] - `calls` [EXTRACTED]
+- [[QrPanel()]] - `calls` [EXTRACTED]
+- [[RecentActivity()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
+- [[RoomExtras.tsx]] - `imports` [EXTRACTED]
+- [[RoomPhoto()]] - `calls` [EXTRACTED]
+- [[RoomPhoto.tsx]] - `imports` [EXTRACTED]
+- [[RoomScan()]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimeline()]] - `calls` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[Schedule()]] - `calls` [EXTRACTED]
+- [[Schedule.tsx]] - `imports` [EXTRACTED]
+- [[Stats()]] - `calls` [EXTRACTED]
+- [[TimetableDialog()]] - `calls` [EXTRACTED]
+- [[TimetableDialog.tsx]] - `imports` [EXTRACTED]
+- [[TimetableModal()]] - `calls` [EXTRACTED]
+- [[Users()]] - `calls` [EXTRACTED]
+- [[Users.tsx]] - `imports` [EXTRACTED]
+- [[Utilization()]] - `calls` [EXTRACTED]
+- [[VenueDetail()]] - `calls` [EXTRACTED]
+- [[VenueDetail.tsx]] - `imports` [EXTRACTED]
+- [[VenueQr()]] - `calls` [EXTRACTED]
+- [[VenueQr.tsx]] - `imports` [EXTRACTED]
+- [[VenueScan()]] - `calls` [EXTRACTED]
+- [[VenueScan.tsx]] - `imports` [EXTRACTED]
+- [[WeekGrid()]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
+- [[ui.tsx]] - `contains` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_10

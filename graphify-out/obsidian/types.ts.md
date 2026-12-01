@@ -1,0 +1,30 @@
+---
+source_file: "src/lib/types.ts"
+type: "code"
+community: "Community 11"
+location: "L1"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_11
+---
+
+# types.ts
+
+## Connections
+- [[AdminUser]] - `contains` [EXTRACTED]
+- [[App.tsx]] - `imports_from` [EXTRACTED]
+- [[Book.tsx]] - `imports_from` [EXTRACTED]
+- [[Booking]] - `contains` [EXTRACTED]
+- [[FacultyDash]] - `contains` [EXTRACTED]
+- [[Profile]] - `contains` [EXTRACTED]
+- [[Role]] - `contains` [EXTRACTED]
+- [[RoomNow]] - `contains` [EXTRACTED]
+- [[RoomStatus]] - `contains` [EXTRACTED]
+- [[Users.tsx]] - `imports_from` [EXTRACTED]
+- [[auth.tsx]] - `imports_from` [EXTRACTED]
+- [[overview.ts]] - `imports_from` [EXTRACTED]
+- [[useData.ts]] - `imports_from` [EXTRACTED]
+- [[useStaffData.ts]] - `imports_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_11

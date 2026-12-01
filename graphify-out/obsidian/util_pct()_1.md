@@ -1,0 +1,20 @@
+---
+source_file: "supabase/migrations/0009_campus_structure.sql"
+type: "code"
+community: "Community 34"
+location: "L227"
+tags:
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Community_34
+---
+
+# util_pct()
+
+## Connections
+- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
+- [[bookings_1]] - `reads_from` [EXTRACTED]
+- [[buildings_1]] - `reads_from` [EXTRACTED]
+- [[rooms_4]] - `reads_from` [EXTRACTED]
+
+#graphify/code #graphify/EXTRACTED #community/Community_34
