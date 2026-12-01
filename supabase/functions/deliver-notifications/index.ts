@@ -1,5 +1,5 @@
 // Edge Function: delivers in-app notifications by email and Web Push. Triggered every minute by pg_cron (see supabase/cron.sql).
-// Server-side only. Secrets (set with `supabase secrets set`): CRON_SECRET, APP_URL, GMAIL_USER + GMAIL_APP_PASSWORD (or RESEND_API_KEY + MAIL_FROM),
+// Server-side only. Secrets (set with `supabase secrets set`): CRON_SECRET, APP_URL, MAIL_RELAY_URL + MAIL_RELAY_SECRET (mail is sent by api/send-mail.ts on Vercel),
 // VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT. A channel whose secrets are missing is skipped, and nothing is
 // marked delivered, so it catches up (within 24 h) once configured.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'

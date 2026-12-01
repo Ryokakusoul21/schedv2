@@ -470,3 +470,11 @@ In Find a room mode, picking a room (list or 3D window) shows a "Book this room"
 ## 2026-12-01: Email structure
 
 Mailer follows a core plus templates split: `_shared/mail.ts` sends (SMTP, then Resend; never throws; `[mail:dev]` console log when unconfigured, body shown on a local stack only), `_shared/templates.ts` builds subject, HTML and plain text. New "password changed" email after change-password and recover-password (ignores the notification opt-out). Account emails keep the tracked success, pending, declined status. Not adopted: verification tokens, resend cooldowns, queues (no registration; Supabase Auth owns recovery links).
+
+## 2026-12-01: Mail relay on Vercel
+
+Supabase Edge Functions block outbound SMTP ports 25 and 587, so mail goes through `api/send-mail.ts`, a Vercel Node route using nodemailer over Gmail. `_shared/mail.ts` posts to it when `MAIL_RELAY_URL` and `MAIL_RELAY_SECRET` are set, and otherwise falls back to direct SMTP, then Resend. Passwords, permissions and delivery tracking stay in the Edge Functions; the route only sends and checks a shared secret. Amends section 3.5: this one route runs outside Supabase, and `nodemailer` is the new dependency.
+
+## 2026-12-01: Edge Functions no longer send SMTP or Resend mail
+
+Supersedes the direct SMTP and Resend paths: `_shared/mail.ts` now only posts to the Vercel relay (`MAIL_RELAY_URL`, `MAIL_RELAY_SECRET`) and logs `[mail:dev]` when it is not set. Gmail credentials (`SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`) live on Vercel, not in Supabase secrets. Edge Functions still decide when to send, because password creation, permissions and the notification schedule stay in Supabase. Delivery rows keep provider `smtp`; the Resend webhook function is left in place, unused.

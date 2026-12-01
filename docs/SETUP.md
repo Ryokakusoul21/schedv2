@@ -58,9 +58,9 @@ npx supabase secrets set CRON_SECRET=<long random string> APP_URL=http://localho
 npx supabase secrets set SCHOOL_LAT=<lat> SCHOOL_LNG=<lng> SCHOOL_RADIUS_M=150 SCHOOL_IP_PREFIXES=<school wifi public IP prefix, comma separated>
 # AI features:
 npx supabase secrets set GEMINI_API_KEY=<key>
-# Email: temporary passwords (new accounts and resets) and notifications use the configured SMTP server, or Resend.
-npx supabase secrets set SMTP_HOST=<smtp-host> SMTP_PORT=<port> SMTP_USER=<account> SMTP_PASSWORD=<password> EMAIL_FROM=<sender-address> APP_URL=https://your-app-address
-# Alternative: RESEND_API_KEY=<key> MAIL_FROM="Granby Colleges of Science and Technology <no-reply@domain>" (SMTP takes priority if both are set)
+# Email: Edge Functions only call the Vercel relay (api/send-mail.ts), which sends through Gmail SMTP.
+# On Vercel set SMTP_USER, SMTP_PASSWORD (Gmail app password), EMAIL_FROM, MAIL_RELAY_SECRET; optional SMTP_HOST, SMTP_PORT.
+npx supabase secrets set MAIL_RELAY_URL=https://your-app-address/api/send-mail MAIL_RELAY_SECRET=<same secret as Vercel> APP_URL=https://your-app-address
 # For Resend delivery analytics, configure a webhook for email.sent, email.delivered, email.bounced, email.failed,
 # email.complained, and email.suppressed at https://<project-ref>.supabase.co/functions/v1/account-email-webhook.
 # Store its signing secret as RESEND_WEBHOOK_SECRET and deploy this endpoint with --no-verify-jwt (Svix signature is its authentication).
