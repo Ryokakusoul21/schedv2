@@ -101,7 +101,7 @@ export default function SignIn() {
               {busy ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Signing in…</>) : 'Sign in →'}
             </button>
           </form>
-          <p className="mt-4 text-sm text-slate-600">Need a new password? Contact your Super Administrator.</p>
+          <p className="mt-4 text-sm text-slate-600">Forgot your password? Ask your Super Administrator to reset it.</p>
         </div>
       </main>
     </div>

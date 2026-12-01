@@ -62,7 +62,7 @@ export function sendTemporaryPassword(env: Env, to: { email: string; name: strin
   return sendMail(env, to.email, subject, html)
 }
 
-export type TrackedMail = { status: 'pending' | 'declined'; provider: 'resend' | 'smtp' | 'none'; providerEmailId: string | null }
+export type TrackedMail = { status: 'success' | 'pending' | 'declined'; provider: 'resend' | 'smtp' | 'none'; providerEmailId: string | null }
 
 /** Sends account credentials and returns the provider reference used by the signed delivery webhook. */
 export async function sendTrackedTemporaryPassword(env: Env, to: { email: string; name: string }, password: string, kind: 'new' | 'reset'): Promise<TrackedMail> {
@@ -76,18 +76,19 @@ export async function sendTrackedTemporaryPassword(env: Env, to: { email: string
       const { default: nodemailer } = await import(NODEMAILER)
       const t = nodemailer.createTransport({ host: smtp.host, port: smtp.port, secure: smtp.secure, auth: { user: smtp.user, pass: smtp.pass } })
       await t.sendMail({ from: smtpFrom(smtp.from), to: to.email, subject, html })
-      return { status: 'pending', provider: 'smtp', providerEmailId: null }
+      // SMTP has no delivery webhook, so the server accepting the message counts as success.
+      return { status: 'success', provider: 'smtp', providerEmailId: null }
     }
     const key = env('RESEND_API_KEY'), from = env('MAIL_FROM')
     if (key && from) {
       const res = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from, to: to.email, subject, html }) })
-      if (!res.ok) return { status: 'declined', provider: 'resend', providerEmailId: null }
+      if (!res.ok) { console.error('[mail] resend rejected', res.status); return { status: 'declined', provider: 'resend', providerEmailId: null } }
       const result = await res.json() as { id?: string }
       return { status: 'pending', provider: 'resend', providerEmailId: result.id ?? null }
     }
     return { status: 'declined', provider: 'none', providerEmailId: null }
   } catch (e) {
-    console.error('[mail] account email failed', (e as Error).name)
+    console.error('[mail] account email failed', (e as Error).name, (e as { code?: string }).code ?? '')
     return { status: 'declined', provider: smtpConfig(env) ? 'smtp' : env('RESEND_API_KEY') ? 'resend' : 'none', providerEmailId: null }
   }
 }
