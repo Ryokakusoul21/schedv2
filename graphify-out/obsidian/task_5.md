@@ -1,8 +1,8 @@
 ---
-source_file: "scripts/test-import-report-browser.mjs"
+source_file: "scripts/test-import-report.mjs"
 type: "code"
 community: "Community 87"
-location: "L26"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # task
 
 ## Connections
-- [[test-import-report-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-import-report.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_87

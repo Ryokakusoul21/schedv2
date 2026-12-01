@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[buildQuery()]] - `calls` [EXTRACTED]
 - [[nlp.ts]] - `imports` [EXTRACTED]
-- [[pad()_1]] - `calls` [EXTRACTED]
+- [[pad()]] - `calls` [EXTRACTED]
 - [[rowsFromParsed()]] - `calls` [EXTRACTED]
 - [[rowsFromTable()]] - `calls` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports` [EXTRACTED]

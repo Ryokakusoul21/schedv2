@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[notificationEmail()]] - `calls` [EXTRACTED]
 - [[passwordChangedEmail()]] - `calls` [EXTRACTED]
+- [[resetLinkEmail()]] - `calls` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
-- [[temporaryPasswordEmail()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

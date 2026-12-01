@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/import-accuracy.mjs"
+source_file: "scripts/test-import-report-browser.mjs"
 type: "code"
-community: "Community 55"
-location: "L15"
+community: "Community 87"
+location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_87
 ---
 
 # task
 
 ## Connections
-- [[import-accuracy.mjs]] - `contains` [EXTRACTED]
+- [[test-import-report-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_87

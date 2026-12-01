@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 1"
+community: "Community 61"
 location: "L27"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_61
 ---
 
 # react-dom
@@ -19,4 +19,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[react-dom@18.3.1]] - `declares` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_1
+#graphify/concept #graphify/EXTRACTED #community/Community_61

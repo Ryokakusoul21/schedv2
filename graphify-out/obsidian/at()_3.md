@@ -1,8 +1,8 @@
 ---
-source_file: "src/lib/fileKind.ts"
+source_file: "scripts/test-ai.mjs"
 type: "code"
 community: "Community 52"
-location: "L8"
+location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # at()
 
 ## Connections
-- [[sniffKind()]] - `contains` [EXTRACTED]
+- [[test-ai.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_52

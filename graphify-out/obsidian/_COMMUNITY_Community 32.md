@@ -1,16 +1,15 @@
 ---
 type: community
-members: 68
+members: 66
 ---
 
 # Community 32
 
-**Members:** 68 nodes
+**Members:** 66 nodes
 
 ## Members
 - [[BoxItem]] - code - src/components/FloorPlanScene.tsx
 - [[BoxSymbol()]] - code - src/components/FloorPlanScene.tsx
-- [[CampusFloorPicker()]] - code - src/components/FloorPlan.tsx
 - [[DoorWindow()]] - code - src/components/FloorPlanScene.tsx
 - [[DragState]] - code - src/components/FloorPlan.tsx
 - [[Edge]] - code - src/components/FloorPlanScene.tsx
@@ -19,7 +18,7 @@ members: 68
 - [[FloorPlanItem]] - code - src/hooks/useStaffData.ts
 - [[FloorPlanScene()]] - code - src/components/FloorPlanScene.tsx
 - [[FloorPlanScene.tsx]] - code - src/components/FloorPlanScene.tsx
-- [[FloorPlanView()]] - code - src/components/FloorPlan.tsx
+- [[FloorPlanSceneProps]] - code - src/components/FloorPlanScene.tsx
 - [[FurnitureGlyph()]] - code - src/components/FloorPlanScene.tsx
 - [[RoomShape]] - code - src/components/FloorPlanScene.tsx
 - [[RoomSymbol()]] - code - src/components/FloorPlanScene.tsx
@@ -32,7 +31,6 @@ members: 68
 - [[boxBounds()]] - code - src/components/FloorPlanScene.tsx
 - [[boxKind()]] - code - src/components/FloorPlan.tsx
 - [[campusName()]] - code - src/components/FloorPlan.tsx
-- [[canReserve()]] - code - src/components/RoomDirectory.tsx
 - [[chooseItem()]] - code - src/components/FloorPlan.tsx
 - [[click()]] - code - src/components/FloorPlanScene.tsx
 - [[click()_1]] - code - src/components/FloorPlanScene.tsx
@@ -67,7 +65,7 @@ members: 68
 - [[roomShape()]] - code - src/components/FloorPlanScene.tsx
 - [[rotateSelected()]] - code - src/components/FloorPlan.tsx
 - [[rotatedSide()]] - code - src/components/FloorPlan.tsx
-- [[save()_4]] - code - src/components/FloorPlan.tsx
+- [[save()_2]] - code - src/components/FloorPlan.tsx
 - [[snap()]] - code - src/components/FloorPlan.tsx
 - [[snapEdge()]] - code - src/components/FloorPlan.tsx
 - [[statusColor()]] - code - src/components/FloorPlanScene.tsx
@@ -85,19 +83,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 18]]
-- 8 edges to [[_COMMUNITY_Community 25]]
-- 7 edges to [[_COMMUNITY_Community 2]]
-- 6 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 56]]
-- 3 edges to [[_COMMUNITY_Community 19]]
+- 8 edges to [[_COMMUNITY_Community 10]]
+- 8 edges to [[_COMMUNITY_Community 24]]
+- 7 edges to [[_COMMUNITY_Community 78]]
+- 6 edges to [[_COMMUNITY_Community 85]]
 - 3 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 37]]
-- 1 edge to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 19]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 18]]
 
 ## Top bridge nodes
-- [[FloorPlan.tsx]] - degree 39, connects to 9 communities
-- [[FloorPlanScene.tsx]] - degree 26, connects to 5 communities
+- [[FloorPlan.tsx]] - degree 39, connects to 10 communities
+- [[FloorPlanScene.tsx]] - degree 26, connects to 4 communities
 - [[FloorPlanEditor()]] - degree 29, connects to 3 communities
-- [[CampusFloorPicker()]] - degree 6, connects to 3 communities
-- [[FloorPlanView()]] - degree 7, connects to 2 communities
+- [[FloorPlanScene()]] - degree 9, connects to 2 communities
+- [[FloorPlanSceneProps]] - degree 4, connects to 2 communities

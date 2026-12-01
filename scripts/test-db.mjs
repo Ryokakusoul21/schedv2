@@ -10,7 +10,7 @@ await db.exec(`create extension if not exists pgcrypto;
 create schema auth;
 create table auth.users(id uuid primary key);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true),'')::uuid $$;
-create role authenticated; create role anon;
+create role authenticated; create role anon; create role service_role;
 grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant execute on functions to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;`)
@@ -997,7 +997,7 @@ await check('internal helpers (_building_code, _floor_name) cannot be called by 
 await check('UPGRADE: a database with old-style rooms is migrated without changing how any room behaves', async () => {
   const old = new PGlite({ extensions: { btree_gist, pgcrypto } })
   await old.exec(`create extension if not exists pgcrypto; create schema auth; create table auth.users(id uuid primary key);
-    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true),'')::uuid $$; create role authenticated; create role anon;
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true),'')::uuid $$; create role authenticated; create role anon; create role service_role;
     grant usage on schema public to anon, authenticated; alter default privileges in schema public grant execute on functions to anon, authenticated; alter default privileges in schema public grant all on tables to anon, authenticated;`)
   for (const f of ['0001_core', '0002_qr_walkin', '0003_dashboards_admin', '0004_find_waitlist_recurrence_notify', '0005_ai_features', '0006_lock_down_functions', '0007_privacy', '0008_credentials']) await old.exec(readFileSync(`supabase/migrations/${f}.sql`, 'utf8'))
   const d = (await old.query(`insert into departments(name) values ('CS') returning id`)).rows[0].id

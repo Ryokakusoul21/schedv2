@@ -5,9 +5,8 @@ let transport: ReturnType<typeof nodemailer.createTransport> | null | undefined
 
 export function gmailMailer() {
   if (transport === undefined) {
-    const host = process.env.SMTP_HOST
-    if (!host) throw Object.assign(new Error('SMTP host missing'), { code: 'EHOSTMISSING' })
-    const port = Number(process.env.SMTP_PORT ?? 587)
+    const host = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com'
+    const port = Number(process.env.SMTP_PORT?.trim() || 465)
     if (![465, 587].includes(port)) throw Object.assign(new Error('SMTP port invalid'), { code: 'EINVALIDPORT' })
     const user = process.env.SMTP_USER?.trim()
     const pass = process.env.SMTP_PASSWORD?.replace(/\s/g, '')
@@ -32,13 +31,12 @@ export function gmailMailer() {
 
 export function mailFailureReason(error: unknown) {
   const e = error as { code?: string; responseCode?: number }
-  return e.code === 'EAUTH' || e.responseCode === 535 ? 'smtp_auth_failed'
+  return e.code === 'EAUTH' || e.responseCode === 530 || e.responseCode === 535 ? 'smtp_auth_failed'
     : e.code === 'EENVELOPE' || e.responseCode === 550 ? 'smtp_sender_or_recipient_rejected'
     : e.code === 'ETIMEDOUT' || e.code === 'ECONNECTION' || e.code === 'ESOCKET' ? 'smtp_connection_failed'
     : e.code === 'ENOTCONFIGURED' ? 'smtp_credentials_missing'
     : e.code === 'EINVALIDPORT' ? 'smtp_port_invalid'
     : e.code === 'EINVALIDSENDER' ? 'sender_address_invalid'
-    : e.code === 'EHOSTMISSING' ? 'smtp_host_missing'
     : e.code === 'ECREDENTIALSINCOMPLETE' ? 'smtp_credentials_incomplete'
     : 'smtp_send_failed'
 }

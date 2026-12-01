@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 53"
+community: "Community 45"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_45
 ---
 
 # fmtTime()
@@ -34,4 +34,4 @@ tags:
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[format.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_45

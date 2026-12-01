@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Schedule.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_66
 ---
 
 # Schedule.tsx
@@ -36,4 +36,4 @@ tags:
 - [[useDeptClasses()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_66

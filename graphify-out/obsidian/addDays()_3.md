@@ -1,18 +1,18 @@
 ---
-source_file: "src/pages/Analytics.tsx"
+source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 27"
-location: "L14"
+community: "Community 45"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_45
 ---
 
 # addDays()
 
 ## Connections
-- [[Analytics()]] - `calls` [EXTRACTED]
-- [[Analytics.tsx]] - `contains` [EXTRACTED]
+- [[BookConfirm()]] - `calls` [EXTRACTED]
+- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_45

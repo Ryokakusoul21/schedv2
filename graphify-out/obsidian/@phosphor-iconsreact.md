@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 121"
+community: "Community 10"
 location: "L18"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_10
 ---
 
 # @phosphor-icons/react
@@ -38,6 +38,7 @@ tags:
 - [[FacultyDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[FileDrop.tsx]] - `imports_from` [EXTRACTED]
 - [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
+- [[ForgotPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
@@ -46,6 +47,8 @@ tags:
 - [[OverviewHeader.tsx]] - `imports_from` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[ResetLinkCard.tsx]] - `imports_from` [EXTRACTED]
+- [[ResetPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomDirectory.tsx]] - `imports_from` [EXTRACTED]
@@ -59,7 +62,6 @@ tags:
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[SchedulingCopilot.tsx]] - `imports_from` [EXTRACTED]
-- [[TempPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueDetail.tsx]] - `imports_from` [EXTRACTED]
@@ -69,4 +71,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_121
+#graphify/concept #graphify/EXTRACTED #community/Community_10

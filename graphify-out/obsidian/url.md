@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 33"
+community: "Community 7"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_7
 ---
 
 # url
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[supabase.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_7

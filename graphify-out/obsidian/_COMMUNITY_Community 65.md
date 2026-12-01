@@ -20,7 +20,7 @@ members: 14
 - [[resolveJsonModule]] - code - tsconfig.json
 - [[skipLibCheck]] - code - tsconfig.json
 - [[strict]] - code - tsconfig.json
-- [[target]] - code - tsconfig.json
+- [[target_1]] - code - tsconfig.json
 - [[tsconfig.json]] - code - tsconfig.json
 
 ## Live Query (requires Dataview plugin)

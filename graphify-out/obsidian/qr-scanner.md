@@ -1,11 +1,11 @@
 ---
 source_file: "qr-scanner"
 type: "code"
-community: "Community 92"
+community: "Community 66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_66
 ---
 
 # qr-scanner
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[Scan.tsx]] - `dynamic_import` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_66

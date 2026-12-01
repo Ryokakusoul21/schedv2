@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-auth.mjs"
+source_file: "scripts/test-print-rows.mjs"
 type: "code"
-community: "Community 3"
-location: "L8"
+community: "Community 37"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_37
 ---
 
 # test()
 
 ## Connections
-- [[test-auth.mjs]] - `contains` [EXTRACTED]
+- [[test-print-rows.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_37

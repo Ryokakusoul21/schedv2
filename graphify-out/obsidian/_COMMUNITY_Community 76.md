@@ -23,7 +23,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 43]]
 
 ## Top bridge nodes
 - [[ChangeDeps]] - degree 6, connects to 1 community

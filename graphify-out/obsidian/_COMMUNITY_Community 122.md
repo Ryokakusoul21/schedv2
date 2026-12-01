@@ -8,10 +8,10 @@ members: 4
 **Members:** 4 nodes
 
 ## Members
-- [[@supabasesupabase-js_6]] - code - supabase/functions/import-chat/deno.json
+- [[@supabasesupabase-js_5]] - code - supabase/functions/import-chat/deno.json
 - [[import-chatdeno.json]] - code - supabase/functions/import-chat/deno.json
-- [[imports_6]] - code - supabase/functions/import-chat/deno.json
-- [[zod_6]] - code - supabase/functions/import-chat/deno.json
+- [[imports_5]] - code - supabase/functions/import-chat/deno.json
+- [[zod_5]] - code - supabase/functions/import-chat/deno.json
 
 ## Live Query (requires Dataview plugin)
 

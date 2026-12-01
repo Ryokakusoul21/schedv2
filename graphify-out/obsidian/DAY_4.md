@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importReport.ts"
+source_file: "src/lib/importCommand.ts"
 type: "code"
-community: "Community 4"
-location: "L13"
+community: "Community 36"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_36
 ---
 
 # DAY
 
 ## Connections
-- [[importReport.ts]] - `contains` [EXTRACTED]
+- [[importCommand.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_36

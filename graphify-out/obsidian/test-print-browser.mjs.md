@@ -18,6 +18,6 @@ tags:
 - [[mk()]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms]] - `contains` [EXTRACTED]
+- [[rooms_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_127

@@ -12,8 +12,8 @@ tags:
 # deliver-notification-emails.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
-- [[POST()]] - `contains` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[POST()_3]] - `contains` [EXTRACTED]
 - [[gmail.ts]] - `imports_from` [EXTRACTED]
 - [[gmailMailer()]] - `imports` [EXTRACTED]
 - [[mailFailureReason()]] - `imports` [EXTRACTED]

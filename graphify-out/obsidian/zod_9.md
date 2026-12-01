@@ -1,12 +1,12 @@
 ---
-source_file: "supabase/functions/nlp-booking/deno.json"
+source_file: "supabase/functions/purge-photos/deno.json"
 type: "code"
-community: "Community 97"
+community: "Community 99"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_97
+  - community/Community_99
 ---
 
 # zod
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[imports_9]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_97
+#graphify/code #graphify/EXTRACTED #community/Community_99

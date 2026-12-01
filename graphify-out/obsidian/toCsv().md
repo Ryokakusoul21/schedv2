@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 37"
+community: "Community 18"
 location: "L105"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_18
 ---
 
 # toCsv()
@@ -19,4 +19,4 @@ tags:
 - [[csvCell()]] - `indirect_call` [INFERRED]
 - [[roomsCsv()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_18

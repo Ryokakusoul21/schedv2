@@ -8,10 +8,10 @@ members: 4
 **Members:** 4 nodes
 
 ## Members
-- [[@supabasesupabase-js_5]] - code - supabase/functions/set-user-active/deno.json
-- [[imports_5]] - code - supabase/functions/set-user-active/deno.json
+- [[@supabasesupabase-js_4]] - code - supabase/functions/set-user-active/deno.json
+- [[imports_4]] - code - supabase/functions/set-user-active/deno.json
 - [[set-user-activedeno.json]] - code - supabase/functions/set-user-active/deno.json
-- [[zod_5]] - code - supabase/functions/set-user-active/deno.json
+- [[zod_4]] - code - supabase/functions/set-user-active/deno.json
 
 ## Live Query (requires Dataview plugin)
 

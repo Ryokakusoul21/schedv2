@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 38"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_38
 ---
 
 # Button()
@@ -65,6 +65,8 @@ tags:
 - [[PhotoRow()]] - `calls` [EXTRACTED]
 - [[ProfileCard()]] - `calls` [EXTRACTED]
 - [[QrPanel()]] - `calls` [EXTRACTED]
+- [[ResetLinkCard()]] - `calls` [EXTRACTED]
+- [[ResetLinkCard.tsx]] - `imports` [EXTRACTED]
 - [[ReviewCard()]] - `calls` [EXTRACTED]
 - [[ReviewChat()]] - `calls` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports` [EXTRACTED]
@@ -89,8 +91,6 @@ tags:
 - [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[TempPassword.tsx]] - `imports` [EXTRACTED]
-- [[TempPasswordCard()]] - `calls` [EXTRACTED]
 - [[TimetableDialog()]] - `calls` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports` [EXTRACTED]
 - [[UserEditor()]] - `calls` [EXTRACTED]
@@ -109,4 +109,4 @@ tags:
 - [[form.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_38

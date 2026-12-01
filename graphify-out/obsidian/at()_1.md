@@ -1,18 +1,17 @@
 ---
-source_file: "scripts/test-room-timeline-browser.mjs"
+source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 47"
-location: "L19"
+community: "Community 31"
+location: "L106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_31
 ---
 
 # at()
 
 ## Connections
-- [[day()_1]] - `calls` [EXTRACTED]
-- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
+- [[printApproved()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_31

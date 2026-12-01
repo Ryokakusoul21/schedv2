@@ -72,11 +72,12 @@ SORT file.name ASC
 - 8 edges to [[_COMMUNITY_Community 15]]
 - 8 edges to [[_COMMUNITY_Community 26]]
 - 5 edges to [[_COMMUNITY_Community 68]]
+- 1 edge to [[_COMMUNITY_Community 104]]
 - 1 edge to [[_COMMUNITY_Community 129]]
 - 1 edge to [[_COMMUNITY_Community 59]]
 
 ## Top bridge nodes
-- [[profiles]] - degree 62, connects to 7 communities
+- [[profiles]] - degree 63, connects to 8 communities
 - [[departments]] - degree 28, connects to 5 communities
 - [[book_room()_3]] - degree 10, connects to 4 communities
 - [[book_room()_4]] - degree 11, connects to 3 communities

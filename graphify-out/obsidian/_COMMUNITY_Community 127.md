@@ -12,7 +12,7 @@ members: 6
 - [[depts]] - code - scripts/test-print-browser.mjs
 - [[floors]] - code - scripts/test-print-browser.mjs
 - [[mk()]] - code - scripts/test-print-browser.mjs
-- [[rooms]] - code - scripts/test-print-browser.mjs
+- [[rooms_1]] - code - scripts/test-print-browser.mjs
 - [[test-print-browser.mjs]] - code - scripts/test-print-browser.mjs
 
 ## Live Query (requires Dataview plugin)

@@ -12,8 +12,8 @@ tags:
 # send-password-notice.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
-- [[POST()_2]] - `contains` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[POST()_4]] - `contains` [EXTRACTED]
 - [[gmail.ts]] - `imports_from` [EXTRACTED]
 - [[gmailMailer()]] - `imports` [EXTRACTED]
 - [[json()_1]] - `contains` [EXTRACTED]

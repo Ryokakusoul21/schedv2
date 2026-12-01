@@ -15,7 +15,7 @@ tags:
 - [[AvatarEditor.tsx]] - `imports` [EXTRACTED]
 - [[PhotoMenu()]] - `calls` [EXTRACTED]
 - [[avatar.ts]] - `contains` [EXTRACTED]
-- [[done()]] - `contains` [EXTRACTED]
+- [[done()_1]] - `contains` [EXTRACTED]
 - [[toJpeg()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 

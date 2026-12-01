@@ -15,7 +15,7 @@ tags:
 - [[@electric-sqlpglite]] - `imports` [EXTRACTED]
 - [[@fontsource-variableinter]] - `imports` [EXTRACTED]
 - [[@phosphor-iconsreact]] - `imports` [EXTRACTED]
-- [[@supabasesupabase-js_9]] - `imports` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports` [EXTRACTED]
 - [[@tanstackreact-query]] - `imports` [EXTRACTED]
 - [[@typesqrcode]] - `imports` [EXTRACTED]
 - [[@typesreact]] - `imports` [EXTRACTED]
@@ -35,7 +35,7 @@ tags:
 - [[react]] - `imports` [EXTRACTED]
 - [[react-dom]] - `imports` [EXTRACTED]
 - [[react-router-dom]] - `imports` [EXTRACTED]
-- [[read-excel-file]] - `imports` [EXTRACTED]
+- [[read-excel-file_1]] - `imports` [EXTRACTED]
 - [[scripts]] - `contains` [EXTRACTED]
 - [[tailwindcss_1]] - `imports` [EXTRACTED]
 - [[type]] - `contains` [EXTRACTED]
@@ -44,6 +44,6 @@ tags:
 - [[vite]] - `imports` [EXTRACTED]
 - [[vite-plugin-pwa]] - `imports` [EXTRACTED]
 - [[write-excel-file]] - `imports` [EXTRACTED]
-- [[zod_8]] - `imports` [EXTRACTED]
+- [[zod_6]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_35

@@ -1,19 +1,20 @@
 ---
-source_file: "supabase/functions/_shared/schedule.ts"
+source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 6"
-location: "L67"
+community: "Community 73"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_73
 ---
 
 # pad()
 
 ## Connections
-- [[hhmm()_2]] - `calls` [EXTRACTED]
-- [[normalizeTime()]] - `calls` [EXTRACTED]
-- [[schedule.ts]] - `contains` [EXTRACTED]
+- [[campus.ts]] - `contains` [EXTRACTED]
+- [[layoutBlocks()]] - `calls` [EXTRACTED]
+- [[manilaParts()]] - `calls` [EXTRACTED]
+- [[to12()_2]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_73

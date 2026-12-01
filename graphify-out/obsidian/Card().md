@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 66"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_66
 ---
 
 # Card()
@@ -41,6 +41,8 @@ tags:
 - [[Notifications.tsx]] - `imports` [EXTRACTED]
 - [[PhotoReview()]] - `calls` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports` [EXTRACTED]
+- [[ResetLinkCard()]] - `calls` [EXTRACTED]
+- [[ResetLinkCard.tsx]] - `imports` [EXTRACTED]
 - [[ReviewCard()]] - `calls` [EXTRACTED]
 - [[ReviewChat()]] - `calls` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports` [EXTRACTED]
@@ -59,8 +61,6 @@ tags:
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
 - [[StatCard()]] - `calls` [EXTRACTED]
-- [[TempPassword.tsx]] - `imports` [EXTRACTED]
-- [[TempPasswordCard()]] - `calls` [EXTRACTED]
 - [[Users()]] - `calls` [EXTRACTED]
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[VenueBooking()]] - `calls` [EXTRACTED]
@@ -74,4 +74,4 @@ tags:
 - [[cx()_1]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_66

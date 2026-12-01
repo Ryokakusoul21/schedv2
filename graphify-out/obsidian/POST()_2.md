@@ -1,21 +1,23 @@
 ---
-source_file: "api/send-password-notice.ts"
+source_file: "api/send-reset-link.ts"
 type: "code"
-community: "Community 44"
+community: "Community 3"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_3
 ---
 
 # POST()
 
 ## Connections
-- [[gmailMailer()]] - `calls` [EXTRACTED]
-- [[json()_1]] - `calls` [EXTRACTED]
+- [[issueDeps()]] - `calls` [EXTRACTED]
+- [[issueLink()]] - `calls` [EXTRACTED]
+- [[json()]] - `calls` [EXTRACTED]
 - [[mailFailureReason()]] - `calls` [EXTRACTED]
-- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
-- [[send-password-notice.ts]] - `contains` [EXTRACTED]
+- [[send-reset-link.ts]] - `contains` [EXTRACTED]
+- [[serviceClient()]] - `calls` [EXTRACTED]
+- [[supabaseConfig()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_3

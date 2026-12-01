@@ -54,6 +54,7 @@ tags:
 - [[my_department()]] - `reads_from` [EXTRACTED]
 - [[my_department()_1]] - `reads_from` [EXTRACTED]
 - [[notifications_1]] - `references` [EXTRACTED]
+- [[password_reset_tokens]] - `references` [EXTRACTED]
 - [[photo_recipients()]] - `reads_from` [EXTRACTED]
 - [[profiles_audit()]] - `reads_from` [EXTRACTED]
 - [[profiles_audit_t]] - `triggers` [EXTRACTED]

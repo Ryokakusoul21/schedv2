@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 18"
+community: "Community 42"
 location: "L83"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_42
 ---
 
 # RoomFilter
@@ -15,4 +15,4 @@ tags:
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_42

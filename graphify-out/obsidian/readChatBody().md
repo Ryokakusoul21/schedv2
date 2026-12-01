@@ -1,21 +1,21 @@
 ---
 source_file: "supabase/functions/_shared/import-chat.ts"
 type: "code"
-community: "Community 58"
+community: "Community 13"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_13
 ---
 
 # readChatBody()
 
 ## Connections
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[import-chat.ts]] - `contains` [EXTRACTED]
 - [[import-chatindex.ts]] - `imports` [EXTRACTED]
 - [[strs()]] - `contains` [EXTRACTED]
 - [[test-import-command.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_13

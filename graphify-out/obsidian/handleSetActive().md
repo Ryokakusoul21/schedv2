@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
 community: "Community 43"
-location: "L138"
+location: "L87"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -18,6 +18,6 @@ tags:
 - [[credentials.ts]] - `contains` [EXTRACTED]
 - [[reply()]] - `calls` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports` [EXTRACTED]
-- [[setActive()]] - `calls` [EXTRACTED]
+- [[setActive()_1]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_43

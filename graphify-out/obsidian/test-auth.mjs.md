@@ -1,17 +1,18 @@
 ---
 source_file: "scripts/test-auth.mjs"
 type: "code"
-community: "Community 3"
+community: "Community 43"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_43
 ---
 
 # test-auth.mjs
 
 ## Connections
+- [[NOW_2]] - `contains` [EXTRACTED]
 - [[activeDeps()]] - `contains` [EXTRACTED]
 - [[change()]] - `contains` [EXTRACTED]
 - [[changeDeps()]] - `contains` [EXTRACTED]
@@ -19,12 +20,13 @@ tags:
 - [[createDeps()]] - `contains` [EXTRACTED]
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
 - [[good]] - `contains` [EXTRACTED]
+- [[linkDeps()]] - `contains` [EXTRACTED]
 - [[password.ts]] - `imports_from` [EXTRACTED]
-- [[recoverDeps()]] - `contains` [EXTRACTED]
+- [[passwordReset.ts]] - `imports_from` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
-- [[reset()]] - `contains` [EXTRACTED]
-- [[resetDeps()]] - `contains` [EXTRACTED]
-- [[setActive()]] - `contains` [EXTRACTED]
-- [[test()_1]] - `contains` [EXTRACTED]
+- [[resetLinkEmail()]] - `calls` [EXTRACTED]
+- [[setActive()_1]] - `contains` [EXTRACTED]
+- [[templates.ts]] - `imports_from` [EXTRACTED]
+- [[test()_2]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_43

@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/import-chat.ts"
 type: "code"
-community: "Community 58"
+community: "Community 13"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_13
 ---
 
 # ImportCommand
@@ -18,4 +18,4 @@ tags:
 - [[importCommand.ts]] - `imports` [EXTRACTED]
 - [[test-import-command.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_13

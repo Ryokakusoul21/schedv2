@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importDiff.ts"
+source_file: "src/lib/importCheck.ts"
 type: "code"
-community: "Community 4"
-location: "L10"
+community: "Community 22"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_22
 ---
 
 # DAY
 
 ## Connections
-- [[importDiff.ts]] - `contains` [EXTRACTED]
+- [[importCheck.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_22

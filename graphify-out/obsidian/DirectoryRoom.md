@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomDirectory.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 85"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_85
 ---
 
 # DirectoryRoom
@@ -22,4 +22,4 @@ tags:
 - [[Room]] - `references` [EXTRACTED]
 - [[RoomDirectory.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_85

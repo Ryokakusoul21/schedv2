@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Scan.tsx"
 type: "code"
-community: "Community 92"
+community: "Community 66"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_66
 ---
 
 # Scan()
@@ -18,6 +18,6 @@ tags:
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[qr-scanner_1]] - `imports_from` [EXTRACTED]
 - [[routeFromQr()]] - `calls` [EXTRACTED]
-- [[submit()_8]] - `contains` [EXTRACTED]
+- [[submit()_6]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_66

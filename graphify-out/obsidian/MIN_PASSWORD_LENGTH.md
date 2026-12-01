@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[ChangePassword.tsx]] - `imports` [EXTRACTED]
-- [[RecoverPassword.tsx]] - `imports` [EXTRACTED]
+- [[ResetPassword.tsx]] - `imports` [EXTRACTED]
 - [[password.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_91

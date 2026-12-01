@@ -2,7 +2,7 @@
 source_file: "scripts/test-auth.mjs"
 type: "code"
 community: "Community 43"
-location: "L141"
+location: "L178"
 tags:
   - graphify/code
   - graphify/EXTRACTED

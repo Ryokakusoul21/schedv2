@@ -20,7 +20,7 @@ members: 18
 - [[6. Edge Functions (needed for QR walk-in, account management, AI, notifications)]] - document - docs/SETUP.md
 - [[7. Background jobs]] - document - docs/SETUP.md
 - [[8. What the live check will cover]] - document - docs/SETUP.md
-- [[How people sign in (decided 2026-11-19)]] - document - docs/SETUP.md
+- [[How people sign in (decided 2026-11-19, links added 2026-12-02)]] - document - docs/SETUP.md
 - [[RoomWise staging deployment]] - document - docs/staging-checklist.md
 - [[SETUP]] - document - docs/SETUP.md
 - [[Setting up RoomWise on your own Supabase project]] - document - docs/SETUP.md

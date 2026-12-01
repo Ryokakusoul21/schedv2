@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[allRooms()]] - `contains` [EXTRACTED]
-- [[at()_1]] - `contains` [EXTRACTED]
+- [[at()_2]] - `contains` [EXTRACTED]
 - [[bookings_1]] - `contains` [EXTRACTED]
 - [[buildings_2]] - `contains` [EXTRACTED]
 - [[catalog()]] - `contains` [EXTRACTED]
@@ -30,7 +30,7 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[room()_1]] - `contains` [EXTRACTED]
-- [[rooms_6]] - `contains` [EXTRACTED]
+- [[rooms_4]] - `contains` [EXTRACTED]
 - [[track()]] - `contains` [EXTRACTED]
 - [[visit()]] - `contains` [EXTRACTED]
 - [[xAt()]] - `contains` [EXTRACTED]

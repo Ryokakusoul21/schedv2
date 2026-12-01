@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/ChangePassword.tsx"
 type: "code"
-community: "Community 33"
+community: "Community 7"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_7
 ---
 
 # ChangePassword()
@@ -22,6 +22,6 @@ tags:
 - [[PasswordInput()]] - `calls` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[SignOutButton()]] - `calls` [EXTRACTED]
-- [[submit()_6]] - `contains` [EXTRACTED]
+- [[submit()_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_7

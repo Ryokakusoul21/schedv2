@@ -24,7 +24,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 24]]
+- 3 edges to [[_COMMUNITY_Community 66]]
 
 ## Top bridge nodes
 - [[ProgramEditor()]] - degree 7, connects to 1 community

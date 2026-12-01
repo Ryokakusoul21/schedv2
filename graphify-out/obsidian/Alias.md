@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importMatch.ts"
 type: "code"
-community: "Community 5"
+community: "Community 22"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_22
 ---
 
 # Alias
@@ -15,4 +15,4 @@ tags:
 - [[importLearning.ts]] - `imports` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_22

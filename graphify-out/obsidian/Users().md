@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 10"
-location: "L210"
+community: "Community 128"
+location: "L204"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_128
 ---
 
 # Users()
@@ -18,9 +18,9 @@ tags:
 - [[CreateUserForm()]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
+- [[ResetLinkCard()]] - `calls` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[TempPasswordCard()]] - `calls` [EXTRACTED]
 - [[UserEditor()]] - `calls` [EXTRACTED]
 - [[Users.tsx]] - `contains` [EXTRACTED]
 - [[cx()_1]] - `calls` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useDepartments]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_128

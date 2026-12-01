@@ -16,7 +16,7 @@ tags:
 - [[cellsToTable()]] - `calls` [EXTRACTED]
 - [[detectFile()]] - `calls` [EXTRACTED]
 - [[parseCsv()]] - `calls` [EXTRACTED]
-- [[read-excel-file]] - `imports_from` [EXTRACTED]
+- [[read-excel-file_1]] - `imports_from` [EXTRACTED]
 - [[rowsFromRoomTable()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_128

@@ -12,7 +12,7 @@ tags:
 # finalizeAssessment()
 
 ## Connections
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[padBox()]] - `calls` [EXTRACTED]
 - [[photo.ts]] - `contains` [EXTRACTED]
 - [[submit-photoindex.ts]] - `imports` [EXTRACTED]

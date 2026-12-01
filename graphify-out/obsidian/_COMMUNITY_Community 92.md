@@ -1,24 +1,25 @@
 ---
 type: community
-members: 11
+members: 12
 ---
 
 # Community 92
 
-**Members:** 11 nodes
+**Members:** 12 nodes
 
 ## Members
-- [[Scan()]] - code - src/pages/Scan.tsx
-- [[Scan.tsx]] - code - src/pages/Scan.tsx
-- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
-- [[qr-scanner]] - code - qr-scanner
-- [[qr-scanner_1]] - concept - package.json
-- [[qr.ts]] - code - src/lib/qr.ts
-- [[react-router-dom]] - concept - package.json
-- [[routeFromQr()]] - code - src/lib/qr.ts
-- [[submit()_8]] - code - src/pages/Scan.tsx
-- [[venueToken]] - code - src/lib/qr.ts
-- [[venueTypedCode]] - code - src/lib/qr.ts
+- [[AdminUser]] - code - src/lib/types.ts
+- [[AuthState]] - code - src/lib/auth.tsx
+- [[Booking]] - code - src/lib/types.ts
+- [[Ctx_4]] - code - src/lib/auth.tsx
+- [[FacultyDash]] - code - src/lib/types.ts
+- [[Profile]] - code - src/lib/types.ts
+- [[Role]] - code - src/lib/types.ts
+- [[RoomNow]] - code - src/lib/types.ts
+- [[RoomStatus]] - code - src/lib/types.ts
+- [[auth.tsx]] - code - src/lib/auth.tsx
+- [[configured]] - code - src/lib/supabase.ts
+- [[types.ts]] - code - src/lib/types.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,30 +29,26 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 10]]
-- 6 edges to [[_COMMUNITY_Community 45]]
-- 6 edges to [[_COMMUNITY_Community 53]]
-- 5 edges to [[_COMMUNITY_Community 21]]
-- 4 edges to [[_COMMUNITY_Community 121]]
-- 4 edges to [[_COMMUNITY_Community 33]]
-- 3 edges to [[_COMMUNITY_Community 56]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 35]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 19]]
-- 1 edge to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 28]]
-- 1 edge to [[_COMMUNITY_Community 37]]
-- 1 edge to [[_COMMUNITY_Community 63]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 72]]
-- 1 edge to [[_COMMUNITY_Community 78]]
+- 6 edges to [[_COMMUNITY_Community 121]]
+- 5 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 128]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 3 edges to [[_COMMUNITY_Community 90]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 3 edges to [[_COMMUNITY_Community 66]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 2 edges to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 72]]
+- 1 edge to [[_COMMUNITY_Community 10]]
+- 1 edge to [[_COMMUNITY_Community 130]]
+- 1 edge to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 83]]
 
 ## Top bridge nodes
-- [[react-router-dom]] - degree 31, connects to 19 communities
-- [[VenueScan.tsx]] - degree 14, connects to 5 communities
-- [[Scan.tsx]] - degree 15, connects to 4 communities
-- [[Scan()]] - degree 7, connects to 2 communities
-- [[qr-scanner_1]] - degree 4, connects to 2 communities
+- [[auth.tsx]] - degree 29, connects to 13 communities
+- [[types.ts]] - degree 14, connects to 6 communities
+- [[RoomNow]] - degree 4, connects to 3 communities
+- [[Role]] - degree 5, connects to 2 communities
+- [[AdminUser]] - degree 4, connects to 2 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 1"
+community: "Community 87"
 location: "L23"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_87
 ---
 
 # pdfjs-dist
@@ -29,4 +29,4 @@ tags:
 - [[test-import-review.mjs]] - `imports_from` [EXTRACTED]
 - [[test-pdf-reader.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_1
+#graphify/concept #graphify/EXTRACTED #community/Community_87

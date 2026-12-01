@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_72
 ---
 
 # Approvals.tsx
@@ -38,4 +38,4 @@ tags:
 - [[useRevokeProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_72

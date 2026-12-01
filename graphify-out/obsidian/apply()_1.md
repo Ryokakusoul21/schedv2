@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 60"
+community: "Community 74"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_74
 ---
 
 # apply()
@@ -16,4 +16,4 @@ tags:
 - [[theme.ts]] - `contains` [EXTRACTED]
 - [[useTheme()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_74

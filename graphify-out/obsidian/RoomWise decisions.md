@@ -92,6 +92,7 @@ tags:
 - [[2026-12-01 Mail relay on Vercel]] - `contains` [EXTRACTED]
 - [[2026-12-01 Mobile bar for Faculty and Head of Department]] - `contains` [EXTRACTED]
 - [[2026-12-01 One assistant panel on every page]] - `contains` [EXTRACTED]
+- [[2026-12-02 Password links replace temporary passwords]] - `contains` [EXTRACTED]
 - [[A. Decisions the user made]] - `contains` [EXTRACTED]
 - [[B. Defaults Claude chose without asking (ratified by the user on 2026-11-19; reverse any time)]] - `contains` [EXTRACTED]
 - [[C. Spec deviations and open items (need a ruling)]] - `contains` [EXTRACTED]

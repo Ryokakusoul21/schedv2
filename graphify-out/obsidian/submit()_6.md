@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/ChangePassword.tsx"
+source_file: "src/pages/Scan.tsx"
 type: "code"
-community: "Community 91"
-location: "L42"
+community: "Community 66"
+location: "L40"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_66
 ---
 
 # submit()
 
 ## Connections
-- [[ChangePassword()]] - `contains` [EXTRACTED]
-- [[validateNewPassword()]] - `calls` [EXTRACTED]
+- [[Scan()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_66

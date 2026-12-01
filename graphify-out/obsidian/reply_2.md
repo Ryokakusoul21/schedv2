@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/submit-photo/index.ts"
+source_file: "supabase/functions/analytics-summary/index.ts"
 type: "code"
-community: "Community 14"
-location: "L20"
+community: "Community 13"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_13
 ---
 
 # reply
 
 ## Connections
-- [[submit-photoindex.ts]] - `contains` [EXTRACTED]
+- [[analytics-summaryindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_13

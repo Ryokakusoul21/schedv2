@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/recover-password/index.ts"
+source_file: "supabase/functions/walk-in/index.ts"
 type: "code"
-community: "Community 17"
-location: "L7"
+community: "Community 54"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_54
 ---
 
 # cors
 
 ## Connections
-- [[recover-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[walk-inindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_54

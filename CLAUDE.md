@@ -58,7 +58,7 @@ In that case, say in one line that you skipped questions and why, then do it.
 ### Roles (a user may hold several; roles stack)
 | Role | Can do |
 |---|---|
-| **Super Administrator** (stored as `admin`) | Create, edit and deactivate users; assign roles; issue and reset temporary passwords; system settings and audit logs; campus booking analytics as counts and percentages only (amended 2026-11-22). Nothing else (no booking, no room edits, no individual booking details or names). A person who also needs Registrar powers is given both roles. |
+| **Super Administrator** (stored as `admin`) | Create, edit and deactivate users; assign roles; send password setup and reset links (no one ever sees a password); system settings and audit logs; campus booking analytics as counts and percentages only (amended 2026-11-22). Nothing else (no booking, no room edits, no individual booking details or names). A person who also needs Registrar powers is given both roles. |
 | **Registrar** | Manage buildings, departments, room equipment and ownership (all room capacities are fixed at 55), academic calendar. Receives shared-room flags and escalations. Sees every department's **class** schedule (subject, room, time; never faculty names, never ad-hoc bookings) on the dashboard (amended 2026-11-22, migration 0011). |
 | **Head of Department** (stored as `dept_head`) | Upload and confirm own department's schedules; approve or decline other departments' requests for rooms their department owns. Has all Faculty abilities. |
 | **Faculty** | Book rooms (form, NLP chat, QR walk-in); upload post-use room photo. |
@@ -166,7 +166,7 @@ If the project already exists, **keep its current stack** and map these choices 
 - Never put access control only in the UI or a prompt.
 - Never store or show photos beyond the retention window.
 - Never remove existing features or routes without explicit approval.
-- Authentication screens: **Sign in**, **password recovery**, and **Change password** (forced at first sign-in). Accounts are created by an admin with a generated temporary password; users can request a reset email for their own forgotten password, and admins can still issue a temporary password. Recovery requires a verified Supabase recovery session. Never add registration, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no unapproved auth screen appears in `dist/`.
+- Authentication screens: **Sign in**, **Forgot password** (`/forgot-password`), **Reset password** (`/reset-password?token=`, opened from the emailed link) and **Change password**. Accounts are created by an admin; the person sets their own password through a single-use emailed link (30 minutes for a forgotten password, 24 hours for a new account). Links are stored only as a hash and the server sends every one; no password is ever shown, emailed or returned (amended 2026-12-02). Never add registration, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no unapproved auth screen appears in `dist/`.
 - Never commit secrets; never push or deploy without being asked.
 
 ---

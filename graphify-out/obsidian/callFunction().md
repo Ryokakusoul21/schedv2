@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/functions.ts"
 type: "code"
-community: "Community 66"
+community: "Community 7"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_7
 ---
 
 # callFunction()
@@ -16,7 +16,6 @@ tags:
 - [[BookingInsights()]] - `calls` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports` [EXTRACTED]
 - [[FunctionError]] - `calls` [EXTRACTED]
-- [[RecoverPassword.tsx]] - `imports` [EXTRACTED]
 - [[askAssistant()]] - `calls` [EXTRACTED]
 - [[functions.ts]] - `contains` [EXTRACTED]
 - [[useAssistant.ts]] - `imports` [EXTRACTED]
@@ -27,4 +26,4 @@ tags:
 - [[useStaffData.ts]] - `imports` [EXTRACTED]
 - [[useSubmitPhoto()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_7

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 95"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_95
 ---
 
 # Campus3D.tsx
@@ -27,7 +27,7 @@ tags:
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
-- [[hours()]] - `contains` [EXTRACTED]
+- [[hours()_1]] - `contains` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
 - [[manilaDate()]] - `imports` [EXTRACTED]
 - [[manilaTime()]] - `imports` [EXTRACTED]
@@ -44,4 +44,4 @@ tags:
 - [[useVenues()]] - `imports` [EXTRACTED]
 - [[useVenues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_95

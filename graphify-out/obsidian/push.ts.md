@@ -12,7 +12,7 @@ tags:
 # push.ts
 
 ## Connections
-- [[KEY_1]] - `contains` [EXTRACTED]
+- [[KEY]] - `contains` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[PushState]] - `contains` [EXTRACTED]
 - [[disablePush()]] - `contains` [EXTRACTED]

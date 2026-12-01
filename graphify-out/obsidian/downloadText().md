@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/image.ts"
 type: "code"
-community: "Community 89"
+community: "Community 38"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_89
+  - community/Community_38
 ---
 
 # downloadText()
@@ -22,7 +22,6 @@ tags:
 - [[ImportRoomsDialog()]] - `calls` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[Users.tsx]] - `imports` [EXTRACTED]
-- [[exportCredentials()]] - `calls` [EXTRACTED]
 - [[image.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_89
+#graphify/code #graphify/EXTRACTED #community/Community_38

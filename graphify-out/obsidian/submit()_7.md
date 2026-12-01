@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/RecoverPassword.tsx"
+source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 91"
-location: "L15"
+community: "Community 83"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_83
 ---
 
 # submit()
 
 ## Connections
-- [[RecoverPassword()]] - `contains` [EXTRACTED]
-- [[validateNewPassword()]] - `calls` [EXTRACTED]
+- [[NameRow()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_83

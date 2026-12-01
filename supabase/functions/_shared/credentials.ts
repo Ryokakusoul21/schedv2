@@ -1,7 +1,7 @@
-// Account credential handlers (create user, change password, admin reset, activate/deactivate).
+// Account handlers (create user, change password, activate/deactivate). Password resets live in passwordReset.ts.
 // Framework-free: each handler takes its dependencies as arguments so every refusal path can be tested with fakes.
-// Server-side only. Passwords are never stored by us and never logged; a temporary password appears ONLY in the response
-// to the admin who requested it.
+// Server-side only. Passwords are never stored by us and never logged. A new account gets a random password nobody sees;
+// the person sets their own through an emailed link.
 import { z } from 'zod'
 import { generateTempPassword, validateNewPassword } from './password.ts'
 
@@ -38,57 +38,6 @@ export async function handleChangePassword(body: unknown, d: ChangeDeps): Promis
   return reply(200, { ok: true })
 }
 
-// ---------------- password reset from a verified Supabase recovery session ----------------
-const RecoverBody = z.object({ new_password: z.string().min(1).max(200) })
-export interface RecoverDeps {
-  user: { id: string; email: string }
-  rateOk(): Promise<boolean>
-  setPassword(userId: string, password: string): Promise<void>
-  clearMustChange(userId: string): Promise<void>
-  logEvent(action: string): Promise<void>
-}
-
-export async function handleRecoverPassword(body: unknown, d: RecoverDeps): Promise<Reply> {
-  const b = RecoverBody.safeParse(body)
-  if (!b.success) return reply(400, { code: 'bad_request', error: 'Enter your new password.' })
-  if (!(await d.rateOk())) return reply(429, { code: 'rate_limited', error: 'Too many attempts. Please wait a minute and try again.' })
-  const why = validateNewPassword(b.data.new_password, { email: d.user.email })
-  if (why) return reply(400, { code: 'weak_password', error: why })
-  await d.setPassword(d.user.id, b.data.new_password)
-  try { await d.clearMustChange(d.user.id) } catch {
-    return reply(500, { code: 'half_done', error: 'Your password was changed, but we could not finish. Please sign in and contact your administrator.' })
-  }
-  await d.logEvent('password_recovered').catch(() => undefined)
-  return reply(200, { ok: true })
-}
-
-// ---------------- admin: reset someone's password ----------------
-const ResetBody = z.object({ user_id: z.string().uuid() })
-
-export interface ResetDeps {
-  caller: { id: string }
-  callerIsAdmin(): Promise<boolean>
-  getTarget(id: string): Promise<{ id: string; full_name: string } | null>
-  setPassword(userId: string, password: string): Promise<void>
-  setMustChange(userId: string, value: boolean): Promise<void>
-  logEvent(action: string, targetId: string): Promise<void>
-  tempPassword?: () => string
-}
-
-export async function handleResetPassword(body: unknown, d: ResetDeps): Promise<Reply> {
-  if (!(await d.callerIsAdmin())) return FORBIDDEN_ADMIN
-  const b = ResetBody.safeParse(body)
-  if (!b.success) return reply(400, { code: 'bad_request', error: 'Choose a user.' })
-  if (b.data.user_id === d.caller.id) return reply(400, { code: 'self', error: 'Use “Change password” for your own account.' })
-  const target = await d.getTarget(b.data.user_id)
-  if (!target) return reply(404, { code: 'not_found', error: 'That user does not exist.' })
-  const temp = (d.tempPassword ?? generateTempPassword)()
-  await d.setPassword(target.id, temp)
-  await d.setMustChange(target.id, true) // they must choose their own password at next sign-in
-  await d.logEvent('password_reset', target.id).catch(() => undefined)
-  return reply(200, { temporary_password: temp, name: target.full_name })
-}
-
 // ---------------- admin: create a user with a temporary password ----------------
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const CreateBody = z.object({
@@ -112,7 +61,7 @@ export async function handleCreateUser(body: unknown, d: CreateDeps): Promise<Re
   const email = b.success ? b.data.email.trim().toLowerCase() : ''
   const name = b.success ? b.data.full_name.trim() : ''
   if (!b.success || !EMAIL.test(email) || name.length < 2 || name.length > 120) return reply(400, { code: 'bad_request', error: 'Enter a valid name, email and roles.' })
-  const temp = (d.tempPassword ?? generateTempPassword)()
+  const temp = (d.tempPassword ?? generateTempPassword)() // random and never shown: the person sets their own by link
   const created = await d.createAuthUser(email, temp)
   if ('error' in created) return reply(409, { code: created.error, error: created.error === 'exists' ? 'An account with that email already exists.' : 'Could not create the account.' })
   const roles = [...new Set(b.data.roles)]
@@ -121,7 +70,7 @@ export async function handleCreateUser(body: unknown, d: CreateDeps): Promise<Re
     await d.deleteAuthUser(created.id) // never leave a login without a profile behind
     return reply(409, { code: 'profile_failed', error: 'Could not set up the account.' })
   }
-  return reply(200, { id: created.id, temporary_password: temp })
+  return reply(200, { id: created.id })
 }
 
 // ---------------- admin: activate / deactivate (also blocks the login itself) ----------------

@@ -18,6 +18,6 @@ tags:
 - [[Buildings.tsx]] - `imports` [EXTRACTED]
 - [[OperatingHours()]] - `calls` [EXTRACTED]
 - [[campus.ts]] - `contains` [EXTRACTED]
-- [[to12()_1]] - `calls` [EXTRACTED]
+- [[to12()_2]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_19

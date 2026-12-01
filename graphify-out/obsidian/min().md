@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importLayout.ts"
+source_file: "src/lib/importCheck.ts"
 type: "code"
-community: "Community 31"
+community: "Community 22"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_22
 ---
 
 # min()
 
 ## Connections
-- [[importLayout.ts]] - `contains` [EXTRACTED]
+- [[importCheck.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_22

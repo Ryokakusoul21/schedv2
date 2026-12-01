@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlanScene.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 32"
 location: "L206"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_32
 ---
 
 # FloorPlanSceneProps
@@ -17,4 +17,4 @@ tags:
 - [[FloorPlanScene.tsx]] - `contains` [EXTRACTED]
 - [[Room]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_32

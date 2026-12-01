@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 2"
-location: "L112"
+community: "Community 45"
+location: "L57"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_45
 ---
 
 # submit()
 
 ## Connections
-- [[Book()]] - `contains` [EXTRACTED]
-- [[run()_1]] - `calls` [EXTRACTED]
+- [[BookConfirm()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_45

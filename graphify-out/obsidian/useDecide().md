@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useData.ts"
 type: "code"
-community: "Community 63"
+community: "Community 72"
 location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_72
 ---
 
 # useDecide()
@@ -22,4 +22,4 @@ tags:
 - [[rpc()]] - `calls` [EXTRACTED]
 - [[useData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_72

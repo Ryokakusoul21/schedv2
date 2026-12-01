@@ -35,6 +35,7 @@ tags:
 - [[2026-11-30 · Floor-plan openings and active rooms]] - `contains` [EXTRACTED]
 - [[2026-11-30 · Floor-plan structure and furniture placement]] - `contains` [EXTRACTED]
 - [[2026-11-30 · Independent booking time evaluation]] - `contains` [EXTRACTED]
+- [[2026-12-02 · Password links]] - `contains` [EXTRACTED]
 - [[activity-log]] - `contains` [EXTRACTED]
 
 #graphify/document #graphify/EXTRACTED #community/Community_46

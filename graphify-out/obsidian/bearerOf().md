@@ -14,6 +14,5 @@ tags:
 ## Connections
 - [[change-passwordindex.ts]] - `imports` [EXTRACTED]
 - [[guard.ts]] - `contains` [EXTRACTED]
-- [[recover-passwordindex.ts]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

@@ -14,14 +14,14 @@ tags:
 ## Connections
 - [[activityTotal()]] - `imports` [EXTRACTED]
 - [[facilityIssues()]] - `imports` [EXTRACTED]
-- [[issues_1]] - `contains` [EXTRACTED]
+- [[issues]] - `contains` [EXTRACTED]
 - [[leastUsedRooms()]] - `imports` [EXTRACTED]
 - [[liveRooms]] - `contains` [EXTRACTED]
 - [[occupancySummary()]] - `imports` [EXTRACTED]
 - [[overview.ts]] - `imports_from` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[room()_2]] - `contains` [EXTRACTED]
-- [[rooms_11]] - `contains` [EXTRACTED]
+- [[rooms_10]] - `contains` [EXTRACTED]
 - [[validPercent()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_64

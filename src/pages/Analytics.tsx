@@ -151,7 +151,7 @@ function Accounts() {
     <section className="an-kpis" aria-label="Accounts">
       <Kpi label="Active accounts" value={a.active} sub={a.inactive ? `${a.inactive} deactivated` : undefined} />
       <Kpi label="Waiting for a role" value={a.awaiting_role} />
-      <Kpi label="Temporary passwords" value={a.temporary_password} sub="Not yet changed" />
+      <Kpi label="Awaiting setup" value={a.temporary_password} sub="Password not chosen yet" />
       <Kpi label="Departments without a head" value={a.departments_without_head} />
     </section>
     <div className="an-grid an-grid--2">

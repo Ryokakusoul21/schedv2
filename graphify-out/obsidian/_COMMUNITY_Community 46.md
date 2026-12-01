@@ -1,20 +1,18 @@
 ---
 type: community
-members: 19
+members: 18
 ---
 
 # Community 46
 
-**Members:** 19 nodes
+**Members:** 18 nodes
 
 ## Members
 - [[2026-11-27 · Schedule import accuracy Stage 10 (questions)]] - document - docs/activity-log.md
 - [[2026-11-27 · Schedule import accuracy Stage 13 (approve and save)]] - document - docs/activity-log.md
 - [[2026-11-27 · Schedule import accuracy Stage 14 (testing and release)]] - document - docs/activity-log.md
 - [[2026-11-27 · Schedule import accuracy Stage 3 (PDF reader)]] - document - docs/activity-log.md
-- [[2026-11-27 · Schedule import accuracy Stage 4 (cleaning and matching)]] - document - docs/activity-log.md
 - [[2026-11-27 · Schedule import accuracy Stage 5 (checks)]] - document - docs/activity-log.md
-- [[2026-11-27 · Schedule import accuracy Stage 8 (comparison report)]] - document - docs/activity-log.md
 - [[2026-11-27 · Schedule import accuracy Stages 1 and 2]] - document - docs/activity-log.md
 - [[2026-11-29 · Local release checks]] - document - docs/activity-log.md
 - [[2026-11-30 · Architectural floor-plan editor]] - document - docs/activity-log.md
@@ -25,6 +23,7 @@ members: 19
 - [[2026-11-30 · Floor-plan openings and active rooms]] - document - docs/activity-log.md
 - [[2026-11-30 · Floor-plan structure and furniture placement]] - document - docs/activity-log.md
 - [[2026-11-30 · Independent booking time evaluation]] - document - docs/activity-log.md
+- [[2026-12-02 · Password links]] - document - docs/activity-log.md
 - [[Activity log]] - document - docs/activity-log.md
 - [[activity-log]] - document - docs/activity-log.md
 
@@ -36,14 +35,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 1]]
+- 2 edges to [[_COMMUNITY_Community 31]]
+- 2 edges to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 13]]
 - 1 edge to [[_COMMUNITY_Community 6]]
-- 1 edge to [[_COMMUNITY_Community 31]]
-- 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 4]]
-- 1 edge to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 5]]
 
 ## Top bridge nodes
-- [[Activity log]] - degree 24, connects to 5 communities
-- [[2026-11-27 · Schedule import accuracy Stage 4 (cleaning and matching)]] - degree 2, connects to 1 community
-- [[2026-11-27 · Schedule import accuracy Stage 8 (comparison report)]] - degree 2, connects to 1 community
+- [[Activity log]] - degree 25, connects to 6 communities

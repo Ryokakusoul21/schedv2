@@ -12,7 +12,7 @@ tags:
 # pathFor()
 
 ## Connections
-- [[POST()]] - `calls` [EXTRACTED]
+- [[POST()_3]] - `calls` [EXTRACTED]
 - [[deliver-notification-emails.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_44

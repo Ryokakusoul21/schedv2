@@ -1,19 +1,18 @@
 ---
-source_file: "src/components/BuildingDialog.tsx"
+source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 19"
-location: "L38"
+community: "Community 25"
+location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_25
 ---
 
 # save()
 
 ## Connections
-- [[BuildingDialog()]] - `contains` [EXTRACTED]
-- [[campusError()]] - `calls` [EXTRACTED]
-- [[toJpeg()]] - `calls` [EXTRACTED]
+- [[SavedAnswers()]] - `contains` [EXTRACTED]
+- [[aliasRow()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_25

@@ -1,18 +1,19 @@
 ---
-source_file: "src/pages/BuildingDetail.tsx"
+source_file: "scripts/test-auth.mjs"
 type: "code"
-community: "Community 38"
-location: "L59"
+community: "Community 43"
+location: "L211"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_43
 ---
 
 # setActive()
 
 ## Connections
-- [[BuildingDetail()]] - `contains` [EXTRACTED]
-- [[campusError()]] - `calls` [EXTRACTED]
+- [[activeDeps()]] - `calls` [EXTRACTED]
+- [[handleSetActive()]] - `calls` [EXTRACTED]
+- [[test-auth.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_43

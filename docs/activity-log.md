@@ -132,3 +132,7 @@ Enabled mouse dragging for doors and windows; dragging selects the nearest host-
 ## 2026-11-30 · Floor-plan duplication and inspector placement
 
 Added a Duplicate action for selected non-room plan objects, including structure, doors/windows, furniture, and equipment; copies receive a new layout ID, inherit their parent-room relationship, and become the active selection. Moved selected-element properties from the bottom of the palette into a floating panel at the upper-left of the canvas. Typecheck and production build checked.
+
+## 2026-12-02 · Password links
+
+Replaced temporary passwords and the Supabase recovery session with single-use emailed links: migration 0032, `_shared/passwordReset.ts`, three Vercel routes, Forgot password and Reset password pages, Users page notice, tests. Not committed or deployed.

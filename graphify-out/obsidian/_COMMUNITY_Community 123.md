@@ -8,9 +8,9 @@ members: 3
 **Members:** 3 nodes
 
 ## Members
-- [[@supabasesupabase-js_7]] - code - supabase/functions/account-email-webhook/deno.json
+- [[@supabasesupabase-js_6]] - code - supabase/functions/account-email-webhook/deno.json
 - [[account-email-webhookdeno.json]] - code - supabase/functions/account-email-webhook/deno.json
-- [[imports_7]] - code - supabase/functions/account-email-webhook/deno.json
+- [[imports_6]] - code - supabase/functions/account-email-webhook/deno.json
 
 ## Live Query (requires Dataview plugin)
 

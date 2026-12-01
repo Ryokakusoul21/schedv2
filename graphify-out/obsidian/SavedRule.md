@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 5"
+community: "Community 22"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_22
 ---
 
 # SavedRule
@@ -15,4 +15,4 @@ tags:
 - [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
 - [[importLearning.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_22

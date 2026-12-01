@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Departments.tsx"
+source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 24"
-location: "L140"
+community: "Community 43"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_43
 ---
 
 # pick()
 
 ## Connections
-- [[Departments()]] - `contains` [EXTRACTED]
+- [[generateTempPassword()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_43

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RoomScan.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_66
 ---
 
 # RoomScan.tsx
@@ -27,7 +27,7 @@ tags:
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[getPosition()]] - `contains` [EXTRACTED]
-- [[label]] - `contains` [EXTRACTED]
+- [[label_1]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
@@ -36,4 +36,4 @@ tags:
 - [[useView()]] - `imports` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_66

@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 10"
+community: "Community 45"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_45
 ---
 
 # useBook()
@@ -17,4 +17,4 @@ tags:
 - [[rpc()_1]] - `calls` [EXTRACTED]
 - [[useBooking.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_45

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 13
+members: 12
 ---
 
 # Community 49
 
-**Members:** 13 nodes
+**Members:** 12 nodes
 
 ## Members
 - [[CalI()]] - code - src/pages/SignIn.tsx
@@ -19,7 +19,6 @@ members: 13
 - [[SignIn.tsx]] - code - src/pages/SignIn.tsx
 - [[Svg()]] - code - src/pages/SignIn.tsx
 - [[friendly()_1]] - code - src/pages/SignIn.tsx
-- [[requestReset()]] - code - src/pages/SignIn.tsx
 - [[submit()_5]] - code - src/pages/SignIn.tsx
 
 ## Live Query (requires Dataview plugin)
@@ -31,9 +30,10 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 2 edges to [[_COMMUNITY_Community 21]]
-- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 7]]
 - 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 66]]
 
 ## Top bridge nodes
-- [[SignIn.tsx]] - degree 16, connects to 4 communities
+- [[SignIn.tsx]] - degree 17, connects to 5 communities

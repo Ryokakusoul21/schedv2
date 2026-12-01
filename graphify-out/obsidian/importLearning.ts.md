@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 5"
+community: "Community 22"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_22
 ---
 
 # importLearning.ts
@@ -36,4 +36,4 @@ tags:
 - [[rulesFromAnswers()]] - `contains` [EXTRACTED]
 - [[test-import-learning.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_22

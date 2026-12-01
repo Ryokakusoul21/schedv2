@@ -12,6 +12,6 @@ tags:
 # nlp-booking/deno.json
 
 ## Connections
-- [[imports_9]] - `contains` [EXTRACTED]
+- [[imports_7]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_97

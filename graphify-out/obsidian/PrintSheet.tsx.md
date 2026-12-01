@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/PrintSheet.tsx"
 type: "code"
-community: "Community 4"
+community: "Community 37"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_37
 ---
 
 # PrintSheet.tsx
@@ -24,4 +24,4 @@ tags:
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-dom]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_37

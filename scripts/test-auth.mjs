@@ -93,48 +93,85 @@ await test('change password: a failure to write the audit event does not undo a 
   const { r } = await change('Temp-Pass-9x!Q', 'river-Lamp-4821', { logEvent: async () => { throw new Error('log down') } }); assert.equal(r.status, 200)
 })
 
-// ============================ recover password ============================
-const recoverDeps = (over = {}) => {
-  const calls = []
-  return { calls, d: { user: { id: UUID, email: 'jane.cruz@school.edu' }, rateOk: async () => true,
+// ============================ password links ============================
+import * as R from '../supabase/functions/_shared/passwordReset.ts'
+import * as T from '../supabase/functions/_shared/templates.ts'
+const NOW = new Date('2026-12-02T00:00:00Z')
+const linkDeps = (over = {}) => {
+  const calls = [], rows = new Map()
+  const d = { now: () => NOW, calls, rows,
+    recentCount: async () => 0, invalidateOld: async (id) => { calls.push(['invalidate', id]) },
+    store: async (r) => { calls.push(['store', r.kind]); rows.set(r.hash, { profileId: UUID, email: 'jane.cruz@school.edu', expiresAt: r.expiresAt, usedAt: null, active: true }) },
+    send: async (to, token, kind, ttl) => { calls.push(['send', to.email, kind, ttl]); d.token = token },
+    findActive: async (e) => (e === 'jane.cruz@school.edu' ? { id: UUID, full_name: 'Jane Cruz', email: e } : null),
+    lookup: async (h) => rows.get(h) ?? null,
+    consume: async (h) => { const r = rows.get(h); if (!r || r.usedAt) return false; r.usedAt = NOW; return true },
+    release: async (h) => { rows.get(h).usedAt = null },
     setPassword: async (id, pw) => { calls.push(['set', id, pw]) }, clearMustChange: async (id) => { calls.push(['clear', id]) },
-    logEvent: async (a) => { calls.push(['log', a]) }, ...over } }
+    revokeSessions: async (id) => { calls.push(['revoke', id]) }, logEvent: async (id) => { calls.push(['log', id]) }, notifyChanged: async (id) => { calls.push(['notify', id]) },
+    ...over }
+  return d
 }
-await test('recover password: success sets the password, clears the temporary flag and logs recovery', async () => {
-  const { calls, d } = recoverDeps(); const r = await C.handleRecoverPassword({ new_password: 'river-Lamp-4821' }, d)
-  assert.equal(r.status, 200); assert.deepEqual(calls, [['set', UUID, 'river-Lamp-4821'], ['clear', UUID], ['log', 'password_recovered']])
+await test('link request: a known email gets a 30 minute link; older links are retired first', async () => {
+  const d = linkDeps(); const r = await R.handleRequestReset({ email: ' Jane.Cruz@School.edu ' }, d)
+  assert.equal(r.status, 200); assert.deepEqual(d.calls, [['invalidate', UUID], ['store', 'reset'], ['send', 'jane.cruz@school.edu', 'reset', 30]])
+  assert.ok(d.token.length >= 40); assert.ok(![...d.rows.keys()].includes(d.token), 'the raw token must never be stored')
+  assert.equal([...d.rows.values()][0].expiresAt.getTime(), NOW.getTime() + 30 * 60_000)
 })
-await test('recover password: weak password, malformed request and rate limit are refused', async () => {
-  for (const body of [null, {}, { new_password: 'short1' }, { new_password: 'jane.cruz-9999-xx' }]) {
-    const { calls, d } = recoverDeps(); const r = await C.handleRecoverPassword(body, d); assert.equal(r.status, 400); assert.deepEqual(calls, [])
-  }
-  let set = 0; const { d } = recoverDeps({ rateOk: async () => false, setPassword: async () => { set++ } })
-  assert.equal((await C.handleRecoverPassword({ new_password: 'river-Lamp-4821' }, d)).status, 429); assert.equal(set, 0)
+await test('link request: unknown emails get the same answer and send nothing; bad input is refused', async () => {
+  const d = linkDeps(); const r = await R.handleRequestReset({ email: 'nobody@school.edu' }, d)
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { ok: true }); assert.deepEqual(d.calls, [])
+  for (const body of [null, {}, { email: 'nope' }, { email: 5 }]) assert.equal((await R.handleRequestReset(body, linkDeps())).status, 400)
 })
-
-// ============================ admin: reset password ============================
-const resetDeps = (over = {}) => {
-  const calls = []
-  return { calls, d: { caller: { id: ADMIN }, callerIsAdmin: async () => true, getTarget: async (id) => (id === UUID ? { id: UUID, full_name: 'Jane Cruz' } : null),
-    setPassword: async (id, pw) => { calls.push(['set', id, pw]) }, setMustChange: async (id, v) => { calls.push(['flag', id, v]) }, logEvent: async (a, id) => { calls.push(['log', a, id]) }, tempPassword: () => 'Tmp-Fixed-77!zK', ...over } }
-}
-const reset = (body, over) => { const x = resetDeps(over); return C.handleResetPassword(body, x.d).then((r) => ({ r, calls: x.calls })) }
-
-await test('reset password: an admin gets a temporary password, the user is forced to change it, and it is logged', async () => {
-  const { r, calls } = await reset({ user_id: UUID })
-  assert.equal(r.status, 200); assert.equal(r.body.temporary_password, 'Tmp-Fixed-77!zK'); assert.equal(r.body.name, 'Jane Cruz')
-  assert.deepEqual(calls, [['set', UUID, 'Tmp-Fixed-77!zK'], ['flag', UUID, true], ['log', 'password_reset', UUID]])
+await test('link request: over the hourly limit sends nothing, and mail failures never reach the person', async () => {
+  const d = linkDeps({ recentCount: async () => R.MAX_LINKS_PER_HOUR }); assert.equal((await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d)).status, 200); assert.deepEqual(d.calls, [])
+  let logged = 0; const e = linkDeps({ send: async () => { throw new Error('smtp down') }, onError: () => { logged++ } })
+  const r = await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, e); assert.equal(r.status, 200); assert.equal(logged, 1)
 })
-await test('reset password: a non-admin is refused before anything happens', async () => { const { r, calls } = await reset({ user_id: UUID }, { callerIsAdmin: async () => false }); assert.equal(r.status, 403); assert.deepEqual(calls, []) })
-await test('reset password: an admin cannot reset their own password this way; unknown users and bad input are refused', async () => {
-  assert.equal((await reset({ user_id: ADMIN })).r.body.code, 'self')
-  assert.equal((await reset({ user_id: UUID2 })).r.status, 404)
-  for (const body of [null, {}, { user_id: 'not-a-uuid' }, { user_id: 5 }]) assert.equal((await reset(body)).r.status, 400)
+await test('new accounts get a 24 hour setup link', async () => {
+  const d = linkDeps(); assert.equal(await R.issueLink({ id: UUID, full_name: 'Jane', email: 'jane.cruz@school.edu' }, 'setup', d), true)
+  assert.deepEqual(d.calls.at(-1), ['send', 'jane.cruz@school.edu', 'setup', 1440])
 })
-await test('reset password: the real generator is used by default and the password never appears in the log call', async () => {
-  const x = resetDeps({ tempPassword: undefined }); const r = await C.handleResetPassword({ user_id: UUID }, x.d)
-  assert.equal(r.status, 200); assert.equal(r.body.temporary_password.length, 14)
-  assert.ok(!x.calls.filter((c) => c[0] === 'log').some((c) => c.includes(r.body.temporary_password)), 'password leaked into the audit call')
+await test('complete: a good link sets the password once, clears the flag, signs out other sessions and logs it', async () => {
+  const d = linkDeps(); await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d); d.calls.length = 0
+  assert.deepEqual((await R.handleCheckToken({ token: d.token }, d)).body, { ok: true, email: 'jane.cruz@school.edu' })
+  const r = await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)
+  assert.equal(r.status, 200); assert.deepEqual(d.calls, [['set', UUID, 'river-Lamp-4821'], ['clear', UUID], ['revoke', UUID], ['log', UUID], ['notify', UUID]])
+  assert.equal((await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)).status, 410, 'a used link must not work again')
+  assert.equal((await R.handleCheckToken({ token: d.token }, d)).status, 410)
+})
+await test('complete: expired, unknown, malformed and deactivated links are refused with nothing changed', async () => {
+  const d = linkDeps(); await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d); d.calls.length = 0
+  const later = { ...d, now: () => new Date(NOW.getTime() + 31 * 60_000) }
+  assert.equal((await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, later)).status, 410)
+  for (const token of ['x'.repeat(43), 'short', 5, undefined]) assert.equal((await R.handleCompleteReset({ token, new_password: 'river-Lamp-4821' }, d)).status, 410)
+  for (const row of d.rows.values()) row.active = false
+  assert.equal((await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)).status, 410)
+  assert.deepEqual(d.calls, [])
+})
+await test('complete: a weak password is refused and the link stays usable', async () => {
+  const d = linkDeps(); await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d); d.calls.length = 0
+  for (const pw of ['short1', 'jane.cruz-9999-xx']) assert.equal((await R.handleCompleteReset({ token: d.token, new_password: pw }, d)).status, 400)
+  assert.equal((await R.handleCompleteReset({ token: d.token, new_password: '' }, d)).status, 400)
+  assert.deepEqual(d.calls, []); assert.equal((await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)).status, 200)
+})
+await test('complete: if saving fails the link is released so the person can retry', async () => {
+  const d = linkDeps({ setPassword: async () => { throw new Error('auth down') } }); await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d)
+  assert.equal((await R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)).status, 500)
+  assert.equal((await R.handleCheckToken({ token: d.token }, d)).status, 200)
+})
+await test('complete: two submissions at once, only one wins', async () => {
+  const d = linkDeps(); await R.handleRequestReset({ email: 'jane.cruz@school.edu' }, d); d.calls.length = 0
+  const results = await Promise.all([1, 2].map(() => R.handleCompleteReset({ token: d.token, new_password: 'river-Lamp-4821' }, d)))
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 410]); assert.equal(d.calls.filter((c) => c[0] === 'set').length, 1)
+})
+await test('link email: carries the site link and token, states the lifetime, and never contains a password', () => {
+  const env = (k) => ({ APP_URL: 'https://app.example.edu/' })[k]
+  const m = T.resetLinkEmail(env, { name: 'Jane <b>' }, 'tok_123-abc', 'reset', 30)
+  assert.match(m.text, /https:\/\/app\.example\.edu\/reset-password\?token=tok_123-abc/); assert.match(m.html, /expires in 30 minutes/); assert.ok(!m.html.includes('<b>'))
+  assert.match(T.resetLinkEmail(env, { name: 'J' }, 't', 'setup', 1440).text, /expires in 24 hours/)
+  assert.match(T.resetLinkEmail((k) => (k === 'VERCEL_PROJECT_PRODUCTION_URL' ? 'x.vercel.app' : undefined), { name: 'J' }, 't', 'reset', 30).text, /https:\/\/x\.vercel\.app\/reset-password/)
+  assert.throws(() => T.resetLinkEmail(() => undefined, { name: 'J' }, 't', 'reset', 30), /Site address/)
 })
 
 // ============================ admin: create user ============================
@@ -146,9 +183,9 @@ const createDeps = (over = {}) => {
 const create = (body, over) => { const x = createDeps(over); return C.handleCreateUser(body, x.d).then((r) => ({ r, calls: x.calls })) }
 const good = { email: '  Jane.Cruz@School.edu ', full_name: ' Jane Cruz ', department_id: UUID2, roles: ['faculty', 'faculty', 'dept_head'] }
 
-await test('create user: makes a login with a temporary password, a profile that must change it, and returns the password once', async () => {
+await test('create user: makes a login with a random password, a profile that must set its own, and returns no password', async () => {
   const { r, calls } = await create(good)
-  assert.equal(r.status, 200); assert.equal(r.body.id, UUID); assert.equal(r.body.temporary_password, 'Tmp-Fixed-77!zK')
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { id: UUID }) // no password is ever returned
   assert.deepEqual(calls[0], ['auth', 'jane.cruz@school.edu', 'Tmp-Fixed-77!zK'])
   assert.deepEqual(calls[1][1], { id: UUID, full_name: 'Jane Cruz', email: 'jane.cruz@school.edu', department_id: UUID2, roles: ['faculty', 'dept_head'], must_change_password: true })
 })

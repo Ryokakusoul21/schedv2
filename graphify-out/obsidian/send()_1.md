@@ -1,17 +1,19 @@
 ---
-source_file: "src/components/ReviewTyping.tsx"
+source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 10"
-location: "L17"
+community: "Community 5"
+location: "L136"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_5
 ---
 
 # send()
 
 ## Connections
-- [[ReviewTyping()]] - `contains` [EXTRACTED]
+- [[ImportReview()]] - `contains` [EXTRACTED]
+- [[planCommand()]] - `calls` [EXTRACTED]
+- [[say()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_5

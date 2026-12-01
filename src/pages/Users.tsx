@@ -5,19 +5,18 @@ import { useAdminUsers, useCreateUser, useDepartments, useResetPassword, useSetA
 import { useAuth } from '../lib/auth'
 import { Button, Card, EmptyState, ErrorState, SectionTitle, Skeleton, cx } from '../components/ui'
 import { ConfirmButton, Field, FormError, inputCls } from '../components/form'
-import { TempPasswordCard } from '../components/TempPassword'
+import { ResetLinkCard } from '../components/ResetLinkCard'
 import { Dialog } from '../components/Dialog'
 import type { AdminUser, Role } from '../lib/types'
 import { downloadText } from '../lib/image'
 import { cellsToTable, parseCsv } from '../../supabase/functions/_shared/schedule.ts'
 import { detectFile } from '../lib/fileKind'
-import { csvCell } from '../lib/campus'
 
 const ROLES: { v: Role; label: string }[] = [
   { v: 'faculty', label: 'Faculty' }, { v: 'dept_head', label: 'Head of Department' }, { v: 'registrar', label: 'Registrar' }, { v: 'admin', label: 'Super Administrator' },
 ]
 const roleText = (r: Role[]) => (r.length ? r.map((x) => ROLES.find((y) => y.v === x)?.label ?? x).join(', ') : 'No role yet')
-type Temp = { name: string; password: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string }
+type Sent = { name: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string }
 type ImportRow = { line: number; name: string; email: string; department: string; roles: Role[]; error?: string }
 
 function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) => void }) {
@@ -34,7 +33,7 @@ function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) 
   )
 }
 
-function UserEditor({ p, isSelf, onClose, onTemp }: { p: AdminUser; isSelf: boolean; onClose: () => void; onTemp: (t: Temp) => void }) {
+function UserEditor({ p, isSelf, onClose, onSent }: { p: AdminUser; isSelf: boolean; onClose: () => void; onSent: (t: Sent) => void }) {
   const depts = useDepartments()
   const up = useUpdateProfile()
   const setActiveFn = useSetActive()
@@ -76,17 +75,17 @@ function UserEditor({ p, isSelf, onClose, onTemp }: { p: AdminUser; isSelf: bool
       {!isSelf && (
         <div className="space-y-2 border-t border-line pt-3">
           <div className="text-sm font-medium">Forgot their password?</div>
-          <p className="text-xs text-ink-soft">Emails a new temporary password, changed at next sign-in.</p>
+          <p className="text-xs text-ink-soft">Emails a link to choose a new password. It works once and expires in 30 minutes.</p>
           <FormError error={reset.error} />
-          <ConfirmButton label="Issue a new temporary password" confirmLabel="Tap again to confirm" disabled={reset.isPending}
-            onConfirm={() => reset.mutate(p.id, { onSuccess: (r) => { onTemp({ name: r.name, password: r.temporary_password, emailedTo: r.emailed ? r.email : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onClose() } })} />
+          <ConfirmButton label="Send a reset link" confirmLabel="Tap again to confirm" disabled={reset.isPending}
+            onConfirm={() => reset.mutate(p.id, { onSuccess: (r) => { onSent({ name: p.full_name, emailedTo: r.emailed ? r.email : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onClose() } })} />
         </div>
       )}
     </div>
   )
 }
 
-function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: (t: Temp) => void }) {
+function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: (t: Sent) => void }) {
   const depts = useDepartments()
   const create = useCreateUser()
   const [email, setEmail] = useState('')
@@ -99,7 +98,7 @@ function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: 
     e.preventDefault()
     const initial = middleInitial.trim().replace(/\.$/, '')
     const name = `${lastName.trim()}, ${givenName.trim()}${initial ? ` ${initial}.` : ''}`
-    create.mutate({ email, full_name: name, department_id: dept || null, roles }, { onSuccess: (r) => { onCreated({ name, password: r.temporary_password, emailedTo: r.emailed ? email.trim() : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onDone() } })
+    create.mutate({ email, full_name: name, department_id: dept || null, roles }, { onSuccess: (r) => { onCreated({ name, emailedTo: r.emailed ? email.trim() : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onDone() } })
   }
   return (
     <Dialog title="Add account" onClose={onDone}>
@@ -109,7 +108,7 @@ function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: 
           <Field label="Given name"><input required maxLength={60} autoComplete="given-name" value={givenName} onChange={(e) => setGivenName(e.target.value)} className={inputCls} /></Field>
           <Field label="Middle initial" hint="Optional"><input maxLength={2} aria-label="Middle initial (optional)" value={middleInitial} onChange={(e) => setMiddleInitial(e.target.value)} className={inputCls} /></Field>
         </div>
-        <Field label="School email" hint="Used to sign in. The temporary password is emailed here.">
+        <Field label="School email" hint="Used to sign in. A link to set the password is emailed here.">
           <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
         </Field>
         <Field label="Department">
@@ -133,7 +132,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
   const [rows, setRows] = useState<ImportRow[] | null>(null)
   const [running, setRunning] = useState(false)
   const [progress, setProgress] = useState('')
-  const [results, setResults] = useState<{ row: ImportRow; password?: string; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] | null>(null)
+  const [results, setResults] = useState<{ row: ImportRow; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] | null>(null)
   const [error, setError] = useState('')
   const template = '\uFEFFLast name,Given name,Middle initial,Email,Department,Roles\r\nCruz,Jane,M.,jane.cruz@gsct.edu.ph,College of Informatics and Computing Sciences,Faculty\r\n'
   const readFile = async (file: File) => {
@@ -169,20 +168,16 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
   }
   const run = async () => {
     if (!rows) return
-    setRunning(true); const output: { row: ImportRow; password?: string; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] = []
+    setRunning(true); const output: { row: ImportRow; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] = []
     const ready = rows.filter(r => !r.error)
     for (let i = 0; i < ready.length; i++) {
       const row = ready[i]; setProgress(`Creating ${i + 1} of ${ready.length}`)
       try {
         const result = await create.mutateAsync({ email: row.email, full_name: row.name, department_id: departments.find(d => d.name.toLowerCase() === row.department.toLowerCase())!.id, roles: row.roles })
-        output.push({ row, password: result.temporary_password, emailStatus: result.email_status })
+        output.push({ row, emailStatus: result.email_status })
       } catch (e) { output.push({ row, emailStatus: 'declined', error: (e as Error).message }) }
     }
     setResults(output); setRunning(false); onCreated()
-  }
-  const exportCredentials = () => {
-    const data = results?.filter(r => r.password).map(r => [r.row.name, r.row.email, r.row.department, r.emailStatus, r.password!]) ?? []
-    downloadText('new-account-credentials.csv', '\uFEFF' + ['Name,Email,Department,Email status,Temporary password', ...data.map(r => r.map(csvCell).join(','))].join('\r\n'))
   }
   return <Card className="space-y-3 p-4">
     <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">Bulk import accounts by department</h3><Button variant="ghost" className="min-h-10 px-3" onClick={onClose}>Close</Button></div>
@@ -200,8 +195,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
     {results && <>
       <p className="text-sm font-semibold">{results.filter(r=>!r.error).length} accounts created · {results.filter(r=>r.emailStatus==='success').length} delivered · {results.filter(r=>r.emailStatus==='pending').length} pending · {results.filter(r=>r.emailStatus==='declined').length} declined</p>
       <div className="max-h-56 overflow-auto rounded-xl border border-line">{[...new Set(results.map(r=>r.row.department))].map(dept=><section key={dept}><h4 className="bg-surface-muted px-3 py-2 text-sm font-semibold">{dept}</h4>{results.filter(r=>r.row.department===dept).map((r,i)=><p key={r.row.email+i} className="px-3 py-2 text-sm">{r.row.name} · {r.error || r.emailStatus}{r.error && <span className="text-danger"> · {r.error}</span>}</p>)}</section>)}</div>
-      {results.some(r=>r.password) && <Button variant="outline" className="w-full" onClick={exportCredentials}><DownloadSimple size={18} />Download one-time credentials</Button>}
-      <p className="text-xs text-ink-soft">Keep the credentials file private. Temporary passwords are shown only once.</p>
+      <p className="text-xs text-ink-soft">Each person was emailed a link to set their own password.</p>
       <Button className="w-full" onClick={onClose}>Done</Button>
     </>}
   </Card>
@@ -217,7 +211,7 @@ export default function Users() {
   const [open, setOpen] = useState<string | null>(null)
   const adding = params.get('new') === '1'
   const setAdding = (value: boolean) => setParams(previous => { const next = new URLSearchParams(previous); if (value) next.set('new', '1'); else next.delete('new'); return next })
-  const [temp, setTemp] = useState<Temp | null>(null)
+  const [sent, setSent] = useState<Sent | null>(null)
   const [importing, setImporting] = useState(false)
   const [departmentFilter, setDepartmentFilter] = useState('')
 
@@ -234,8 +228,8 @@ export default function Users() {
   return (
     <div className="workspace-page staff-workspace user-directory space-y-4">
       <SectionTitle action={<div className="flex flex-wrap gap-2">{!adding && !importing && <><Button variant="outline" className="min-h-10 px-3 text-sm" onClick={() => setImporting(true)}><FileArrowUp size={18} />Bulk import</Button><Button className="min-h-10 px-3 text-sm" onClick={() => setAdding(true)}><Plus size={18} weight="bold" /> Add user</Button></>}</div>}>Users</SectionTitle>
-      {temp && <TempPasswordCard name={temp.name} password={temp.password} emailedTo={temp.emailedTo} emailStatus={temp.emailStatus} emailReason={temp.emailReason} onDone={() => setTemp(null)} />}
-      {adding && <CreateUserForm onDone={() => setAdding(false)} onCreated={setTemp} />}
+      {sent && <ResetLinkCard {...sent} onDone={() => setSent(null)} />}
+      {adding && <CreateUserForm onDone={() => setAdding(false)} onCreated={setSent} />}
       {importing && <BulkImport departments={depts.data ?? []} onClose={() => setImporting(false)} onCreated={() => void q.refetch()} />}
       <div className="staff-filterbar">
         <input type="search" aria-label="Search users" placeholder="Search name or email" value={search} onChange={(e) => setSearch(e.target.value)} className={inputCls} />
@@ -258,10 +252,10 @@ export default function Users() {
                 <span className="min-w-0"><strong className={cx(!p.active && 'text-ink-soft')}>{p.full_name}</strong><small>{p.email ?? 'Email unavailable'}</small></span>
                 <span className="min-w-0"><span>{dName(p.department_id) ?? 'No department'}</span><small>{roleText(p.roles)}</small></span>
                 <span className={cx('staff-access', p.email_status === 'success' ? 'text-success' : p.email_status === 'declined' ? 'text-danger' : 'text-warning')}>{p.email_status ? p.email_status === 'success' ? 'Success' : p.email_status === 'declined' ? 'Declined' : 'Pending' : 'No email yet'}</span>
-                <span className={cx('staff-access', p.active && !p.roles.length && 'text-warning')}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Temporary password' : 'Active'}</span>
+                <span className={cx('staff-access', p.active && !p.roles.length && 'text-warning')}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Not set up yet' : 'Active'}</span>
                 <span className="text-primary text-sm font-semibold">{open === p.id ? 'Close' : 'Edit'}</span>
               </button>
-              {open === p.id && <UserEditor key={p.id} p={p} isSelf={p.id === profile?.id} onClose={() => setOpen(null)} onTemp={setTemp} />}
+              {open === p.id && <UserEditor key={p.id} p={p} isSelf={p.id === profile?.id} onClose={() => setOpen(null)} onSent={setSent} />}
             </div>
           ))}
         </Card>

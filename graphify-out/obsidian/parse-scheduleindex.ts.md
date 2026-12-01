@@ -1,18 +1,18 @@
 ---
 source_file: "supabase/functions/parse-schedule/index.ts"
 type: "code"
-community: "Community 17"
+community: "Community 6"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_6
 ---
 
 # parse-schedule/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[AiUnavailable]] - `imports` [EXTRACTED]
 - [[MAX_SCHEDULE_BYTES]] - `imports` [EXTRACTED]
@@ -21,16 +21,16 @@ tags:
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
-- [[cors_6]] - `contains` [EXTRACTED]
+- [[cors_8]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[decodeBase64()]] - `imports` [EXTRACTED]
-- [[env()_6]] - `contains` [EXTRACTED]
+- [[env()_10]] - `contains` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[makeClient()]] - `imports` [EXTRACTED]
-- [[reply_7]] - `contains` [EXTRACTED]
+- [[reply_9]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 - [[rowsFromParsed()]] - `imports` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
 - [[sniffScheduleFile()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_6

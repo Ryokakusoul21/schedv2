@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BuildingDialog.tsx"
 type: "code"
-community: "Community 19"
+community: "Community 38"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_38
 ---
 
 # BuildingDialog.tsx
@@ -28,7 +28,7 @@ tags:
 - [[campusError()]] - `imports` [EXTRACTED]
 - [[campuses]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
-- [[hhmm()_1]] - `imports` [EXTRACTED]
+- [[hhmm()_2]] - `imports` [EXTRACTED]
 - [[image.ts]] - `imports_from` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_38

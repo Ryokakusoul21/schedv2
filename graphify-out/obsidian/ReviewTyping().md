@@ -17,6 +17,6 @@ tags:
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `contains` [EXTRACTED]
 - [[cx()_1]] - `calls` [EXTRACTED]
-- [[send()_1]] - `contains` [EXTRACTED]
+- [[send()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_10

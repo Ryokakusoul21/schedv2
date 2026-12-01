@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 24"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_24
 ---
 
 # Book()
@@ -46,7 +46,7 @@ tags:
 - [[run()_1]] - `contains` [EXTRACTED]
 - [[setBookingPending()]] - `contains` [EXTRACTED]
 - [[setSearchTime()]] - `contains` [EXTRACTED]
-- [[submit()_4]] - `contains` [EXTRACTED]
+- [[submit()]] - `contains` [EXTRACTED]
 - [[toIso()]] - `calls` [EXTRACTED]
 - [[toMin()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
@@ -60,4 +60,4 @@ tags:
 - [[useView()]] - `calls` [EXTRACTED]
 - [[validInstant()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_24

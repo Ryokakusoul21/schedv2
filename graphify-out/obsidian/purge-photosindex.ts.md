@@ -12,7 +12,7 @@ tags:
 # purge-photos/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
 - [[env()_7]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

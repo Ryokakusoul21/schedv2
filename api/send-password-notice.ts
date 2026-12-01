@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const { data: profile } = await client.from('profiles').select('full_name').eq('id', auth.user.id).maybeSingle()
   try {
     const send = gmailMailer()
-    await send(auth.user.email, passwordChangedEmail((key) => key === 'APP_URL' ? process.env.APP_URL : undefined, { name: profile?.full_name ?? '' }))
+    await send(auth.user.email, passwordChangedEmail((key) => process.env[key], { name: profile?.full_name ?? '' }))
     return json(200, { sent: true })
   } catch (e) {
     const reason = mailFailureReason(e)

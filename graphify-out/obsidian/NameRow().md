@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 83"
 location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_83
 ---
 
 # NameRow()
@@ -16,7 +16,7 @@ tags:
 - [[AccountTab()]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
-- [[submit()_1]] - `contains` [EXTRACTED]
+- [[submit()_7]] - `contains` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_83

@@ -8,7 +8,7 @@ members: 5
 **Members:** 5 nodes
 
 ## Members
-- [[dot-callerIsAdmin()_2]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-callerIsAdmin()_1]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-createAuthUser()]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-deleteAuthUser()]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-insertProfile()]] - code - supabase/functions/_shared/credentials.ts
@@ -22,7 +22,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 74]]
+- 1 edge to [[_COMMUNITY_Community 43]]
 
 ## Top bridge nodes
 - [[CreateDeps]] - degree 5, connects to 1 community

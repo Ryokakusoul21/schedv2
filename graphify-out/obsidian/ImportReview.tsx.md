@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 36"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_10
 ---
 
 # ImportReview.tsx
@@ -38,7 +38,7 @@ tags:
 - [[Room]] - `imports` [EXTRACTED]
 - [[Rule]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
-- [[Tab_1]] - `contains` [EXTRACTED]
+- [[Tab]] - `contains` [EXTRACTED]
 - [[aliasesFromRules()]] - `imports` [EXTRACTED]
 - [[applyAnswer()]] - `imports` [EXTRACTED]
 - [[autoAnswers()]] - `imports` [EXTRACTED]
@@ -78,4 +78,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[where()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_10

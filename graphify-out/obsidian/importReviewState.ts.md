@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importReviewState.ts"
 type: "code"
-community: "Community 36"
+community: "Community 22"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_22
 ---
 
 # importReviewState.ts
@@ -40,4 +40,4 @@ tags:
 - [[test-import-questions.mjs]] - `imports_from` [EXTRACTED]
 - [[test-import-review.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_22

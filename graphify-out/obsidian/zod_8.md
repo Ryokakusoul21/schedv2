@@ -1,26 +1,17 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 58"
-location: "L30"
+source_file: "supabase/functions/parse-schedule/deno.json"
+type: "code"
+community: "Community 98"
+location: "L5"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_98
 ---
 
 # zod
 
 ## Connections
-- [[ai.ts]] - `imports_from` [EXTRACTED]
-- [[analytics-summaryindex.ts]] - `imports_from` [EXTRACTED]
-- [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[import-chat.ts]] - `imports_from` [EXTRACTED]
-- [[nlp.ts]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[photo.ts]] - `imports_from` [EXTRACTED]
-- [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
-- [[test-ai.mjs]] - `imports_from` [EXTRACTED]
-- [[zod@4.6.7]] - `declares` [EXTRACTED]
+- [[imports_8]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_98

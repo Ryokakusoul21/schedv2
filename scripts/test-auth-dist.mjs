@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 const assets = readdirSync('dist/assets').filter(name => name.endsWith('.js'))
 const entry = readFileSync('dist/index.html', 'utf8')
-const allowed = ['SignIn', 'RecoverPassword', 'ChangePassword']
+const allowed = ['SignIn', 'ForgotPassword', 'ResetPassword', 'ChangePassword']
 for (const screen of allowed) {
   assert.ok(assets.some(name => name.startsWith(screen + '-')), `Missing built ${screen} screen`)
 }
@@ -16,4 +16,4 @@ for (const name of assets) {
   const forbidden = code.match(/\.auth\s*\.\s*(signUp|signInWithOtp|signInWithOAuth|signInWithSSO)\s*\(/)
   assert.ok(!forbidden, `Unapproved auth call ${forbidden?.[1]} in ${name}`)
 }
-console.log('Built auth screens checked: Sign in, password recovery and Change password.')
+console.log('Built auth screens checked: Sign in, Forgot password, Reset password and Change password.')

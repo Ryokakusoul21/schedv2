@@ -1,18 +1,18 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 33"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_7
 ---
 
 # supabase.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
 - [[Account.tsx]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[AppShell.tsx]] - `imports_from` [EXTRACTED]
@@ -25,7 +25,7 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
-- [[RecoverPassword.tsx]] - `imports_from` [EXTRACTED]
+- [[ResetPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomExtras.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomScan.tsx]] - `imports_from` [EXTRACTED]
@@ -40,7 +40,7 @@ tags:
 - [[avatar.ts]] - `imports_from` [EXTRACTED]
 - [[configured]] - `contains` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
-- [[key]] - `contains` [EXTRACTED]
+- [[key_1]] - `contains` [EXTRACTED]
 - [[push.ts]] - `imports_from` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useVenues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_7

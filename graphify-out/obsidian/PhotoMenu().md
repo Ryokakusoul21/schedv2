@@ -20,7 +20,7 @@ tags:
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
 - [[ProfileCard()]] - `calls` [EXTRACTED]
-- [[pick()_2]] - `contains` [EXTRACTED]
+- [[pick()]] - `contains` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useAvatarActions()]] - `calls` [EXTRACTED]
 

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/image.ts"
 type: "code"
-community: "Community 19"
+community: "Community 38"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_38
 ---
 
 # toJpeg()
@@ -18,8 +18,8 @@ tags:
 - [[avatar.ts]] - `imports` [EXTRACTED]
 - [[image.ts]] - `contains` [EXTRACTED]
 - [[photoData()]] - `calls` [EXTRACTED]
-- [[save()_1]] - `calls` [EXTRACTED]
+- [[save()_3]] - `calls` [EXTRACTED]
 - [[upload()]] - `calls` [EXTRACTED]
 - [[useAvatarActions()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_38

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 2"
+community: "Community 95"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_95
 ---
 
 # defaultWindow()
@@ -18,4 +18,4 @@ tags:
 - [[manilaTime()]] - `calls` [EXTRACTED]
 - [[toIso()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_95

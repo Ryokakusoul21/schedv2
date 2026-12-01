@@ -1,19 +1,19 @@
 ---
-source_file: "supabase/functions/reset-user-password/deno.json"
+source_file: "supabase/functions/set-user-active/deno.json"
 type: "code"
-community: "Community 104"
+community: "Community 105"
 location: "L2"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_104
+  - community/Community_105
 ---
 
 # imports
 
 ## Connections
 - [[@supabasesupabase-js_4]] - `contains` [EXTRACTED]
-- [[reset-user-passworddeno.json]] - `contains` [EXTRACTED]
+- [[set-user-activedeno.json]] - `contains` [EXTRACTED]
 - [[zod_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_104
+#graphify/code #graphify/EXTRACTED #community/Community_105

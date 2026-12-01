@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ReviewChat.tsx"
 type: "code"
-community: "Community 36"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_10
 ---
 
 # ReviewChat.tsx
@@ -35,4 +35,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_10

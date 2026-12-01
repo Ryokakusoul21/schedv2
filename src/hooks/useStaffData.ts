@@ -156,14 +156,15 @@ export function useUpdateProfile() {
 }
 const refreshPeople = (qc: ReturnType<typeof useQueryClient>) => { qc.invalidateQueries({ queryKey: ['people'] }); qc.invalidateQueries({ queryKey: ['admin-users'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) }
 
-async function sendAccountEmail(profileId: string, password: string, kind: 'new' | 'reset') {
+/** Emails a single-use password link (new account or reset). The server makes the link; no password exists to show. */
+async function sendResetLink(profileId: string, kind: 'new' | 'reset') {
   try {
     const { data: { session } } = await supabase.auth.getSession()
     if (!session?.access_token) return { emailed: false, email_status: 'declined' as const, email_reason: 'session_missing' }
-    const response = await fetch('/api/send-account-email', {
+    const response = await fetch('/api/send-reset-link', {
       method: 'POST',
       headers: { Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile_id: profileId, password, kind }),
+      body: JSON.stringify({ profile_id: profileId, kind }),
     })
     const result = await response.json().catch(() => ({})) as { emailed?: boolean; email_status?: 'success' | 'pending' | 'declined'; email?: string; reason?: string }
     if (!response.ok) return { emailed: false, email_status: 'declined' as const, email_reason: result.reason ?? `mail_route_http_${response.status}` }
@@ -173,28 +174,23 @@ async function sendAccountEmail(profileId: string, password: string, kind: 'new'
   }
 }
 
-/** Creates the account with a generated temporary password, returned ONCE and emailed to the person when mail is configured. */
+/** Creates the account (with a random password nobody sees) and emails the person a link to set their own. */
 export function useCreateUser() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (b: { email: string; full_name: string; department_id: string | null; roles: string[] }) => {
-      const created = await callFunction<{ id: string; temporary_password: string }>('admin-create-user', b)
-      const mail = await sendAccountEmail(created.id, created.temporary_password, 'new')
-      return { ...created, ...mail }
+      const created = await callFunction<{ id: string }>('admin-create-user', b)
+      return { ...created, ...await sendResetLink(created.id, 'new') }
     },
     onSuccess: () => refreshPeople(qc),
   })
 }
 
-/** Issues a new temporary password (the person must choose their own at next sign-in). Returned ONCE. */
+/** Emails the person a link to choose a new password. */
 export function useResetPassword() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (userId: string) => {
-      const reset = await callFunction<{ temporary_password: string; name: string; profile_id?: string }>('reset-user-password', { user_id: userId })
-      const mail = await sendAccountEmail(reset.profile_id ?? userId,reset.temporary_password, 'reset')
-      return { ...reset, ...mail }
-    },
+    mutationFn: (userId: string) => sendResetLink(userId, 'reset'),
     onSuccess: () => refreshPeople(qc),
   })
 }

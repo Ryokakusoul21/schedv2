@@ -1,8 +1,8 @@
 ---
-source_file: "src/components/FloorDialog.tsx"
+source_file: "src/components/RoomDialog.tsx"
 type: "code"
 community: "Community 38"
-location: "L20"
+location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # save()
 
 ## Connections
-- [[FloorDialog()]] - `contains` [EXTRACTED]
+- [[RoomDialog()]] - `contains` [EXTRACTED]
 - [[campusError()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_38

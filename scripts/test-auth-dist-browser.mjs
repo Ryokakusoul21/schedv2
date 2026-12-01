@@ -16,6 +16,12 @@ try {
   const unexpected = []
   await context.route('**/*', async route => {
     const url = new URL(route.request().url())
+    if (url.origin === origin && url.pathname === '/api/request-password-reset') return route.fulfill({ json: { ok: true } })
+    if (url.origin === origin && url.pathname === '/api/complete-password-reset') {
+      const body = route.request().postDataJSON()
+      if (body.token !== 'good-token-0123456789abcdef') return route.fulfill({ status: 410, json: { code: 'invalid_link', error: 'This link has expired or was already used.' } })
+      return route.fulfill({ json: body.action === 'check' ? { ok: true, email: user.email } : { ok: true } })
+    }
     if (url.origin === origin) return route.continue()
     if (url.pathname === '/auth/v1/token' && url.searchParams.get('grant_type') === 'password') {
       return route.fulfill({ json: { user, access_token: 'fixture-token', refresh_token: 'fixture-refresh', expires_in: 3600, token_type: 'bearer' } })
@@ -25,7 +31,7 @@ try {
     unexpected.push(url.pathname)
     return route.abort()
   })
-  for (const path of ['/', '/account/password', '/register', '/forgot-password', '/reset-password', '/magic-link', '/#type=recovery']) {
+  for (const path of ['/', '/account/password', '/register', '/magic-link', '/#type=recovery']) {
     await page.goto(origin + path)
     await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
     const otherAuth = /sign\s?up|register|create (?:an? )?account|magic link|sign.in link|with (?:Google|Microsoft|Facebook|Apple|GitHub)/i
@@ -35,19 +41,34 @@ try {
     await page.getByRole('button', { name: 'Show password' }).click()
     await page.getByRole('button', { name: 'Hide password' }).click()
     assert.ok(await page.getByRole('button', { name: /^Sign in/ }).isVisible(), path)
-    assert.ok(await page.getByRole('button', { name: 'Forgot password?' }).isVisible(), path)
+    assert.ok(await page.getByRole('link', { name: 'Forgot password?' }).isVisible(), path)
   }
   await page.locator('input[autocomplete="username"]').fill(user.email)
-  await page.getByRole('button', { name: 'Forgot password?' }).click()
-  await page.getByRole('status').getByText(/If an account exists/).waitFor()
-  await page.getByRole('button', { name: 'Back to sign in' }).click()
+  await page.getByRole('link', { name: 'Forgot password?' }).click()
+  await page.getByRole('heading', { name: 'Reset password', exact: true }).waitFor()
+  await page.getByLabel('Email address').fill(user.email)
+  await page.getByRole('button', { name: 'Send reset link' }).click()
+  await page.getByRole('status').getByText(user.email).waitFor()
+  await page.getByRole('link', { name: 'Back to sign in' }).click()
+  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
+  await page.goto(origin + '/reset-password?token=bad')
+  await page.getByRole('heading', { name: 'Link not valid' }).waitFor()
+  await page.goto(origin + '/reset-password?token=good-token-0123456789abcdef')
+  await page.getByRole('heading', { name: 'Choose a new password' }).waitFor()
+  await page.getByText(user.email).waitFor()
+  await page.getByLabel('New password', { exact: true }).fill('river-Lamp-4821')
+  await page.getByLabel('Confirm new password').fill('river-Lamp-4821')
+  await page.getByRole('button', { name: 'Save new password' }).click()
+  await page.getByRole('heading', { name: 'Password updated' }).waitFor()
+  await page.goto(origin + '/')
+  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
   await page.locator('input[autocomplete="username"]').fill(user.email)
   await page.locator('input[autocomplete="current-password"]').fill('Fixture-password1')
   await page.getByRole('button', { name: /^Sign in/ }).click()
   await page.getByRole('heading', { name: 'Choose your own password' }).waitFor()
   assert.equal(await page.locator('input[autocomplete="new-password"]').count(), 2)
   assert.deepEqual(unexpected, [])
-  console.log('Built app passed signed-out routes, recovery link, password sign-in and forced password change checks.')
+  console.log('Built app passed signed-out routes, password link screens, password sign-in and forced password change checks.')
 } finally {
   await browser?.close()
   await server.close()

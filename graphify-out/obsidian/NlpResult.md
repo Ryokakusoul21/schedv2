@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/nlp.ts"
 type: "code"
-community: "Community 23"
+community: "Community 56"
 location: "L80"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_56
 ---
 
 # NlpResult
@@ -15,4 +15,4 @@ tags:
 - [[nlp.ts]] - `contains` [EXTRACTED]
 - [[useAssistant.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_56

@@ -1,11 +1,11 @@
 ---
 type: community
-members: 16
+members: 17
 ---
 
 # Community 28
 
-**Members:** 16 nodes
+**Members:** 17 nodes
 
 ## Members
 - [[AuthProvider()]] - code - src/lib/auth.tsx
@@ -19,6 +19,7 @@ members: 16
 - [[src_styles_book]] - concept
 - [[src_styles_buildings]] - concept
 - [[src_styles_dept_head]] - concept
+- [[src_styles_index]] - concept
 - [[src_styles_notifications]] - concept
 - [[src_styles_palettes]] - concept
 - [[src_styles_print]] - concept
@@ -33,14 +34,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 3 edges to [[_COMMUNITY_Community 1]]
+- 2 edges to [[_COMMUNITY_Community 130]]
 - 2 edges to [[_COMMUNITY_Community 21]]
-- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 92]]
+- 2 edges to [[_COMMUNITY_Community 66]]
 - 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 31]]
+- 1 edge to [[_COMMUNITY_Community 7]]
 
 ## Top bridge nodes
 - [[main.tsx]] - degree 23, connects to 6 communities
 - [[AuthProvider()]] - degree 4, connects to 1 community
+- [[src_styles_index]] - degree 2, connects to 1 community
 - [[src_styles_print]] - degree 2, connects to 1 community

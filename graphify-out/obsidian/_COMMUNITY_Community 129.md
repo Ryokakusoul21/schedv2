@@ -9,11 +9,11 @@ members: 6
 
 ## Members
 - [[0006_lock_down_functions.sql]] - code - supabase/migrations/0006_lock_down_functions.sql
-- [[lock_down_functions()]] - code - supabase/apply-0006-0008.sql
-- [[lock_down_functions()_1]] - code - supabase/migrations/0006_lock_down_functions.sql
-- [[lock_down_functions()_2]] - code - supabase/migrations/0009_campus_structure.sql
-- [[pg_depend]] - code
-- [[pg_proc]] - code
+- [[lock_down_functions()_1]] - code - supabase/apply-0006-0008.sql
+- [[lock_down_functions()_2]] - code - supabase/migrations/0006_lock_down_functions.sql
+- [[lock_down_functions()_3]] - code - supabase/migrations/0009_campus_structure.sql
+- [[pg_depend_1]] - code
+- [[pg_proc_1]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,6 +28,6 @@ SORT file.name ASC
 - 1 edge to [[_COMMUNITY_Community 34]]
 
 ## Top bridge nodes
-- [[lock_down_functions()]] - degree 4, connects to 2 communities
-- [[lock_down_functions()_2]] - degree 4, connects to 2 communities
-- [[lock_down_functions()_1]] - degree 4, connects to 1 community
+- [[lock_down_functions()_1]] - degree 4, connects to 2 communities
+- [[lock_down_functions()_3]] - degree 4, connects to 2 communities
+- [[lock_down_functions()_2]] - degree 4, connects to 1 community

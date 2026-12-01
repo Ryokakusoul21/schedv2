@@ -1,34 +1,31 @@
 ---
 type: community
-members: 21
+members: 18
 ---
 
 # Community 42
 
-**Members:** 21 nodes
+**Members:** 18 nodes
 
 ## Members
-- [[CheckCode]] - code - src/lib/importCheck.ts
-- [[CheckIssue]] - code - src/lib/importCheck.ts
-- [[DAY_5]] - code - src/lib/importCheck.ts
-- [[RoomCap]] - code - src/lib/importCheck.ts
-- [[Slot]] - code - src/lib/importCheck.ts
-- [[add()_2]] - code - src/lib/importCheck.ts
-- [[check()_8]] - code - scripts/test-import-check.mjs
-- [[checkImport()]] - code - src/lib/importCheck.ts
-- [[clashes()]] - code - src/lib/importCheck.ts
-- [[cls()]] - code - scripts/test-import-check.mjs
-- [[codes()]] - code - scripts/test-import-check.mjs
-- [[describe()]] - code - src/lib/importCheck.ts
-- [[eq()_6]] - code - scripts/test-import-check.mjs
-- [[fmt()_1]] - code - src/lib/importCheck.ts
-- [[hours()_1]] - code - src/lib/importCheck.ts
-- [[importCheck.ts]] - code - src/lib/importCheck.ts
-- [[min()_1]] - code - src/lib/importCheck.ts
-- [[pg()]] - code - scripts/test-import-check.mjs
-- [[rooms_5]] - code - scripts/test-import-check.mjs
-- [[slots()]] - code - src/lib/importCheck.ts
-- [[test-import-check.mjs]] - code - scripts/test-import-check.mjs
+- [[BuildingDetail()]] - code - src/pages/BuildingDetail.tsx
+- [[BuildingDetail.tsx]] - code - src/pages/BuildingDetail.tsx
+- [[RoomFilter]] - code - src/lib/campus.ts
+- [[STATUS_CHIPS]] - code - src/pages/BuildingDetail.tsx
+- [[designationLabel()]] - code - src/lib/campus.ts
+- [[filterRooms()]] - code - src/lib/campus.ts
+- [[floorName()_1]] - code - src/lib/campus.ts
+- [[lookup()_1]] - code - src/lib/campus.ts
+- [[printStatus()]] - code - src/pages/BuildingDetail.tsx
+- [[purposeLabel()]] - code - src/lib/campus.ts
+- [[roomIsOpen()]] - code - src/lib/campus.ts
+- [[roomStatusLabel()]] - code - src/lib/campus.ts
+- [[roomsCsv()]] - code - src/lib/campus.ts
+- [[toggle()_1]] - code - src/pages/BuildingDetail.tsx
+- [[typeLabel()]] - code - src/lib/campus.ts
+- [[usePublishFloorPlan()]] - code - src/hooks/useStaffData.ts
+- [[useRoomUtilization()]] - code - src/hooks/useStaffData.ts
+- [[useSaveFloorPlanDraft()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,18 +35,27 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 9 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 1]]
-- 4 edges to [[_COMMUNITY_Community 12]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 2 edges to [[_COMMUNITY_Community 5]]
-- 2 edges to [[_COMMUNITY_Community 55]]
-- 2 edges to [[_COMMUNITY_Community 4]]
-- 1 edge to [[_COMMUNITY_Community 67]]
+- 26 edges to [[_COMMUNITY_Community 38]]
+- 13 edges to [[_COMMUNITY_Community 18]]
+- 11 edges to [[_COMMUNITY_Community 95]]
+- 10 edges to [[_COMMUNITY_Community 37]]
+- 10 edges to [[_COMMUNITY_Community 90]]
+- 9 edges to [[_COMMUNITY_Community 19]]
+- 7 edges to [[_COMMUNITY_Community 121]]
+- 7 edges to [[_COMMUNITY_Community 66]]
+- 4 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 32]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 3 edges to [[_COMMUNITY_Community 73]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 85]]
 
 ## Top bridge nodes
-- [[importCheck.ts]] - degree 22, connects to 7 communities
-- [[test-import-check.mjs]] - degree 15, connects to 4 communities
-- [[checkImport()]] - degree 14, connects to 4 communities
-- [[RoomCap]] - degree 4, connects to 2 communities
-- [[CheckIssue]] - degree 2, connects to 1 community
+- [[BuildingDetail.tsx]] - degree 70, connects to 16 communities
+- [[BuildingDetail()]] - degree 46, connects to 11 communities
+- [[typeLabel()]] - degree 8, connects to 2 communities
+- [[purposeLabel()]] - degree 7, connects to 2 communities
+- [[useRoomUtilization()]] - degree 5, connects to 2 communities

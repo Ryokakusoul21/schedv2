@@ -15,8 +15,6 @@ tags:
 - [[credentials.ts]] - `contains` [EXTRACTED]
 - [[handleChangePassword()]] - `calls` [EXTRACTED]
 - [[handleCreateUser()]] - `calls` [EXTRACTED]
-- [[handleRecoverPassword()]] - `calls` [EXTRACTED]
-- [[handleResetPassword()]] - `calls` [EXTRACTED]
 - [[handleSetActive()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_43

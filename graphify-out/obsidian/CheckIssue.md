@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importCheck.ts"
 type: "code"
-community: "Community 42"
+community: "Community 22"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_22
 ---
 
 # CheckIssue
@@ -15,4 +15,4 @@ tags:
 - [[importCheck.ts]] - `contains` [EXTRACTED]
 - [[importReviewState.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_22

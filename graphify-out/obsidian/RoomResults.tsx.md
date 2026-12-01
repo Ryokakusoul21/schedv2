@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomResults.tsx"
 type: "code"
-community: "Community 56"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_45
 ---
 
 # RoomResults.tsx
@@ -34,4 +34,4 @@ tags:
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useJoinWaitlist()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_45

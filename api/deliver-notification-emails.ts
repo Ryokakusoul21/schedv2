@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       continue
     }
     try {
-      await send(profile.email, notificationEmail((key) => key === 'APP_URL' ? process.env.APP_URL : undefined, note, pathFor(note)))
+      await send(profile.email, notificationEmail((key) => process.env[key], note, pathFor(note)))
       await db.from('notifications').update({ emailed_at: new Date().toISOString() }).eq('id', note.id)
       sent++
     } catch (e) {

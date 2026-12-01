@@ -12,7 +12,7 @@ tags:
 # rowsFromParsed()
 
 ## Connections
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[matchRoom()]] - `calls` [EXTRACTED]
 - [[normalizeTime()]] - `calls` [EXTRACTED]
 - [[parse-scheduleindex.ts]] - `imports` [EXTRACTED]

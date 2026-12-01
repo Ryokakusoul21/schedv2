@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueBooking.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 38"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_38
 ---
 
 # VenueBooking()
@@ -18,7 +18,7 @@ tags:
 - [[FormError()]] - `calls` [EXTRACTED]
 - [[VenueBooking.tsx]] - `contains` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
-- [[submit()_3]] - `contains` [EXTRACTED]
+- [[submit()_2]] - `contains` [EXTRACTED]
 - [[useVenues()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_38

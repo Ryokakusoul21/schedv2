@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 33"
+community: "Community 7"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_7
 ---
 
 # supabase
@@ -23,7 +23,7 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports` [EXTRACTED]
 - [[Notifications.tsx]] - `imports` [EXTRACTED]
-- [[RecoverPassword.tsx]] - `imports` [EXTRACTED]
+- [[ResetPassword.tsx]] - `imports` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports` [EXTRACTED]
 - [[RoomExtras.tsx]] - `imports` [EXTRACTED]
 - [[RoomScan.tsx]] - `imports` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useStaffData.ts]] - `imports` [EXTRACTED]
 - [[useVenues.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_7

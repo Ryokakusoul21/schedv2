@@ -12,7 +12,7 @@ tags:
 # nlp-booking/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[BOOKER_ROLES]] - `imports` [EXTRACTED]
 - [[ModelQuery]] - `imports` [EXTRACTED]
@@ -21,12 +21,12 @@ tags:
 - [[askStructured()]] - `imports` [EXTRACTED]
 - [[cors_5]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
-- [[env()_5]] - `contains` [EXTRACTED]
+- [[env()_6]] - `contains` [EXTRACTED]
 - [[handleNlp()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[makeClient()]] - `imports` [EXTRACTED]
 - [[nlp.ts]] - `imports_from` [EXTRACTED]
-- [[reply_6]] - `contains` [EXTRACTED]
+- [[reply_7]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

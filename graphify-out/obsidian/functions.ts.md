@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/functions.ts"
 type: "code"
-community: "Community 66"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_7
 ---
 
 # functions.ts
@@ -17,7 +17,6 @@ tags:
 - [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
 - [[FunctionError]] - `contains` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
-- [[RecoverPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomPhoto.tsx]] - `imports_from` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[callFunction()]] - `contains` [EXTRACTED]
@@ -28,4 +27,4 @@ tags:
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_7

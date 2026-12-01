@@ -1,12 +1,12 @@
 ---
-source_file: "supabase/functions/set-user-active/deno.json"
+source_file: "supabase/functions/import-chat/deno.json"
 type: "code"
-community: "Community 105"
+community: "Community 122"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_105
+  - community/Community_122
 ---
 
 # @supabase/supabase-js
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[imports_5]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_105
+#graphify/code #graphify/EXTRACTED #community/Community_122

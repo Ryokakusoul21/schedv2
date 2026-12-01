@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/recover-password/index.ts"
+source_file: "supabase/functions/set-user-active/index.ts"
 type: "code"
 community: "Community 17"
-location: "L8"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # reply
 
 ## Connections
-- [[recover-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[set-user-activeindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

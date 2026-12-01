@@ -9,7 +9,7 @@ members: 21
 
 ## Members
 - [[allRooms()]] - code - scripts/test-room-timeline-browser.mjs
-- [[at()_1]] - code - scripts/test-room-timeline-browser.mjs
+- [[at()_2]] - code - scripts/test-room-timeline-browser.mjs
 - [[bookings_1]] - code - scripts/test-room-timeline-browser.mjs
 - [[buildings_2]] - code - scripts/test-room-timeline-browser.mjs
 - [[catalog()]] - code - scripts/test-room-timeline-browser.mjs
@@ -24,7 +24,7 @@ members: 21
 - [[openCalendar()]] - code - scripts/test-room-timeline-browser.mjs
 - [[pick]] - code - scripts/test-room-timeline-browser.mjs
 - [[room()_1]] - code - scripts/test-room-timeline-browser.mjs
-- [[rooms_6]] - code - scripts/test-room-timeline-browser.mjs
+- [[rooms_4]] - code - scripts/test-room-timeline-browser.mjs
 - [[test-room-timeline-browser.mjs]] - code - scripts/test-room-timeline-browser.mjs
 - [[track()]] - code - scripts/test-room-timeline-browser.mjs
 - [[visit()]] - code - scripts/test-room-timeline-browser.mjs

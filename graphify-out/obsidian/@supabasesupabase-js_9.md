@@ -1,36 +1,17 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 17"
-location: "L19"
+source_file: "supabase/functions/parse-schedule/deno.json"
+type: "code"
+community: "Community 98"
+location: "L3"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_98
 ---
 
 # @supabase/supabase-js
 
 ## Connections
-- [[@supabasesupabase-js@2.119.1]] - `declares` [EXTRACTED]
-- [[SignIn.tsx]] - `imports_from` [EXTRACTED]
-- [[account-email-webhookindex.ts]] - `imports_from` [EXTRACTED]
-- [[admin-create-userindex.ts]] - `imports_from` [EXTRACTED]
-- [[analytics-summaryindex.ts]] - `imports_from` [EXTRACTED]
-- [[change-passwordindex.ts]] - `imports_from` [EXTRACTED]
-- [[deliver-notification-emails.ts]] - `imports_from` [EXTRACTED]
-- [[guard.ts]] - `imports_from` [EXTRACTED]
-- [[import-chatindex.ts]] - `imports_from` [EXTRACTED]
-- [[nlp-bookingindex.ts]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[parse-scheduleindex.ts]] - `imports_from` [EXTRACTED]
-- [[purge-photosindex.ts]] - `imports_from` [EXTRACTED]
-- [[recover-passwordindex.ts]] - `imports_from` [EXTRACTED]
-- [[reset-user-passwordindex.ts]] - `imports_from` [EXTRACTED]
-- [[send-account-email.ts]] - `imports_from` [EXTRACTED]
-- [[send-password-notice.ts]] - `imports_from` [EXTRACTED]
-- [[set-user-activeindex.ts]] - `imports_from` [EXTRACTED]
-- [[submit-photoindex.ts]] - `imports_from` [EXTRACTED]
-- [[supabase.ts]] - `imports_from` [EXTRACTED]
+- [[imports_8]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_98

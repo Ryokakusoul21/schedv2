@@ -11,6 +11,6 @@ tags:
 # 0006_lock_down_functions.sql
 
 ## Connections
-- [[lock_down_functions()_1]] - `contains` [EXTRACTED]
+- [[lock_down_functions()_2]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_129

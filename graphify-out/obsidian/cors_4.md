@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/import-chat/index.ts"
+source_file: "supabase/functions/change-password/index.ts"
 type: "code"
 community: "Community 17"
 location: "L10"
@@ -12,6 +12,6 @@ tags:
 # cors
 
 ## Connections
-- [[import-chatindex.ts]] - `contains` [EXTRACTED]
+- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

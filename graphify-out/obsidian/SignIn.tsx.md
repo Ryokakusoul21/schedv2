@@ -12,7 +12,7 @@ tags:
 # SignIn.tsx
 
 ## Connections
-- [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[CalI()]] - `indirect_call` [INFERRED]
 - [[DoorI()]] - `indirect_call` [INFERRED]
@@ -26,6 +26,7 @@ tags:
 - [[Svg()]] - `contains` [EXTRACTED]
 - [[friendly()_1]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
+- [[react-router-dom]] - `imports_from` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 

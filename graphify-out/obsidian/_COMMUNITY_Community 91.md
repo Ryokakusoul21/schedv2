@@ -1,24 +1,26 @@
 ---
 type: community
-members: 11
+members: 13
 ---
 
 # Community 91
 
-**Members:** 11 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[COMMON]] - code - supabase/functions/_shared/password.ts
-- [[MAX_PASSWORD_BYTES]] - code - supabase/functions/_shared/password.ts
+- [[AuthCard()]] - code - src/components/AuthCard.tsx
+- [[AuthCard.tsx]] - code - src/components/AuthCard.tsx
+- [[ForgotPassword()]] - code - src/pages/ForgotPassword.tsx
+- [[ForgotPassword.tsx]] - code - src/pages/ForgotPassword.tsx
 - [[MIN_PASSWORD_LENGTH]] - code - supabase/functions/_shared/password.ts
-- [[RecoverPassword()]] - code - src/pages/RecoverPassword.tsx
-- [[RecoverPassword.tsx]] - code - src/pages/RecoverPassword.tsx
-- [[finish()_2]] - code - src/pages/RecoverPassword.tsx
-- [[password.ts]] - code - supabase/functions/_shared/password.ts
-- [[secureRandomInt()]] - code - supabase/functions/_shared/password.ts
-- [[submit()_6]] - code - src/pages/ChangePassword.tsx
-- [[submit()_7]] - code - src/pages/RecoverPassword.tsx
-- [[validateNewPassword()]] - code - supabase/functions/_shared/password.ts
+- [[PasswordField()]] - code - src/pages/ResetPassword.tsx
+- [[ResetPassword()]] - code - src/pages/ResetPassword.tsx
+- [[ResetPassword.tsx]] - code - src/pages/ResetPassword.tsx
+- [[authButton]] - code - src/components/AuthCard.tsx
+- [[authField]] - code - src/components/AuthCard.tsx
+- [[post()_5]] - code - src/pages/ResetPassword.tsx
+- [[submit()_8]] - code - src/pages/ForgotPassword.tsx
+- [[submit()_9]] - code - src/pages/ResetPassword.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,17 +30,15 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 33]]
-- 3 edges to [[_COMMUNITY_Community 74]]
-- 2 edges to [[_COMMUNITY_Community 3]]
+- 5 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 43]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 3 edges to [[_COMMUNITY_Community 7]]
 - 2 edges to [[_COMMUNITY_Community 66]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 43]]
-- 1 edge to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[RecoverPassword.tsx]] - degree 11, connects to 4 communities
-- [[validateNewPassword()]] - degree 8, connects to 4 communities
-- [[password.ts]] - degree 10, connects to 3 communities
-- [[MIN_PASSWORD_LENGTH]] - degree 3, connects to 1 community
-- [[submit()_6]] - degree 2, connects to 1 community
+- [[ResetPassword.tsx]] - degree 17, connects to 5 communities
+- [[ForgotPassword.tsx]] - degree 10, connects to 3 communities
+- [[MIN_PASSWORD_LENGTH]] - degree 3, connects to 2 communities
+- [[AuthCard.tsx]] - degree 6, connects to 1 community
+- [[submit()_9]] - degree 2, connects to 1 community

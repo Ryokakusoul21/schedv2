@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_66
 ---
 
 # Departments.tsx
@@ -25,7 +25,7 @@ tags:
 - [[Person]] - `contains` [EXTRACTED]
 - [[PersonPicker()]] - `contains` [EXTRACTED]
 - [[ProgramEditor()]] - `contains` [EXTRACTED]
-- [[RANK]] - `contains` [EXTRACTED]
+- [[RANK_1]] - `contains` [EXTRACTED]
 - [[STATUS_LABEL]] - `contains` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useWrite()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_66

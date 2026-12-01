@@ -12,7 +12,7 @@ tags:
 # appUrl()
 
 ## Connections
-- [[linkOf()]] - `calls` [EXTRACTED]
+- [[baseUrl()]] - `calls` [EXTRACTED]
 - [[notificationEmail()]] - `calls` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 

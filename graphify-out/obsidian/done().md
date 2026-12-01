@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/avatar.ts"
+source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 33"
-location: "L20"
+community: "Community 19"
+location: "L114"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_19
 ---
 
 # done()
 
 ## Connections
-- [[useAvatarActions()]] - `contains` [EXTRACTED]
+- [[useWrite()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_19

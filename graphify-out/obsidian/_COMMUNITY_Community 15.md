@@ -22,7 +22,7 @@ members: 38
 - [[my_dept]] - code
 - [[my_next_booking()]] - code - supabase/migrations/0028_assistant_suggestions.sql
 - [[open_n]] - code
-- [[pg_roles]] - code
+- [[pg_roles_1]] - code
 - [[public]] - code
 - [[public.assign_building_campus()]] - code - supabase/migrations/0023_campus_facilities.sql
 - [[public.cancel_venue_booking()]] - code - supabase/migrations/0023_campus_facilities.sql

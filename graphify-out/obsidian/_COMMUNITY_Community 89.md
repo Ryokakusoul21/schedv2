@@ -1,34 +1,25 @@
 ---
 type: community
-members: 21
+members: 12
 ---
 
 # Community 89
 
-**Members:** 21 nodes
+**Members:** 12 nodes
 
 ## Members
-- [[BuildingQrExportDialog()]] - code - src/components/BuildingQrExportDialog.tsx
-- [[BuildingQrExportDialog.tsx]] - code - src/components/BuildingQrExportDialog.tsx
 - [[ExportRoom]] - code - src/lib/roomQrExport.ts
 - [[RoomQrExport]] - code - src/lib/roomQrExport.ts
 - [[RoomQrLabel]] - code - src/lib/roomQrExport.ts
 - [[allActiveRooms()]] - code - src/lib/roomQrExport.ts
-- [[createRoomQrSheet()]] - code - src/lib/roomQrExport.ts
-- [[csvCell()]] - code - src/lib/campus.ts
-- [[downloadText()]] - code - src/lib/image.ts
-- [[exportCredentials()]] - code - src/pages/Users.tsx
 - [[generate()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[load()]] - code - src/components/RoomExtras.tsx
 - [[loadBuildingQrExport()]] - code - src/lib/roomQrExport.ts
-- [[print()]] - code - src/components/BuildingQrExportDialog.tsx
-- [[print.ts]] - code - src/lib/print.ts
-- [[printDocument()]] - code - src/lib/print.ts
-- [[printRoomQr()]] - code - src/lib/print.ts
+- [[qrcode]] - concept - package.json
+- [[revoke()]] - code - src/components/RoomExtras.tsx
+- [[revokeRoomQr()]] - code - src/hooks/useStaffData.ts
 - [[roomQrExport.ts]] - code - src/lib/roomQrExport.ts
 - [[roomQrLink()]] - code - src/hooks/useStaffData.ts
-- [[sheet()]] - code - src/components/BuildingQrExportDialog.tsx
-- [[text()_1]] - code - src/lib/print.ts
-- [[text()_2]] - code - src/lib/roomQrExport.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -38,20 +29,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 10]]
-- 6 edges to [[_COMMUNITY_Community 37]]
-- 6 edges to [[_COMMUNITY_Community 38]]
-- 5 edges to [[_COMMUNITY_Community 19]]
+- 7 edges to [[_COMMUNITY_Community 38]]
 - 5 edges to [[_COMMUNITY_Community 90]]
-- 5 edges to [[_COMMUNITY_Community 33]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 53]]
 - 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[BuildingQrExportDialog.tsx]] - degree 18, connects to 6 communities
-- [[downloadText()]] - degree 12, connects to 4 communities
+- [[qrcode]] - degree 5, connects to 4 communities
 - [[roomQrExport.ts]] - degree 12, connects to 3 communities
-- [[BuildingQrExportDialog()]] - degree 9, connects to 3 communities
-- [[csvCell()]] - degree 4, connects to 3 communities
+- [[roomQrLink()]] - degree 6, connects to 2 communities
+- [[revokeRoomQr()]] - degree 4, connects to 2 communities
+- [[loadBuildingQrExport()]] - degree 5, connects to 1 community

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/roomQrExport.ts"
 type: "code"
-community: "Community 89"
+community: "Community 38"
 location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_89
+  - community/Community_38
 ---
 
 # createRoomQrSheet()
@@ -15,6 +15,6 @@ tags:
 - [[BuildingQrExportDialog.tsx]] - `imports` [EXTRACTED]
 - [[roomQrExport.ts]] - `contains` [EXTRACTED]
 - [[sheet()]] - `calls` [EXTRACTED]
-- [[text()_2]] - `contains` [EXTRACTED]
+- [[text()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_89
+#graphify/code #graphify/EXTRACTED #community/Community_38

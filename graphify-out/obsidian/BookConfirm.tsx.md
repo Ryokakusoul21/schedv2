@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_45
 ---
 
 # BookConfirm.tsx
@@ -24,7 +24,7 @@ tags:
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[Props_2]] - `contains` [EXTRACTED]
 - [[SeriesResult]] - `imports` [EXTRACTED]
-- [[addDays()]] - `contains` [EXTRACTED]
+- [[addDays()_3]] - `contains` [EXTRACTED]
 - [[fmtDay()]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
@@ -40,4 +40,4 @@ tags:
 - [[useBook()]] - `imports` [EXTRACTED]
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_45

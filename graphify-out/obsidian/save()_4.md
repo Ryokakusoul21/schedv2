@@ -1,18 +1,18 @@
 ---
-source_file: "src/components/FloorPlan.tsx"
+source_file: "src/components/FloorDialog.tsx"
 type: "code"
-community: "Community 32"
-location: "L345"
+community: "Community 38"
+location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_38
 ---
 
 # save()
 
 ## Connections
-- [[FloorPlanEditor()]] - `contains` [EXTRACTED]
-- [[handleEditorKey()]] - `calls` [EXTRACTED]
+- [[FloorDialog()]] - `contains` [EXTRACTED]
+- [[campusError()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_38

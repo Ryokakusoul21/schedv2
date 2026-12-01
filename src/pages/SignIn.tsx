@@ -1,22 +1,13 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
+import { AuthCard, Svg } from '../components/AuthCard'
 
-const Svg = ({ children, className = 'h-5 w-5' }: { children: React.ReactNode; className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>{children}</svg>
-)
 const MailI = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>
 const LockI = () => <Svg><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>
 const EyeI = ({ off }: { off: boolean }) => <Svg><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />{off && <path d="M4 4l16 16" />}</Svg>
-const CalI = () => <Svg className="h-4 w-4"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg>
-const ShieldI = () => <Svg className="h-4 w-4"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /></Svg>
-const DoorI = () => <Svg className="h-4 w-4"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14 12v1" /></Svg>
 
-const FEATURES = [
-  { t: 'Easy room booking', I: CalI },
-  { t: 'Double-booking prevention', I: ShieldI },
-  { t: 'Real-time room availability', I: DoorI },
-]
 // The card is always white, so the fields pin their own colors; the dark theme must not change them.
 const field = 'min-h-16 w-full rounded-xl border border-slate-300 !bg-white pl-12 pr-4 text-lg !text-slate-900 shadow-sm outline-none transition placeholder:!text-slate-400 hover:border-slate-400 focus:!border-blue-600 focus:ring-4 focus:ring-blue-600/20 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a]'
 
@@ -29,8 +20,8 @@ function friendly(e: AuthError): string {
 }
 
 /**
- * The one sign-in screen. Accounts are created by an administrator, so there is no registration and no "forgot password"
- * link: people who can't sign in ask their administrator, who issues a new temporary password.
+ * The one sign-in screen. Accounts are created by an administrator, so there is no registration. "Forgot password?" opens
+ * /forgot-password, which emails a single-use link.
  */
 export default function SignIn() {
   const [email, setEmail] = useState('')
@@ -38,15 +29,6 @@ export default function SignIn() {
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-  const [resetSent, setResetSent] = useState(false)
-
-  const requestReset = async () => {
-    setBusy(true); setErr(null)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin })
-    if (error) setErr(/rate limit|too many/i.test(error.message) ? 'Too many attempts. Please wait a few minutes and try again.' : 'We couldn’t send the reset email. Check your connection and try again.')
-    else setResetSent(true)
-    setBusy(false)
-  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -57,47 +39,8 @@ export default function SignIn() {
   }
 
   return (
-    <div className="grid min-h-dvh bg-[#FAFBFD] lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:px-14 lg:py-12">
-        <img src="/brand/campus.png" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(10,25,80,.55), rgba(10,25,80,.93))' }} />
-        <div className="absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-amber-400/20 blur-3xl" aria-hidden />
-        <header className="relative flex items-center gap-3">
-          <img src="/brand/granby-logo.png" alt="" width={64} height={64} className="h-16 w-16 drop-shadow-lg" />
-          <div className="drop-shadow-[0_2px_6px_rgba(10,25,80,.8)]">
-            <p className="text-base font-bold uppercase tracking-[0.12em]">AI Driven: Faculty and Room Scheduling System</p>
-            <p className="text-sm font-medium text-white/90">Est. 1999</p>
-          </div>
-        </header>
-        <div className="relative mt-auto pb-12">
-          <div className="mb-5 h-0.5 w-9 bg-amber-400" />
-          <h2 className="max-w-xl text-5xl font-semibold uppercase leading-[1.05] tracking-tight">Granby Colleges of Science and Technology</h2>
-          <ul className="mt-9 space-y-3.5 text-sm text-white/90">
-            {FEATURES.map(({ t, I }) => (
-              <li key={t} className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-amber-400/15 text-amber-300 ring-1 ring-amber-300/30"><I /></span>{t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="relative text-xs text-white/70">Naic, Cavite, Philippines · © {new Date().getFullYear()}</p>
-      </aside>
-
-      <main className="relative flex flex-col items-center justify-center overflow-hidden p-4" style={{ background: 'radial-gradient(60rem 40rem at 70% 20%, #E8EEFC 0%, #FAFBFD 60%)' }}>
-        <div className="relative w-full max-w-[580px] overflow-hidden rounded-2xl bg-white p-8 shadow-[0_20px_50px_-12px_rgba(15,30,80,.25)] sm:p-14">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-700 via-blue-600 to-amber-400" />
-          <div className="mb-6 flex items-center gap-3 lg:hidden">
-            <img src="/brand/granby-logo.png" alt="Granby Colleges of Science and Technology seal" width={48} height={48} className="h-12 w-12" />
-            <p className="text-xs font-semibold tracking-wide text-slate-500">GRANBY COLLEGES OF SCIENCE AND TECHNOLOGY</p>
-          </div>
-          <h1 className="text-5xl font-bold text-slate-900">Sign in</h1>
-          <p className="mt-3 text-base text-slate-500">Welcome back. Enter your account details to manage schedules and rooms.</p>
-          {resetSent ? (
-            <div role="status" className="mt-8 space-y-4 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
-              <p>If an account exists for that email, a password reset link is on its way.</p>
-              <button type="button" onClick={() => setResetSent(false)} className="font-semibold text-blue-800 underline underline-offset-4">Back to sign in</button>
-            </div>
-          ) : <form onSubmit={submit} className="mt-8 space-y-5">
+    <AuthCard title="Sign in" hint="Welcome back. Enter your account details to manage schedules and rooms.">
+          <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-base font-medium text-slate-800">Email address
               <div className="relative mt-1.5">
                 <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-500"><MailI /></span>
@@ -115,12 +58,10 @@ export default function SignIn() {
               {busy ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Signing in…</>) : 'Sign in →'}
             </button>
             <div className="flex justify-end">
-              <button type="button" disabled={busy || !email.trim()} onClick={requestReset} className="text-sm font-medium text-blue-700 underline-offset-4 hover:underline disabled:opacity-50">Forgot password?</button>
+              <Link to="/forgot-password" className="text-sm font-medium text-blue-700 underline-offset-4 hover:underline">Forgot password?</Link>
             </div>
-          </form>}
+          </form>
           {err && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
-        </div>
-      </main>
-    </div>
+    </AuthCard>
   )
 }

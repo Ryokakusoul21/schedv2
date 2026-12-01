@@ -15,7 +15,7 @@ members: 9
 - [[home()_1]] - code - scripts/test-timetable-browser.mjs
 - [[main_2]] - code - scripts/test-timetable-browser.mjs
 - [[room()_3]] - code - scripts/test-timetable-browser.mjs
-- [[rooms_13]] - code - scripts/test-timetable-browser.mjs
+- [[rooms_12]] - code - scripts/test-timetable-browser.mjs
 - [[test-timetable-browser.mjs]] - code - scripts/test-timetable-browser.mjs
 
 ## Live Query (requires Dataview plugin)

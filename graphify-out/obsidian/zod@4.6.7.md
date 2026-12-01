@@ -1,18 +1,18 @@
 ---
 source_file: "package.json"
 type: "code"
-community: "Community 61"
+community: "Community 13"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_61
+  - community/Community_13
 ---
 
 # zod@^4.6.7
 
 ## Connections
 - [[dependencies]] - `contains` [EXTRACTED]
-- [[zod_8]] - `declares` [EXTRACTED]
+- [[zod_6]] - `declares` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_61
+#graphify/code #graphify/EXTRACTED #community/Community_13

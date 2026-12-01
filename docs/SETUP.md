@@ -36,11 +36,11 @@ Use the CLI migration history for staging. The full sequence creates the no-doub
 - Leave Supabase's built-in sign-in **rate limits** on (Authentication -> Rate Limits). Optionally add CAPTCHA protection to sign-in.
 - **Authentication -> URL Configuration:** set **Site URL** to where the app runs (`http://localhost:5173` while testing).
 
-### How people sign in (decided 2026-11-19)
-Authentication includes **Sign in**, **password recovery**, and **Change password** (forced at first sign-in). Accounts are created by an administrator; users can request a reset link on the sign-in screen. Configure Supabase Auth's Site URL and Redirect URLs to include the deployed app origin, and enable the password recovery email template. There is no registration.
-1. An **admin** opens **Users -> Add user**. The app creates the account with a generated temporary password. With email configured, the user receives it by email. The administrator can also copy it when it is shown once.
-2. The admin gives that password to the person privately. The person signs in, is asked to **choose their own password**, and only then can use the app (the database refuses everything until they do).
-3. If someone forgets their password, the admin opens their row and chooses **Issue a new temporary password**.
+### How people sign in (decided 2026-11-19, links added 2026-12-02)
+Authentication includes **Sign in**, **Forgot password**, **Reset password** (opened from the emailed link) and **Change password**. Accounts are created by an administrator. Nobody ever sees or receives a password: every set or reset goes through a single-use link (30 minutes for a forgotten password, 24 hours for a new account). Links are stored only as a SHA-256 hash in `password_reset_tokens` (migration 0032). There is no registration.
+1. An **admin** opens **Users -> Add user**. The app creates the account with a random password nobody sees and emails the person a link to set their own.
+2. The person opens the link, chooses a password, and signs in. Until then the account shows **Not set up yet**.
+3. People who forget their password use **Forgot password?** on the sign-in screen. An admin can also open their row and choose **Send a reset link**.
 4. Deactivating a user also blocks their login.
 
 **Test account:** to try every screen with one login, create `superadmin@gsct.com` in the dashboard (any password you choose, *Auto Confirm User*), run `supabase/seed.sql` then `supabase/dev-superadmin.sql`, and sign in on the normal Sign in page. Use the workspace switcher in the top bar. **Delete this account before real use.**
@@ -59,15 +59,16 @@ npx supabase secrets set SCHOOL_LAT=<lat> SCHOOL_LNG=<lng> SCHOOL_RADIUS_M=150 S
 # AI features:
 npx supabase secrets set GEMINI_API_KEY=<key>
 # All application email is sent by Vercel API routes, not Supabase Functions.
-# Temporary-password mail uses VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY already set for the frontend, plus
-# SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER (full Workspace mailbox), SMTP_PASSWORD (its Google App Password),
-# and EMAIL_FROM (same verified mailbox). APP_URL supplies the sign-in link. SMTP auth is used when both
+# Link emails and the link pages use the Vercel routes request-password-reset, complete-password-reset and send-reset-link. They need server-only SUPABASE_SERVICE_ROLE_KEY and VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY in Vercel, plus
+# SMTP defaults to smtp.gmail.com:465; SMTP_USER (full Workspace mailbox) and SMTP_PASSWORD (its Google App Password)
+# provide authentication. SMTP_HOST and SMTP_PORT can override those defaults.
+# Set EMAIL_FROM (same verified mailbox). APP_URL is the site address put in every link (falls back to Vercel's production domain); set it to the public address. SMTP auth is used when both
 # SMTP_USER and SMTP_PASSWORD are set; omit both only when SMTP_HOST is a relay configured for unauthenticated sends.
 # To enable delivery analytics and scheduled notification emails, also set server-only SUPABASE_SERVICE_ROLE_KEY and CRON_SECRET
 # in Vercel; CRON_SECRET must match the Supabase Vault cron_secret. Never use a VITE_ prefix for either secret.
 # Google App Passwords require 2-Step Verification and may be restricted by Workspace administrator policy.
 # Update supabase/cron.sql with your Vercel hostname. The existing Vault cron_secret authorizes notification email delivery.
-# Supabase Auth recovery emails are sent by Supabase Auth itself, not by an Edge Function; configure its custom SMTP separately if needed.
+# Supabase Auth no longer sends recovery emails; the app does not call it for password resets.
 # For Resend delivery analytics, configure a webhook for email.sent, email.delivered, email.bounced, email.failed,
 # email.complained, and email.suppressed at https://<project-ref>.supabase.co/functions/v1/account-email-webhook.
 # Store its signing secret as RESEND_WEBHOOK_SECRET and deploy this endpoint with --no-verify-jwt (Svix signature is its authentication).

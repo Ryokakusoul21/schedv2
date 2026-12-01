@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[CellMark]] - `contains` [EXTRACTED]
-- [[DAY_3]] - `contains` [EXTRACTED]
+- [[DAY_5]] - `contains` [EXTRACTED]
 - [[DAY_NUM_2]] - `contains` [EXTRACTED]
 - [[Diff]] - `contains` [EXTRACTED]
 - [[DiffField]] - `contains` [EXTRACTED]
@@ -21,10 +21,10 @@ tags:
 - [[ExtractedPage]] - `imports` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[MatchedClass]] - `imports` [EXTRACTED]
-- [[RANK_1]] - `contains` [EXTRACTED]
+- [[RANK]] - `contains` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[cellMarks()]] - `contains` [EXTRACTED]
-- [[cleanText()]] - `imports` [EXTRACTED]
+- [[cleanText()_1]] - `imports` [EXTRACTED]
 - [[days()]] - `contains` [EXTRACTED]
 - [[diffImport()]] - `contains` [EXTRACTED]
 - [[import-report-harness.tsx]] - `imports_from` [EXTRACTED]

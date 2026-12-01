@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/change-password/index.ts"
+source_file: "supabase/functions/account-email-webhook/index.ts"
 type: "code"
 community: "Community 17"
-location: "L9"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # env()
 
 ## Connections
-- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[account-email-webhookindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

@@ -24,7 +24,7 @@ tags:
 - [[analytics-summaryindex.ts]] - `imports_from` [EXTRACTED]
 - [[askStructured()]] - `contains` [EXTRACTED]
 - [[classify()]] - `contains` [EXTRACTED]
-- [[cleanText()_1]] - `contains` [EXTRACTED]
+- [[cleanText()]] - `contains` [EXTRACTED]
 - [[create()]] - `contains` [EXTRACTED]
 - [[import-chat.ts]] - `imports_from` [EXTRACTED]
 - [[import-chatindex.ts]] - `imports_from` [EXTRACTED]
@@ -41,6 +41,6 @@ tags:
 - [[test-nlp-accuracy.mjs]] - `imports_from` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports_from` [EXTRACTED]
 - [[toPart()]] - `contains` [EXTRACTED]
-- [[zod_8]] - `imports_from` [EXTRACTED]
+- [[zod_6]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_13

@@ -1,24 +1,26 @@
 ---
 type: community
-members: 11
+members: 13
 ---
 
 # Community 74
 
-**Members:** 11 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[ActiveBody]] - code - supabase/functions/_shared/credentials.ts
-- [[ChangeBody]] - code - supabase/functions/_shared/credentials.ts
-- [[CreateBody]] - code - supabase/functions/_shared/credentials.ts
-- [[FORBIDDEN_ADMIN]] - code - supabase/functions/_shared/credentials.ts
-- [[ROLES_1]] - code - supabase/functions/_shared/credentials.ts
-- [[RecoverBody]] - code - supabase/functions/_shared/credentials.ts
-- [[Reply]] - code - supabase/functions/_shared/credentials.ts
-- [[ResetBody]] - code - supabase/functions/_shared/credentials.ts
-- [[credentials.ts]] - code - supabase/functions/_shared/credentials.ts
-- [[generateTempPassword()]] - code - supabase/functions/_shared/password.ts
-- [[pick()_3]] - code - supabase/functions/_shared/password.ts
+- [[PALETTES]] - code - src/lib/theme.ts
+- [[Palette]] - code - src/lib/theme.ts
+- [[ThemePref]] - code - src/lib/theme.ts
+- [[ThemeToggle()]] - code - src/components/AppShell.tsx
+- [[apply()_1]] - code - src/lib/theme.ts
+- [[choose()_1]] - code - src/lib/theme.ts
+- [[choose()_2]] - code - src/lib/theme.ts
+- [[media()]] - code - src/lib/theme.ts
+- [[read()_1]] - code - src/lib/theme.ts
+- [[readPalette()]] - code - src/lib/theme.ts
+- [[theme.ts]] - code - src/lib/theme.ts
+- [[usePalette()]] - code - src/lib/theme.ts
+- [[useTheme()]] - code - src/lib/theme.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,16 +30,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 43]]
-- 5 edges to [[_COMMUNITY_Community 17]]
-- 3 edges to [[_COMMUNITY_Community 3]]
-- 3 edges to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 76]]
-- 1 edge to [[_COMMUNITY_Community 83]]
-- 1 edge to [[_COMMUNITY_Community 94]]
-- 1 edge to [[_COMMUNITY_Community 95]]
-- 1 edge to [[_COMMUNITY_Community 58]]
+- 7 edges to [[_COMMUNITY_Community 83]]
+- 4 edges to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 
 ## Top bridge nodes
-- [[credentials.ts]] - degree 29, connects to 9 communities
-- [[generateTempPassword()]] - degree 3, connects to 1 community
+- [[theme.ts]] - degree 12, connects to 3 communities
+- [[useTheme()]] - degree 9, connects to 2 communities
+- [[usePalette()]] - degree 5, connects to 1 community
+- [[ThemeToggle()]] - degree 3, connects to 1 community
+- [[ThemePref]] - degree 2, connects to 1 community

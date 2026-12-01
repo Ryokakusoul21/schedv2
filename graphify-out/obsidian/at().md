@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/ScheduleImport.tsx"
+source_file: "src/lib/fileKind.ts"
 type: "code"
-community: "Community 1"
-location: "L106"
+community: "Community 128"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_128
 ---
 
 # at()
 
 ## Connections
-- [[printApproved()]] - `contains` [EXTRACTED]
+- [[sniffKind()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_128

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 37"
+community: "Community 42"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_42
 ---
 
 # BuildingDetail()
@@ -43,8 +43,8 @@ tags:
 - [[roomRows()]] - `calls` [EXTRACTED]
 - [[roomStatusLabel()]] - `calls` [EXTRACTED]
 - [[roomsCsv()]] - `calls` [EXTRACTED]
-- [[setActive()_1]] - `contains` [EXTRACTED]
-- [[toggle()]] - `contains` [EXTRACTED]
+- [[setActive()]] - `contains` [EXTRACTED]
+- [[toggle()_1]] - `contains` [EXTRACTED]
 - [[typeLabel()]] - `calls` [EXTRACTED]
 - [[useBuildingPhotoUrls()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
@@ -59,4 +59,4 @@ tags:
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 - [[useSaveFloorPlanDraft()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_42

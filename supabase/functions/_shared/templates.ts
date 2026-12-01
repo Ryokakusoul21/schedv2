@@ -9,19 +9,42 @@ export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 /** Builds an absolute link from APP_URL; falls back to the bare path when it is unset. */
 export function appUrl(env: Env, path = '/'): string {
-  return (env('APP_URL') ?? '').replace(/\/$/, '') + path
+  return baseUrl(env) + path
 }
 
-const linkOf = (env: Env) => (env('APP_URL') ? appUrl(env) : '')
+/** APP_URL, else the Vercel production domain, else empty. */
+function baseUrl(env: Env): string {
+  const vercel = env('VERCEL_PROJECT_PRODUCTION_URL')
+  return (env('APP_URL') || (vercel ? `https://${vercel}` : '')).replace(/\/$/, '')
+}
 
-/** Account credentials for a new account or an administrator reset. */
-export function temporaryPasswordEmail(env: Env, to: { email: string; name: string }, password: string, kind: 'new' | 'reset'): Email {
-  const intro = kind === 'new' ? `An account was created for you at ${INSTITUTION}.` : `Your password at ${INSTITUTION} was reset by the system administrator.`
-  const link = linkOf(env)
+const linkOf = (env: Env) => baseUrl(env)
+
+/** The single-use link for a new account (setup) or a forgotten or reset password. Throws when no site address is configured. */
+export function resetLinkEmail(env: Env, to: { name: string }, token: string, kind: 'setup' | 'reset', ttlMinutes: number): Email {
+  const base = baseUrl(env)
+  if (!base) throw Object.assign(new Error('Site address missing'), { code: 'EAPPURL' })
+  const link = `${base}/reset-password?token=${encodeURIComponent(token)}`
+  const life = ttlMinutes >= 60 ? `${Math.round(ttlMinutes / 60)} hours` : `${ttlMinutes} minutes`
+  const heading = kind === 'setup' ? 'Set your password' : 'Reset your password'
+  const intro = kind === 'setup' ? `An account was created for you at ${INSTITUTION}. Choose your password to sign in.` : 'We received a request to reset the password for your account.'
+  const button = kind === 'setup' ? 'Set password' : 'Reset password'
+  const note = `This link can be used once and expires in ${life}.`
+  const ignore = kind === 'setup' ? 'If you were not expecting this email, ignore it and tell the system administrator.' : 'If you did not request this, you can safely ignore this email. Your password will not change.'
   return {
-    subject: kind === 'new' ? `Your ${SENDER_NAME} account` : `Your ${SENDER_NAME} password was reset`,
-    html: `<p>Hello ${esc(to.name)},</p><p>${intro}</p><p>Email: <strong>${esc(to.email)}</strong><br>Temporary password: <strong style="font-family:monospace;font-size:16px">${esc(password)}</strong></p><p>${link ? `<a href="${esc(link)}">Sign in</a>` : 'Sign in'} with these details. You will be asked to choose your own password right away.</p><p>If you were not expecting this email, ignore it and tell the system administrator.</p>`,
-    text: `Hello ${to.name},\n\n${intro}\n\nEmail: ${to.email}\nTemporary password: ${password}\n\nSign in${link ? ` at ${link}` : ''} with these details. You will be asked to choose your own password right away.\n\nIf you were not expecting this email, ignore it and tell the system administrator.`,
+    subject: kind === 'setup' ? `Set your ${SENDER_NAME} password` : `Reset your ${SENDER_NAME} password`,
+    html: `<h2>${heading}</h2><p>Hello ${esc(to.name)},</p><p>${esc(intro)}</p><p><a href="${esc(link)}" style="display:inline-block;background:#2148DB;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">${button}</a></p><p style="color:#64748B;font-size:13px">Or paste this link into your browser:<br><a href="${esc(link)}">${esc(link)}</a></p><p>${note}</p><p>${ignore}</p><p style="color:#64748B;font-size:12px">${INSTITUTION}. This is an automated message. Please do not reply.</p>`,
+    text: `Hello ${to.name},
+
+${intro}
+
+${button}: ${link}
+
+${note}
+
+${ignore}
+
+${INSTITUTION}. This is an automated message. Please do not reply.`,
   }
 }
 

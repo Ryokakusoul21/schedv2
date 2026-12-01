@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Notifications.tsx"
 type: "code"
-community: "Community 63"
+community: "Community 58"
 location: "L54"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_58
 ---
 
 # Notifications()
@@ -26,4 +26,4 @@ tags:
 - [[useNotifications()]] - `calls` [EXTRACTED]
 - [[useView()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_58

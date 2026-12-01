@@ -1,23 +1,17 @@
 ---
 type: community
-members: 38
+members: 29
 ---
 
 # Community 53
 
-**Members:** 38 nodes
+**Members:** 29 nodes
 
 ## Members
-- [[@tanstackreact-query]] - concept - package.json
-- [[Ctx_4]] - code - src/lib/view.tsx
+- [[ConfirmButton()]] - code - src/components/form.tsx
 - [[DayTimetable()]] - code - src/pages/VenueDetail.tsx
 - [[DetailKey]] - code - src/hooks/useVenues.ts
-- [[ErrorState()]] - code - src/components/ui.tsx
-- [[FreeNow()]] - code - src/pages/Book.tsx
-- [[RoomScan()]] - code - src/pages/RoomScan.tsx
-- [[RoomScan.tsx]] - code - src/pages/RoomScan.tsx
-- [[Scan]] - code - src/pages/RoomScan.tsx
-- [[Skeleton()]] - code - src/components/ui.tsx
+- [[FormError()]] - code - src/components/form.tsx
 - [[Venue]] - code - src/hooks/useVenues.ts
 - [[VenueDetail()]] - code - src/pages/VenueDetail.tsx
 - [[VenueDetail.tsx]] - code - src/pages/VenueDetail.tsx
@@ -26,26 +20,23 @@ members: 38
 - [[VenueQr()]] - code - src/components/VenueQr.tsx
 - [[VenueQr.tsx]] - code - src/components/VenueQr.tsx
 - [[VenueQrDialog()]] - code - src/components/VenueQr.tsx
-- [[VenueScan()]] - code - src/pages/VenueScan.tsx
-- [[ViewProvider()]] - code - src/lib/view.tsx
-- [[ViewState]] - code - src/lib/view.tsx
+- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
+- [[VenueReservations.tsx]] - code - src/components/VenueReservations.tsx
 - [[detailKeys]] - code - src/hooks/useVenues.ts
 - [[detailLabels]] - code - src/hooks/useVenues.ts
 - [[details()]] - code - src/pages/VenueDetail.tsx
-- [[fmtTime()]] - code - src/lib/format.ts
-- [[getPosition()]] - code - src/pages/RoomScan.tsx
-- [[label]] - code - src/pages/RoomScan.tsx
+- [[photoData()]] - code - src/components/VenueEditor.tsx
+- [[print.ts]] - code - src/lib/print.ts
+- [[printDocument()]] - code - src/lib/print.ts
+- [[printRoomQr()]] - code - src/lib/print.ts
 - [[printVenueQr()]] - code - src/components/VenueQr.tsx
-- [[read()]] - code - src/lib/view.tsx
 - [[readVenueSign()]] - code - src/components/VenueQr.tsx
-- [[setView()_1]] - code - src/lib/view.tsx
+- [[save()_7]] - code - src/components/VenueEditor.tsx
 - [[statuses]] - code - src/hooks/useVenues.ts
+- [[text()_2]] - code - src/lib/print.ts
 - [[useVenueDay()]] - code - src/hooks/useVenues.ts
 - [[useVenues()]] - code - src/hooks/useVenues.ts
 - [[useVenues.ts]] - code - src/hooks/useVenues.ts
-- [[useView()]] - code - src/lib/view.tsx
-- [[view.tsx]] - code - src/lib/view.tsx
-- [[write()]] - code - src/lib/view.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -55,41 +46,31 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 48 edges to [[_COMMUNITY_Community 10]]
-- 28 edges to [[_COMMUNITY_Community 45]]
-- 19 edges to [[_COMMUNITY_Community 2]]
-- 18 edges to [[_COMMUNITY_Community 19]]
-- 18 edges to [[_COMMUNITY_Community 33]]
-- 17 edges to [[_COMMUNITY_Community 121]]
-- 11 edges to [[_COMMUNITY_Community 60]]
-- 11 edges to [[_COMMUNITY_Community 66]]
-- 11 edges to [[_COMMUNITY_Community 56]]
-- 10 edges to [[_COMMUNITY_Community 21]]
-- 10 edges to [[_COMMUNITY_Community 38]]
-- 9 edges to [[_COMMUNITY_Community 72]]
-- 8 edges to [[_COMMUNITY_Community 63]]
-- 7 edges to [[_COMMUNITY_Community 27]]
-- 6 edges to [[_COMMUNITY_Community 92]]
-- 4 edges to [[_COMMUNITY_Community 24]]
-- 4 edges to [[_COMMUNITY_Community 25]]
-- 4 edges to [[_COMMUNITY_Community 37]]
-- 3 edges to [[_COMMUNITY_Community 78]]
-- 3 edges to [[_COMMUNITY_Community 89]]
-- 3 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 18]]
+- 29 edges to [[_COMMUNITY_Community 38]]
+- 24 edges to [[_COMMUNITY_Community 10]]
+- 19 edges to [[_COMMUNITY_Community 45]]
+- 18 edges to [[_COMMUNITY_Community 66]]
+- 14 edges to [[_COMMUNITY_Community 19]]
+- 12 edges to [[_COMMUNITY_Community 7]]
+- 5 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 128]]
+- 4 edges to [[_COMMUNITY_Community 60]]
+- 3 edges to [[_COMMUNITY_Community 56]]
+- 3 edges to [[_COMMUNITY_Community 95]]
 - 2 edges to [[_COMMUNITY_Community 20]]
-- 2 edges to [[_COMMUNITY_Community 40]]
-- 2 edges to [[_COMMUNITY_Community 70]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 90]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 72]]
+- 2 edges to [[_COMMUNITY_Community 83]]
+- 2 edges to [[_COMMUNITY_Community 130]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 63]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 89]]
 
 ## Top bridge nodes
-- [[Skeleton()]] - degree 71, connects to 23 communities
-- [[@tanstackreact-query]] - degree 31, connects to 18 communities
-- [[ErrorState()]] - degree 41, connects to 11 communities
-- [[view.tsx]] - degree 22, connects to 9 communities
-- [[VenueQr.tsx]] - degree 27, connects to 8 communities
+- [[FormError()]] - degree 40, connects to 13 communities
+- [[VenueDetail.tsx]] - degree 30, connects to 9 communities
+- [[VenueQr.tsx]] - degree 27, connects to 9 communities
+- [[VenueEditor.tsx]] - degree 25, connects to 5 communities
+- [[useVenues.ts]] - degree 16, connects to 5 communities

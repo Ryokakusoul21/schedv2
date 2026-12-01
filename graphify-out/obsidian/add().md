@@ -1,8 +1,8 @@
 ---
-source_file: "src/lib/importMatch.ts"
+source_file: "src/lib/importCheck.ts"
 type: "code"
 community: "Community 22"
-location: "L91"
+location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,6 @@ tags:
 # add()
 
 ## Connections
-- [[people()]] - `contains` [EXTRACTED]
-- [[personKey()]] - `calls` [EXTRACTED]
+- [[checkImport()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_22
