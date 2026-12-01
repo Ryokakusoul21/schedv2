@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/dash.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_72
 ---
 
 # dash.tsx
@@ -23,8 +23,8 @@ tags:
 - [[Pill()]] - `contains` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[Tone_1]] - `contains` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_72

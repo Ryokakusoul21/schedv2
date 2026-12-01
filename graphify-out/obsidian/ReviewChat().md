@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ReviewChat.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 36"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_36
 ---
 
 # ReviewChat()
@@ -17,8 +17,8 @@ tags:
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[ReviewChat.tsx]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[issueKey()]] - `calls` [EXTRACTED]
 - [[questionFor()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_36

@@ -14,14 +14,14 @@ tags:
 ## Connections
 - [[@supabasesupabase-js_9]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `imports` [EXTRACTED]
-- [[cors_6]] - `contains` [EXTRACTED]
+- [[cors_7]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[env()_7]] - `contains` [EXTRACTED]
+- [[env()_8]] - `contains` [EXTRACTED]
 - [[guard.ts]] - `imports_from` [EXTRACTED]
 - [[handleRecoverPassword()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
-- [[reply_7]] - `contains` [EXTRACTED]
+- [[reply_8]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

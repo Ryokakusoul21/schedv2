@@ -1,23 +1,24 @@
 ---
 type: community
-members: 10
+members: 11
 ---
 
 # Community 25
 
-**Members:** 10 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[ExportRoom]] - code - src/lib/roomQrExport.ts
-- [[RoomQrExport]] - code - src/lib/roomQrExport.ts
-- [[RoomQrLabel]] - code - src/lib/roomQrExport.ts
-- [[allActiveRooms()]] - code - src/lib/roomQrExport.ts
-- [[generate()]] - code - src/components/BuildingQrExportDialog.tsx
-- [[loadBuildingQrExport()]] - code - src/lib/roomQrExport.ts
-- [[qrcode]] - concept - package.json
-- [[qrcode@1.5.4]] - code - package.json
-- [[roomQrExport.ts]] - code - src/lib/roomQrExport.ts
-- [[roomQrLink()]] - code - src/hooks/useStaffData.ts
+- [[BarList()]] - code - src/components/charts.tsx
+- [[ColumnChart()]] - code - src/components/charts.tsx
+- [[SavedAnswers()]] - code - src/components/SavedAnswers.tsx
+- [[aliasRow()]] - code - src/components/SavedAnswers.tsx
+- [[charts.tsx]] - code - src/components/charts.tsx
+- [[cx()_1]] - code - src/components/ui.tsx
+- [[day()]] - code - src/components/SavedAnswers.tsx
+- [[roomCode()]] - code - src/components/SavedAnswers.tsx
+- [[ruleRow()]] - code - src/components/SavedAnswers.tsx
+- [[save()_3]] - code - src/components/SavedAnswers.tsx
+- [[shown()]] - code - src/components/SavedAnswers.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -27,17 +28,31 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 71]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 89]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 35]]
+- 14 edges to [[_COMMUNITY_Community 10]]
+- 9 edges to [[_COMMUNITY_Community 2]]
+- 9 edges to [[_COMMUNITY_Community 45]]
+- 8 edges to [[_COMMUNITY_Community 72]]
+- 8 edges to [[_COMMUNITY_Community 32]]
+- 6 edges to [[_COMMUNITY_Community 60]]
+- 5 edges to [[_COMMUNITY_Community 27]]
+- 4 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 78]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 64]]
+- 3 edges to [[_COMMUNITY_Community 36]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 19]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 37]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 66]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 121]]
 
 ## Top bridge nodes
-- [[roomQrExport.ts]] - degree 12, connects to 4 communities
-- [[qrcode]] - degree 5, connects to 3 communities
-- [[roomQrLink()]] - degree 6, connects to 2 communities
-- [[loadBuildingQrExport()]] - degree 5, connects to 1 community
-- [[RoomQrExport]] - degree 2, connects to 1 community
+- [[cx()_1]] - degree 87, connects to 21 communities
+- [[SavedAnswers()]] - degree 13, connects to 4 communities
+- [[aliasRow()]] - degree 6, connects to 1 community
+- [[charts.tsx]] - degree 4, connects to 1 community
+- [[day()]] - degree 3, connects to 1 community

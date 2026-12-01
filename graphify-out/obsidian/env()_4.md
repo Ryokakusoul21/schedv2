@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/change-password/index.ts"
+source_file: "supabase/functions/import-chat/index.ts"
 type: "code"
 community: "Community 17"
 location: "L9"
@@ -12,6 +12,6 @@ tags:
 # env()
 
 ## Connections
-- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[import-chatindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

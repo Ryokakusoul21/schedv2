@@ -16,7 +16,7 @@ tags:
 - [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
 - [[Pill()]] - `calls` [EXTRACTED]
 - [[band()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[hrs()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_78

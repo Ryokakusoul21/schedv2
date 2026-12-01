@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 69"
+community: "Community 38"
 location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_69
+  - community/Community_38
 ---
 
 # Campus3D()
@@ -19,7 +19,7 @@ tags:
 - [[buildingStatusLabel()]] - `calls` [EXTRACTED]
 - [[defaultWindow()]] - `indirect_call` [INFERRED]
 - [[fmtTime()]] - `calls` [EXTRACTED]
-- [[hours()_1]] - `calls` [EXTRACTED]
+- [[hours()]] - `calls` [EXTRACTED]
 - [[set()]] - `contains` [EXTRACTED]
 - [[toIso()_1]] - `calls` [EXTRACTED]
 - [[typeLabel()]] - `calls` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 - [[useVenues()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_69
+#graphify/code #graphify/EXTRACTED #community/Community_38

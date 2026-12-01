@@ -61,7 +61,8 @@ npx supabase secrets set GEMINI_API_KEY=<key>
 # All application email is sent by Vercel API routes, not Supabase Functions.
 # Temporary-password mail uses VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY already set for the frontend, plus
 # SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER (full Workspace mailbox), SMTP_PASSWORD (its Google App Password),
-# and EMAIL_FROM (same verified mailbox). APP_URL supplies the sign-in link.
+# and EMAIL_FROM (same verified mailbox). APP_URL supplies the sign-in link. SMTP auth is used when both
+# SMTP_USER and SMTP_PASSWORD are set; omit both only when SMTP_HOST is a relay configured for unauthenticated sends.
 # To enable delivery analytics and scheduled notification emails, also set server-only SUPABASE_SERVICE_ROLE_KEY and CRON_SECRET
 # in Vercel; CRON_SECRET must match the Supabase Vault cron_secret. Never use a VITE_ prefix for either secret.
 # Google App Passwords require 2-Step Verification and may be restricted by Workspace administrator policy.

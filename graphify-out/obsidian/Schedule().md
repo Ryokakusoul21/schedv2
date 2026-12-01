@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Schedule.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 45"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_45
 ---
 
 # Schedule()
@@ -22,9 +22,9 @@ tags:
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[close()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useDeptClasses()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_45

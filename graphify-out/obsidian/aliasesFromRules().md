@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 5"
+community: "Community 22"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_22
 ---
 
 # aliasesFromRules()
@@ -18,4 +18,4 @@ tags:
 - [[importNorm()]] - `calls` [EXTRACTED]
 - [[test-import-learning.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_22

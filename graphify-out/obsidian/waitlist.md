@@ -19,6 +19,6 @@ tags:
 - [[leave_waitlist()]] - `writes_to` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 - [[release_no_shows()]] - `writes_to` [EXTRACTED]
-- [[rooms_2]] - `references` [EXTRACTED]
+- [[rooms_3]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

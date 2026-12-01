@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[0011_department_schedules.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_16

@@ -19,7 +19,7 @@ tags:
 - [[imp]] - `writes_to` [EXTRACTED]
 - [[n_other]] - `writes_to` [EXTRACTED]
 - [[n_other, n_adhoc]] - `writes_to` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 - [[schedule_imports]] - `writes_to` [EXTRACTED]
 - [[sem]] - `writes_to` [EXTRACTED]
 - [[v_room]] - `writes_to` [EXTRACTED]

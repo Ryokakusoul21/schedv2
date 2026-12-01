@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-all.mjs"
 type: "code"
-community: "Community 55"
+community: "Community 62"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_62
 ---
 
 # test-import-all.mjs
@@ -18,6 +18,6 @@ tags:
 - [[n()]] - `indirect_call` [INFERRED]
 - [[ref_node_child_process]] - `imports_from` [EXTRACTED]
 - [[results_1]] - `contains` [EXTRACTED]
-- [[run()_1]] - `contains` [EXTRACTED]
+- [[run()_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_62

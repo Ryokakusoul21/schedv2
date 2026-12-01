@@ -15,7 +15,7 @@ tags:
 - [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[rn]] - `writes_to` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 - [[waitlist]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

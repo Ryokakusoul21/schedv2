@@ -1,18 +1,18 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 4"
+community: "Community 1"
 location: "L130"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_1
 ---
 
 # say()
 
 ## Connections
 - [[ImportReview()]] - `contains` [EXTRACTED]
-- [[send()_1]] - `calls` [EXTRACTED]
+- [[send()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_1

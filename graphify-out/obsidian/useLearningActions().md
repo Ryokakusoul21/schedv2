@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useSchedule.ts"
 type: "code"
-community: "Community 10"
+community: "Community 7"
 location: "L105"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_7
 ---
 
 # useLearningActions()
@@ -17,4 +17,4 @@ tags:
 - [[rpc()_3]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_7

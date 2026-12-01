@@ -18,6 +18,6 @@ tags:
 - [[credentials.ts]] - `contains` [EXTRACTED]
 - [[reply()]] - `calls` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports` [EXTRACTED]
-- [[setActive()_1]] - `calls` [EXTRACTED]
+- [[setActive()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_43

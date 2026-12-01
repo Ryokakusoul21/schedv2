@@ -15,6 +15,6 @@ tags:
 - [[0005_ai_features.sql]] - `contains` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_29

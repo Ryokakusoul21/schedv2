@@ -24,6 +24,5 @@ tags:
 - [[strict]] - `contains` [EXTRACTED]
 - [[target]] - `contains` [EXTRACTED]
 - [[tsconfig.json]] - `contains` [EXTRACTED]
-- [[types]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_65

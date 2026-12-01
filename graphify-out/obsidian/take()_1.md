@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/BuildingDialog.tsx"
+source_file: "src/components/FileDrop.tsx"
 type: "code"
-community: "Community 71"
-location: "L35"
+community: "Community 38"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_38
 ---
 
 # take()
 
 ## Connections
-- [[BuildingDialog()]] - `contains` [EXTRACTED]
+- [[FileDrop()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_38

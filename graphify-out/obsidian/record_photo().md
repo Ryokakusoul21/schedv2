@@ -22,6 +22,6 @@ tags:
 - [[public]] - `reads_from` [EXTRACTED]
 - [[rn]] - `writes_to` [EXTRACTED]
 - [[room_photos]] - `writes_to` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

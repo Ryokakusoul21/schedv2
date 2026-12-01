@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[flag()]] - `contains` [EXTRACTED]
 - [[import-accuracy.mjs]] - `imports` [EXTRACTED]
 - [[import-report-harness.tsx]] - `imports` [EXTRACTED]

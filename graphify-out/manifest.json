@@ -1500,9 +1500,9 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1795070494.0994904,
-    "seen": 1796018472.9975321,
-    "ast_hash": "6491de6c7835df3acaf1c94c0b6c4a2f",
+    "mtime": 1796142250.3209355,
+    "seen": 1796143586.3222187,
+    "ast_hash": "1462a69284a0bd369d452bd73b6319f6",
     "semantic_hash": ""
   },
   "vite.config.ts": {
@@ -1524,9 +1524,9 @@
     "semantic_hash": ""
   },
   "docs/DECISIONS.md": {
-    "mtime": 1796135188.4710999,
-    "seen": 1796135242.203403,
-    "ast_hash": "6407dd6ab5a37f072c208e93d37ef783",
+    "mtime": 1796143565.5980735,
+    "seen": 1796143586.3222187,
+    "ast_hash": "e48c8c25730b04fd75a834dc891541a6",
     "semantic_hash": ""
   },
   "docs/PROJECT_MAP.md": {
@@ -1536,9 +1536,9 @@
     "semantic_hash": ""
   },
   "docs/SETUP.md": {
-    "mtime": 1796139899.3040493,
-    "seen": 1796141771.2587566,
-    "ast_hash": "71d7dba94fbc2bca2b0614441398540c",
+    "mtime": 1796143565.599075,
+    "seen": 1796143586.3222187,
+    "ast_hash": "2233cf082f35af9268998990a41b7c02",
     "semantic_hash": ""
   },
   "docs/activity-log.md": {
@@ -1722,9 +1722,9 @@
     "semantic_hash": ""
   },
   "api/_lib/gmail.ts": {
-    "mtime": 1796135088.958252,
-    "seen": 1796135242.203403,
-    "ast_hash": "6bc54ce12b4195bbe06189ee1c9a0d81",
+    "mtime": 1796143522.8841596,
+    "seen": 1796143586.3222187,
+    "ast_hash": "eaaabde2d6e8ce2773edea83cbd69646",
     "semantic_hash": ""
   },
   "api/deliver-notification-emails.ts": {
@@ -1737,6 +1737,12 @@
     "mtime": 1796139812.5009203,
     "seen": 1796141771.2587566,
     "ast_hash": "fc3068fb1b13d4ce4fb43b177d5d22b0",
+    "semantic_hash": ""
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1796142250.2550461,
+    "seen": 1796143586.3222187,
+    "ast_hash": "11ecfcbd6f7344db8ce9e9ae76e70a6c",
     "semantic_hash": ""
   },
   "package-lock.json": {

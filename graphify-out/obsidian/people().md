@@ -12,9 +12,9 @@ tags:
 # people()
 
 ## Connections
-- [[add()_1]] - `contains` [EXTRACTED]
+- [[add()]] - `contains` [EXTRACTED]
 - [[buildImport()]] - `calls` [EXTRACTED]
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_22

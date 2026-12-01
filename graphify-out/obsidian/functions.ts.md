@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/functions.ts"
 type: "code"
-community: "Community 56"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_66
 ---
 
 # functions.ts
@@ -28,4 +28,4 @@ tags:
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_66

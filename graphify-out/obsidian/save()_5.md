@@ -1,17 +1,18 @@
 ---
-source_file: "src/pages/Calendar.tsx"
+source_file: "src/components/FloorDialog.tsx"
 type: "code"
-community: "Community 45"
-location: "L28"
+community: "Community 38"
+location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_38
 ---
 
 # save()
 
 ## Connections
-- [[EntryDialog()]] - `contains` [EXTRACTED]
+- [[FloorDialog()]] - `contains` [EXTRACTED]
+- [[campusError()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_38

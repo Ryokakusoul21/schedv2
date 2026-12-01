@@ -33,7 +33,7 @@ members: 33
 - [[rank_rooms()_3]] - code - supabase/migrations/0028_assistant_suggestions.sql
 - [[room_status_now()]] - code - supabase/migrations/0001_core.sql
 - [[room_unavailable_t]] - code - supabase/migrations/0009_campus_structure.sql
-- [[rooms_2]] - code - supabase/migrations/0001_core.sql
+- [[rooms_3]] - code - supabase/migrations/0001_core.sql
 - [[rooms_sync()]] - code - supabase/migrations/0009_campus_structure.sql
 - [[rooms_sync_t]] - code - supabase/migrations/0009_campus_structure.sql
 - [[s]] - code
@@ -59,7 +59,7 @@ SORT file.name ASC
 - 1 edge to [[_COMMUNITY_Community 129]]
 
 ## Top bridge nodes
-- [[rooms_2]] - degree 58, connects to 6 communities
+- [[rooms_3]] - degree 58, connects to 6 communities
 - [[buildings_1]] - degree 21, connects to 5 communities
 - [[0009_campus_structure.sql]] - degree 15, connects to 3 communities
 - [[book_room()_5]] - degree 10, connects to 3 communities

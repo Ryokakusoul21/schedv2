@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-ai.mjs"
+source_file: "scripts/test-ui.mjs"
 type: "code"
-community: "Community 52"
-location: "L147"
+community: "Community 48"
+location: "L87"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_52
+  - community/Community_48
 ---
 
 # ctx
 
 ## Connections
-- [[test-ai.mjs]] - `contains` [EXTRACTED]
+- [[test-ui.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_52
+#graphify/code #graphify/EXTRACTED #community/Community_48

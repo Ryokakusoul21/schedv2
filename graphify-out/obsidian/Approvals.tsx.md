@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 121"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_45
 ---
 
 # Approvals.tsx
@@ -15,7 +15,7 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Approvals]] - `imports_from` [EXTRACTED]
-- [[Approvals()]] - `contains` [EXTRACTED]
+- [[Approvals()_1]] - `contains` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Card()]] - `imports` [EXTRACTED]
 - [[ConfirmButton()]] - `imports` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[useRevokeProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_121
+#graphify/code #graphify/EXTRACTED #community/Community_45

@@ -20,7 +20,7 @@ tags:
 - [[SCHEDULE_SYSTEM]] - `contains` [EXTRACTED]
 - [[ScheduleKind]] - `contains` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
-- [[cleanText()]] - `imports` [EXTRACTED]
+- [[cleanText()_1]] - `imports` [EXTRACTED]
 - [[decodeBase64()]] - `contains` [EXTRACTED]
 - [[matchRoom()]] - `imports` [EXTRACTED]
 - [[normalizeTime()]] - `imports` [EXTRACTED]
@@ -32,6 +32,6 @@ tags:
 - [[submit-photoindex.ts]] - `imports_from` [EXTRACTED]
 - [[test-ai.mjs]] - `imports_from` [EXTRACTED]
 - [[test-live-schedule.mjs]] - `imports_from` [EXTRACTED]
-- [[zod_7]] - `imports_from` [EXTRACTED]
+- [[zod_8]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_6

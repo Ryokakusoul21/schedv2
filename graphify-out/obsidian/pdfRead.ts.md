@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/pdfRead.ts"
 type: "code"
-community: "Community 7"
+community: "Community 1"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_1
 ---
 
 # pdfRead.ts
@@ -20,9 +20,9 @@ tags:
 - [[import-review-harness.tsx]] - `imports_from` [EXTRACTED]
 - [[looksScanned()]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
-- [[pdfjs-dist_1]] - `dynamic_import` [EXTRACTED]
+- [[pdfjs-dist]] - `dynamic_import` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[readSchedulePdf()]] - `contains` [EXTRACTED]
 - [[renderPageImages()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_1

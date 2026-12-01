@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[cy()]] - `calls` [EXTRACTED]
-- [[find()]] - `contains` [EXTRACTED]
+- [[find()_1]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `contains` [EXTRACTED]
 - [[readPage()]] - `calls` [EXTRACTED]
 

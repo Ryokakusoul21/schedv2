@@ -24,7 +24,7 @@ tags:
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 - [[v]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

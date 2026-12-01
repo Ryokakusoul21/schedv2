@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[RegistrarDashboard()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[hourLabel()_1]] - `calls` [EXTRACTED]
 - [[hourLong()]] - `indirect_call` [INFERRED]
 

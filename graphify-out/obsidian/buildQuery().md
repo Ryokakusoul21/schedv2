@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[addDays()_2]] - `calls` [EXTRACTED]
 - [[ask()]] - `contains` [EXTRACTED]
-- [[cleanText()]] - `calls` [EXTRACTED]
+- [[cleanText()_1]] - `calls` [EXTRACTED]
 - [[describeDate()]] - `calls` [EXTRACTED]
 - [[handleNlp()]] - `calls` [EXTRACTED]
 - [[iso()]] - `calls` [EXTRACTED]

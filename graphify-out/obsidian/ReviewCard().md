@@ -18,7 +18,7 @@ tags:
 - [[PhotoReview()]] - `calls` [EXTRACTED]
 - [[PhotoReview.tsx]] - `contains` [EXTRACTED]
 - [[Picture()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[decide()]] - `contains` [EXTRACTED]
 - [[useReviewPhoto()]] - `calls` [EXTRACTED]
 

@@ -21,7 +21,7 @@ tags:
 - [[cfgOpus]] - `contains` [EXTRACTED]
 - [[check-gemini-model.mjs]] - `imports_from` [EXTRACTED]
 - [[checkGeminiModel()]] - `imports` [EXTRACTED]
-- [[ctx_2]] - `contains` [EXTRACTED]
+- [[ctx_3]] - `contains` [EXTRACTED]
 - [[deps()]] - `contains` [EXTRACTED]
 - [[dk()]] - `contains` [EXTRACTED]
 - [[fakeClient()]] - `contains` [EXTRACTED]
@@ -41,7 +41,7 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_os]] - `imports_from` [EXTRACTED]
 - [[ref_node_path]] - `imports_from` [EXTRACTED]
-- [[rooms_7]] - `contains` [EXTRACTED]
+- [[rooms_9]] - `contains` [EXTRACTED]
 - [[routeFromQr()]] - `imports` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
 - [[schedule.ts]] - `imports_from` [EXTRACTED]
@@ -50,6 +50,6 @@ tags:
 - [[tableToCsv()]] - `imports` [EXTRACTED]
 - [[test()_4]] - `contains` [EXTRACTED]
 - [[write-excel-file]] - `imports_from` [EXTRACTED]
-- [[zod_7]] - `imports_from` [EXTRACTED]
+- [[zod_8]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_52

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/auth.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 33"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_33
 ---
 
 # useAuth()
@@ -18,7 +18,7 @@ tags:
 - [[App.tsx]] - `imports` [EXTRACTED]
 - [[AppShell()]] - `calls` [EXTRACTED]
 - [[AppShell.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Avatar()]] - `calls` [EXTRACTED]
 - [[AvatarEditor.tsx]] - `imports` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[usePhotos.ts]] - `imports` [EXTRACTED]
 - [[view.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_33

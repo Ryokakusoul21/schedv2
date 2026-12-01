@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-review.mjs"
+source_file: "src/lib/pdfGrid.ts"
 type: "code"
-community: "Community 36"
-location: "L26"
+community: "Community 12"
+location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_12
 ---
 
 # find()
 
 ## Connections
-- [[test-import-review.mjs]] - `contains` [EXTRACTED]
+- [[readLegend()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_12

@@ -12,7 +12,7 @@ tags:
 # useProvisional()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[HeadDashboard()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]

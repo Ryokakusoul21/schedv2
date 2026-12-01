@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 60"
+community: "Community 33"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_33
 ---
 
 # configured
@@ -16,4 +16,4 @@ tags:
 - [[auth.tsx]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_33

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/NotificationPanel.tsx"
 type: "code"
-community: "Community 63"
+community: "Community 60"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_60
 ---
 
 # ago()
@@ -15,4 +15,4 @@ tags:
 - [[NotificationPanel()]] - `calls` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_60

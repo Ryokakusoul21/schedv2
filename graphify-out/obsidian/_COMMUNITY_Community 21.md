@@ -56,31 +56,30 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 121]]
-- 14 edges to [[_COMMUNITY_Community 60]]
-- 12 edges to [[_COMMUNITY_Community 10]]
-- 8 edges to [[_COMMUNITY_Community 53]]
+- 14 edges to [[_COMMUNITY_Community 33]]
+- 11 edges to [[_COMMUNITY_Community 10]]
+- 10 edges to [[_COMMUNITY_Community 53]]
+- 9 edges to [[_COMMUNITY_Community 45]]
+- 7 edges to [[_COMMUNITY_Community 121]]
 - 5 edges to [[_COMMUNITY_Community 92]]
 - 4 edges to [[_COMMUNITY_Community 66]]
+- 3 edges to [[_COMMUNITY_Community 60]]
 - 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 19]]
 - 2 edges to [[_COMMUNITY_Community 20]]
-- 2 edges to [[_COMMUNITY_Community 33]]
 - 2 edges to [[_COMMUNITY_Community 27]]
-- 2 edges to [[_COMMUNITY_Community 85]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 38]]
-- 2 edges to [[_COMMUNITY_Community 71]]
-- 2 edges to [[_COMMUNITY_Community 69]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 37]]
+- 2 edges to [[_COMMUNITY_Community 24]]
 - 2 edges to [[_COMMUNITY_Community 72]]
 - 2 edges to [[_COMMUNITY_Community 63]]
 - 2 edges to [[_COMMUNITY_Community 91]]
 - 2 edges to [[_COMMUNITY_Community 64]]
 - 2 edges to [[_COMMUNITY_Community 49]]
-- 1 edge to [[_COMMUNITY_Community 131]]
 
 ## Top bridge nodes
-- [[App.tsx]] - degree 82, connects to 21 communities
+- [[App.tsx]] - degree 82, connects to 20 communities
 - [[App()]] - degree 35, connects to 5 communities
-- [[Home()]] - degree 9, connects to 1 community
+- [[Home()]] - degree 9, connects to 2 communities
 - [[NoAccess()]] - degree 6, connects to 1 community
 - [[BookingAccess()]] - degree 5, connects to 1 community

@@ -15,7 +15,7 @@ tags:
 - [[Accounts()]] - `calls` [EXTRACTED]
 - [[Activity()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
+- [[Approvals()]] - `calls` [EXTRACTED]
 - [[Attention()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
 - [[Mix()]] - `calls` [EXTRACTED]
@@ -25,7 +25,7 @@ tags:
 - [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
 - [[Rooms()]] - `calls` [EXTRACTED]
 - [[Utilization()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_72

@@ -1,18 +1,18 @@
 ---
-source_file: "src/lib/importCheck.ts"
+source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 42"
-location: "L15"
+community: "Community 38"
+location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_38
 ---
 
 # hours()
 
 ## Connections
-- [[checkImport()]] - `calls` [EXTRACTED]
-- [[importCheck.ts]] - `contains` [EXTRACTED]
+- [[Campus3D()]] - `calls` [EXTRACTED]
+- [[Campus3D.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_38

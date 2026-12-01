@@ -1,26 +1,25 @@
 ---
 type: community
-members: 13
+members: 12
 ---
 
 # Community 24
 
-**Members:** 13 nodes
+**Members:** 12 nodes
 
 ## Members
-- [[2026-11-22 · Find a room redesign]] - document - docs/DECISIONS.md
-- [[BookArgs]] - code - src/hooks/useBooking.ts
-- [[FindArgs]] - code - src/hooks/useBooking.ts
-- [[SeriesResult]] - code - src/hooks/useBooking.ts
-- [[WaitRow]] - code - src/hooks/useBooking.ts
-- [[rpc()_1]] - code - src/hooks/useBooking.ts
-- [[useBook()]] - code - src/hooks/useBooking.ts
-- [[useBooking.ts]] - code - src/hooks/useBooking.ts
-- [[useCancelBooking()]] - code - src/hooks/useBooking.ts
-- [[useEquipmentOptions()]] - code - src/hooks/useBooking.ts
-- [[useFindRooms()]] - code - src/hooks/useBooking.ts
-- [[useJoinWaitlist()]] - code - src/hooks/useBooking.ts
-- [[useLeaveWaitlist()]] - code - src/hooks/useBooking.ts
+- [[Departments()]] - code - src/pages/Departments.tsx
+- [[Departments.tsx]] - code - src/pages/Departments.tsx
+- [[Person]] - code - src/pages/Departments.tsx
+- [[PersonPicker()]] - code - src/pages/Departments.tsx
+- [[RANK]] - code - src/pages/Departments.tsx
+- [[STATUS_LABEL]] - code - src/pages/Departments.tsx
+- [[Status_1]] - code - src/pages/Departments.tsx
+- [[add()_1]] - code - src/pages/Departments.tsx
+- [[choose()]] - code - src/pages/Departments.tsx
+- [[pick()_1]] - code - src/pages/Departments.tsx
+- [[statusOf()]] - code - src/pages/Departments.tsx
+- [[usePeople()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,17 +29,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 10]]
+- 8 edges to [[_COMMUNITY_Community 10]]
 - 6 edges to [[_COMMUNITY_Community 45]]
-- 4 edges to [[_COMMUNITY_Community 56]]
-- 4 edges to [[_COMMUNITY_Community 58]]
-- 3 edges to [[_COMMUNITY_Community 85]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 0]]
+- 5 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 3 edges to [[_COMMUNITY_Community 75]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[useBooking.ts]] - degree 22, connects to 5 communities
-- [[useFindRooms()]] - degree 7, connects to 3 communities
-- [[useJoinWaitlist()]] - degree 4, connects to 2 communities
-- [[useEquipmentOptions()]] - degree 3, connects to 2 communities
-- [[useBook()]] - degree 4, connects to 1 community
+- [[Departments.tsx]] - degree 29, connects to 10 communities
+- [[Departments()]] - degree 16, connects to 6 communities
+- [[usePeople()]] - degree 4, connects to 1 community

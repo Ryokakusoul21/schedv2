@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
 - [[Stats()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_72

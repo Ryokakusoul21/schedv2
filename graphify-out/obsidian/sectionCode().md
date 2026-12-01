@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[buildImport()]] - `calls` [EXTRACTED]
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]
 - [[test-import-match.mjs]] - `imports` [EXTRACTED]
 

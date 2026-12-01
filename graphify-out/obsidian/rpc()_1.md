@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 24"
+community: "Community 45"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_45
 ---
 
 # rpc()
@@ -19,4 +19,4 @@ tags:
 - [[useJoinWaitlist()]] - `calls` [EXTRACTED]
 - [[useLeaveWaitlist()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_45

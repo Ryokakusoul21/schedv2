@@ -12,7 +12,7 @@ tags:
 # walk-in/index.ts
 
 ## Connections
-- [[cors_9]] - `contains` [EXTRACTED]
+- [[cors_10]] - `contains` [EXTRACTED]
 - [[json()_2]] - `contains` [EXTRACTED]
 - [[metres()]] - `contains` [EXTRACTED]
 - [[onCampus()]] - `contains` [EXTRACTED]

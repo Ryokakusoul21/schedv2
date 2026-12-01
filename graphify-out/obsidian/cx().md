@@ -1,103 +1,18 @@
 ---
-source_file: "src/components/ui.tsx"
+source_file: "src/lib/pdfGrid.ts"
 type: "code"
-community: "Community 10"
-location: "L4"
+community: "Community 12"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_12
 ---
 
 # cx()
 
 ## Connections
-- [[Accounts()]] - `calls` [EXTRACTED]
-- [[Analytics.tsx]] - `imports` [EXTRACTED]
-- [[AppShell()]] - `calls` [EXTRACTED]
-- [[AppShell.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()_1]] - `calls` [EXTRACTED]
-- [[AssistantChat()]] - `calls` [EXTRACTED]
-- [[AssistantChat.tsx]] - `imports` [EXTRACTED]
-- [[Attention()]] - `calls` [EXTRACTED]
-- [[AvailabilityLabel()]] - `calls` [EXTRACTED]
-- [[Book()]] - `calls` [EXTRACTED]
-- [[Book.tsx]] - `imports` [EXTRACTED]
-- [[Bookings()]] - `calls` [EXTRACTED]
-- [[Bookings.tsx]] - `imports` [EXTRACTED]
-- [[BoxSymbol()]] - `calls` [EXTRACTED]
-- [[BuildingDetail()]] - `calls` [EXTRACTED]
-- [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
-- [[BuildingStatus()]] - `calls` [EXTRACTED]
-- [[Buildings.tsx]] - `imports` [EXTRACTED]
-- [[Button()]] - `calls` [EXTRACTED]
-- [[CampusFloorPicker()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
-- [[ColumnChart()]] - `calls` [EXTRACTED]
-- [[DepartmentSchedules.tsx]] - `imports` [EXTRACTED]
-- [[DeptCard()]] - `calls` [EXTRACTED]
-- [[Empty()]] - `calls` [EXTRACTED]
-- [[FileDrop()]] - `calls` [EXTRACTED]
-- [[FileDrop.tsx]] - `imports` [EXTRACTED]
-- [[FloorPlan.tsx]] - `imports` [EXTRACTED]
-- [[FloorPlanEditor()]] - `calls` [EXTRACTED]
-- [[FloorPlanScene()]] - `calls` [EXTRACTED]
-- [[FloorPlanScene.tsx]] - `imports` [EXTRACTED]
-- [[FreeNow()]] - `calls` [EXTRACTED]
-- [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
-- [[Heatmap()]] - `calls` [EXTRACTED]
-- [[ImportReview()]] - `calls` [EXTRACTED]
-- [[ImportReview.tsx]] - `imports` [EXTRACTED]
-- [[Meter()]] - `calls` [EXTRACTED]
-- [[MoreSheet()]] - `calls` [EXTRACTED]
-- [[NotificationPanel()]] - `calls` [EXTRACTED]
-- [[NotificationPanel.tsx]] - `imports` [EXTRACTED]
-- [[Notifications()]] - `calls` [EXTRACTED]
-- [[Notifications.tsx]] - `imports` [EXTRACTED]
-- [[Panel()]] - `calls` [EXTRACTED]
-- [[PeakHours()]] - `calls` [EXTRACTED]
-- [[PendingApprovals()]] - `calls` [EXTRACTED]
-- [[PhotoReview.tsx]] - `imports` [EXTRACTED]
-- [[PhotoRow()]] - `calls` [EXTRACTED]
-- [[RecentActivity()]] - `calls` [EXTRACTED]
-- [[RegistrarDashboard()]] - `calls` [EXTRACTED]
-- [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
-- [[ReviewCard()]] - `calls` [EXTRACTED]
-- [[ReviewChat()]] - `calls` [EXTRACTED]
-- [[ReviewChat.tsx]] - `imports` [EXTRACTED]
-- [[ReviewTyping()]] - `calls` [EXTRACTED]
-- [[ReviewTyping.tsx]] - `imports` [EXTRACTED]
-- [[RoomCards()]] - `calls` [EXTRACTED]
-- [[RoomDirectory.tsx]] - `imports` [EXTRACTED]
-- [[RoomScan()]] - `calls` [EXTRACTED]
-- [[RoomScan.tsx]] - `imports` [EXTRACTED]
-- [[RoomSymbol()]] - `calls` [EXTRACTED]
-- [[RoomTimeline()]] - `calls` [EXTRACTED]
-- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
-- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
-- [[Rooms()]] - `calls` [EXTRACTED]
-- [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
-- [[Schedule()]] - `calls` [EXTRACTED]
-- [[Schedule.tsx]] - `imports` [EXTRACTED]
-- [[ScheduleImport()]] - `calls` [EXTRACTED]
-- [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[Skeleton()]] - `calls` [EXTRACTED]
-- [[Stat()_1]] - `calls` [EXTRACTED]
-- [[StatCard()]] - `calls` [EXTRACTED]
-- [[StatusDot()]] - `calls` [EXTRACTED]
-- [[TimetableDialog()]] - `calls` [EXTRACTED]
-- [[TimetableDialog.tsx]] - `imports` [EXTRACTED]
-- [[TimetableModal()]] - `calls` [EXTRACTED]
-- [[Users()]] - `calls` [EXTRACTED]
-- [[Users.tsx]] - `imports` [EXTRACTED]
-- [[Utilization()]] - `calls` [EXTRACTED]
-- [[WeekGrid()]] - `calls` [EXTRACTED]
-- [[aliasRow()]] - `calls` [EXTRACTED]
-- [[charts.tsx]] - `imports` [EXTRACTED]
-- [[dash.tsx]] - `imports` [EXTRACTED]
-- [[drawItem()]] - `calls` [EXTRACTED]
-- [[link()]] - `calls` [EXTRACTED]
-- [[ruleRow()]] - `calls` [EXTRACTED]
-- [[ui.tsx]] - `contains` [EXTRACTED]
+- [[pdfGrid.ts]] - `contains` [EXTRACTED]
+- [[readPage()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_12

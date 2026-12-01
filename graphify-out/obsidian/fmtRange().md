@@ -12,7 +12,7 @@ tags:
 # fmtRange()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[AssistantChat()]] - `calls` [EXTRACTED]
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]

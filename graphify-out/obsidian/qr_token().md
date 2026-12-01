@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[0002_qr_walkin.sql]] - `contains` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_26

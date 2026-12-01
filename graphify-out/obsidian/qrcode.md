@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 25"
+community: "Community 61"
 location: "L25"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_61
 ---
 
 # qrcode
@@ -18,4 +18,4 @@ tags:
 - [[qrcode@1.5.4]] - `declares` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_25
+#graphify/concept #graphify/EXTRACTED #community/Community_61

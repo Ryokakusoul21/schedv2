@@ -27,7 +27,7 @@ tags:
 - [[imagescript_1]] - `imports` [EXTRACTED]
 - [[name]] - `contains` [EXTRACTED]
 - [[nodemailer]] - `imports` [EXTRACTED]
-- [[pdfjs-dist]] - `imports` [EXTRACTED]
+- [[pdfjs-dist_1]] - `imports` [EXTRACTED]
 - [[postcss]] - `imports` [EXTRACTED]
 - [[private]] - `contains` [EXTRACTED]
 - [[qr-scanner_1]] - `imports` [EXTRACTED]
@@ -44,6 +44,6 @@ tags:
 - [[vite]] - `imports` [EXTRACTED]
 - [[vite-plugin-pwa]] - `imports` [EXTRACTED]
 - [[write-excel-file]] - `imports` [EXTRACTED]
-- [[zod_7]] - `imports` [EXTRACTED]
+- [[zod_8]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_35

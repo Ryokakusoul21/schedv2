@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Schedule.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 45"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_45
 ---
 
 # close()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Schedule()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_45

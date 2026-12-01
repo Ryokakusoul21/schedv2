@@ -12,7 +12,7 @@ tags:
 # fmtDate()
 
 ## Connections
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[Attention()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard()]] - `calls` [EXTRACTED]

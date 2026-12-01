@@ -1,32 +1,42 @@
 ---
 type: community
-members: 19
+members: 29
 ---
 
 # Community 56
 
-**Members:** 19 nodes
+**Members:** 29 nodes
 
 ## Members
-- [[dot-constructor()_2]] - code - src/lib/functions.ts
+- [[2026-11-22 · Find a room redesign]] - document - docs/DECISIONS.md
 - [[AssistantChat.tsx]] - code - src/components/AssistantChat.tsx
 - [[AssistantReply]] - code - src/hooks/useAssistant.ts
+- [[Book.tsx]] - code - src/pages/Book.tsx
+- [[BookArgs]] - code - src/hooks/useBooking.ts
 - [[BookingExtras]] - code - src/components/RoomTimeline.tsx
+- [[DISCOVERY_VIEWS]] - code - src/pages/Book.tsx
+- [[DirectTimes()]] - code - src/pages/Book.tsx
 - [[EXAMPLES_1]] - code - src/components/AssistantChat.tsx
+- [[FindArgs]] - code - src/hooks/useBooking.ts
 - [[FindResult]] - code - src/hooks/useBooking.ts
 - [[Focus]] - code - src/components/RoomTimeline.tsx
 - [[FoundRoom]] - code - src/hooks/useBooking.ts
-- [[FunctionError]] - code - src/lib/functions.ts
 - [[Msg]] - code - src/components/AssistantChat.tsx
 - [[Props]] - code - src/components/AssistantChat.tsx
 - [[Props_1]] - code - src/components/RoomResults.tsx
 - [[ResolvedQuery_1]] - code - src/hooks/useAssistant.ts
+- [[RoomResults()]] - code - src/components/RoomResults.tsx
+- [[RoomResults.tsx]] - code - src/components/RoomResults.tsx
+- [[SchedulingCopilot.tsx]] - code - src/components/SchedulingCopilot.tsx
+- [[SeriesResult]] - code - src/hooks/useBooking.ts
 - [[Turn]] - code - src/hooks/useAssistant.ts
+- [[WaitRow]] - code - src/hooks/useBooking.ts
 - [[askAssistant()]] - code - src/hooks/useAssistant.ts
-- [[callFunction()]] - code - src/lib/functions.ts
-- [[functions.ts]] - code - src/lib/functions.ts
-- [[toWindow()]] - code - src/components/AssistantChat.tsx
 - [[useAssistant.ts]] - code - src/hooks/useAssistant.ts
+- [[useBooking.ts]] - code - src/hooks/useBooking.ts
+- [[useEquipmentOptions()]] - code - src/hooks/useBooking.ts
+- [[useFindRooms()]] - code - src/hooks/useBooking.ts
+- [[useJoinWaitlist()]] - code - src/hooks/useBooking.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,25 +46,27 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_Community 10]]
-- 7 edges to [[_COMMUNITY_Community 53]]
-- 6 edges to [[_COMMUNITY_Community 58]]
-- 5 edges to [[_COMMUNITY_Community 7]]
+- 38 edges to [[_COMMUNITY_Community 2]]
+- 25 edges to [[_COMMUNITY_Community 10]]
+- 19 edges to [[_COMMUNITY_Community 45]]
+- 11 edges to [[_COMMUNITY_Community 53]]
+- 9 edges to [[_COMMUNITY_Community 121]]
 - 5 edges to [[_COMMUNITY_Community 66]]
-- 4 edges to [[_COMMUNITY_Community 85]]
-- 4 edges to [[_COMMUNITY_Community 24]]
-- 3 edges to [[_COMMUNITY_Community 2]]
-- 3 edges to [[_COMMUNITY_Community 27]]
-- 3 edges to [[_COMMUNITY_Community 45]]
+- 5 edges to [[_COMMUNITY_Community 38]]
+- 4 edges to [[_COMMUNITY_Community 32]]
+- 4 edges to [[_COMMUNITY_Community 60]]
+- 4 edges to [[_COMMUNITY_Community 33]]
+- 3 edges to [[_COMMUNITY_Community 92]]
+- 2 edges to [[_COMMUNITY_Community 18]]
 - 2 edges to [[_COMMUNITY_Community 23]]
+- 2 edges to [[_COMMUNITY_Community 25]]
 - 2 edges to [[_COMMUNITY_Community 90]]
-- 2 edges to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 121]]
-- 1 edge to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 0]]
 
 ## Top bridge nodes
-- [[AssistantChat.tsx]] - degree 37, connects to 9 communities
-- [[functions.ts]] - degree 15, connects to 7 communities
-- [[callFunction()]] - degree 14, connects to 7 communities
-- [[FunctionError]] - degree 7, connects to 3 communities
-- [[FoundRoom]] - degree 6, connects to 3 communities
+- [[Book.tsx]] - degree 69, connects to 12 communities
+- [[AssistantChat.tsx]] - degree 37, connects to 8 communities
+- [[RoomResults.tsx]] - degree 21, connects to 6 communities
+- [[SchedulingCopilot.tsx]] - degree 11, connects to 6 communities
+- [[useBooking.ts]] - degree 22, connects to 4 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/pdfRead.ts"
 type: "code"
-community: "Community 7"
+community: "Community 1"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_1
 ---
 
 # readSchedulePdf()
@@ -20,7 +20,7 @@ tags:
 - [[mount()_1]] - `calls` [EXTRACTED]
 - [[onFile()_1]] - `calls` [EXTRACTED]
 - [[pdfRead.ts]] - `contains` [EXTRACTED]
-- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_1

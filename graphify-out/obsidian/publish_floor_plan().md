@@ -18,6 +18,6 @@ tags:
 - [[floor_plan_drafts]] - `reads_from` [EXTRACTED]
 - [[floor_plan_layouts]] - `writes_to` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

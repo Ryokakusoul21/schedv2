@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/admin-create-user/index.ts"
+source_file: "supabase/functions/change-password/index.ts"
 type: "code"
 community: "Community 17"
 location: "L11"
@@ -12,6 +12,6 @@ tags:
 # reply
 
 ## Connections
-- [[admin-create-userindex.ts]] - `contains` [EXTRACTED]
+- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

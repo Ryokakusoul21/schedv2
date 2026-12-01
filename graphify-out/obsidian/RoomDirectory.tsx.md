@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomDirectory.tsx"
 type: "code"
-community: "Community 85"
+community: "Community 2"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_85
+  - community/Community_2
 ---
 
 # RoomDirectory.tsx
@@ -29,12 +29,12 @@ tags:
 - [[Reservation()]] - `contains` [EXTRACTED]
 - [[Room]] - `imports` [EXTRACTED]
 - [[canReserve()]] - `contains` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
-- [[floorName()_2]] - `contains` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
+- [[floorName()]] - `contains` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[isRoomFree()]] - `imports` [EXTRACTED]
-- [[label()_1]] - `imports` [EXTRACTED]
+- [[label()]] - `imports` [EXTRACTED]
 - [[overlaps()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[roomAvailability()]] - `contains` [EXTRACTED]
@@ -46,4 +46,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_85
+#graphify/code #graphify/EXTRACTED #community/Community_2

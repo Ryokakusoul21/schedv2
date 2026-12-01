@@ -1,11 +1,11 @@
 ---
 type: community
-members: 15
+members: 14
 ---
 
 # Community 65
 
-**Members:** 15 nodes
+**Members:** 14 nodes
 
 ## Members
 - [[allowImportingTsExtensions]] - code - tsconfig.json
@@ -22,7 +22,6 @@ members: 15
 - [[strict]] - code - tsconfig.json
 - [[target]] - code - tsconfig.json
 - [[tsconfig.json]] - code - tsconfig.json
-- [[types]] - code - tsconfig.json
 
 ## Live Query (requires Dataview plugin)
 

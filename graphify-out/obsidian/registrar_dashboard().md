@@ -18,6 +18,6 @@ tags:
 - [[buildings_1]] - `reads_from` [EXTRACTED]
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_8

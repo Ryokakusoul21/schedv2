@@ -1,18 +1,17 @@
 ---
-source_file: "src/lib/importMatch.ts"
+source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 22"
-location: "L91"
+community: "Community 24"
+location: "L136"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_24
 ---
 
 # add()
 
 ## Connections
-- [[people()]] - `contains` [EXTRACTED]
-- [[personKey()]] - `calls` [EXTRACTED]
+- [[Departments()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_24

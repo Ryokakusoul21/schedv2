@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-live-schedule.mjs"
+source_file: "scripts/test-ai.mjs"
 type: "code"
-community: "Community 6"
-location: "L11"
+community: "Community 52"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_52
 ---
 
 # rooms
 
 ## Connections
-- [[test-live-schedule.mjs]] - `contains` [EXTRACTED]
+- [[test-ai.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_52

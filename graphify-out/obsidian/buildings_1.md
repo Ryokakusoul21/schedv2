@@ -30,7 +30,7 @@ tags:
 - [[room_scan()]] - `reads_from` [EXTRACTED]
 - [[room_scan()_1]] - `reads_from` [EXTRACTED]
 - [[room_status_now()]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `references` [EXTRACTED]
+- [[rooms_3]] - `references` [EXTRACTED]
 - [[util_by_dow()]] - `reads_from` [EXTRACTED]
 - [[util_pct()]] - `reads_from` [EXTRACTED]
 

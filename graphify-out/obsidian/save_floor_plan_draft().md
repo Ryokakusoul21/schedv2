@@ -15,6 +15,6 @@ tags:
 - [[0029_floor_plan_layouts.sql]] - `contains` [EXTRACTED]
 - [[floor_plan_drafts]] - `writes_to` [EXTRACTED]
 - [[floors_1]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

@@ -19,7 +19,7 @@ tags:
 - [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_2]] - `reads_from` [EXTRACTED]
+- [[rooms_3]] - `reads_from` [EXTRACTED]
 - [[v_rooms]] - `writes_to` [EXTRACTED]
 - [[waitlist]] - `reads_from` [EXTRACTED]
 

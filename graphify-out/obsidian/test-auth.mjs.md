@@ -24,7 +24,7 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[reset()]] - `contains` [EXTRACTED]
 - [[resetDeps()]] - `contains` [EXTRACTED]
-- [[setActive()_1]] - `contains` [EXTRACTED]
+- [[setActive()]] - `contains` [EXTRACTED]
 - [[test()_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

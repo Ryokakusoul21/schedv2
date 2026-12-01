@@ -22,7 +22,7 @@ tags:
 - [[PhotoRequest]] - `contains` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[blur.ts]] - `imports_from` [EXTRACTED]
-- [[cleanText()]] - `imports` [EXTRACTED]
+- [[cleanText()_1]] - `imports` [EXTRACTED]
 - [[finalizeAssessment()]] - `contains` [EXTRACTED]
 - [[isJpeg()]] - `contains` [EXTRACTED]
 - [[jpegSize()]] - `contains` [EXTRACTED]
@@ -33,6 +33,6 @@ tags:
 - [[test-ai.mjs]] - `imports_from` [EXTRACTED]
 - [[test-live-cleanliness.mjs]] - `imports_from` [EXTRACTED]
 - [[toBase64()]] - `contains` [EXTRACTED]
-- [[zod_7]] - `imports_from` [EXTRACTED]
+- [[zod_8]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_14

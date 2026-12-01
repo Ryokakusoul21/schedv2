@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/roomQrExport.ts"
 type: "code"
-community: "Community 25"
+community: "Community 89"
 location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_89
 ---
 
 # loadBuildingQrExport()
@@ -18,4 +18,4 @@ tags:
 - [[roomQrExport.ts]] - `contains` [EXTRACTED]
 - [[roomQrLink()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_89

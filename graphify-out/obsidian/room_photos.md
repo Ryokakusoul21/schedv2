@@ -28,7 +28,7 @@ tags:
 - [[registrar_dashboard()]] - `reads_from` [EXTRACTED]
 - [[review_photo()]] - `writes_to` [EXTRACTED]
 - [[room_photos_booking_uq]] - `indexes` [EXTRACTED]
-- [[rooms_2]] - `references` [EXTRACTED]
+- [[rooms_3]] - `references` [EXTRACTED]
 - [[send_photo_reminders()]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

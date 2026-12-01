@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[@supabasesupabase-js_8]] - `contains` [EXTRACTED]
 - [[recover-passworddeno.json]] - `contains` [EXTRACTED]
-- [[zod_8]] - `contains` [EXTRACTED]
+- [[zod_7]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_130

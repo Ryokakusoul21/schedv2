@@ -1,20 +1,23 @@
 ---
-source_file: "src/lib/importCommand.ts"
+source_file: "src/lib/roomDay.ts"
 type: "code"
-community: "Community 36"
-location: "L39"
+community: "Community 2"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_2
 ---
 
 # label()
 
 ## Connections
-- [[clock()_2]] - `calls` [EXTRACTED]
-- [[importCommand.ts]] - `contains` [EXTRACTED]
-- [[planCommand()]] - `calls` [EXTRACTED]
-- [[secCode()]] - `calls` [EXTRACTED]
+- [[DirectoryRoomDetails()]] - `calls` [EXTRACTED]
+- [[RoomCards()]] - `calls` [EXTRACTED]
+- [[RoomDirectory.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimeline()]] - `calls` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[roomDay.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_2

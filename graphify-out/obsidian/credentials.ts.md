@@ -40,6 +40,6 @@ tags:
 - [[set-user-activeindex.ts]] - `imports_from` [EXTRACTED]
 - [[test-auth.mjs]] - `imports_from` [EXTRACTED]
 - [[validateNewPassword()]] - `imports` [EXTRACTED]
-- [[zod_7]] - `imports_from` [EXTRACTED]
+- [[zod_8]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_74

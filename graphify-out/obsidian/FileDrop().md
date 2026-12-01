@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FileDrop.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 38"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_38
 ---
 
 # FileDrop()
@@ -17,7 +17,7 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
-- [[take()]] - `contains` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
+- [[take()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_38

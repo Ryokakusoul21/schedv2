@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/dash.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 72"
 location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_72
 ---
 
 # Pill()
@@ -24,4 +24,4 @@ tags:
 - [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_72

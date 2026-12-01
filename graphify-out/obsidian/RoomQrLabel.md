@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/roomQrExport.ts"
 type: "code"
-community: "Community 25"
+community: "Community 89"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_89
 ---
 
 # RoomQrLabel
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[roomQrExport.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_89

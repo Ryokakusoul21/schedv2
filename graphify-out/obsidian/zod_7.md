@@ -1,26 +1,17 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 13"
-location: "L30"
+source_file: "supabase/functions/recover-password/deno.json"
+type: "code"
+community: "Community 130"
+location: "L4"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_130
 ---
 
 # zod
 
 ## Connections
-- [[ai.ts]] - `imports_from` [EXTRACTED]
-- [[analytics-summaryindex.ts]] - `imports_from` [EXTRACTED]
-- [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[import-chat.ts]] - `imports_from` [EXTRACTED]
-- [[nlp.ts]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[photo.ts]] - `imports_from` [EXTRACTED]
-- [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
-- [[test-ai.mjs]] - `imports_from` [EXTRACTED]
-- [[zod@4.6.7]] - `declares` [EXTRACTED]
+- [[imports_8]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_130

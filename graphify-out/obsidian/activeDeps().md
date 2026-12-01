@@ -12,7 +12,7 @@ tags:
 # activeDeps()
 
 ## Connections
-- [[setActive()_1]] - `calls` [EXTRACTED]
+- [[setActive()]] - `calls` [EXTRACTED]
 - [[test-auth.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_3

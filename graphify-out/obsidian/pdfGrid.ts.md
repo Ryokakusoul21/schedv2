@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[Box]] - `contains` [EXTRACTED]
-- [[DAYS_1]] - `contains` [EXTRACTED]
+- [[DAYS]] - `contains` [EXTRACTED]
 - [[DAY_WORDS]] - `contains` [EXTRACTED]
 - [[Day]] - `contains` [EXTRACTED]
 - [[ExtractedClass]] - `contains` [EXTRACTED]
@@ -31,7 +31,7 @@ tags:
 - [[VLine]] - `contains` [EXTRACTED]
 - [[Word]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `contains` [EXTRACTED]
+- [[cx()]] - `contains` [EXTRACTED]
 - [[cy()]] - `contains` [EXTRACTED]
 - [[hhmm()]] - `contains` [EXTRACTED]
 - [[import-accuracy.mjs]] - `imports_from` [EXTRACTED]

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 25"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_25
 ---
 
 # roomCode()
@@ -15,4 +15,4 @@ tags:
 - [[SavedAnswers()]] - `contains` [EXTRACTED]
 - [[shown()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_25

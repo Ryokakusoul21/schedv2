@@ -1,18 +1,17 @@
 ---
-source_file: "src/components/RoomDialog.tsx"
+source_file: "src/pages/Calendar.tsx"
 type: "code"
-community: "Community 1"
-location: "L34"
+community: "Community 20"
+location: "L28"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_1
+  - community/Community_20
 ---
 
 # save()
 
 ## Connections
-- [[RoomDialog()]] - `contains` [EXTRACTED]
-- [[campusError()]] - `calls` [EXTRACTED]
+- [[EntryDialog()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_1
+#graphify/code #graphify/EXTRACTED #community/Community_20

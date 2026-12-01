@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/purge-photos/index.ts"
+source_file: "supabase/functions/parse-schedule/index.ts"
 type: "code"
 community: "Community 17"
-location: "L6"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # env()
 
 ## Connections
-- [[purge-photosindex.ts]] - `contains` [EXTRACTED]
+- [[parse-scheduleindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/recover-password/index.ts"
+source_file: "supabase/functions/purge-photos/index.ts"
 type: "code"
 community: "Community 17"
 location: "L6"
@@ -12,6 +12,6 @@ tags:
 # env()
 
 ## Connections
-- [[recover-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[purge-photosindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

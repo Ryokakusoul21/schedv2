@@ -19,7 +19,7 @@ tags:
 - [[Kpi()]] - `calls` [EXTRACTED]
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[missingMigration()]] - `calls` [EXTRACTED]
 - [[useAccountAnalytics()]] - `calls` [EXTRACTED]
 

@@ -11,7 +11,7 @@ members: 4
 - [[@supabasesupabase-js_8]] - code - supabase/functions/recover-password/deno.json
 - [[imports_8]] - code - supabase/functions/recover-password/deno.json
 - [[recover-passworddeno.json]] - code - supabase/functions/recover-password/deno.json
-- [[zod_8]] - code - supabase/functions/recover-password/deno.json
+- [[zod_7]] - code - supabase/functions/recover-password/deno.json
 
 ## Live Query (requires Dataview plugin)
 

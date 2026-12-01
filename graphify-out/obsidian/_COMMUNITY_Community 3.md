@@ -17,7 +17,7 @@ members: 12
 - [[recoverDeps()]] - code - scripts/test-auth.mjs
 - [[reset()]] - code - scripts/test-auth.mjs
 - [[resetDeps()]] - code - scripts/test-auth.mjs
-- [[setActive()_1]] - code - scripts/test-auth.mjs
+- [[setActive()]] - code - scripts/test-auth.mjs
 - [[test()_1]] - code - scripts/test-auth.mjs
 - [[test-auth.mjs]] - code - scripts/test-auth.mjs
 
@@ -39,4 +39,4 @@ SORT file.name ASC
 - [[test-auth.mjs]] - degree 14, connects to 4 communities
 - [[handleChangePassword()]] - degree 5, connects to 4 communities
 - [[handleResetPassword()]] - degree 5, connects to 3 communities
-- [[setActive()_1]] - degree 3, connects to 1 community
+- [[setActive()]] - degree 3, connects to 1 community

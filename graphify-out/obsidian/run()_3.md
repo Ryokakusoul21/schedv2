@@ -1,18 +1,17 @@
 ---
-source_file: "src/components/ImportRoomsDialog.tsx"
+source_file: "scripts/test-import-all.mjs"
 type: "code"
-community: "Community 71"
-location: "L42"
+community: "Community 62"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_62
 ---
 
 # run()
 
 ## Connections
-- [[ImportRoomsDialog()]] - `contains` [EXTRACTED]
-- [[campusError()]] - `calls` [EXTRACTED]
+- [[test-import-all.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_62

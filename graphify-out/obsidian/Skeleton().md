@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 121"
+community: "Community 53"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_53
 ---
 
 # Skeleton()
@@ -18,7 +18,7 @@ tags:
 - [[Analytics()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
-- [[Approvals()]] - `calls` [EXTRACTED]
+- [[Approvals()_1]] - `calls` [EXTRACTED]
 - [[Approvals.tsx]] - `imports` [EXTRACTED]
 - [[AssistantChat()]] - `calls` [EXTRACTED]
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]
@@ -81,7 +81,7 @@ tags:
 - [[VenueScan()]] - `calls` [EXTRACTED]
 - [[VenueScan.tsx]] - `imports` [EXTRACTED]
 - [[WeekGrid()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_121
+#graphify/code #graphify/EXTRACTED #community/Community_53

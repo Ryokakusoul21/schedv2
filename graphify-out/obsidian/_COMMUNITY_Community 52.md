@@ -16,7 +16,7 @@ members: 24
 - [[at()_3]] - code - src/lib/fileKind.ts
 - [[base]] - code - scripts/test-ai.mjs
 - [[cfgOpus]] - code - scripts/test-ai.mjs
-- [[ctx_2]] - code - scripts/test-ai.mjs
+- [[ctx_3]] - code - scripts/test-ai.mjs
 - [[deps()]] - code - scripts/test-ai.mjs
 - [[dk()]] - code - scripts/test-ai.mjs
 - [[fakeClient()]] - code - scripts/test-ai.mjs
@@ -26,7 +26,7 @@ members: 24
 - [[pa()]] - code - scripts/test-ai.mjs
 - [[parsed]] - code - scripts/test-ai.mjs
 - [[reason()]] - code - scripts/test-ai.mjs
-- [[rooms_7]] - code - scripts/test-ai.mjs
+- [[rooms_9]] - code - scripts/test-ai.mjs
 - [[sniffKind()]] - code - src/lib/fileKind.ts
 - [[stdev()]] - code - scripts/test-ai.mjs
 - [[tableToCsv()]] - code - src/lib/fileKind.ts
@@ -41,22 +41,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 13]]
 - 3 edges to [[_COMMUNITY_Community 128]]
-- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 13]]
 - 3 edges to [[_COMMUNITY_Community 14]]
 - 2 edges to [[_COMMUNITY_Community 23]]
 - 2 edges to [[_COMMUNITY_Community 41]]
 - 2 edges to [[_COMMUNITY_Community 92]]
 - 2 edges to [[_COMMUNITY_Community 6]]
 - 2 edges to [[_COMMUNITY_Community 40]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 10]]
 - 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 58]]
 - 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 71]]
 
 ## Top bridge nodes
-- [[test-ai.mjs]] - degree 39, connects to 10 communities
-- [[fileKind.ts]] - degree 9, connects to 3 communities
+- [[test-ai.mjs]] - degree 39, connects to 11 communities
+- [[fileKind.ts]] - degree 9, connects to 4 communities
 - [[sniffKind()]] - degree 4, connects to 1 community
 - [[reason()]] - degree 3, connects to 1 community
 - [[KIND_LABEL_1]] - degree 2, connects to 1 community

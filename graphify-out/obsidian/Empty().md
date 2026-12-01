@@ -22,7 +22,7 @@ tags:
 - [[RegistrarDashboard()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
 - [[TimetableModal()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_78
