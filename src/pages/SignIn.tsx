@@ -17,7 +17,8 @@ const FEATURES = [
   { t: 'Double-booking prevention', I: ShieldI },
   { t: 'Real-time room availability', I: DoorI },
 ]
-const field = 'min-h-16 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-lg outline-none transition focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/30'
+// The card is always white, so the fields pin their own colors; the dark theme must not change them.
+const field = 'min-h-16 w-full rounded-xl border border-slate-300 !bg-white pl-12 pr-4 text-lg !text-slate-900 shadow-sm outline-none transition placeholder:!text-slate-400 hover:border-slate-400 focus:!border-blue-600 focus:ring-4 focus:ring-blue-600/20 [&:-webkit-autofill]:[-webkit-text-fill-color:#0f172a]'
 
 /** Plain-language sign-in errors. The same wording for "no such account" and "wrong password", so it never reveals which accounts exist. */
 function friendly(e: AuthError): string {
@@ -85,15 +86,15 @@ export default function SignIn() {
           <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-base font-medium text-slate-800">Email address
               <div className="relative mt-1.5">
-                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400"><MailI /></span>
-                <input required type="email" autoComplete="username" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-500"><MailI /></span>
+                <input required type="email" autoComplete="username" inputMode="email" placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
               </div>
             </label>
             <label className="block text-base font-medium text-slate-800">Password
               <div className="relative mt-1.5">
-                <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400"><LockI /></span>
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-500"><LockI /></span>
                 <input required type={show ? 'text' : 'password'} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${field} pr-12`} />
-                <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 hover:text-slate-700"><EyeI off={show} /></button>
+                <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-500 hover:text-slate-800"><EyeI off={show} /></button>
               </div>
             </label>
             {err && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
