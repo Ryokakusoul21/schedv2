@@ -7,7 +7,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      workbox: { importScripts: ['push-sw.js'] },
+      // The 3D scene is a standalone page shown in an iframe; without this the service worker answers it with the app shell.
+      workbox: { importScripts: ['push-sw.js'], navigateFallbackDenylist: [/^\/campus-3d\.html/] },
       // The big 512px install icons are only needed at install time, so they stay out of the offline pre-cache;
       // the small header seal and tab icon are cached so the logo still shows offline.
       includeManifestIcons: false,
