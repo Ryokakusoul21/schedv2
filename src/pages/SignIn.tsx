@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { ArrowLeft, Envelope } from '@phosphor-icons/react'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase'
 import { AuthCard, Svg } from '../components/AuthCard'
+import { ForgotForm } from '../components/ForgotForm'
 
 const MailI = () => <Svg><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Svg>
 const LockI = () => <Svg><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Svg>
@@ -24,6 +26,10 @@ function friendly(e: AuthError): string {
  * /forgot-password, which emails a single-use link.
  */
 export default function SignIn() {
+  const navigate = useNavigate()
+  const [view, setView] = useState<'signin' | 'forgot' | 'sent'>(useLocation().pathname === '/forgot-password' ? 'forgot' : 'signin')
+  const [sentTo, setSentTo] = useState('')
+  const backToSignIn = () => { setView('signin'); navigate('/', { replace: true }) }
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
@@ -39,7 +45,13 @@ export default function SignIn() {
   }
 
   return (
-    <AuthCard title="Sign in" hint="Welcome back. Enter your account details to manage schedules and rooms.">
+    <AuthCard title={view === 'signin' ? 'Sign in' : view === 'forgot' ? 'Reset password' : 'Check your email'}
+      hint={view === 'signin' ? 'Welcome back. Enter your account details to manage schedules and rooms.' : view === 'forgot' ? 'We will email you a reset link.' : 'If an account exists for that email, a reset link is on its way. It works once and expires in 30 minutes.'}>
+      {view !== 'signin' ? <>
+        {view === 'forgot' ? <ForgotForm onSent={(e) => { setSentTo(e); setView('sent') }} />
+          : <div role="status" className="mt-8 flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900"><Envelope size={22} weight="duotone" /><span className="break-all">{sentTo}</span></div>}
+        <button type="button" onClick={backToSignIn} className="mt-6 flex w-full items-center justify-center gap-2 text-sm font-medium text-blue-700 hover:underline"><ArrowLeft size={16} />Back to sign in</button>
+      </> : <>
           <form onSubmit={submit} className="mt-8 space-y-5">
             <label className="block text-base font-medium text-slate-800">Email address
               <div className="relative mt-1.5">
@@ -58,10 +70,11 @@ export default function SignIn() {
               {busy ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />Signing in…</>) : 'Sign in →'}
             </button>
             <div className="flex justify-end">
-              <Link to="/forgot-password" className="text-sm font-medium text-blue-700 underline-offset-4 hover:underline">Forgot password?</Link>
+              <button type="button" onClick={() => setView("forgot")} className="text-sm font-medium text-blue-700 underline-offset-4 hover:underline">Forgot password?</button>
             </div>
           </form>
           {err && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{err}</p>}
+      </>}
     </AuthCard>
   )
 }

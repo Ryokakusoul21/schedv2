@@ -166,7 +166,7 @@ If the project already exists, **keep its current stack** and map these choices 
 - Never put access control only in the UI or a prompt.
 - Never store or show photos beyond the retention window.
 - Never remove existing features or routes without explicit approval.
-- Authentication screens: **Sign in**, **Forgot password** (`/forgot-password`), **Reset password** (`/reset-password?token=`, opened from the emailed link) and **Change password**. Accounts are created by an admin; the person sets their own password through a single-use emailed link (30 minutes for a forgotten password, 24 hours for a new account). Links are stored only as a hash and the server sends every one; no password is ever shown, emailed or returned (amended 2026-12-02). Never add registration, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no unapproved auth screen appears in `dist/`.
+- Authentication screens: **Sign in**, **Forgot password** (inside the Sign in screen, also `/forgot-password`), **Reset password** (`/reset-password?token=`, opened from the emailed link) and **Change password**. Accounts are created by an admin; the person sets their own password through a single-use emailed link (30 minutes for a forgotten password, 24 hours for a new account). Links are stored only as a hash and the server sends every one; no password is ever shown, emailed or returned (amended 2026-12-02). Never add registration, magic-link or social-login screens. No credentials in code. After any change near auth, build for production and confirm no unapproved auth screen appears in `dist/`.
 - Never commit secrets; never push or deploy without being asked.
 
 ---

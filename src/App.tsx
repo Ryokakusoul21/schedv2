@@ -36,7 +36,6 @@ const RoomPhoto = lazy(() => import('./pages/RoomPhoto'))
 const PhotoReview = lazy(() => import('./pages/PhotoReview'))
 // Accounts are admin-created; passwords are set only through an emailed single-use link.
 const SignIn = lazy(() => import('./pages/SignIn'))
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const ChangePassword = lazy(() => import('./pages/ChangePassword'))
 const Account = lazy(() => import('./pages/Account'))
@@ -75,7 +74,7 @@ export default function App() {
   if (!configured)
     return <EmptyState icon={<LockKey size={24} />} title="Backend not configured" hint="Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.local (see .env.example)." />
   if (pathname === '/reset-password') return <Suspense fallback={<Loading />}><ResetPassword /></Suspense>
-  if (pathname === '/forgot-password' && !signedIn) return <Suspense fallback={<Loading />}><ForgotPassword /></Suspense>
+  if (pathname === '/forgot-password' && !signedIn) return <Suspense fallback={<Loading />}><SignIn /></Suspense>
   if (!signedIn) return <Suspense fallback={<Loading />}><SignIn /></Suspense>
   if (!profile && profileError && profileError.code !== 'PGRST116')
     // The database ANSWERED with an error (not "no such row"), so say so instead of blaming the account.

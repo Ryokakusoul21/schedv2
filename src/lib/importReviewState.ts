@@ -3,6 +3,7 @@ import type { Issue, MatchedClass } from './importMatch'
 import type { CheckIssue } from './importCheck'
 import type { ExtractedPage } from './pdfGrid'
 import { checkImport, type RoomCap } from './importCheck.ts'
+import { importNorm } from './importMatch.ts'
 
 export type AnyIssue = Issue | CheckIssue
 export type Choice = { type: 'suggestion'; value: string } | { type: 'room'; roomId: string } | { type: 'keep' }
@@ -56,4 +57,41 @@ export function reviewIssues(pages: ExtractedPage[], classes: MatchedClass[], ma
   const all: AnyIssue[] = [...matchIssues, ...checkImport(pages, classes, rooms)]
   const open = all.filter((i) => !answers.has(issueKey(i)))
   return { all, open, red: open.filter((i) => i.severity === 'red').length, yellow: open.filter((i) => i.severity === 'yellow').length }
+}
+
+// ---- one answer for the same question everywhere in the file ----
+// Only facts about the school match across sections (a room's printed name, a subject's hours, a name spelling).
+// Clashes, overlaps and capacity belong to one schedule and are never settled in bulk.
+export function sameKey(i: AnyIssue): string | null {
+  const code = legendCode(i.cell_key)
+  switch (i.code) {
+    case 'room_unknown': case 'room_ambiguous': case 'subject_variant': case 'subject_unmatched':
+    case 'instructor_variant': case 'instructor_incomplete': case 'instructor_ambiguous':
+      return `${i.code}|${importNorm(i.extracted_value)}`
+    case 'hours_units_mismatch': return code ? `${i.code}|${code}|${i.extracted_value}|${i.imported_value}` : null
+    case 'legend_not_in_grid': return code ? `${i.code}|${code}` : null
+    default: return null
+  }
+}
+
+/** Other open questions that are the same fact as this one. */
+export const twinsOf = (issue: AnyIssue, open: AnyIssue[]) => {
+  const key = sameKey(issue)
+  return key ? open.filter((o) => issueKey(o) !== issueKey(issue) && sameKey(o) === key) : []
+}
+
+/** Answers a question and every twin the same answer fits. Twins carry `sameAs` so one Undo can take them all back. */
+export function applyAnswerToAll(classes: MatchedClass[], issue: AnyIssue, choice: Choice, rooms: RoomCap[], open: AnyIssue[]): { classes: MatchedClass[]; answers: Answer[] } {
+  const lead = applyAnswer(classes, issue, choice, rooms)
+  let cs = lead.classes
+  const answers = [lead.answer]
+  for (const t of twinsOf(issue, open)) {
+    if (choice.type === 'suggestion' && !t.suggestions.includes(choice.value)) continue
+    try {
+      const r = applyAnswer(cs, t, choice, rooms)
+      cs = r.classes
+      answers.push({ ...r.answer, alias: undefined, resolution: { ...r.answer.resolution, sameAs: lead.answer.key } }) // the lead answer already carries the alias
+    } catch { /* this twin keeps its own question */ }
+  }
+  return { classes: cs, answers }
 }

@@ -13,7 +13,7 @@ import { cellMarks, diffImport } from '../lib/importDiff'
 import { layoutSheet, sheetSvg } from '../lib/importLayout'
 import { buildReport, where } from '../lib/importReport'
 import { renderPageImages } from '../lib/pdfRead'
-import { applyAnswer, issueKey, reviewIssues, type Answer, type AnyIssue, type Choice } from '../lib/importReviewState'
+import { applyAnswer, applyAnswerToAll, issueKey, reviewIssues, twinsOf, type Answer, type AnyIssue, type Choice } from '../lib/importReviewState'
 import { ImportReportPrint } from './ImportReportPrint'
 import { ReviewChat } from './ReviewChat'
 import { Button, Card, cx } from './ui'
@@ -60,6 +60,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   const [log, setLog] = useState<(ChatEntry & { snapshot?: MatchedClass[] })[]>([])
   const [overrides, setOverrides] = useState<Map<string, Override>>(new Map())
   const [rules, setRules] = useState<Rule[]>([])
+  const [note, setNote] = useState<string | null>(null)
   const chat = useImportChat()
 
   const state = useMemo(() => (matched ? reviewIssues(pages, classes, matched.issues, answers, caps) : null), [matched, pages, classes, answers, caps])
@@ -93,14 +94,17 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   }
   const answer = (i: AnyIssue, c: Choice) => {
     try {
-      const r = applyAnswer(classes, i, c, caps)
-      setClasses(r.classes); setAnswers((m) => new Map(m).set(r.answer.key, { ...r.answer, at: new Date().toISOString() })); setError(null)
+      // The same question elsewhere in the file (same room text, subject hours or name) is answered the same way.
+      const r = applyAnswerToAll(classes, i, c, caps, state.open)
+      const at = new Date().toISOString()
+      setClasses(r.classes); setAnswers((m) => { const n = new Map(m); r.answers.forEach((a) => n.set(a.key, { ...a, at })); return n }); setError(null)
+      setNote(r.answers.length > 1 ? `Applied your answer to ${r.answers.length - 1} more matching ${r.answers.length === 2 ? 'question' : 'questions'}. Undo brings them back.` : null)
     } catch (e) { setError((e as Error).message) }
   }
   const undo = (key: string) => {
     // Undo replays every other answer on the original match so the classes stay consistent.
     // Typed changes are kept as overrides, so undoing a button answer never loses them.
-    const keep = [...answers.values()].filter((a) => a.key !== key)
+    const keep = [...answers.values()].filter((a) => a.key !== key && a.resolution.sameAs !== key)
     let cs = matched.classes.map((c) => ({ ...c, ...overrides.get(c.cellKey) }))
     const next = new Map<string, Answer>()
     for (const a of keep) {
@@ -110,7 +114,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
       const ch: Choice = a.status === 'dismissed' ? { type: 'keep' } : a.resolution.room ? { type: 'room', roomId: rooms.find((r) => r.code === a.resolution.room)!.id } : { type: 'suggestion', value: a.label }
       const r = applyAnswer(cs, iss, ch, caps); cs = r.classes; next.set(a.key, r.answer)
     }
-    setClasses(cs); setAnswers(next)
+    setClasses(cs); setAnswers(next); setNote(null)
   }
   const sectionsWith = new Set(order.map((i) => i.page))
   const finish = () => onContinue({
@@ -195,7 +199,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
       <div role="tablist" aria-label="Review panels" className="grid grid-cols-3 rounded-full bg-surface-muted p-1 md:hidden">
         {(['problems', 'pdf', 'imported'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cx('h-10 rounded-full text-sm font-semibold', tab === t ? 'bg-surface text-primary shadow-soft' : 'text-ink-soft')}>
-            {{ problems: `Questions${here.length ? ` ${here.filter((i) => !answers.has(issueKey(i))).length}` : ''}`, pdf: 'In the PDF', imported: 'Imported' }[t]}
+            {{ problems: `Questions${state.open.length ? ` ${state.open.length}` : ''}`, pdf: 'In the PDF', imported: 'Imported' }[t]}
           </button>
         ))}
       </div>
@@ -227,9 +231,9 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
         </section>
 
         <section aria-label="Problems" className={cx(tab === 'problems' ? 'block' : 'hidden', 'mt-3 space-y-2 md:col-span-2 md:block xl:col-span-1 xl:mt-0')}>
-          <h3 className="text-sm font-semibold text-ink-soft">Questions for this section</h3>
+          <h3 className="text-sm font-semibold text-ink-soft">Questions{state.open.length ? ` · ${state.open.length} left` : ''}</h3>
           {(() => {
-            const notes = learnedNotes(matched.learned.filter((l) => l.page === pageNo), aliasesQ.data?.aliases ?? [], codeOf)
+            const notes = learnedNotes(matched.learned, aliasesQ.data?.aliases ?? [], codeOf)
             return notes.length > 0 && (
               <details className="rounded-xl bg-success/10 px-3 py-2 text-sm">
                 <summary className="cursor-pointer font-semibold text-success">Used {notes.length} saved {notes.length === 1 ? 'answer' : 'answers'}</summary>
@@ -237,8 +241,9 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
               </details>
             )
           })()}
-          <ReviewChat issues={here} page={page} classes={classes} answers={answers} numbers={numbers} selected={selected} rooms={rooms} roomCode={codeOf}
-            onAnswer={answer} onUndo={undo} onSelect={setSelected} />
+          {note && <p role="status" className="rounded-xl bg-success/10 px-3 py-2 text-sm font-medium text-success">{note}</p>}
+          <ReviewChat issues={state.all} pages={pages} pageNo={pageNo} classes={classes} answers={answers} numbers={report.numbers} selected={selected} rooms={rooms} roomCode={codeOf}
+            sameCount={(i) => twinsOf(i, state.open).length} onAnswer={answer} onUndo={undo} onSelect={go} />
           <ReviewTyping log={log} busy={chat.isPending} onSend={send} onConfirm={confirmPlan} onCancel={cancelPlan} />
         </section>
       </div>

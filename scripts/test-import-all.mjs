@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process'
 
 const NODE = ['test-pdf-reader', 'test-import-expected', 'test-import-match', 'test-import-check', 'test-import-layout', 'test-import-diff',
-  'test-import-report', 'test-import-review', 'test-import-questions', 'test-import-command', 'test-import-learning', 'test-db', 'import-accuracy']
+  'test-import-report', 'test-import-review', 'test-import-questions', 'test-import-command', 'test-import-learning', 'test-import-same', 'test-db', 'import-accuracy']
 const BROWSER = ['test-pdf-reader-browser', 'test-import-report-browser', 'test-import-review-browser', 'test-import-browser']
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const serverUp = process.env.PLAYWRIGHT_MODULE ? await fetch(base).then((r) => r.ok).catch(() => false) : false
