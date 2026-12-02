@@ -489,3 +489,7 @@ Approved by the user ("go"). Supersedes the 2026-11-19 temporary-password and Su
 ## 2026-12-02: Import review answers
 
 Approved by the user ("go"). The schedule review lists every open question in the file, grouped by kind of problem (with a section filter), instead of one section at a time. Answers are buttons inside each card; tapping the question only shows it on the page. One answer settles every identical question in the file (same printed room text, same subject and hours, same name spelling) and says how many it reached; Undo takes the group back. Clashes, overlaps, capacity, missing rooms and TBA rooms are never answered in bulk. Answers are still saved as aliases and rules for later imports.
+
+## 2026-12-02: Import review as decisions
+
+Approved by the user ("go"). Supersedes the question list from earlier the same day. Identical questions are one card with the affected classes listed under it, and the review counts decisions (for example 6) beside classes (for example 63). Layout: questions are the main column; the PDF and imported pages are one side preview with an In the PDF / Imported switch (a Preview tab on phones). The section chips became a Section dropdown with a By problem / By section switch. Each grouped card has "It's different for some classes" for per-class answers. Bulk answers show a banner with Undo.

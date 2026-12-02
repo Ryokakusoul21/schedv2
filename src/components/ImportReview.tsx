@@ -25,7 +25,7 @@ export type ReviewResult = { rows: PreviewRow[]; extracted: ExtractedPage[]; iss
 // Fields a typed correction may change; anything else on a class stays exactly as imported.
 const EDITABLE = ['roomId', 'subjectCode', 'subjectTitle', 'instructor'] as const
 type Override = Partial<Pick<MatchedClass, (typeof EDITABLE)[number]>>
-type Tab = 'problems' | 'pdf' | 'imported'
+type Tab = 'problems' | 'preview'
 
 const toRows = (cs: MatchedClass[]): PreviewRow[] => cs.filter((c) => c.kind === 'class').flatMap((c) => c.days.map((day) => ({
   subject: (c.subjectTitle ?? c.subjectText).slice(0, 120), day, start: c.start, end: c.end, room_id: c.roomId, room_text: c.roomText ?? '', section: c.section, confidence: 'high' as const, problems: [],
@@ -60,7 +60,8 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   const [log, setLog] = useState<(ChatEntry & { snapshot?: MatchedClass[] })[]>([])
   const [overrides, setOverrides] = useState<Map<string, Override>>(new Map())
   const [rules, setRules] = useState<Rule[]>([])
-  const [note, setNote] = useState<string | null>(null)
+  const [note, setNote] = useState<{ text: string; key: string } | null>(null)
+  const [view, setView] = useState<'pdf' | 'imported'>('pdf')
   const chat = useImportChat()
 
   const state = useMemo(() => (matched ? reviewIssues(pages, classes, matched.issues, answers, caps) : null), [matched, pages, classes, answers, caps])
@@ -98,7 +99,13 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
       const r = applyAnswerToAll(classes, i, c, caps, state.open)
       const at = new Date().toISOString()
       setClasses(r.classes); setAnswers((m) => { const n = new Map(m); r.answers.forEach((a) => n.set(a.key, { ...a, at })); return n }); setError(null)
-      setNote(r.answers.length > 1 ? `Applied your answer to ${r.answers.length - 1} more matching ${r.answers.length === 2 ? 'question' : 'questions'}. Undo brings them back.` : null)
+      setNote(r.answers.length > 1 ? { key: r.answers[0].key, text: `${i.extracted_value ? `“${i.extracted_value}” ` : ''}→ ${r.answers[0].label} for ${r.answers.length} classes.` } : null)
+    } catch (e) { setError((e as Error).message) }
+  }
+  const answerOne = (i: AnyIssue, c: Choice) => {
+    try {
+      const r = applyAnswer(classes, i, c, caps)
+      setClasses(r.classes); setAnswers((m) => new Map(m).set(r.answer.key, { ...r.answer, at: new Date().toISOString() })); setError(null); setNote(null)
     } catch (e) { setError((e as Error).message) }
   }
   const undo = (key: string) => {
@@ -175,6 +182,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   }
 
   const pick = (key: string | null) => { if (key) { setSelected(key); const i = here.find((x) => x.cell_key === key); if (i) setTab('problems') } }
+  const show = (i: AnyIssue) => { go(i); if (window.matchMedia('(max-width: 1023px)').matches) setTab('preview') }
   const select = selected ? `[data-review] [data-cell="${CSS.escape(selected)}"] rect{stroke:#2148DB;stroke-width:3}` : ''
 
   return (
@@ -196,42 +204,17 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
         <button onClick={() => void printReport()} className="press inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-sm font-semibold"><FilePdf size={18} />Comparison PDF</button>
       </Card>
 
-      <div role="tablist" aria-label="Review panels" className="grid grid-cols-3 rounded-full bg-surface-muted p-1 md:hidden">
-        {(['problems', 'pdf', 'imported'] as Tab[]).map((t) => (
+      <div role="tablist" aria-label="Review panels" className="grid grid-cols-2 rounded-full bg-surface-muted p-1 lg:hidden">
+        {(['problems', 'preview'] as Tab[]).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cx('h-10 rounded-full text-sm font-semibold', tab === t ? 'bg-surface text-primary shadow-soft' : 'text-ink-soft')}>
-            {{ problems: `Questions${state.open.length ? ` ${state.open.length}` : ''}`, pdf: 'In the PDF', imported: 'Imported' }[t]}
+            {{ problems: `Questions${state.open.length ? ` ${state.open.length}` : ''}`, preview: 'Preview' }[t]}
           </button>
         ))}
       </div>
 
-      <div className="md:grid md:grid-cols-2 md:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_22rem]">
-        <section aria-label="In the PDF" className={cx(tab === 'pdf' ? 'block' : 'hidden', 'md:block')}>
-          <h3 className="mb-1 text-sm font-semibold text-ink-soft">In the PDF</h3>
-          <div className="relative overflow-hidden rounded-xl border border-line bg-white" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
-            {images.get(pageNo) ? <img src={images.get(pageNo)} alt={`Original page ${pageNo}`} className="absolute inset-0 h-full w-full" /> : <div className="absolute inset-0 animate-pulse bg-surface-muted" />}
-            {overlay && sheet && <div className="pointer-events-none absolute inset-0 opacity-50 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: sheetSvg(sheet, marks) }} />}
-            {page.classes.map((c) => {
-              const m = marks.get(c.cellKey), n = numbers.get(c.cellKey)
-              return (
-                <button key={c.cellKey} aria-label={`${c.subjectText}, ${where(page, c.cellKey)}`} onClick={() => pick(c.cellKey)}
-                  className={cx('absolute rounded-sm', selected === c.cellKey ? 'ring-[3px] ring-primary' : m && m !== 'green' ? (m === 'red' ? 'ring-2 ring-danger' : 'ring-2 ring-warning') : 'hover:ring-2 hover:ring-primary/40')}
-                  style={{ left: `${(c.box.x0 / page.width) * 100}%`, top: `${(c.box.y0 / page.height) * 100}%`, width: `${((c.box.x1 - c.box.x0) / page.width) * 100}%`, height: `${((c.box.y1 - c.box.y0) / page.height) * 100}%` }}>
-                  {n && <span className={cx('absolute -left-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold text-white', m === 'red' ? 'bg-danger' : 'bg-warning')}>{n}</span>}
-                </button>
-              )
-            })}
-          </div>
-        </section>
-
-        <section aria-label="Imported" className={cx(tab === 'imported' ? 'block' : 'hidden', 'md:block')}>
-          <h3 className="mb-1 text-sm font-semibold text-ink-soft">Imported</h3>
-          <div className="overflow-hidden rounded-xl border border-line bg-white [&_[data-cell]]:cursor-pointer [&>svg]:h-auto [&>svg]:w-full" style={{ aspectRatio: `${page.width} / ${page.height}` }}
-            onClick={(e) => pick((e.target as Element).closest('[data-cell]')?.getAttribute('data-cell') ?? null)}
-            dangerouslySetInnerHTML={{ __html: sheet ? sheetSvg(sheet, marks, numbers) : '' }} />
-        </section>
-
-        <section aria-label="Problems" className={cx(tab === 'problems' ? 'block' : 'hidden', 'mt-3 space-y-2 md:col-span-2 md:block xl:col-span-1 xl:mt-0')}>
-          <h3 className="text-sm font-semibold text-ink-soft">Questions{state.open.length ? ` · ${state.open.length} left` : ''}</h3>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-4">
+        <section aria-label="Problems" className={cx(tab === 'problems' ? 'block' : 'hidden', 'space-y-3 lg:block')}>
+          <h3 className="text-sm font-semibold text-ink-soft">Questions</h3>
           {(() => {
             const notes = learnedNotes(matched.learned, aliasesQ.data?.aliases ?? [], codeOf)
             return notes.length > 0 && (
@@ -241,10 +224,46 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
               </details>
             )
           })()}
-          {note && <p role="status" className="rounded-xl bg-success/10 px-3 py-2 text-sm font-medium text-success">{note}</p>}
-          <ReviewChat issues={state.all} pages={pages} pageNo={pageNo} classes={classes} answers={answers} numbers={report.numbers} selected={selected} rooms={rooms} roomCode={codeOf}
-            sameCount={(i) => twinsOf(i, state.open).length} onAnswer={answer} onUndo={undo} onSelect={go} />
+          {note && (
+            <div role="status" className="flex items-center gap-2 rounded-xl bg-success/10 px-3 py-2 text-sm font-medium text-success">
+              <span className="min-w-0 flex-1">Set {note.text}</span>
+              <button onClick={() => undo(note.key)} className="shrink-0 font-semibold underline">Undo</button>
+            </div>
+          )}
+          <ReviewChat issues={state.all} pages={pages} pageNo={pageNo} classes={classes} answers={answers} selected={selected} rooms={rooms} roomCode={codeOf}
+            onAnswer={answer} onAnswerOne={answerOne} onUndo={undo} onSelect={show} />
           <ReviewTyping log={log} busy={chat.isPending} onSend={send} onConfirm={confirmPlan} onCancel={cancelPlan} />
+        </section>
+
+        <section aria-label="Preview" className={cx(tab === 'preview' ? 'block' : 'hidden', 'mt-3 lg:sticky lg:top-3 lg:mt-0 lg:block')}>
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <div role="tablist" aria-label="Preview of" className="inline-flex rounded-full bg-surface-muted p-1">
+              {(['pdf', 'imported'] as const).map((v) => (
+                <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)} className={cx('h-9 rounded-full px-3 text-sm font-semibold', view === v ? 'bg-surface text-primary shadow-soft' : 'text-ink-soft')}>{v === 'pdf' ? 'In the PDF' : 'Imported'}</button>
+              ))}
+            </div>
+            <span className="truncate text-xs text-ink-soft">{(page.section ?? `Page ${page.page}`).replace(/\s*[–-]\s*/, '-')}</span>
+          </div>
+          {view === 'pdf' ? (
+            <div aria-label="In the PDF" className="relative overflow-hidden rounded-xl border border-line bg-white" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
+              {images.get(pageNo) ? <img src={images.get(pageNo)} alt={`Original page ${pageNo}`} className="absolute inset-0 h-full w-full" /> : <div className="absolute inset-0 animate-pulse bg-surface-muted" />}
+              {overlay && sheet && <div className="pointer-events-none absolute inset-0 opacity-50 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: sheetSvg(sheet, marks) }} />}
+              {page.classes.map((c) => {
+                const m = marks.get(c.cellKey), n = numbers.get(c.cellKey)
+                return (
+                  <button key={c.cellKey} aria-label={`${c.subjectText}, ${where(page, c.cellKey)}`} onClick={() => pick(c.cellKey)}
+                    className={cx('absolute rounded-sm', selected === c.cellKey ? 'ring-[3px] ring-primary' : m && m !== 'green' ? (m === 'red' ? 'ring-2 ring-danger' : 'ring-2 ring-warning') : 'hover:ring-2 hover:ring-primary/40')}
+                    style={{ left: `${(c.box.x0 / page.width) * 100}%`, top: `${(c.box.y0 / page.height) * 100}%`, width: `${((c.box.x1 - c.box.x0) / page.width) * 100}%`, height: `${((c.box.y1 - c.box.y0) / page.height) * 100}%` }}>
+                    {n && <span className={cx('absolute -left-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold text-white', m === 'red' ? 'bg-danger' : 'bg-warning')}>{n}</span>}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <div aria-label="Imported" className="overflow-hidden rounded-xl border border-line bg-white [&_[data-cell]]:cursor-pointer [&>svg]:h-auto [&>svg]:w-full" style={{ aspectRatio: `${page.width} / ${page.height}` }}
+              onClick={(e) => pick((e.target as Element).closest('[data-cell]')?.getAttribute('data-cell') ?? null)}
+              dangerouslySetInnerHTML={{ __html: sheet ? sheetSvg(sheet, marks, numbers) : '' }} />
+          )}
         </section>
       </div>
 

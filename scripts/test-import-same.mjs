@@ -1,5 +1,6 @@
 // One answer for the same question everywhere in an import (src/lib/importReviewState.ts). No PDF needed. Run: node scripts/test-import-same.mjs
 import assert from 'node:assert/strict'
+import { groupQuestion, placeOf } from '../src/lib/importQuestions.ts'
 import { applyAnswerToAll, issueKey, sameKey, twinsOf } from '../src/lib/importReviewState.ts'
 
 let pass = 0, fail = 0
@@ -43,6 +44,21 @@ check('clashes, overlaps and capacity are never settled in bulk', () => {
 check('a question with no twins is answered alone', () => {
   const r = applyAnswerToAll(classes, other, { type: 'keep' }, rooms, open)
   assert.equal(r.answers.length, 1)
+})
+
+const page = { page: 1, section: 'BSIT - 1A', legend: [{ code: 'GVAL1', title: 'Granby Values 1' }], classes: [] }
+const text = (parts) => parts.map((x) => x.t).join('')
+check('a grouped room question names the printed text once, without a section or time', () => {
+  assert.equal(text(groupQuestion(a1, page)), 'Which room is "GA Complab"? It is not in the room list.')
+})
+check('a grouped hours question names the subject once', () => {
+  assert.match(text(groupQuestion(h1, page)), /^GVAL1 Granby Values 1 meets 1\.5 a week, but it is 3\./)
+})
+check('clash-type questions have no grouped wording, so they keep their own text', () => {
+  assert.equal(groupQuestion(issue(1, 'p1:c1', 'room_conflict', 'room', 'GA-310'), page), null)
+})
+check('placeOf gives the section and subject for a subject-level question', () => {
+  assert.equal(placeOf(h1, page, []), 'BSIT-1A · GVAL1 Granby Values 1')
 })
 
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0)

@@ -69,3 +69,34 @@ export function questionFor(issue: AnyIssue, page: ExtractedPage, classes: Match
       return { parts: [b(section), p(': '), p((issue as AnyIssue).message)], actions: [keep] }
   }
 }
+
+const legendFor = (issue: AnyIssue, page: ExtractedPage) => {
+  const code = issue.cell_key.includes(':legend:') ? issue.cell_key.split(':legend:')[1] : null
+  const l = code ? page.legend.find((x) => x.code === code) : undefined
+  return l ? `${l.code} ${l.title}` : code ?? ''
+}
+
+/** Where one flagged cell is, as one short line: section, day and time, subject. */
+export function placeOf(issue: AnyIssue, page: ExtractedPage, classes: MatchedClass[]): string {
+  const section = sec(page.section) || `Page ${page.page}`
+  const c = classes.find((x) => x.cellKey === issue.cell_key)
+  if (!c) return `${section} · ${legendFor(issue, page)}`
+  return `${section} · ${where(page, issue.cell_key).replace(/^Subject table · /, '')} · ${c.subjectTitle ?? c.subjectText}`
+}
+
+/** One question for several identical cells, or null when the single-cell wording is the right one. */
+export function groupQuestion(lead: AnyIssue, page: ExtractedPage): Part[] | null {
+  const v = lead.extracted_value, s = lead.suggestions
+  switch (lead.code) {
+    case 'room_unknown': return [p('Which room is '), b(`"${v}"`), p('? It is not in the room list.')]
+    case 'room_ambiguous': return [b(`"${v}"`), p(' could be '), b(s.join(' or ')), p('. Which one?')]
+    case 'subject_variant': return [p('The PDF says '), b(`"${v}"`), p('. Is this '), b(s[0] ?? ''), p('?')]
+    case 'subject_unmatched': return [b(`"${v}"`), p(' is not in the subject list. Which subject is it?')]
+    case 'instructor_variant': return [p('Is '), b(`"${v}"`), p(' the same person as '), b(s[0] ?? ''), p('?')]
+    case 'instructor_incomplete': return [b(`"${v}"`), p(' has no first name. '), p(s.length ? 'Who is it?' : 'Keep it as printed for now?')]
+    case 'instructor_ambiguous': return [b(`"${v}"`), p(' mixes two names. Who is it?')]
+    case 'hours_units_mismatch': return [b(legendFor(lead, page)), p(' meets '), b(`${v} a week`), p(', but it is '), b(lead.imported_value ?? ''), p('. Is that how it is taught?')]
+    case 'legend_not_in_grid': return [b(legendFor(lead, page)), p(' is listed but has no class in the timetable, so nothing will be booked for it. Keep it that way?')]
+    default: return null
+  }
+}
