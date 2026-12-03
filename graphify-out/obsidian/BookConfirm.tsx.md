@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_31
 ---
 
 # BookConfirm.tsx
@@ -19,7 +19,7 @@ tags:
 - [[BookConfirm()]] - `contains` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[Field()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[Props_2]] - `contains` [EXTRACTED]
@@ -40,4 +40,4 @@ tags:
 - [[useBook()]] - `imports` [EXTRACTED]
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_31

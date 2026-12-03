@@ -1,37 +1,38 @@
 ---
 type: community
-members: 24
+members: 25
 ---
 
 # Community 56
 
-**Members:** 24 nodes
+**Members:** 25 nodes
 
 ## Members
-- [[AssistantChat()]] - code - src/components/AssistantChat.tsx
-- [[AssistantChat.tsx]] - code - src/components/AssistantChat.tsx
-- [[AssistantReply]] - code - src/hooks/useAssistant.ts
-- [[BookingExtras]] - code - src/components/RoomTimeline.tsx
-- [[EXAMPLES_1]] - code - src/components/AssistantChat.tsx
-- [[Focus]] - code - src/components/RoomTimeline.tsx
-- [[Msg]] - code - src/components/AssistantChat.tsx
-- [[NlpResult]] - code - supabase/functions/_shared/nlp.ts
-- [[Props]] - code - src/components/AssistantChat.tsx
-- [[ResolvedQuery_1]] - code - src/hooks/useAssistant.ts
-- [[RoomResults()]] - code - src/components/RoomResults.tsx
-- [[Turn]] - code - src/hooks/useAssistant.ts
-- [[askAssistant()]] - code - src/hooks/useAssistant.ts
-- [[extrasFor()]] - code - src/components/AssistantChat.tsx
-- [[manilaDate()]] - code - src/lib/format.ts
-- [[manilaTime()]] - code - src/lib/format.ts
-- [[parts()]] - code - src/lib/format.ts
-- [[pickFreeRoom()]] - code - src/pages/Book.tsx
-- [[retime()]] - code - src/components/AssistantChat.tsx
-- [[say()_1]] - code - src/components/AssistantChat.tsx
-- [[search()]] - code - src/components/AssistantChat.tsx
-- [[send()_2]] - code - src/components/AssistantChat.tsx
-- [[toWindow()]] - code - src/components/AssistantChat.tsx
-- [[useAssistant.ts]] - code - src/hooks/useAssistant.ts
+- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - document - docs/activity-log.md
+- [[DAY_COL]] - code - src/lib/importLayout.ts
+- [[FILL]] - code - src/lib/importLayout.ts
+- [[Grid]] - code - src/lib/pdfGrid.ts
+- [[Mark]] - code - src/lib/importLayout.ts
+- [[STROKE]] - code - src/lib/importLayout.ts
+- [[Sheet]] - code - src/lib/importLayout.ts
+- [[SheetBlock]] - code - src/lib/importLayout.ts
+- [[badge()]] - code - src/lib/importLayout.ts
+- [[check()_8]] - code - scripts/test-import-diff.mjs
+- [[check()_9]] - code - scripts/test-import-layout.mjs
+- [[clock()_2]] - code - src/lib/importLayout.ts
+- [[eq()_6]] - code - scripts/test-import-diff.mjs
+- [[esc()_1]] - code - src/lib/importLayout.ts
+- [[importLayout.ts]] - code - src/lib/importLayout.ts
+- [[min()_1]] - code - src/lib/importLayout.ts
+- [[near()]] - code - scripts/test-import-layout.mjs
+- [[pdfjs-dist]] - concept - package.json
+- [[pdfjs-dist@6.5.438]] - code - package.json
+- [[runs()]] - code - src/lib/importLayout.ts
+- [[sheetSvg()]] - code - src/lib/importLayout.ts
+- [[test-import-diff.mjs]] - code - scripts/test-import-diff.mjs
+- [[test-import-layout.mjs]] - code - scripts/test-import-layout.mjs
+- [[wrap()]] - code - src/lib/importLayout.ts
+- [[yAt()]] - code - src/lib/importLayout.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,23 +42,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 24 edges to [[_COMMUNITY_Community 45]]
-- 13 edges to [[_COMMUNITY_Community 24]]
-- 12 edges to [[_COMMUNITY_Community 2]]
-- 7 edges to [[_COMMUNITY_Community 7]]
-- 4 edges to [[_COMMUNITY_Community 38]]
-- 4 edges to [[_COMMUNITY_Community 95]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 3 edges to [[_COMMUNITY_Community 132]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 23]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 78]]
-- 2 edges to [[_COMMUNITY_Community 66]]
+- 22 edges to [[_COMMUNITY_Community 7]]
+- 10 edges to [[_COMMUNITY_Community 12]]
+- 6 edges to [[_COMMUNITY_Community 22]]
+- 4 edges to [[_COMMUNITY_Community 72]]
+- 2 edges to [[_COMMUNITY_Community 55]]
+- 2 edges to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 46]]
+- 1 edge to [[_COMMUNITY_Community 5]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 87]]
 
 ## Top bridge nodes
-- [[AssistantChat.tsx]] - degree 37, connects to 10 communities
-- [[manilaDate()]] - degree 23, connects to 7 communities
-- [[AssistantChat()]] - degree 19, connects to 6 communities
-- [[RoomResults()]] - degree 13, connects to 5 communities
-- [[manilaTime()]] - degree 15, connects to 4 communities
+- [[pdfjs-dist]] - degree 16, connects to 11 communities
+- [[test-import-diff.mjs]] - degree 15, connects to 5 communities
+- [[test-import-layout.mjs]] - degree 14, connects to 5 communities
+- [[importLayout.ts]] - degree 27, connects to 4 communities
+- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - degree 3, connects to 2 communities

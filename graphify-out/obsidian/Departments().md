@@ -1,19 +1,19 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 96"
 location: "L127"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_96
 ---
 
 # Departments()
 
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[Departments.tsx]] - `contains` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
@@ -29,4 +29,4 @@ tags:
 - [[usePeople()]] - `calls` [EXTRACTED]
 - [[useWrite()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_96

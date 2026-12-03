@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomDirectory.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 86"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_86
 ---
 
 # canReserve()
@@ -20,4 +20,4 @@ tags:
 - [[FloorPlanView()]] - `calls` [EXTRACTED]
 - [[RoomDirectory.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_86

@@ -1,14 +1,13 @@
 ---
 type: community
-members: 35
+members: 33
 ---
 
 # Community 14
 
-**Members:** 35 nodes
+**Members:** 33 nodes
 
 ## Members
-- [[AiConfig]] - code - supabase/functions/_shared/ai.ts
 - [[Anonymized]] - code - supabase/functions/_shared/blur.ts
 - [[Box_1]] - code - supabase/functions/_shared/blur.ts
 - [[FinalAssessment]] - code - supabase/functions/_shared/photo.ts
@@ -23,13 +22,12 @@ members: 35
 - [[anonymizeJpeg()]] - code - supabase/functions/_shared/blur.ts
 - [[blur.ts]] - code - supabase/functions/_shared/blur.ts
 - [[cases]] - code - scripts/test-live-cleanliness.mjs
-- [[cfg]] - code - scripts/test-live-cleanliness.mjs
-- [[client]] - code - scripts/test-live-cleanliness.mjs
-- [[cors_2]] - code - supabase/functions/submit-photo/index.ts
-- [[env()_2]] - code - supabase/functions/submit-photo/index.ts
+- [[cfg_1]] - code - scripts/test-live-cleanliness.mjs
+- [[client_1]] - code - scripts/test-live-cleanliness.mjs
+- [[cors_3]] - code - supabase/functions/submit-photo/index.ts
+- [[env()_3]] - code - supabase/functions/submit-photo/index.ts
 - [[finalizeAssessment()]] - code - supabase/functions/_shared/photo.ts
 - [[imagescript_1]] - concept - package.json
-- [[imagescript@3.20.4]] - code - package.json
 - [[isJpeg()]] - code - supabase/functions/_shared/photo.ts
 - [[jpegSize()]] - code - supabase/functions/_shared/photo.ts
 - [[padBox()]] - code - supabase/functions/_shared/blur.ts
@@ -37,7 +35,7 @@ members: 35
 - [[photoSizeOk()]] - code - supabase/functions/_shared/photo.ts
 - [[pixelate()]] - code - supabase/functions/_shared/blur.ts
 - [[rectangle()]] - code - scripts/test-live-cleanliness.mjs
-- [[reply_4]] - code - supabase/functions/submit-photo/index.ts
+- [[reply_5]] - code - supabase/functions/submit-photo/index.ts
 - [[retentionDays()]] - code - supabase/functions/_shared/photo.ts
 - [[submit-photoindex.ts]] - code - supabase/functions/submit-photo/index.ts
 - [[syntheticRoom()]] - code - scripts/test-live-cleanliness.mjs
@@ -52,19 +50,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 13]]
-- 6 edges to [[_COMMUNITY_Community 6]]
-- 6 edges to [[_COMMUNITY_Community 17]]
-- 3 edges to [[_COMMUNITY_Community 41]]
+- 15 edges to [[_COMMUNITY_Community 13]]
+- 4 edges to [[_COMMUNITY_Community 17]]
+- 3 edges to [[_COMMUNITY_Community 131]]
 - 3 edges to [[_COMMUNITY_Community 52]]
-- 1 edge to [[_COMMUNITY_Community 30]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 35]]
+- 2 edges to [[_COMMUNITY_Community 41]]
+- 2 edges to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 92]]
+- 1 edge to [[_COMMUNITY_Community 91]]
 - 1 edge to [[_COMMUNITY_Community 81]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[AiConfig]] - degree 10, connects to 5 communities
-- [[submit-photoindex.ts]] - degree 30, connects to 3 communities
-- [[test-live-cleanliness.mjs]] - degree 22, connects to 3 communities
-- [[imagescript_1]] - degree 6, connects to 3 communities
-- [[photo.ts]] - degree 22, connects to 2 communities
+- [[submit-photoindex.ts]] - degree 30, connects to 4 communities
+- [[imagescript_1]] - degree 6, connects to 4 communities
+- [[photo.ts]] - degree 22, connects to 3 communities
+- [[test-live-cleanliness.mjs]] - degree 22, connects to 2 communities
+- [[blur.ts]] - degree 10, connects to 1 community

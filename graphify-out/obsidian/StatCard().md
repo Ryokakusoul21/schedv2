@@ -12,8 +12,8 @@ tags:
 # StatCard()
 
 ## Connections
-- [[Card()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_66

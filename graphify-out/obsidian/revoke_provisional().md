@@ -17,8 +17,8 @@ tags:
 - [[b_1]] - `writes_to` [EXTRACTED]
 - [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[d]] - `writes_to` [EXTRACTED]
-- [[departments]] - `reads_from` [EXTRACTED]
+- [[departments_1]] - `reads_from` [EXTRACTED]
 - [[rm]] - `writes_to` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_26

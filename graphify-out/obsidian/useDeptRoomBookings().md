@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 72"
+community: "Community 27"
 location: "L209"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_27
 ---
 
 # useDeptRoomBookings()
@@ -18,4 +18,4 @@ tags:
 - [[ok()_3]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_27

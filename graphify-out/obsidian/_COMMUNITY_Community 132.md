@@ -1,20 +1,18 @@
 ---
 type: community
-members: 7
+members: 5
 ---
 
 # Community 132
 
-**Members:** 7 nodes
+**Members:** 5 nodes
 
 ## Members
-- [[2026-11-24 AI Scheduling floating assistant]] - document - docs/DECISIONS.md
-- [[SchedulingCopilot()]] - code - src/components/SchedulingCopilot.tsx
-- [[SchedulingCopilot.tsx]] - code - src/components/SchedulingCopilot.tsx
-- [[readOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[saveOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[toggle()]] - code - src/components/SchedulingCopilot.tsx
-- [[useMyBookings()]] - code - src/hooks/useData.ts
+- [[down()]] - code - src/components/RoomTimeline.tsx
+- [[fit()]] - code - src/components/RoomTimeline.tsx
+- [[isFree()]] - code - src/components/RoomTimeline.tsx
+- [[minuteAt()]] - code - src/components/RoomTimeline.tsx
+- [[move()]] - code - src/components/RoomTimeline.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,17 +22,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 56]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 0]]
-- 1 edge to [[_COMMUNITY_Community 66]]
+- 6 edges to [[_COMMUNITY_Community 2]]
+- 1 edge to [[_COMMUNITY_Community 129]]
 
 ## Top bridge nodes
-- [[SchedulingCopilot.tsx]] - degree 11, connects to 5 communities
-- [[useMyBookings()]] - degree 7, connects to 3 communities
-- [[SchedulingCopilot()]] - degree 7, connects to 2 communities
-- [[2026-11-24 AI Scheduling floating assistant]] - degree 2, connects to 1 community
+- [[isFree()]] - degree 4, connects to 2 communities
+- [[fit()]] - degree 5, connects to 1 community
+- [[down()]] - degree 4, connects to 1 community
+- [[minuteAt()]] - degree 3, connects to 1 community
+- [[move()]] - degree 3, connects to 1 community

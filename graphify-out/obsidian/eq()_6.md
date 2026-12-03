@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-learning.mjs"
+source_file: "scripts/test-import-diff.mjs"
 type: "code"
-community: "Community 5"
+community: "Community 56"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_56
 ---
 
 # eq()
 
 ## Connections
-- [[test-import-learning.mjs]] - `contains` [EXTRACTED]
+- [[test-import-diff.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_56

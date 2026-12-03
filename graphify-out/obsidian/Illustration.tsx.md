@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/Illustration.tsx"
 type: "code"
-community: "Community 70"
+community: "Community 133"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_133
 ---
 
 # Illustration.tsx
@@ -16,4 +16,4 @@ tags:
 - [[FacultyBuildingIllustration()]] - `contains` [EXTRACTED]
 - [[Hero.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_133

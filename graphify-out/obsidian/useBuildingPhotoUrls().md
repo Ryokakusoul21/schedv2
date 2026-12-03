@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useCampus.ts"
 type: "code"
-community: "Community 19"
+community: "Community 18"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_18
 ---
 
 # useBuildingPhotoUrls()
@@ -20,4 +20,4 @@ tags:
 - [[Buildings.tsx]] - `imports` [EXTRACTED]
 - [[useCampus.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_18

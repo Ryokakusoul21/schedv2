@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/account-email-webhook/index.ts"
+source_file: "supabase/functions/submit-photo/index.ts"
 type: "code"
-community: "Community 17"
-location: "L4"
+community: "Community 14"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_14
 ---
 
 # env()
 
 ## Connections
-- [[account-email-webhookindex.ts]] - `contains` [EXTRACTED]
+- [[submit-photoindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_14

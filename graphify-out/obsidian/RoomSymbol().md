@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[FloorPlanScene.tsx]] - `contains` [EXTRACTED]
 - [[click()_1]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[drawItem()]] - `calls` [EXTRACTED]
 - [[fillFor()]] - `calls` [EXTRACTED]
 - [[pointerDown()_1]] - `contains` [EXTRACTED]

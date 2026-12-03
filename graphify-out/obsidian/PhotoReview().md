@@ -1,18 +1,18 @@
 ---
 source_file: "src/pages/PhotoReview.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 45"
 location: "L49"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_45
 ---
 
 # PhotoReview()
 
 ## Connections
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[PhotoReview.tsx]] - `contains` [EXTRACTED]
@@ -21,4 +21,4 @@ tags:
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[useReviewQueue()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_45

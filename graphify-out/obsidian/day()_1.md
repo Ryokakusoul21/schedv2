@@ -1,19 +1,19 @@
 ---
-source_file: "scripts/test-room-timeline-browser.mjs"
+source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 47"
-location: "L20"
+community: "Community 36"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_36
 ---
 
 # day()
 
 ## Connections
-- [[allRooms()]] - `calls` [EXTRACTED]
-- [[at()_2]] - `calls` [EXTRACTED]
-- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
+- [[autoAnswers()]] - `calls` [EXTRACTED]
+- [[importLearning.ts]] - `contains` [EXTRACTED]
+- [[learnedNotes()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_36

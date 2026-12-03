@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 37"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_37
 ---
 
 # BuildingDetail()
@@ -17,7 +17,7 @@ tags:
 - [[BuildingDialog()]] - `calls` [EXTRACTED]
 - [[BuildingQrExportDialog()]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[FloorDialog()]] - `calls` [EXTRACTED]
@@ -29,7 +29,7 @@ tags:
 - [[StatusDot()]] - `calls` [EXTRACTED]
 - [[TimetableDialog()]] - `calls` [EXTRACTED]
 - [[buildingStatusLabel()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[deleteFloor()]] - `contains` [EXTRACTED]
 - [[designationLabel()]] - `calls` [EXTRACTED]
 - [[downloadText()]] - `calls` [EXTRACTED]
@@ -44,7 +44,7 @@ tags:
 - [[roomStatusLabel()]] - `calls` [EXTRACTED]
 - [[roomsCsv()]] - `calls` [EXTRACTED]
 - [[setActive()]] - `contains` [EXTRACTED]
-- [[toggle()_1]] - `contains` [EXTRACTED]
+- [[toggle()]] - `contains` [EXTRACTED]
 - [[typeLabel()]] - `calls` [EXTRACTED]
 - [[useBuildingPhotoUrls()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
@@ -59,4 +59,4 @@ tags:
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 - [[useSaveFloorPlanDraft()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_37

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 56"
+community: "Community 31"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_31
 ---
 
 # manilaDate()
@@ -36,4 +36,4 @@ tags:
 - [[roomDay.ts]] - `imports` [EXTRACTED]
 - [[search()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_31

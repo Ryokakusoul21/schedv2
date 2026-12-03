@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 71"
 location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_71
 ---
 
 # missing()
@@ -16,4 +16,4 @@ tags:
 - [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
 - [[TimetableModal()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_71

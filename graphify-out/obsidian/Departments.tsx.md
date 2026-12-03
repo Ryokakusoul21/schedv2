@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 96"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_96
 ---
 
 # Departments.tsx
@@ -15,9 +15,9 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[Department]] - `imports` [EXTRACTED]
-- [[Departments_1]] - `imports_from` [EXTRACTED]
+- [[Departments]] - `imports_from` [EXTRACTED]
 - [[Departments()]] - `contains` [EXTRACTED]
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
@@ -42,4 +42,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useWrite()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_96

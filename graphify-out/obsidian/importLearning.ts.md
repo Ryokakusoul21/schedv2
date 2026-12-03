@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 22"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_36
 ---
 
 # importLearning.ts
@@ -24,8 +24,8 @@ tags:
 - [[SavedRule]] - `contains` [EXTRACTED]
 - [[aliasesFromRules()]] - `contains` [EXTRACTED]
 - [[autoAnswers()]] - `contains` [EXTRACTED]
-- [[codeOf()_1]] - `contains` [EXTRACTED]
-- [[day()_2]] - `contains` [EXTRACTED]
+- [[codeOf()]] - `contains` [EXTRACTED]
+- [[day()_1]] - `contains` [EXTRACTED]
 - [[importCheck.ts]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[importNorm()]] - `imports` [EXTRACTED]
@@ -36,4 +36,4 @@ tags:
 - [[rulesFromAnswers()]] - `contains` [EXTRACTED]
 - [[test-import-learning.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_36

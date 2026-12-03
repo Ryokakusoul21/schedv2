@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 45"
 location: "L86"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_45
 ---
 
 # SectionTitle()
@@ -34,4 +34,4 @@ tags:
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_45

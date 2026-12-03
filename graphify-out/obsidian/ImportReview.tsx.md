@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 7"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_7
 ---
 
 # ImportReview.tsx
@@ -16,7 +16,7 @@ tags:
 - [[Answer]] - `imports` [EXTRACTED]
 - [[AnyIssue]] - `imports` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ChatEntry]] - `imports` [EXTRACTED]
 - [[Choice]] - `imports` [EXTRACTED]
 - [[EDITABLE]] - `contains` [EXTRACTED]
@@ -41,11 +41,13 @@ tags:
 - [[Tab]] - `contains` [EXTRACTED]
 - [[aliasesFromRules()]] - `imports` [EXTRACTED]
 - [[applyAnswer()]] - `imports` [EXTRACTED]
+- [[applyAnswerToAll()]] - `imports` [EXTRACTED]
+- [[auth.tsx]] - `imports_from` [EXTRACTED]
 - [[autoAnswers()]] - `imports` [EXTRACTED]
 - [[buildImport()]] - `imports` [EXTRACTED]
 - [[buildReport()]] - `imports` [EXTRACTED]
 - [[cellMarks()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[diffImport()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
@@ -71,11 +73,13 @@ tags:
 - [[schedule.ts]] - `imports_from` [EXTRACTED]
 - [[sheetSvg()]] - `imports` [EXTRACTED]
 - [[toRows()]] - `contains` [EXTRACTED]
+- [[twinsOf()]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
+- [[useAuth()]] - `imports` [EXTRACTED]
 - [[useImportChat()]] - `imports` [EXTRACTED]
 - [[useLearning()]] - `imports` [EXTRACTED]
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[where()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_7

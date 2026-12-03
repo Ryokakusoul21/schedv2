@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 86"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_86
 ---
 
 # Book()
@@ -17,7 +17,7 @@ tags:
 - [[BookConfirm()]] - `calls` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
 - [[CampusFloorPicker()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[DirectTimes()]] - `calls` [EXTRACTED]
 - [[DirectoryRoomDetails()]] - `calls` [EXTRACTED]
@@ -34,7 +34,7 @@ tags:
 - [[clearSearch()]] - `contains` [EXTRACTED]
 - [[closeDetails()]] - `contains` [EXTRACTED]
 - [[currentMinute()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[inspectRoom()]] - `contains` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
@@ -43,11 +43,11 @@ tags:
 - [[pickSlot()]] - `contains` [EXTRACTED]
 - [[roomAvailability()]] - `calls` [EXTRACTED]
 - [[roomDisplayName()]] - `calls` [EXTRACTED]
-- [[run()_1]] - `contains` [EXTRACTED]
+- [[run()_3]] - `contains` [EXTRACTED]
 - [[setBookingPending()]] - `contains` [EXTRACTED]
 - [[setSearchTime()]] - `contains` [EXTRACTED]
-- [[submit()]] - `contains` [EXTRACTED]
-- [[toIso()]] - `calls` [EXTRACTED]
+- [[submit()_9]] - `contains` [EXTRACTED]
+- [[toIso()_1]] - `calls` [EXTRACTED]
 - [[toMin()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
 - [[useEquipmentOptions()]] - `calls` [EXTRACTED]
@@ -60,4 +60,4 @@ tags:
 - [[useView()]] - `calls` [EXTRACTED]
 - [[validInstant()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_86

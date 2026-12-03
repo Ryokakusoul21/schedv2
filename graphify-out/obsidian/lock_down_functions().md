@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/migrations/0032_password_reset_links.sql"
+source_file: "supabase/apply-0006-0008.sql"
 type: "code"
 community: "Community 104"
-location: "L31"
+location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # lock_down_functions()
 
 ## Connections
-- [[0032_password_reset_links.sql]] - `contains` [EXTRACTED]
+- [[apply-0006-0008.sql]] - `contains` [EXTRACTED]
 - [[pg_depend]] - `reads_from` [EXTRACTED]
 - [[pg_proc]] - `reads_from` [EXTRACTED]
 - [[pg_roles]] - `reads_from` [EXTRACTED]

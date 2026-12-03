@@ -15,10 +15,10 @@ tags:
 - [[errors_4]] - `contains` [EXTRACTED]
 - [[first_1]] - `contains` [EXTRACTED]
 - [[ok()_2]] - `contains` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms_13]] - `contains` [EXTRACTED]
+- [[rooms_15]] - `contains` [EXTRACTED]
 - [[sizes]] - `contains` [EXTRACTED]
-- [[task_4]] - `contains` [EXTRACTED]
+- [[task_5]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_87

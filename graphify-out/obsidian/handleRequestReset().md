@@ -1,21 +1,21 @@
 ---
 source_file: "supabase/functions/_shared/passwordReset.ts"
 type: "code"
-community: "Community 71"
+community: "Community 4"
 location: "L56"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_4
 ---
 
 # handleRequestReset()
 
 ## Connections
-- [[POST()_1]] - `calls` [EXTRACTED]
+- [[POST()_2]] - `calls` [EXTRACTED]
 - [[issueLink()]] - `calls` [EXTRACTED]
 - [[passwordReset.ts]] - `contains` [EXTRACTED]
-- [[reply()_1]] - `calls` [EXTRACTED]
+- [[reply()]] - `calls` [EXTRACTED]
 - [[request-password-reset.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_4

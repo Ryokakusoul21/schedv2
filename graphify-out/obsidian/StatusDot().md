@@ -16,7 +16,7 @@ tags:
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
 - [[FacultyDashboard()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_121

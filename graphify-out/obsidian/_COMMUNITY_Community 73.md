@@ -1,29 +1,30 @@
 ---
 type: community
-members: 16
+members: 17
 ---
 
 # Community 73
 
-**Members:** 16 nodes
+**Members:** 17 nodes
 
 ## Members
-- [[KIND_2]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog()]] - code - src/components/TimetableDialog.tsx
-- [[TimetableDialog.tsx]] - code - src/components/TimetableDialog.tsx
-- [[addDaysKey()]] - code - src/lib/campus.ts
-- [[dayLabel()]] - code - src/components/TimetableDialog.tsx
-- [[hhmm()_2]] - code - src/lib/campus.ts
-- [[layoutBlocks()]] - code - src/lib/campus.ts
-- [[manilaParts()]] - code - src/lib/campus.ts
-- [[pad()_1]] - code - src/lib/campus.ts
-- [[shiftWeek()]] - code - src/lib/campus.ts
-- [[to12()_1]] - code - src/components/TimetableDialog.tsx
-- [[to12()_2]] - code - src/lib/campus.ts
-- [[todayKey()_1]] - code - src/components/TimetableDialog.tsx
-- [[useBusyBlocks()]] - code - src/hooks/useStaffData.ts
-- [[weekDays()]] - code - src/lib/campus.ts
-- [[weekStart()]] - code - src/lib/campus.ts
+- [[0005_ai_features.sql]] - code - supabase/migrations/0005_ai_features.sql
+- [[_safe_int()]] - code - supabase/migrations/0005_ai_features.sql
+- [[_safe_time()]] - code - supabase/migrations/0005_ai_features.sql
+- [[_safe_uuid()]] - code - supabase/migrations/0005_ai_features.sql
+- [[ai_usage]] - code - supabase/migrations/0005_ai_features.sql
+- [[ai_usage_user_idx]] - code - supabase/migrations/0005_ai_features.sql
+- [[book_recurring()_2]] - code - supabase/migrations/0005_ai_features.sql
+- [[cancel_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
+- [[contest_photo()]] - code - supabase/migrations/0005_ai_features.sql
+- [[create_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
+- [[new_id]] - code
+- [[ph]] - code
+- [[record_photo()]] - code - supabase/migrations/0005_ai_features.sql
+- [[review_photo()]] - code - supabase/migrations/0005_ai_features.sql
+- [[room_photos]] - code - supabase/migrations/0001_core.sql
+- [[room_photos_booking_uq]] - code - supabase/migrations/0005_ai_features.sql
+- [[update_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
 
 ## Live Query (requires Dataview plugin)
 
@@ -33,19 +34,19 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 18]]
-- 6 edges to [[_COMMUNITY_Community 38]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 3 edges to [[_COMMUNITY_Community 42]]
-- 3 edges to [[_COMMUNITY_Community 90]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 19]]
-- 2 edges to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 64]]
+- 11 edges to [[_COMMUNITY_Community 15]]
+- 7 edges to [[_COMMUNITY_Community 34]]
+- 5 edges to [[_COMMUNITY_Community 29]]
+- 4 edges to [[_COMMUNITY_Community 26]]
+- 4 edges to [[_COMMUNITY_Community 8]]
+- 2 edges to [[_COMMUNITY_Community 16]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 104]]
+- 1 edge to [[_COMMUNITY_Community 76]]
 
 ## Top bridge nodes
-- [[TimetableDialog.tsx]] - degree 24, connects to 8 communities
-- [[TimetableDialog()]] - degree 16, connects to 4 communities
-- [[hhmm()_2]] - degree 8, connects to 3 communities
-- [[to12()_2]] - degree 4, connects to 2 communities
-- [[layoutBlocks()]] - degree 6, connects to 1 community
+- [[room_photos]] - degree 18, connects to 6 communities
+- [[record_photo()]] - degree 11, connects to 6 communities
+- [[0005_ai_features.sql]] - degree 23, connects to 5 communities
+- [[ai_usage]] - degree 4, connects to 2 communities
+- [[create_schedule_import()]] - degree 3, connects to 1 community

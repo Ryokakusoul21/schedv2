@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueScan.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 130"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_130
 ---
 
 # VenueScan.tsx
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[VenueScan]] - `imports_from` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[venueToken]] - `imports` [EXTRACTED]
 - [[venueTypedCode]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_130

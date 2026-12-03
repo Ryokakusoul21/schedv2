@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 45"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_45
 ---
 
 # Approvals()
@@ -14,13 +14,13 @@ tags:
 ## Connections
 - [[Approvals.tsx]] - `contains` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[ConfirmButton()]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[useApprovals()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
@@ -28,4 +28,4 @@ tags:
 - [[useProvisional()]] - `calls` [EXTRACTED]
 - [[useRevokeProvisional()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_45

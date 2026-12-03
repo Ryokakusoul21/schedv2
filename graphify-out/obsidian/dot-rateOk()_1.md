@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 76"
+community: "Community 33"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_76
+  - community/Community_33
 ---
 
 # .rateOk()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ChangeDeps]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_76
+#graphify/code #graphify/EXTRACTED #community/Community_33

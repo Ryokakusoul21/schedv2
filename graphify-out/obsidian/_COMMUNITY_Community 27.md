@@ -8,33 +8,33 @@ members: 27
 **Members:** 27 nodes
 
 ## Members
-- [[Accounts()]] - code - src/pages/Analytics.tsx
-- [[Activity()]] - code - src/pages/Analytics.tsx
-- [[Analytics]] - code - src/hooks/useStaffData.ts
-- [[Analytics()]] - code - src/pages/Analytics.tsx
-- [[Analytics.tsx]] - code - src/pages/Analytics.tsx
-- [[AnalyticsScope]] - code - src/hooks/useStaffData.ts
-- [[Approvals()]] - code - src/pages/Analytics.tsx
-- [[Bars()]] - code - src/pages/Analytics.tsx
-- [[BookingInsights()]] - code - src/pages/Analytics.tsx
-- [[DAYS_1]] - code - src/pages/Analytics.tsx
-- [[Heatmap()]] - code - src/pages/Analytics.tsx
+- [[Attention()]] - code - src/pages/HeadDashboard.tsx
+- [[DOW_1]] - code - src/pages/HeadDashboard.tsx
+- [[DOW_LONG]] - code - src/pages/HeadDashboard.tsx
+- [[DeptActivity()]] - code - src/pages/HeadDashboard.tsx
+- [[EVENT]] - code - src/pages/HeadDashboard.tsx
+- [[HeadDashboard()]] - code - src/pages/HeadDashboard.tsx
+- [[HeadDashboard.tsx]] - code - src/pages/HeadDashboard.tsx
 - [[InlineError()]] - code - src/components/dash.tsx
-- [[Kpi()]] - code - src/pages/Analytics.tsx
-- [[Mix()]] - code - src/pages/Analytics.tsx
-- [[Overview()]] - code - src/pages/Analytics.tsx
-- [[PRESETS]] - code - src/pages/Analytics.tsx
-- [[Panel()]] - code - src/components/dash.tsx
-- [[Rooms()]] - code - src/pages/Analytics.tsx
-- [[Split()]] - code - src/pages/Analytics.tsx
-- [[Trend()]] - code - src/pages/Analytics.tsx
+- [[Issue_1]] - code - src/pages/HeadDashboard.tsx
+- [[PendingApprovals()]] - code - src/pages/HeadDashboard.tsx
+- [[Pill()]] - code - src/components/dash.tsx
+- [[RecentActivity()]] - code - src/pages/HeadDashboard.tsx
+- [[Stat()]] - code - src/pages/HeadDashboard.tsx
+- [[Stats()]] - code - src/pages/HeadDashboard.tsx
+- [[Tone]] - code - src/components/dash.tsx
 - [[Utilization()]] - code - src/pages/HeadDashboard.tsx
-- [[addDays()_2]] - code - src/pages/Analytics.tsx
-- [[hourLabel()]] - code - src/pages/Analytics.tsx
-- [[longDate()_1]] - code - src/pages/Analytics.tsx
-- [[missingMigration()]] - code - src/pages/Analytics.tsx
-- [[pct()_1]] - code - src/pages/Analytics.tsx
-- [[today()]] - code - src/pages/Analytics.tsx
+- [[WEEK_ORDER]] - code - src/pages/HeadDashboard.tsx
+- [[act()]] - code - src/pages/HeadDashboard.tsx
+- [[dash.tsx]] - code - src/components/dash.tsx
+- [[errMsg()]] - code - src/pages/HeadDashboard.tsx
+- [[fmtDate()]] - code - src/lib/format.ts
+- [[relTime()]] - code - src/pages/HeadDashboard.tsx
+- [[safeRange()]] - code - src/pages/HeadDashboard.tsx
+- [[useDeptRoomBookings()]] - code - src/hooks/useStaffData.ts
+- [[useHeadDash()]] - code - src/hooks/useStaffData.ts
+- [[useNotifications()]] - code - src/hooks/useData.ts
+- [[useProvisional()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -44,23 +44,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 78]]
-- 9 edges to [[_COMMUNITY_Community 72]]
-- 7 edges to [[_COMMUNITY_Community 90]]
-- 4 edges to [[_COMMUNITY_Community 121]]
-- 4 edges to [[_COMMUNITY_Community 64]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 20]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 38]]
+- 17 edges to [[_COMMUNITY_Community 10]]
+- 11 edges to [[_COMMUNITY_Community 121]]
+- 10 edges to [[_COMMUNITY_Community 71]]
+- 10 edges to [[_COMMUNITY_Community 53]]
+- 9 edges to [[_COMMUNITY_Community 45]]
+- 8 edges to [[_COMMUNITY_Community 90]]
+- 6 edges to [[_COMMUNITY_Community 42]]
+- 6 edges to [[_COMMUNITY_Community 31]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 5 edges to [[_COMMUNITY_Community 60]]
+- 3 edges to [[_COMMUNITY_Community 83]]
 - 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 130]]
-- 1 edge to [[_COMMUNITY_Community 66]]
+- 1 edge to [[_COMMUNITY_Community 0]]
 
 ## Top bridge nodes
-- [[Analytics.tsx]] - degree 43, connects to 10 communities
-- [[Analytics()]] - degree 18, connects to 5 communities
+- [[HeadDashboard.tsx]] - degree 48, connects to 10 communities
+- [[dash.tsx]] - degree 14, connects to 5 communities
+- [[HeadDashboard()]] - degree 18, connects to 4 communities
 - [[InlineError()]] - degree 16, connects to 4 communities
-- [[Panel()]] - degree 15, connects to 3 communities
-- [[Accounts()]] - degree 10, connects to 3 communities
+- [[PendingApprovals()]] - degree 15, connects to 4 communities

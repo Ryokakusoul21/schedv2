@@ -12,7 +12,7 @@ tags:
 
 ## Connections
 - [[assign_building_campus_1]] - `contains` [EXTRACTED]
-- [[book_room()_3]] - `contains` [EXTRACTED]
+- [[book_room()_4]] - `contains` [EXTRACTED]
 - [[can_book_now()_2]] - `contains` [EXTRACTED]
 - [[public.assign_building_campus()_1]] - `contains` [EXTRACTED]
 - [[room_scan()_1]] - `contains` [EXTRACTED]

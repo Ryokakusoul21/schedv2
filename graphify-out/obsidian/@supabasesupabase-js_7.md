@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 17"
+community: "Community 92"
 location: "L19"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_92
 ---
 
 # @supabase/supabase-js
@@ -27,9 +27,9 @@ tags:
 - [[passwordLinks.ts]] - `imports_from` [EXTRACTED]
 - [[purge-photosindex.ts]] - `imports_from` [EXTRACTED]
 - [[send-password-notice.ts]] - `imports_from` [EXTRACTED]
-- [[send-reset-link.ts]] - `imports_from` [EXTRACTED]
+- [[send-temp-password.ts]] - `imports_from` [EXTRACTED]
 - [[set-user-activeindex.ts]] - `imports_from` [EXTRACTED]
 - [[submit-photoindex.ts]] - `imports_from` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_17
+#graphify/concept #graphify/EXTRACTED #community/Community_92

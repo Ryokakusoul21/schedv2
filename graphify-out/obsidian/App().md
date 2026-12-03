@@ -2,7 +2,7 @@
 source_file: "src/App.tsx"
 type: "code"
 community: "Community 21"
-location: "L71"
+location: "L70"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -25,10 +25,9 @@ tags:
 - [[Button()]] - `calls` [EXTRACTED]
 - [[Campus3D]] - `calls` [EXTRACTED]
 - [[ChangePassword]] - `calls` [EXTRACTED]
-- [[Departments_1]] - `calls` [EXTRACTED]
+- [[Departments]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorBoundary]] - `calls` [EXTRACTED]
-- [[ForgotPassword]] - `calls` [EXTRACTED]
 - [[Home()]] - `calls` [EXTRACTED]
 - [[Loading()]] - `calls` [EXTRACTED]
 - [[Needs()]] - `calls` [EXTRACTED]

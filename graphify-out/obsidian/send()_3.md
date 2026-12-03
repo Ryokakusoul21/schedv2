@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/RoomPhoto.tsx"
+source_file: "src/components/ReviewTyping.tsx"
 type: "code"
-community: "Community 66"
-location: "L46"
+community: "Community 7"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_7
 ---
 
 # send()
 
 ## Connections
-- [[RoomPhoto()]] - `contains` [EXTRACTED]
-- [[canvasToJpegBase64()]] - `calls` [EXTRACTED]
+- [[ReviewTyping()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_7

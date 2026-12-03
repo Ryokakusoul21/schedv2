@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 86"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_86
 ---
 
 # Book.tsx
@@ -24,7 +24,7 @@ tags:
 - [[Busy]] - `imports` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[CampusFloorPicker()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[DISCOVERY_VIEWS]] - `contains` [EXTRACTED]
 - [[Dialog()]] - `imports` [EXTRACTED]
 - [[Dialog.tsx]] - `imports_from` [EXTRACTED]
@@ -50,7 +50,7 @@ tags:
 - [[busyFor()]] - `imports` [EXTRACTED]
 - [[canReserve()]] - `imports` [EXTRACTED]
 - [[currentMinute()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
@@ -63,7 +63,7 @@ tags:
 - [[roomAvailability()]] - `imports` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomDisplayName()]] - `imports` [EXTRACTED]
-- [[toIso()]] - `contains` [EXTRACTED]
+- [[toIso()_1]] - `contains` [EXTRACTED]
 - [[toMin()]] - `imports` [EXTRACTED]
 - [[types.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
@@ -82,4 +82,4 @@ tags:
 - [[validInstant()]] - `contains` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_86

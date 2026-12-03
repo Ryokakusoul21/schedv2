@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[DayTimetable()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]

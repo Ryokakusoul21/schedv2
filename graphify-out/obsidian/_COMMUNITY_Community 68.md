@@ -1,16 +1,14 @@
 ---
 type: community
-members: 14
+members: 10
 ---
 
 # Community 68
 
-**Members:** 14 nodes
+**Members:** 10 nodes
 
 ## Members
 - [[0020_import_review.sql]] - code - supabase/migrations/0020_import_review.sql
-- [[0021_import_learning.sql]] - code - supabase/migrations/0021_import_learning.sql
-- [[delete_import_alias()]] - code - supabase/migrations/0021_import_learning.sql
 - [[import_aliases]] - code - supabase/migrations/0020_import_review.sql
 - [[import_issues]] - code - supabase/migrations/0020_import_review.sql
 - [[import_issues_open]] - code - supabase/migrations/0020_import_review.sql
@@ -20,8 +18,6 @@ members: 14
 - [[rid]] - code
 - [[save_import_review()]] - code - supabase/migrations/0020_import_review.sql
 - [[save_import_rule()]] - code - supabase/migrations/0020_import_review.sql
-- [[update_import_alias()]] - code - supabase/migrations/0021_import_learning.sql
-- [[v]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -32,13 +28,13 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 6 edges to [[_COMMUNITY_Community 15]]
-- 5 edges to [[_COMMUNITY_Community 16]]
+- 3 edges to [[_COMMUNITY_Community 16]]
 - 3 edges to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 26]]
+- 2 edges to [[_COMMUNITY_Community 34]]
 
 ## Top bridge nodes
 - [[import_issues]] - degree 7, connects to 3 communities
-- [[v]] - degree 5, connects to 2 communities
-- [[import_aliases]] - degree 6, connects to 1 community
-- [[resolve_import_issue()]] - degree 5, connects to 1 community
+- [[import_aliases]] - degree 6, connects to 3 communities
+- [[resolve_import_issue()]] - degree 5, connects to 2 communities
+- [[import_rules]] - degree 4, connects to 2 communities
 - [[save_import_rule()]] - degree 5, connects to 1 community

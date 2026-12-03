@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 37"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_37
 ---
 
 # BuildingDetail.tsx
@@ -23,7 +23,7 @@ tags:
 - [[BuildingQrExportDialog()]] - `imports` [EXTRACTED]
 - [[BuildingQrExportDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[Floor]] - `imports` [EXTRACTED]
@@ -47,7 +47,7 @@ tags:
 - [[buildingStatusLabel()]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `imports_from` [EXTRACTED]
 - [[campusError()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[designationLabel()]] - `imports` [EXTRACTED]
 - [[downloadText()]] - `imports` [EXTRACTED]
 - [[filterRooms()]] - `imports` [EXTRACTED]
@@ -83,4 +83,4 @@ tags:
 - [[useSaveFloorPlanDraft()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_37

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/view.tsx"
 type: "code"
-community: "Community 130"
+community: "Community 28"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_130
+  - community/Community_28
 ---
 
 # ViewState
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[view.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_130
+#graphify/code #graphify/EXTRACTED #community/Community_28

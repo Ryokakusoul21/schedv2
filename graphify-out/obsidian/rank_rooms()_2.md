@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0027_building_booking_hours.sql"
 type: "code"
-community: "Community 15"
+community: "Community 34"
 location: "L97"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_15
+  - community/Community_34
 ---
 
 # rank_rooms()
@@ -18,6 +18,6 @@ tags:
 - [[my_dept]] - `writes_to` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_15
+#graphify/code #graphify/EXTRACTED #community/Community_34

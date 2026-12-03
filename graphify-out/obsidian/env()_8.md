@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/set-user-active/index.ts"
+source_file: "supabase/functions/deliver-notifications/index.ts"
 type: "code"
-community: "Community 17"
-location: "L9"
+community: "Community 54"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_54
 ---
 
 # env()
 
 ## Connections
-- [[set-user-activeindex.ts]] - `contains` [EXTRACTED]
+- [[deliver-notificationsindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_54

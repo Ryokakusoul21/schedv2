@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 24"
+community: "Community 86"
 location: "L195"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_86
 ---
 
 # chooseFloor()
@@ -15,4 +15,4 @@ tags:
 - [[Book()]] - `contains` [EXTRACTED]
 - [[clearSearch()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_86

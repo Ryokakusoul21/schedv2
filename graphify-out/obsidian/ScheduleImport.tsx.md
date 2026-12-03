@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[DAYS_2]] - `contains` [EXTRACTED]
 - [[ExtractedPage]] - `imports` [EXTRACTED]
 - [[FileDrop()]] - `imports` [EXTRACTED]
@@ -39,7 +39,7 @@ tags:
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
 - [[buildReport()]] - `imports` [EXTRACTED]
 - [[cellMarks()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[detectFile()]] - `imports` [EXTRACTED]
 - [[diffImport()]] - `imports` [EXTRACTED]
 - [[fileKind.ts]] - `imports_from` [EXTRACTED]

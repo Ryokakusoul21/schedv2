@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0021_import_learning.sql"
 type: "code"
-community: "Community 68"
+community: "Community 15"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_68
+  - community/Community_15
 ---
 
 # delete_import_alias()
@@ -18,4 +18,4 @@ tags:
 - [[public]] - `reads_from` [EXTRACTED]
 - [[v]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_68
+#graphify/code #graphify/EXTRACTED #community/Community_15

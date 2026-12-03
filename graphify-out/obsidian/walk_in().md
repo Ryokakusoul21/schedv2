@@ -20,11 +20,11 @@ tags:
 - [[me]] - `writes_to` [EXTRACTED]
 - [[nxt]] - `writes_to` [EXTRACTED]
 - [[own]] - `writes_to` [EXTRACTED]
-- [[pg_roles_1]] - `reads_from` [EXTRACTED]
+- [[pg_roles]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 - [[v]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

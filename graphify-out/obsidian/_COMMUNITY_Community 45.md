@@ -1,50 +1,58 @@
 ---
 type: community
-members: 37
+members: 45
 ---
 
 # Community 45
 
-**Members:** 37 nodes
+**Members:** 45 nodes
 
 ## Members
-- [[BookArgs]] - code - src/hooks/useBooking.ts
-- [[BookConfirm()]] - code - src/components/BookConfirm.tsx
-- [[BookConfirm.tsx]] - code - src/components/BookConfirm.tsx
+- [[Approvals()_1]] - code - src/pages/Approvals.tsx
+- [[Approvals.tsx]] - code - src/pages/Approvals.tsx
 - [[Bookings()]] - code - src/pages/Bookings.tsx
 - [[Bookings.tsx]] - code - src/pages/Bookings.tsx
-- [[FindArgs]] - code - src/hooks/useBooking.ts
-- [[FindResult]] - code - src/hooks/useBooking.ts
-- [[FoundRoom]] - code - src/hooks/useBooking.ts
+- [[ConfirmButton()]] - code - src/components/form.tsx
+- [[EmptyState()]] - code - src/components/ui.tsx
 - [[LIVE_1]] - code - src/pages/Bookings.tsx
+- [[MyPhoto]] - code - src/hooks/usePhotos.ts
+- [[PhotoReview()]] - code - src/pages/PhotoReview.tsx
+- [[PhotoReview.tsx]] - code - src/pages/PhotoReview.tsx
 - [[PhotoRow()]] - code - src/pages/Bookings.tsx
-- [[Props_1]] - code - src/components/RoomResults.tsx
-- [[Props_2]] - code - src/components/BookConfirm.tsx
-- [[RoomResults.tsx]] - code - src/components/RoomResults.tsx
-- [[SeriesResult]] - code - src/hooks/useBooking.ts
-- [[WaitRow]] - code - src/hooks/useBooking.ts
-- [[addDays()_3]] - code - src/components/BookConfirm.tsx
+- [[Picture()]] - code - src/pages/PhotoReview.tsx
+- [[Result]] - code - src/hooks/usePhotos.ts
+- [[ReviewCard()]] - code - src/pages/PhotoReview.tsx
+- [[ReviewRow]] - code - src/hooks/usePhotos.ts
+- [[RoomPhoto()]] - code - src/pages/RoomPhoto.tsx
+- [[RoomPhoto.tsx]] - code - src/pages/RoomPhoto.tsx
+- [[Schedule()]] - code - src/pages/Schedule.tsx
+- [[Schedule.tsx]] - code - src/pages/Schedule.tsx
+- [[SectionTitle()]] - code - src/components/ui.tsx
+- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
+- [[VenueReservations.tsx]] - code - src/components/VenueReservations.tsx
+- [[canvasToJpegBase64()]] - code - src/hooks/usePhotos.ts
+- [[capture()]] - code - src/pages/RoomPhoto.tsx
+- [[close()]] - code - src/pages/Schedule.tsx
+- [[decide()]] - code - src/pages/PhotoReview.tsx
 - [[finalResult()]] - code - src/hooks/usePhotos.ts
-- [[fmtDay()]] - code - src/lib/format.ts
 - [[fmtRange()]] - code - src/lib/format.ts
-- [[fmtTime()]] - code - src/lib/format.ts
 - [[format.ts]] - code - src/lib/format.ts
 - [[instant()]] - code - src/lib/format.ts
+- [[label]] - code - src/pages/PhotoReview.tsx
 - [[parseRange()]] - code - src/lib/format.ts
-- [[rpc()_1]] - code - src/hooks/useBooking.ts
-- [[submit()_4]] - code - src/components/BookConfirm.tsx
+- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
+- [[rpc()_1]] - code - src/hooks/usePhotos.ts
+- [[send()_2]] - code - src/pages/RoomPhoto.tsx
 - [[test-format.mjs]] - code - scripts/test-format.mjs
 - [[tone_2]] - code - src/pages/Bookings.tsx
 - [[upcomingInSeries()]] - code - src/pages/Bookings.tsx
-- [[useBook()]] - code - src/hooks/useBooking.ts
-- [[useBooking.ts]] - code - src/hooks/useBooking.ts
-- [[useCancelBooking()]] - code - src/hooks/useBooking.ts
-- [[useEquipmentOptions()]] - code - src/hooks/useBooking.ts
-- [[useFindRooms()]] - code - src/hooks/useBooking.ts
-- [[useJoinWaitlist()]] - code - src/hooks/useBooking.ts
-- [[useLeaveWaitlist()]] - code - src/hooks/useBooking.ts
+- [[useContestPhoto()]] - code - src/hooks/usePhotos.ts
 - [[useMyPhotos()]] - code - src/hooks/usePhotos.ts
 - [[useMyWaitlist()]] - code - src/hooks/useBooking.ts
+- [[usePhotos.ts]] - code - src/hooks/usePhotos.ts
+- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
+- [[useReviewQueue()]] - code - src/hooks/usePhotos.ts
+- [[useSubmitPhoto()]] - code - src/hooks/usePhotos.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -54,29 +62,37 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 24 edges to [[_COMMUNITY_Community 56]]
-- 22 edges to [[_COMMUNITY_Community 66]]
-- 19 edges to [[_COMMUNITY_Community 53]]
-- 15 edges to [[_COMMUNITY_Community 24]]
-- 15 edges to [[_COMMUNITY_Community 10]]
-- 13 edges to [[_COMMUNITY_Community 7]]
-- 11 edges to [[_COMMUNITY_Community 72]]
-- 8 edges to [[_COMMUNITY_Community 121]]
+- 35 edges to [[_COMMUNITY_Community 31]]
+- 31 edges to [[_COMMUNITY_Community 53]]
+- 29 edges to [[_COMMUNITY_Community 83]]
+- 19 edges to [[_COMMUNITY_Community 66]]
+- 13 edges to [[_COMMUNITY_Community 21]]
+- 12 edges to [[_COMMUNITY_Community 121]]
+- 9 edges to [[_COMMUNITY_Community 27]]
 - 8 edges to [[_COMMUNITY_Community 38]]
-- 6 edges to [[_COMMUNITY_Community 95]]
-- 3 edges to [[_COMMUNITY_Community 85]]
-- 3 edges to [[_COMMUNITY_Community 78]]
-- 2 edges to [[_COMMUNITY_Community 132]]
-- 2 edges to [[_COMMUNITY_Community 70]]
+- 7 edges to [[_COMMUNITY_Community 44]]
+- 7 edges to [[_COMMUNITY_Community 10]]
+- 7 edges to [[_COMMUNITY_Community 7]]
+- 6 edges to [[_COMMUNITY_Community 89]]
+- 6 edges to [[_COMMUNITY_Community 90]]
+- 5 edges to [[_COMMUNITY_Community 60]]
+- 4 edges to [[_COMMUNITY_Community 96]]
+- 3 edges to [[_COMMUNITY_Community 86]]
+- 2 edges to [[_COMMUNITY_Community 128]]
+- 2 edges to [[_COMMUNITY_Community 130]]
+- 2 edges to [[_COMMUNITY_Community 133]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 2 edges to [[_COMMUNITY_Community 37]]
 - 2 edges to [[_COMMUNITY_Community 2]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 0]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 1 edge to [[_COMMUNITY_Community 129]]
 - 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 58]]
 
 ## Top bridge nodes
 - [[format.ts]] - degree 29, connects to 12 communities
+- [[Schedule.tsx]] - degree 23, connects to 10 communities
 - [[Bookings.tsx]] - degree 37, connects to 9 communities
-- [[BookConfirm.tsx]] - degree 27, connects to 8 communities
-- [[fmtTime()]] - degree 21, connects to 8 communities
-- [[RoomResults.tsx]] - degree 21, connects to 6 communities
+- [[Approvals.tsx]] - degree 25, connects to 9 communities
+- [[EmptyState()]] - degree 24, connects to 8 communities

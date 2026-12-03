@@ -1,11 +1,11 @@
 ---
 type: community
-members: 30
+members: 31
 ---
 
 # Community 23
 
-**Members:** 30 nodes
+**Members:** 31 nodes
 
 ## Members
 - [[dot-context()]] - code - supabase/functions/_shared/nlp.ts
@@ -18,10 +18,11 @@ members: 30
 - [[NlpContext]] - code - supabase/functions/_shared/nlp.ts
 - [[NlpDeps]] - code - supabase/functions/_shared/nlp.ts
 - [[NlpRequest]] - code - supabase/functions/_shared/nlp.ts
+- [[NlpResult]] - code - supabase/functions/_shared/nlp.ts
 - [[ResolvedQuery]] - code - supabase/functions/_shared/nlp.ts
 - [[SYNONYMS]] - code - supabase/functions/_shared/nlp.ts
 - [[TEXT]] - code - supabase/functions/_shared/nlp.ts
-- [[addDays()_1]] - code - supabase/functions/_shared/nlp.ts
+- [[addDays()_2]] - code - supabase/functions/_shared/nlp.ts
 - [[ask()]] - code - supabase/functions/_shared/nlp.ts
 - [[buildQuery()]] - code - supabase/functions/_shared/nlp.ts
 - [[describeDate()]] - code - supabase/functions/_shared/nlp.ts
@@ -37,7 +38,7 @@ members: 30
 - [[q()]] - code - scripts/test-ai.mjs
 - [[realDate()]] - code - supabase/functions/_shared/nlp.ts
 - [[resolveDate()]] - code - supabase/functions/_shared/nlp.ts
-- [[to12()]] - code - supabase/functions/_shared/nlp.ts
+- [[to12()_2]] - code - supabase/functions/_shared/nlp.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -47,17 +48,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 13]]
+- 4 edges to [[_COMMUNITY_Community 131]]
 - 3 edges to [[_COMMUNITY_Community 17]]
 - 3 edges to [[_COMMUNITY_Community 6]]
-- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 13]]
+- 2 edges to [[_COMMUNITY_Community 44]]
 - 2 edges to [[_COMMUNITY_Community 52]]
 - 2 edges to [[_COMMUNITY_Community 30]]
 - 2 edges to [[_COMMUNITY_Community 41]]
 
 ## Top bridge nodes
-- [[nlp.ts]] - degree 36, connects to 7 communities
+- [[nlp.ts]] - degree 36, connects to 8 communities
 - [[handleNlp()]] - degree 10, connects to 3 communities
 - [[buildQuery()]] - degree 14, connects to 2 communities
 - [[mapEquipment()]] - degree 4, connects to 1 community
-- [[q()]] - degree 2, connects to 1 community
+- [[NlpResult]] - degree 2, connects to 1 community

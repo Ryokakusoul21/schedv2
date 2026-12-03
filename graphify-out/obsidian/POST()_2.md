@@ -1,23 +1,22 @@
 ---
-source_file: "api/send-reset-link.ts"
+source_file: "api/request-password-reset.ts"
 type: "code"
-community: "Community 3"
-location: "L7"
+community: "Community 4"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # POST()
 
 ## Connections
+- [[handleRequestReset()]] - `calls` [EXTRACTED]
 - [[issueDeps()]] - `calls` [EXTRACTED]
-- [[issueLink()]] - `calls` [EXTRACTED]
 - [[json()]] - `calls` [EXTRACTED]
 - [[mailFailureReason()]] - `calls` [EXTRACTED]
-- [[send-reset-link.ts]] - `contains` [EXTRACTED]
+- [[request-password-reset.ts]] - `contains` [EXTRACTED]
 - [[serviceClient()]] - `calls` [EXTRACTED]
-- [[supabaseConfig()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

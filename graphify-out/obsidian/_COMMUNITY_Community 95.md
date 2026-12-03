@@ -1,24 +1,22 @@
 ---
 type: community
-members: 11
+members: 9
 ---
 
 # Community 95
 
-**Members:** 11 nodes
+**Members:** 9 nodes
 
 ## Members
-- [[Campus3D()]] - code - src/pages/Campus3D.tsx
-- [[Campus3D.tsx]] - code - src/pages/Campus3D.tsx
-- [[Scene]] - code - src/pages/Campus3D.tsx
-- [[buildingStatusLabel()]] - code - src/lib/campus.ts
-- [[defaultWindow()]] - code - src/pages/Campus3D.tsx
-- [[hours()_1]] - code - src/pages/Campus3D.tsx
-- [[set()]] - code - src/pages/Campus3D.tsx
-- [[toIso()_1]] - code - src/pages/Campus3D.tsx
-- [[useBuildings]] - code - src/hooks/useStaffData.ts
-- [[useFloors]] - code - src/hooks/useStaffData.ts
-- [[useRoomList]] - code - src/hooks/useStaffData.ts
+- [[KEY_1]] - code - src/lib/push.ts
+- [[PushState]] - code - src/lib/push.ts
+- [[enablePush()]] - code - src/lib/push.ts
+- [[getPushState()]] - code - src/lib/push.ts
+- [[push.ts]] - code - src/lib/push.ts
+- [[pushConfigured]] - code - src/lib/push.ts
+- [[pushSupported()]] - code - src/lib/push.ts
+- [[refresh()_1]] - code - src/pages/Notifications.tsx
+- [[toKey()]] - code - src/lib/push.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,26 +26,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 38]]
-- 11 edges to [[_COMMUNITY_Community 42]]
-- 9 edges to [[_COMMUNITY_Community 19]]
-- 6 edges to [[_COMMUNITY_Community 24]]
-- 6 edges to [[_COMMUNITY_Community 45]]
-- 4 edges to [[_COMMUNITY_Community 56]]
-- 4 edges to [[_COMMUNITY_Community 64]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 121]]
-- 3 edges to [[_COMMUNITY_Community 18]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 66]]
+- 7 edges to [[_COMMUNITY_Community 83]]
+- 1 edge to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 78]]
 
 ## Top bridge nodes
-- [[Campus3D.tsx]] - degree 31, connects to 11 communities
-- [[useRoomList]] - degree 17, connects to 9 communities
-- [[useBuildings]] - degree 15, connects to 6 communities
-- [[Campus3D()]] - degree 16, connects to 5 communities
-- [[useFloors]] - degree 13, connects to 5 communities
+- [[push.ts]] - degree 11, connects to 3 communities
+- [[enablePush()]] - degree 4, connects to 1 community
+- [[getPushState()]] - degree 4, connects to 1 community
+- [[PushState]] - degree 2, connects to 1 community
+- [[refresh()_1]] - degree 2, connects to 1 community

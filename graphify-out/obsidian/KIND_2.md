@@ -1,17 +1,20 @@
 ---
-source_file: "src/components/TimetableDialog.tsx"
+source_file: "src/lib/roomDay.ts"
 type: "code"
-community: "Community 73"
-location: "L8"
+community: "Community 2"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_2
 ---
 
 # KIND
 
 ## Connections
-- [[TimetableDialog.tsx]] - `contains` [EXTRACTED]
+- [[RoomDirectory.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[roomDay.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_2

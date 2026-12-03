@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-overview.mjs"
+source_file: "scripts/test-ai.mjs"
 type: "code"
-community: "Community 64"
-location: "L15"
+community: "Community 52"
+location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_52
 ---
 
 # rooms
 
 ## Connections
-- [[test-overview.mjs]] - `contains` [EXTRACTED]
+- [[test-ai.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_52

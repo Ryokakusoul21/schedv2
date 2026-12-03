@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 19"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_18
 ---
 
 # Buildings.tsx
@@ -27,7 +27,7 @@ tags:
 - [[Buildings]] - `imports_from` [EXTRACTED]
 - [[Buildings()]] - `contains` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports_from` [EXTRACTED]
 - [[DashboardTile()]] - `imports` [EXTRACTED]
 - [[Dialog()]] - `imports` [EXTRACTED]
@@ -52,7 +52,7 @@ tags:
 - [[buildingStatusLabel()]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `imports_from` [EXTRACTED]
 - [[campuses]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[downloadText()]] - `imports` [EXTRACTED]
 - [[filterBuildings()]] - `imports` [EXTRACTED]
 - [[fmtHours()]] - `imports` [EXTRACTED]
@@ -80,4 +80,4 @@ tags:
 - [[useWrite()]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -25,7 +25,9 @@ tags:
 - [[passwordReset.ts]] - `imports_from` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[resetLinkEmail()]] - `calls` [EXTRACTED]
+- [[sendTemp()]] - `contains` [EXTRACTED]
 - [[setActive()_1]] - `contains` [EXTRACTED]
+- [[tempDeps()]] - `contains` [EXTRACTED]
 - [[templates.ts]] - `imports_from` [EXTRACTED]
 - [[test()_2]] - `contains` [EXTRACTED]
 

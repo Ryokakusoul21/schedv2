@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[0020_import_review.sql]] - `contains` [EXTRACTED]
-- [[departments]] - `references` [EXTRACTED]
+- [[departments_1]] - `references` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 - [[save_import_rule()]] - `writes_to` [EXTRACTED]
 

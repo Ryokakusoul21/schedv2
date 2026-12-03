@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
-community: "Community 44"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # templates.ts
@@ -20,7 +20,7 @@ tags:
 - [[baseUrl()]] - `contains` [EXTRACTED]
 - [[complete-password-reset.ts]] - `imports_from` [EXTRACTED]
 - [[deliver-notification-emails.ts]] - `imports_from` [EXTRACTED]
-- [[esc()_1]] - `contains` [EXTRACTED]
+- [[esc()]] - `contains` [EXTRACTED]
 - [[gmail.ts]] - `imports_from` [EXTRACTED]
 - [[linkOf()]] - `contains` [EXTRACTED]
 - [[notificationEmail()]] - `contains` [EXTRACTED]
@@ -28,6 +28,8 @@ tags:
 - [[passwordLinks.ts]] - `imports_from` [EXTRACTED]
 - [[resetLinkEmail()]] - `contains` [EXTRACTED]
 - [[send-password-notice.ts]] - `imports_from` [EXTRACTED]
+- [[send-temp-password.ts]] - `imports_from` [EXTRACTED]
+- [[tempPasswordEmail()]] - `contains` [EXTRACTED]
 - [[test-auth.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

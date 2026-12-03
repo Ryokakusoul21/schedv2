@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 19"
+community: "Community 18"
 location: "L106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_18
 ---
 
 # compactVenue()
@@ -16,4 +16,4 @@ tags:
 - [[VenueIdentity()]] - `calls` [EXTRACTED]
 - [[venueActions()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useApprovals.ts"
 type: "code"
-community: "Community 72"
+community: "Community 60"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_60
 ---
 
 # ApprovalRow
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[useApprovals.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_60

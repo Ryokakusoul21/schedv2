@@ -1,48 +1,44 @@
 ---
 type: community
-members: 35
+members: 31
 ---
 
 # Community 31
 
-**Members:** 35 nodes
+**Members:** 31 nodes
 
 ## Members
-- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - document - docs/activity-log.md
-- [[2026-11-27 · Schedule import accuracy Stage 8 (comparison report)]] - document - docs/activity-log.md
-- [[DAY_COL]] - code - src/lib/importLayout.ts
-- [[FILL]] - code - src/lib/importLayout.ts
-- [[Grid]] - code - src/lib/pdfGrid.ts
-- [[ImportReportPrint()]] - code - src/components/ImportReportPrint.tsx
-- [[ImportReportPrint.tsx]] - code - src/components/ImportReportPrint.tsx
-- [[Mark]] - code - src/lib/importLayout.ts
-- [[Report]] - code - src/lib/importReport.ts
-- [[STROKE]] - code - src/lib/importLayout.ts
-- [[Sheet]] - code - src/lib/importLayout.ts
-- [[SheetBlock]] - code - src/lib/importLayout.ts
-- [[at()_1]] - code - src/components/ScheduleImport.tsx
-- [[badge()]] - code - src/lib/importLayout.ts
-- [[badgeSvg()]] - code - src/lib/importLayout.ts
-- [[buildReport()]] - code - src/lib/importReport.ts
-- [[check()_5]] - code - scripts/test-import-layout.mjs
-- [[clock()_2]] - code - src/lib/importLayout.ts
-- [[codeOf()]] - code - src/components/ScheduleImport.tsx
-- [[esc()]] - code - src/lib/importLayout.ts
-- [[import-report-harness.tsx]] - code - scripts/import-report-harness.tsx
-- [[importLayout.ts]] - code - src/lib/importLayout.ts
-- [[layoutSheet()]] - code - src/lib/importLayout.ts
-- [[min()_1]] - code - src/lib/importLayout.ts
-- [[mount()]] - code - scripts/import-report-harness.tsx
-- [[nameOf()]] - code - src/components/ScheduleImport.tsx
-- [[near()]] - code - scripts/test-import-layout.mjs
-- [[printApproved()]] - code - src/components/ScheduleImport.tsx
-- [[printReport()]] - code - src/components/ImportReview.tsx
-- [[renderPageImages()]] - code - src/lib/pdfRead.ts
-- [[runs()]] - code - src/lib/importLayout.ts
-- [[sheetSvg()]] - code - src/lib/importLayout.ts
-- [[test-import-layout.mjs]] - code - scripts/test-import-layout.mjs
-- [[wrap()]] - code - src/lib/importLayout.ts
-- [[yAt()]] - code - src/lib/importLayout.ts
+- [[@phosphor-iconsreact]] - concept - package.json
+- [[Actions()_1]] - code - src/components/ReviewChat.tsx
+- [[BookConfirm()]] - code - src/components/BookConfirm.tsx
+- [[BookConfirm.tsx]] - code - src/components/BookConfirm.tsx
+- [[BtnProps]] - code - src/components/ui.tsx
+- [[ChangePassword.tsx]] - code - src/pages/ChangePassword.tsx
+- [[Choice]] - code - src/lib/importReviewState.ts
+- [[FileDrop.tsx]] - code - src/components/FileDrop.tsx
+- [[Group]] - code - src/components/ReviewChat.tsx
+- [[KIND_3]] - code - src/components/ReviewChat.tsx
+- [[KIND_LABEL]] - code - src/components/SavedAnswers.tsx
+- [[OverviewHeader()]] - code - src/components/OverviewHeader.tsx
+- [[OverviewHeader.tsx]] - code - src/components/OverviewHeader.tsx
+- [[PasswordInput()]] - code - src/components/form.tsx
+- [[Props_2]] - code - src/components/BookConfirm.tsx
+- [[ReviewChat.tsx]] - code - src/components/ReviewChat.tsx
+- [[ReviewTyping.tsx]] - code - src/components/ReviewTyping.tsx
+- [[RoomResults.tsx]] - code - src/components/RoomResults.tsx
+- [[SavedAnswers.tsx]] - code - src/components/SavedAnswers.tsx
+- [[Status]] - code - src/components/ui.tsx
+- [[Tone_1]] - code - src/components/ui.tsx
+- [[VenueBooking.tsx]] - code - src/pages/VenueBooking.tsx
+- [[addDays()_3]] - code - src/components/BookConfirm.tsx
+- [[fmtDay()]] - code - src/lib/format.ts
+- [[form.tsx]] - code - src/components/form.tsx
+- [[inputCls]] - code - src/components/form.tsx
+- [[manilaDate()]] - code - src/lib/format.ts
+- [[parts()]] - code - src/lib/format.ts
+- [[react]] - concept - package.json
+- [[submit()_1]] - code - src/components/BookConfirm.tsx
+- [[ui.tsx]] - code - src/components/ui.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -52,24 +48,53 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 7]]
+- 38 edges to [[_COMMUNITY_Community 83]]
+- 35 edges to [[_COMMUNITY_Community 45]]
+- 28 edges to [[_COMMUNITY_Community 38]]
+- 27 edges to [[_COMMUNITY_Community 7]]
+- 19 edges to [[_COMMUNITY_Community 53]]
+- 16 edges to [[_COMMUNITY_Community 66]]
+- 15 edges to [[_COMMUNITY_Community 58]]
+- 15 edges to [[_COMMUNITY_Community 18]]
+- 12 edges to [[_COMMUNITY_Community 44]]
+- 12 edges to [[_COMMUNITY_Community 121]]
+- 12 edges to [[_COMMUNITY_Community 86]]
 - 10 edges to [[_COMMUNITY_Community 10]]
-- 10 edges to [[_COMMUNITY_Community 22]]
-- 10 edges to [[_COMMUNITY_Community 4]]
-- 6 edges to [[_COMMUNITY_Community 12]]
-- 6 edges to [[_COMMUNITY_Community 5]]
+- 10 edges to [[_COMMUNITY_Community 21]]
+- 9 edges to [[_COMMUNITY_Community 36]]
+- 9 edges to [[_COMMUNITY_Community 2]]
+- 9 edges to [[_COMMUNITY_Community 60]]
+- 8 edges to [[_COMMUNITY_Community 49]]
+- 6 edges to [[_COMMUNITY_Community 89]]
+- 6 edges to [[_COMMUNITY_Community 27]]
+- 6 edges to [[_COMMUNITY_Community 78]]
 - 5 edges to [[_COMMUNITY_Community 1]]
-- 3 edges to [[_COMMUNITY_Community 37]]
-- 3 edges to [[_COMMUNITY_Community 87]]
-- 2 edges to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 55]]
-- 1 edge to [[_COMMUNITY_Community 28]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 67]]
+- 5 edges to [[_COMMUNITY_Community 11]]
+- 5 edges to [[_COMMUNITY_Community 128]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 5 edges to [[_COMMUNITY_Community 96]]
+- 5 edges to [[_COMMUNITY_Community 32]]
+- 4 edges to [[_COMMUNITY_Community 130]]
+- 4 edges to [[_COMMUNITY_Community 37]]
+- 3 edges to [[_COMMUNITY_Community 129]]
+- 3 edges to [[_COMMUNITY_Community 19]]
+- 3 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 25]]
+- 2 edges to [[_COMMUNITY_Community 133]]
+- 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 90]]
+- 2 edges to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 91]]
+- 2 edges to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 72]]
+- 1 edge to [[_COMMUNITY_Community 106]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 22]]
 
 ## Top bridge nodes
-- [[import-report-harness.tsx]] - degree 19, connects to 6 communities
-- [[importLayout.ts]] - degree 27, connects to 5 communities
-- [[ImportReportPrint.tsx]] - degree 16, connects to 5 communities
-- [[test-import-layout.mjs]] - degree 14, connects to 5 communities
-- [[buildReport()]] - degree 9, connects to 5 communities
+- [[react]] - degree 70, connects to 32 communities
+- [[@phosphor-iconsreact]] - degree 59, connects to 29 communities
+- [[ui.tsx]] - degree 72, connects to 27 communities
+- [[ReviewChat.tsx]] - degree 32, connects to 12 communities
+- [[BookConfirm.tsx]] - degree 27, connects to 12 communities

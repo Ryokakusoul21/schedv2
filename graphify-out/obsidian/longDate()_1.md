@@ -1,20 +1,20 @@
 ---
-source_file: "src/pages/Analytics.tsx"
+source_file: "src/lib/roomDay.ts"
 type: "code"
-community: "Community 27"
-location: "L15"
+community: "Community 2"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_2
 ---
 
 # longDate()
 
 ## Connections
-- [[Analytics()]] - `calls` [EXTRACTED]
-- [[Analytics.tsx]] - `contains` [EXTRACTED]
-- [[BookingInsights()]] - `calls` [EXTRACTED]
-- [[Trend()]] - `calls` [EXTRACTED]
+- [[RoomTimeline()]] - `calls` [EXTRACTED]
+- [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[TimelineDate()]] - `calls` [EXTRACTED]
+- [[roomDay.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_2

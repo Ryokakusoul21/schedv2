@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[matchRoom()]] - `contains` [EXTRACTED]
-- [[squash()_3]] - `calls` [EXTRACTED]
+- [[squash()_2]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_6

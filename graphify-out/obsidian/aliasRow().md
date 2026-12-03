@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
 - [[SavedAnswers()]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[day()]] - `calls` [EXTRACTED]
 - [[save()_1]] - `calls` [EXTRACTED]
 - [[shown()]] - `calls` [EXTRACTED]

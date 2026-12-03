@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/pdfRead.ts"
 type: "code"
-community: "Community 31"
+community: "Community 7"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_7
 ---
 
 # renderPageImages()
@@ -19,8 +19,8 @@ tags:
 - [[import-report-harness.tsx]] - `imports` [EXTRACTED]
 - [[mount()]] - `calls` [EXTRACTED]
 - [[pdfRead.ts]] - `contains` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[printApproved()]] - `calls` [EXTRACTED]
 - [[printReport()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_7

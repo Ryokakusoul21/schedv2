@@ -1,30 +1,39 @@
 ---
 type: community
-members: 17
+members: 26
 ---
 
 # Community 58
 
-**Members:** 17 nodes
+**Members:** 26 nodes
 
 ## Members
-- [[ATTENTION]] - code - src/lib/notify.ts
-- [[NoticeTone]] - code - src/lib/notify.ts
-- [[NotificationPanel()]] - code - src/components/NotificationPanel.tsx
-- [[NotificationPanel.tsx]] - code - src/components/NotificationPanel.tsx
-- [[Notifications()]] - code - src/pages/Notifications.tsx
-- [[Payload]] - code - src/lib/notify.ts
-- [[REMINDER]] - code - src/lib/notify.ts
-- [[TONE_3]] - code - src/components/NotificationPanel.tsx
-- [[action()]] - code - src/lib/notify.ts
-- [[ago()]] - code - src/components/NotificationPanel.tsx
-- [[dayKey()]] - code - src/components/NotificationPanel.tsx
-- [[done()_2]] - code - src/components/NotificationPanel.tsx
-- [[noticeLink()]] - code - src/lib/notify.ts
-- [[noticeTone()]] - code - src/lib/notify.ts
-- [[notify.ts]] - code - src/lib/notify.ts
-- [[useNotifications()]] - code - src/hooks/useData.ts
-- [[useUnread()]] - code - src/hooks/useStaffData.ts
+- [[Campus3D()]] - code - src/pages/Campus3D.tsx
+- [[Campus3D.tsx]] - code - src/pages/Campus3D.tsx
+- [[FileDrop()]] - code - src/components/FileDrop.tsx
+- [[ImportRoomsDialog()]] - code - src/components/ImportRoomsDialog.tsx
+- [[ImportRoomsDialog.tsx]] - code - src/components/ImportRoomsDialog.tsx
+- [[ROOM_IMPORT_TEMPLATE]] - code - src/lib/campus.ts
+- [[Scene]] - code - src/pages/Campus3D.tsx
+- [[cellsToTable()]] - code - supabase/functions/_shared/schedule.ts
+- [[defaultWindow()]] - code - src/pages/Campus3D.tsx
+- [[detectFile()]] - code - src/lib/fileKind.ts
+- [[downloadText()]] - code - src/lib/image.ts
+- [[hours()_1]] - code - src/pages/Campus3D.tsx
+- [[image.ts]] - code - src/lib/image.ts
+- [[onFile()]] - code - src/components/ImportRoomsDialog.tsx
+- [[parseCsv()]] - code - supabase/functions/_shared/schedule.ts
+- [[read-excel-file]] - code - read-excel-file
+- [[read-excel-file_1]] - concept - package.json
+- [[readFile()]] - code - src/pages/Users.tsx
+- [[set()]] - code - src/pages/Campus3D.tsx
+- [[take()_1]] - code - src/components/FileDrop.tsx
+- [[toIso()]] - code - src/pages/Campus3D.tsx
+- [[useBuildings]] - code - src/hooks/useStaffData.ts
+- [[useDepartments]] - code - src/hooks/useStaffData.ts
+- [[useFloors]] - code - src/hooks/useStaffData.ts
+- [[useRoomList]] - code - src/hooks/useStaffData.ts
+- [[useVenues()]] - code - src/hooks/useVenues.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -34,22 +43,34 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 66]]
-- 5 edges to [[_COMMUNITY_Community 121]]
-- 4 edges to [[_COMMUNITY_Community 60]]
+- 25 edges to [[_COMMUNITY_Community 38]]
+- 15 edges to [[_COMMUNITY_Community 18]]
+- 15 edges to [[_COMMUNITY_Community 31]]
+- 15 edges to [[_COMMUNITY_Community 37]]
+- 14 edges to [[_COMMUNITY_Community 66]]
+- 6 edges to [[_COMMUNITY_Community 19]]
+- 6 edges to [[_COMMUNITY_Community 42]]
+- 6 edges to [[_COMMUNITY_Community 7]]
+- 6 edges to [[_COMMUNITY_Community 86]]
+- 6 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 52]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 83]]
 - 4 edges to [[_COMMUNITY_Community 78]]
-- 3 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 6]]
 - 3 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 33]]
-- 2 edges to [[_COMMUNITY_Community 72]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 63]]
-- 1 edge to [[_COMMUNITY_Community 92]]
+- 2 edges to [[_COMMUNITY_Community 128]]
+- 2 edges to [[_COMMUNITY_Community 96]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[NotificationPanel.tsx]] - degree 25, connects to 9 communities
-- [[Notifications()]] - degree 13, connects to 7 communities
-- [[NotificationPanel()]] - degree 13, connects to 4 communities
-- [[useNotifications()]] - degree 7, connects to 4 communities
-- [[notify.ts]] - degree 9, connects to 1 community
+- [[ImportRoomsDialog.tsx]] - degree 33, connects to 10 communities
+- [[Campus3D.tsx]] - degree 31, connects to 10 communities
+- [[useRoomList]] - degree 17, connects to 8 communities
+- [[useDepartments]] - degree 17, connects to 7 communities
+- [[useBuildings]] - degree 15, connects to 6 communities

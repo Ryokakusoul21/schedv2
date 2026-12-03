@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 128"
+community: "Community 90"
 location: "L190"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_128
+  - community/Community_90
 ---
 
 # useResetPassword()
@@ -15,7 +15,7 @@ tags:
 - [[UserEditor()]] - `calls` [EXTRACTED]
 - [[Users.tsx]] - `imports` [EXTRACTED]
 - [[refreshPeople()]] - `calls` [EXTRACTED]
-- [[sendResetLink()]] - `calls` [EXTRACTED]
+- [[sendTempPassword()]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_128
+#graphify/code #graphify/EXTRACTED #community/Community_90

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/VenueReservations.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_45
 ---
 
 # VenueReservations.tsx
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[Bookings.tsx]] - `imports_from` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ConfirmButton()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[VenueReservations()]] - `contains` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_45

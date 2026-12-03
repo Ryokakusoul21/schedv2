@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RoomPhoto.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_45
 ---
 
 # RoomPhoto.tsx
@@ -16,7 +16,7 @@ tags:
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[FunctionError]] - `imports` [EXTRACTED]
 - [[RoomPhoto]] - `imports_from` [EXTRACTED]
@@ -32,4 +32,4 @@ tags:
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 - [[useSubmitPhoto()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_45

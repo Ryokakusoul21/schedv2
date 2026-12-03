@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[cellsToTable()]] - `indirect_call` [INFERRED]
-- [[hhmm()_1]] - `calls` [EXTRACTED]
+- [[hhmm()_2]] - `calls` [EXTRACTED]
 - [[schedule.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_6

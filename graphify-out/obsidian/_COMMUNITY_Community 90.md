@@ -1,39 +1,52 @@
 ---
 type: community
-members: 27
+members: 40
 ---
 
 # Community 90
 
-**Members:** 27 nodes
+**Members:** 40 nodes
 
 ## Members
 - [[AcademicLevel]] - code - src/hooks/useStaffData.ts
 - [[AccountAnalytics]] - code - src/hooks/useStaffData.ts
 - [[AdminDash]] - code - src/hooks/useStaffData.ts
+- [[Analytics]] - code - src/hooks/useStaffData.ts
+- [[AnalyticsScope]] - code - src/hooks/useStaffData.ts
 - [[BuildingPurpose]] - code - src/hooks/useStaffData.ts
+- [[BuildingStatus]] - code - src/hooks/useStaffData.ts
 - [[BusyBlock]] - code - src/hooks/useStaffData.ts
 - [[CalendarEntry]] - code - src/hooks/useStaffData.ts
 - [[ClassRow]] - code - src/hooks/useStaffData.ts
+- [[Department]] - code - src/hooks/useStaffData.ts
 - [[DeptBookingRow]] - code - src/hooks/useStaffData.ts
 - [[DeptClass]] - code - src/hooks/useStaffData.ts
 - [[DeptSchedule]] - code - src/hooks/useStaffData.ts
 - [[FloorPlanGeometry]] - code - src/hooks/useStaffData.ts
 - [[FloorPlanRecord]] - code - src/hooks/useStaffData.ts
+- [[HeadDash]] - code - src/hooks/useStaffData.ts
 - [[ProvisionalRow]] - code - src/hooks/useStaffData.ts
 - [[RegistrarDash]] - code - src/hooks/useStaffData.ts
+- [[load()]] - code - src/components/RoomExtras.tsx
 - [[ok()_3]] - code - src/hooks/useStaffData.ts
+- [[refreshPeople()]] - code - src/hooks/useStaffData.ts
+- [[revoke()]] - code - src/components/RoomExtras.tsx
+- [[revokeRoomQr()]] - code - src/hooks/useStaffData.ts
+- [[roomQrLink()]] - code - src/hooks/useStaffData.ts
 - [[rpc()_4]] - code - src/hooks/useStaffData.ts
+- [[sendTempPassword()]] - code - src/hooks/useStaffData.ts
 - [[table()_1]] - code - src/hooks/useStaffData.ts
-- [[useAccountAnalytics()]] - code - src/hooks/useStaffData.ts
-- [[useAnalytics()]] - code - src/hooks/useStaffData.ts
+- [[useAdminUsers()]] - code - src/hooks/useStaffData.ts
+- [[useCreateUser()]] - code - src/hooks/useStaffData.ts
 - [[useDeptClasses()]] - code - src/hooks/useStaffData.ts
 - [[useFloorPlanDrafts()]] - code - src/hooks/useStaffData.ts
-- [[useHeadDash()]] - code - src/hooks/useStaffData.ts
 - [[usePeople()]] - code - src/hooks/useStaffData.ts
-- [[usePublishedFloorPlans()]] - code - src/hooks/useStaffData.ts
-- [[useRegistrarDash()]] - code - src/hooks/useStaffData.ts
+- [[usePublishFloorPlan()]] - code - src/hooks/useStaffData.ts
+- [[useResetPassword()]] - code - src/hooks/useStaffData.ts
+- [[useRevokeProvisional()]] - code - src/hooks/useStaffData.ts
+- [[useSaveFloorPlanDraft()]] - code - src/hooks/useStaffData.ts
 - [[useStaffData.ts]] - code - src/hooks/useStaffData.ts
+- [[useUnread()]] - code - src/hooks/useStaffData.ts
 - [[useUpdateProfile()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
@@ -44,32 +57,32 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 11 edges to [[_COMMUNITY_Community 72]]
-- 10 edges to [[_COMMUNITY_Community 128]]
-- 10 edges to [[_COMMUNITY_Community 42]]
-- 7 edges to [[_COMMUNITY_Community 27]]
-- 7 edges to [[_COMMUNITY_Community 66]]
-- 7 edges to [[_COMMUNITY_Community 38]]
-- 6 edges to [[_COMMUNITY_Community 78]]
-- 6 edges to [[_COMMUNITY_Community 7]]
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 5 edges to [[_COMMUNITY_Community 64]]
-- 5 edges to [[_COMMUNITY_Community 18]]
-- 5 edges to [[_COMMUNITY_Community 89]]
-- 4 edges to [[_COMMUNITY_Community 95]]
+- 12 edges to [[_COMMUNITY_Community 66]]
+- 11 edges to [[_COMMUNITY_Community 38]]
+- 8 edges to [[_COMMUNITY_Community 19]]
+- 8 edges to [[_COMMUNITY_Community 27]]
+- 7 edges to [[_COMMUNITY_Community 10]]
+- 7 edges to [[_COMMUNITY_Community 37]]
+- 6 edges to [[_COMMUNITY_Community 121]]
+- 6 edges to [[_COMMUNITY_Community 42]]
+- 6 edges to [[_COMMUNITY_Community 71]]
+- 6 edges to [[_COMMUNITY_Community 45]]
+- 6 edges to [[_COMMUNITY_Community 58]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 5 edges to [[_COMMUNITY_Community 78]]
+- 4 edges to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 7]]
+- 3 edges to [[_COMMUNITY_Community 18]]
 - 3 edges to [[_COMMUNITY_Community 32]]
-- 3 edges to [[_COMMUNITY_Community 92]]
-- 3 edges to [[_COMMUNITY_Community 121]]
-- 3 edges to [[_COMMUNITY_Community 19]]
-- 3 edges to [[_COMMUNITY_Community 20]]
-- 3 edges to [[_COMMUNITY_Community 24]]
-- 3 edges to [[_COMMUNITY_Community 58]]
-- 3 edges to [[_COMMUNITY_Community 73]]
-- 2 edges to [[_COMMUNITY_Community 85]]
+- 3 edges to [[_COMMUNITY_Community 60]]
+- 3 edges to [[_COMMUNITY_Community 86]]
+- 2 edges to [[_COMMUNITY_Community 44]]
+- 2 edges to [[_COMMUNITY_Community 31]]
+- 1 edge to [[_COMMUNITY_Community 129]]
 
 ## Top bridge nodes
 - [[useStaffData.ts]] - degree 105, connects to 22 communities
-- [[rpc()_4]] - degree 16, connects to 8 communities
-- [[ok()_3]] - degree 10, connects to 2 communities
-- [[usePublishedFloorPlans()]] - degree 6, connects to 2 communities
-- [[useAccountAnalytics()]] - degree 4, connects to 1 community
+- [[rpc()_4]] - degree 16, connects to 6 communities
+- [[ok()_3]] - degree 10, connects to 3 communities
+- [[Department]] - degree 4, connects to 3 communities
+- [[roomQrLink()]] - degree 6, connects to 2 communities

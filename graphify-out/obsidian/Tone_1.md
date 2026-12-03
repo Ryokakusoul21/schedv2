@@ -1,20 +1,17 @@
 ---
-source_file: "src/components/dash.tsx"
+source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 72"
-location: "L33"
+community: "Community 31"
+location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_31
 ---
 
 # Tone
 
 ## Connections
-- [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
-- [[Issue_1]] - `references` [EXTRACTED]
-- [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
-- [[dash.tsx]] - `contains` [EXTRACTED]
+- [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_31

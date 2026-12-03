@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/parse-schedule/index.ts"
 type: "code"
-community: "Community 6"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_13
 ---
 
 # parse-schedule/index.ts
@@ -21,16 +21,16 @@ tags:
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
-- [[cors_8]] - `contains` [EXTRACTED]
+- [[cors_2]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[decodeBase64()]] - `imports` [EXTRACTED]
-- [[env()_10]] - `contains` [EXTRACTED]
+- [[env()_2]] - `contains` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[makeClient()]] - `imports` [EXTRACTED]
-- [[reply_9]] - `contains` [EXTRACTED]
+- [[reply_4]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 - [[rowsFromParsed()]] - `imports` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
 - [[sniffScheduleFile()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_13

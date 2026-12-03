@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 71"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_71
 ---
 
 # DepartmentSchedules.tsx
@@ -27,7 +27,7 @@ tags:
 - [[TimetableModal()]] - `contains` [EXTRACTED]
 - [[addDays()_4]] - `contains` [EXTRACTED]
 - [[band()]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
 - [[hrs()]] - `contains` [EXTRACTED]
 - [[localDay()]] - `contains` [EXTRACTED]
@@ -43,4 +43,4 @@ tags:
 - [[useDepartmentTimetable()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_71

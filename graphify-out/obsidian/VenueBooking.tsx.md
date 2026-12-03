@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueBooking.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # VenueBooking.tsx
@@ -15,7 +15,7 @@ tags:
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[Field()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[VenueBooking]] - `imports_from` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[venueChoices]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

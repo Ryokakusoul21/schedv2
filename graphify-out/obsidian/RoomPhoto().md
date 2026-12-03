@@ -1,26 +1,26 @@
 ---
 source_file: "src/pages/RoomPhoto.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 45"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_45
 ---
 
 # RoomPhoto()
 
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[RoomPhoto.tsx]] - `contains` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[capture()_1]] - `contains` [EXTRACTED]
+- [[capture()]] - `contains` [EXTRACTED]
 - [[photoEligibility()]] - `calls` [EXTRACTED]
-- [[send()_3]] - `contains` [EXTRACTED]
+- [[send()_2]] - `contains` [EXTRACTED]
 - [[useSubmitPhoto()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_45

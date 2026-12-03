@@ -1,12 +1,12 @@
 ---
 source_file: "api/_lib/passwordLinks.ts"
 type: "code"
-community: "Community 3"
+community: "Community 4"
 location: "L47"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # lookupToken()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[complete-password-reset.ts]] - `imports` [EXTRACTED]
 - [[fail()]] - `calls` [EXTRACTED]
-- [[lookup()]] - `calls` [EXTRACTED]
+- [[lookup()_1]] - `calls` [EXTRACTED]
 - [[passwordLinks.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

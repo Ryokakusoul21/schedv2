@@ -1,47 +1,44 @@
 ---
 type: community
-members: 34
+members: 31
 ---
 
 # Community 43
 
-**Members:** 34 nodes
+**Members:** 31 nodes
 
 ## Members
-- [[dot-callerIsAdmin()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-callerIsAdmin()_2]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-setBanned()]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-updateActiveAsCaller()]] - code - supabase/functions/_shared/credentials.ts
 - [[ActiveBody]] - code - supabase/functions/_shared/credentials.ts
 - [[ActiveDeps]] - code - supabase/functions/_shared/credentials.ts
-- [[COMMON]] - code - supabase/functions/_shared/password.ts
 - [[ChangeBody]] - code - supabase/functions/_shared/credentials.ts
 - [[CreateBody]] - code - supabase/functions/_shared/credentials.ts
 - [[FORBIDDEN_ADMIN]] - code - supabase/functions/_shared/credentials.ts
-- [[MAX_PASSWORD_BYTES]] - code - supabase/functions/_shared/password.ts
 - [[NOW_2]] - code - scripts/test-auth.mjs
-- [[ROLES_1]] - code - supabase/functions/_shared/credentials.ts
-- [[Reply]] - code - supabase/functions/_shared/credentials.ts
+- [[ROLES]] - code - supabase/functions/_shared/credentials.ts
+- [[Reply_1]] - code - supabase/functions/_shared/credentials.ts
+- [[TEMP_PASSWORD_HOURS]] - code - supabase/functions/_shared/credentials.ts
+- [[TempBody]] - code - supabase/functions/_shared/credentials.ts
 - [[activeDeps()]] - code - scripts/test-auth.mjs
 - [[change()]] - code - scripts/test-auth.mjs
 - [[changeDeps()]] - code - scripts/test-auth.mjs
 - [[create()_2]] - code - scripts/test-auth.mjs
 - [[createDeps()]] - code - scripts/test-auth.mjs
 - [[credentials.ts]] - code - supabase/functions/_shared/credentials.ts
-- [[generateTempPassword()]] - code - supabase/functions/_shared/password.ts
 - [[good]] - code - scripts/test-auth.mjs
 - [[handleChangePassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[handleCreateUser()]] - code - supabase/functions/_shared/credentials.ts
+- [[handleSendTempPassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[handleSetActive()]] - code - supabase/functions/_shared/credentials.ts
 - [[linkDeps()]] - code - scripts/test-auth.mjs
-- [[password.ts]] - code - supabase/functions/_shared/password.ts
-- [[pick()_1]] - code - supabase/functions/_shared/password.ts
-- [[reply()]] - code - supabase/functions/_shared/credentials.ts
-- [[secureRandomInt()]] - code - supabase/functions/_shared/password.ts
+- [[reply()_1]] - code - supabase/functions/_shared/credentials.ts
+- [[sendTemp()]] - code - scripts/test-auth.mjs
 - [[setActive()_1]] - code - scripts/test-auth.mjs
-- [[submit()_3]] - code - src/pages/ChangePassword.tsx
+- [[tempDeps()]] - code - scripts/test-auth.mjs
 - [[test()_2]] - code - scripts/test-auth.mjs
 - [[test-auth.mjs]] - code - scripts/test-auth.mjs
-- [[validateNewPassword()]] - code - supabase/functions/_shared/password.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -52,19 +49,18 @@ SORT file.name ASC
 
 ## Connections to other communities
 - 6 edges to [[_COMMUNITY_Community 17]]
-- 4 edges to [[_COMMUNITY_Community 91]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 71]]
-- 2 edges to [[_COMMUNITY_Community 44]]
-- 1 edge to [[_COMMUNITY_Community 76]]
-- 1 edge to [[_COMMUNITY_Community 94]]
-- 1 edge to [[_COMMUNITY_Community 96]]
-- 1 edge to [[_COMMUNITY_Community 13]]
+- 5 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 70]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 134]]
+- 1 edge to [[_COMMUNITY_Community 131]]
+- 1 edge to [[_COMMUNITY_Community 3]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[credentials.ts]] - degree 21, connects to 4 communities
-- [[validateNewPassword()]] - degree 9, connects to 4 communities
-- [[test-auth.mjs]] - degree 16, connects to 3 communities
-- [[password.ts]] - degree 11, connects to 3 communities
+- [[credentials.ts]] - degree 26, connects to 7 communities
+- [[test-auth.mjs]] - degree 18, connects to 4 communities
+- [[handleChangePassword()]] - degree 5, connects to 2 communities
 - [[handleSetActive()]] - degree 7, connects to 1 community
+- [[handleSendTempPassword()]] - degree 6, connects to 1 community

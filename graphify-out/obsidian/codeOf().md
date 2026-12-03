@@ -1,17 +1,19 @@
 ---
-source_file: "src/components/ScheduleImport.tsx"
+source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 31"
-location: "L101"
+community: "Community 36"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_36
 ---
 
 # codeOf()
 
 ## Connections
-- [[printApproved()]] - `contains` [EXTRACTED]
+- [[autoAnswers()]] - `calls` [EXTRACTED]
+- [[importLearning.ts]] - `contains` [EXTRACTED]
+- [[rulesFromAnswers()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_36

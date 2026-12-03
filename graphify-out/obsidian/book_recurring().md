@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/migrations/0005_ai_features.sql"
+source_file: "supabase/migrations/0019_remove_holidays.sql"
 type: "code"
 community: "Community 29"
-location: "L126"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,6 @@ tags:
 # book_recurring()
 
 ## Connections
-- [[0005_ai_features.sql]] - `contains` [EXTRACTED]
-- [[academic_calendar]] - `reads_from` [EXTRACTED]
+- [[0019_remove_holidays.sql]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_29

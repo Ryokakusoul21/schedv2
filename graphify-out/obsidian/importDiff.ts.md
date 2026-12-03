@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importDiff.ts"
 type: "code"
-community: "Community 4"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_72
 ---
 
 # importDiff.ts
@@ -33,8 +33,8 @@ tags:
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
 - [[personWords()]] - `contains` [EXTRACTED]
 - [[span()]] - `contains` [EXTRACTED]
-- [[squash()_2]] - `contains` [EXTRACTED]
+- [[squash()_3]] - `contains` [EXTRACTED]
 - [[test-import-diff.mjs]] - `imports_from` [EXTRACTED]
 - [[test-import-report.mjs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_72

@@ -8,18 +8,18 @@ members: 12
 **Members:** 12 nodes
 
 ## Members
-- [[ExportRoom]] - code - src/lib/roomQrExport.ts
-- [[RoomQrExport]] - code - src/lib/roomQrExport.ts
-- [[RoomQrLabel]] - code - src/lib/roomQrExport.ts
-- [[allActiveRooms()]] - code - src/lib/roomQrExport.ts
-- [[generate()]] - code - src/components/BuildingQrExportDialog.tsx
-- [[load()]] - code - src/components/RoomExtras.tsx
-- [[loadBuildingQrExport()]] - code - src/lib/roomQrExport.ts
-- [[qrcode]] - concept - package.json
-- [[revoke()]] - code - src/components/RoomExtras.tsx
-- [[revokeRoomQr()]] - code - src/hooks/useStaffData.ts
-- [[roomQrExport.ts]] - code - src/lib/roomQrExport.ts
-- [[roomQrLink()]] - code - src/hooks/useStaffData.ts
+- [[2026-11-22 · Find a room redesign]] - document - docs/DECISIONS.md
+- [[BookArgs]] - code - src/hooks/useBooking.ts
+- [[FindArgs]] - code - src/hooks/useBooking.ts
+- [[SeriesResult]] - code - src/hooks/useBooking.ts
+- [[WaitRow]] - code - src/hooks/useBooking.ts
+- [[rpc()_3]] - code - src/hooks/useBooking.ts
+- [[useBook()]] - code - src/hooks/useBooking.ts
+- [[useBooking.ts]] - code - src/hooks/useBooking.ts
+- [[useCancelBooking()]] - code - src/hooks/useBooking.ts
+- [[useFindRooms()]] - code - src/hooks/useBooking.ts
+- [[useJoinWaitlist()]] - code - src/hooks/useBooking.ts
+- [[useLeaveWaitlist()]] - code - src/hooks/useBooking.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,17 +29,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 38]]
-- 5 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 35]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 6 edges to [[_COMMUNITY_Community 31]]
+- 6 edges to [[_COMMUNITY_Community 45]]
+- 4 edges to [[_COMMUNITY_Community 44]]
+- 4 edges to [[_COMMUNITY_Community 86]]
+- 1 edge to [[_COMMUNITY_Community 128]]
+- 1 edge to [[_COMMUNITY_Community 83]]
+- 1 edge to [[_COMMUNITY_Community 0]]
+- 1 edge to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 78]]
 
 ## Top bridge nodes
-- [[qrcode]] - degree 5, connects to 4 communities
-- [[roomQrExport.ts]] - degree 12, connects to 3 communities
-- [[roomQrLink()]] - degree 6, connects to 2 communities
-- [[revokeRoomQr()]] - degree 4, connects to 2 communities
-- [[loadBuildingQrExport()]] - degree 5, connects to 1 community
+- [[useBooking.ts]] - degree 22, connects to 7 communities
+- [[useFindRooms()]] - degree 7, connects to 3 communities
+- [[useJoinWaitlist()]] - degree 4, connects to 2 communities
+- [[useBook()]] - degree 4, connects to 1 community
+- [[useCancelBooking()]] - degree 4, connects to 1 community

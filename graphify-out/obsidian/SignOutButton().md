@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SignOutButton.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 21"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_21
 ---
 
 # SignOutButton()
@@ -18,4 +18,4 @@ tags:
 - [[ChangePassword.tsx]] - `imports` [EXTRACTED]
 - [[SignOutButton.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_21

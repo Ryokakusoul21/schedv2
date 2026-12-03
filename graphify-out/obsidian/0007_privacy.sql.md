@@ -12,7 +12,7 @@ tags:
 
 ## Connections
 - [[admin_users()_1]] - `contains` [EXTRACTED]
-- [[is_booking_approver()]] - `contains` [EXTRACTED]
+- [[is_booking_approver()_1]] - `contains` [EXTRACTED]
 - [[my_department()_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_16

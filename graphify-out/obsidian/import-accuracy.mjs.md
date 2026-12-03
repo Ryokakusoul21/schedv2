@@ -12,7 +12,7 @@ tags:
 # import-accuracy.mjs
 
 ## Connections
-- [[DAY_6]] - `contains` [EXTRACTED]
+- [[DAY_4]] - `contains` [EXTRACTED]
 - [[E]] - `contains` [EXTRACTED]
 - [[F_1]] - `contains` [EXTRACTED]
 - [[buildImport()]] - `imports` [EXTRACTED]
@@ -28,11 +28,11 @@ tags:
 - [[n()]] - `indirect_call` [INFERRED]
 - [[pages_3]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[report_1]] - `contains` [EXTRACTED]
-- [[rooms_8]] - `contains` [EXTRACTED]
+- [[rooms_11]] - `contains` [EXTRACTED]
 - [[rows_3]] - `contains` [EXTRACTED]
 - [[t0]] - `contains` [EXTRACTED]
 - [[tally()]] - `contains` [EXTRACTED]

@@ -17,6 +17,6 @@ tags:
 - [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_26

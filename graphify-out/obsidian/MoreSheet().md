@@ -18,7 +18,7 @@ tags:
 - [[Avatar()]] - `calls` [EXTRACTED]
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[ViewSwitcher()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useView()]] - `calls` [EXTRACTED]
 

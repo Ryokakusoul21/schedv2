@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/admin-create-user/index.ts"
+source_file: "supabase/functions/submit-photo/index.ts"
 type: "code"
-community: "Community 17"
-location: "L10"
+community: "Community 14"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_14
 ---
 
 # cors
 
 ## Connections
-- [[admin-create-userindex.ts]] - `contains` [EXTRACTED]
+- [[submit-photoindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_14

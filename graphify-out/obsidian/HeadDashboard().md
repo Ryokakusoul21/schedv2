@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 27"
 location: "L250"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_27
 ---
 
 # HeadDashboard()
@@ -20,8 +20,8 @@ tags:
 - [[RecentActivity()]] - `calls` [EXTRACTED]
 - [[Stats()]] - `calls` [EXTRACTED]
 - [[Utilization()]] - `calls` [EXTRACTED]
-- [[errMsg()_1]] - `calls` [EXTRACTED]
-- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[errMsg()]] - `calls` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
 - [[fmtTime()]] - `calls` [EXTRACTED]
 - [[relTime()]] - `calls` [EXTRACTED]
 - [[safeRange()]] - `calls` [EXTRACTED]
@@ -31,4 +31,4 @@ tags:
 - [[useHeadDash()]] - `calls` [EXTRACTED]
 - [[useProvisional()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_27

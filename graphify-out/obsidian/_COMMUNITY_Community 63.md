@@ -1,24 +1,20 @@
 ---
 type: community
-members: 11
+members: 7
 ---
 
 # Community 63
 
-**Members:** 11 nodes
+**Members:** 7 nodes
 
 ## Members
-- [[KEY]] - code - src/lib/push.ts
-- [[NotificationSettings()]] - code - src/pages/Notifications.tsx
-- [[PushState]] - code - src/lib/push.ts
-- [[disablePush()]] - code - src/lib/push.ts
-- [[enablePush()]] - code - src/lib/push.ts
-- [[getPushState()]] - code - src/lib/push.ts
-- [[push.ts]] - code - src/lib/push.ts
-- [[pushConfigured]] - code - src/lib/push.ts
-- [[pushSupported()]] - code - src/lib/push.ts
-- [[refresh()]] - code - src/pages/Notifications.tsx
-- [[toKey()]] - code - src/lib/push.ts
+- [[at()_3]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[errors_2]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[found()_1]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[launcher]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[noOverflow()_2]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[panel]] - code - scripts/test-ai-scheduling-browser.mjs
+- [[test-ai-scheduling-browser.mjs]] - code - scripts/test-ai-scheduling-browser.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,17 +24,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 66]]
-- 2 edges to [[_COMMUNITY_Community 83]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 33]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[NotificationSettings()]] - degree 11, connects to 6 communities
-- [[push.ts]] - degree 11, connects to 2 communities
-- [[enablePush()]] - degree 4, connects to 1 community
-- [[getPushState()]] - degree 4, connects to 1 community
-- [[disablePush()]] - degree 3, connects to 1 community
+- [[test-ai-scheduling-browser.mjs]] - degree 8, connects to 1 community

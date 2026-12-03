@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importCommand.ts"
 type: "code"
-community: "Community 5"
+community: "Community 11"
 location: "L152"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_11
 ---
 
 # .apply()
@@ -15,4 +15,4 @@ tags:
 - [[applyAnswer()]] - `calls` [EXTRACTED]
 - [[planCommand()]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_11

@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useAssistant.ts"
 type: "code"
-community: "Community 56"
+community: "Community 44"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_44
 ---
 
 # useAssistant.ts
@@ -22,4 +22,4 @@ tags:
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[nlp.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_44

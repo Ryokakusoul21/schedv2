@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 64"
+community: "Community 42"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_42
 ---
 
 # Meter()
@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[RegistrarDashboard()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_42

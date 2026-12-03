@@ -1,19 +1,19 @@
 ---
 source_file: "scripts/test-ai-scheduling-browser.mjs"
 type: "code"
-community: "Community 86"
+community: "Community 63"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_63
 ---
 
 # test-ai-scheduling-browser.mjs
 
 ## Connections
-- [[at()_4]] - `contains` [EXTRACTED]
-- [[errors_3]] - `contains` [EXTRACTED]
+- [[at()_3]] - `contains` [EXTRACTED]
+- [[errors_2]] - `contains` [EXTRACTED]
 - [[found()_1]] - `contains` [EXTRACTED]
 - [[launcher]] - `contains` [EXTRACTED]
 - [[noOverflow()_2]] - `contains` [EXTRACTED]
@@ -21,4 +21,4 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_63

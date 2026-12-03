@@ -12,7 +12,7 @@ tags:
 # buildQuery()
 
 ## Connections
-- [[addDays()_1]] - `calls` [EXTRACTED]
+- [[addDays()_2]] - `calls` [EXTRACTED]
 - [[ask()]] - `contains` [EXTRACTED]
 - [[cleanText()]] - `calls` [EXTRACTED]
 - [[describeDate()]] - `calls` [EXTRACTED]
@@ -25,6 +25,6 @@ tags:
 - [[q()]] - `calls` [EXTRACTED]
 - [[realDate()]] - `calls` [EXTRACTED]
 - [[resolveDate()]] - `calls` [EXTRACTED]
-- [[to12()]] - `calls` [EXTRACTED]
+- [[to12()_2]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_23

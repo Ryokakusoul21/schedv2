@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 64"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_64
+  - community/Community_42
 ---
 
 # RegistrarDashboard.tsx
@@ -30,12 +30,12 @@ tags:
 - [[RegistrarDashboard()]] - `contains` [EXTRACTED]
 - [[Room]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[Stat()]] - `contains` [EXTRACTED]
-- [[Tone_1]] - `imports` [EXTRACTED]
+- [[Stat()_1]] - `contains` [EXTRACTED]
+- [[Tone]] - `imports` [EXTRACTED]
 - [[activityTotal()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
-- [[errMsg()]] - `contains` [EXTRACTED]
+- [[errMsg()_1]] - `contains` [EXTRACTED]
 - [[facilityIssues()]] - `imports` [EXTRACTED]
 - [[hourLabel()_1]] - `contains` [EXTRACTED]
 - [[hourLong()]] - `contains` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[validPercent()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_64
+#graphify/code #graphify/EXTRACTED #community/Community_42

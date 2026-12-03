@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/Hero.tsx"
 type: "code"
-community: "Community 70"
+community: "Community 133"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_133
 ---
 
 # Hero()
@@ -17,4 +17,4 @@ tags:
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[todayLong()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_133

@@ -12,7 +12,7 @@ tags:
 # SavedAnswers()
 
 ## Connections
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `contains` [EXTRACTED]
 - [[Schedule()]] - `calls` [EXTRACTED]

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 56"
+community: "Community 44"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_44
 ---
 
 # AssistantChat.tsx
@@ -35,7 +35,7 @@ tags:
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[Turn]] - `imports` [EXTRACTED]
 - [[askAssistant()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useFindRooms()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_44

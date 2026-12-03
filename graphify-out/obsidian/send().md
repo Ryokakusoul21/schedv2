@@ -1,17 +1,18 @@
 ---
-source_file: "src/components/ReviewTyping.tsx"
+source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 10"
-location: "L17"
+community: "Community 128"
+location: "L118"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_128
 ---
 
 # send()
 
 ## Connections
-- [[ReviewTyping()]] - `contains` [EXTRACTED]
+- [[AssistantChat()]] - `contains` [EXTRACTED]
+- [[say()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_128

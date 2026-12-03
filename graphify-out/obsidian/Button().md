@@ -1,18 +1,19 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 83"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_83
 ---
 
 # Button()
 
 ## Connections
 - [[Account.tsx]] - `imports` [EXTRACTED]
+- [[Actions()_1]] - `calls` [EXTRACTED]
 - [[App()]] - `calls` [EXTRACTED]
 - [[App.tsx]] - `imports` [EXTRACTED]
 - [[Approvals()_1]] - `calls` [EXTRACTED]
@@ -68,7 +69,6 @@ tags:
 - [[ResetLinkCard()]] - `calls` [EXTRACTED]
 - [[ResetLinkCard.tsx]] - `imports` [EXTRACTED]
 - [[ReviewCard()]] - `calls` [EXTRACTED]
-- [[ReviewChat()]] - `calls` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports` [EXTRACTED]
 - [[ReviewTyping()]] - `calls` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `imports` [EXTRACTED]
@@ -105,8 +105,8 @@ tags:
 - [[VenueQr()]] - `calls` [EXTRACTED]
 - [[VenueQr.tsx]] - `imports` [EXTRACTED]
 - [[aliasRow()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[form.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_83

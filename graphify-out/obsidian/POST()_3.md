@@ -1,21 +1,21 @@
 ---
-source_file: "api/deliver-notification-emails.ts"
+source_file: "api/send-password-notice.ts"
 type: "code"
-community: "Community 44"
-location: "L18"
+community: "Community 4"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # POST()
 
 ## Connections
-- [[deliver-notification-emails.ts]] - `contains` [EXTRACTED]
 - [[gmailMailer()]] - `calls` [EXTRACTED]
+- [[json()_1]] - `calls` [EXTRACTED]
 - [[mailFailureReason()]] - `calls` [EXTRACTED]
-- [[notificationEmail()]] - `calls` [EXTRACTED]
-- [[pathFor()]] - `calls` [EXTRACTED]
+- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
+- [[send-password-notice.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

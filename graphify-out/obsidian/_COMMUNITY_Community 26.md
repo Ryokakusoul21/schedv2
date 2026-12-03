@@ -1,11 +1,11 @@
 ---
 type: community
-members: 25
+members: 28
 ---
 
 # Community 26
 
-**Members:** 25 nodes
+**Members:** 28 nodes
 
 ## Members
 - [[0002_qr_walkin.sql]] - code - supabase/migrations/0002_qr_walkin.sql
@@ -14,11 +14,14 @@ members: 25
 - [[b_1]] - code
 - [[c]] - code
 - [[can_book_now()_2]] - code - supabase/migrations/0024_registrar_facilities.sql
+- [[cancel_booking()]] - code - supabase/migrations/0004_find_waitlist_recurrence_notify.sql
 - [[cur]] - code
 - [[d]] - code
 - [[head_dashboard()]] - code - supabase/migrations/0003_dashboards_admin.sql
+- [[hit]] - code
 - [[ids]] - code
 - [[me]] - code
+- [[n]] - code
 - [[nxt]] - code
 - [[own]] - code
 - [[photo_eligibility()]] - code - supabase/migrations/0005_ai_features.sql
@@ -42,16 +45,17 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 34]]
-- 11 edges to [[_COMMUNITY_Community 15]]
-- 11 edges to [[_COMMUNITY_Community 8]]
-- 8 edges to [[_COMMUNITY_Community 16]]
-- 2 edges to [[_COMMUNITY_Community 29]]
-- 1 edge to [[_COMMUNITY_Community 68]]
+- 18 edges to [[_COMMUNITY_Community 34]]
+- 9 edges to [[_COMMUNITY_Community 15]]
+- 9 edges to [[_COMMUNITY_Community 8]]
+- 5 edges to [[_COMMUNITY_Community 16]]
+- 4 edges to [[_COMMUNITY_Community 73]]
+- 1 edge to [[_COMMUNITY_Community 29]]
+- 1 edge to [[_COMMUNITY_Community 64]]
 
 ## Top bridge nodes
 - [[head_dashboard()]] - degree 11, connects to 5 communities
 - [[walk_in()_1]] - degree 10, connects to 4 communities
-- [[photo_eligibility()]] - degree 6, connects to 4 communities
 - [[room_scan()]] - degree 11, connects to 3 communities
 - [[room_scan()_1]] - degree 11, connects to 3 communities
+- [[cancel_booking()]] - degree 6, connects to 3 communities

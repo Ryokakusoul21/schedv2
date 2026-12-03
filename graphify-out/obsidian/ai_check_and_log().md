@@ -18,7 +18,7 @@ tags:
 - [[ai_usage]] - `writes_to` [EXTRACTED]
 - [[anon]] - `reads_from` [EXTRACTED]
 - [[authenticated]] - `reads_from` [EXTRACTED]
-- [[pg_roles_1]] - `reads_from` [EXTRACTED]
+- [[pg_roles]] - `reads_from` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

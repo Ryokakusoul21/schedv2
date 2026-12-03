@@ -1,17 +1,19 @@
 ---
-source_file: "src/components/RoomTimeline.tsx"
+source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 2"
-location: "L55"
+community: "Community 10"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_2
+  - community/Community_10
 ---
 
 # pct()
 
 ## Connections
-- [[RoomTimeline()]] - `contains` [EXTRACTED]
+- [[Analytics.tsx]] - `contains` [EXTRACTED]
+- [[Overview()]] - `calls` [EXTRACTED]
+- [[Split()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_2
+#graphify/code #graphify/EXTRACTED #community/Community_10

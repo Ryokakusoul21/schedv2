@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[above()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[cy()]] - `calls` [EXTRACTED]
 - [[hasWall()]] - `contains` [EXTRACTED]
 - [[hhmm()]] - `calls` [EXTRACTED]

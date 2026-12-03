@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0004_find_waitlist_recurrence_notify.sql"
 type: "code"
-community: "Community 8"
+community: "Community 26"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_26
 ---
 
 # cancel_booking()
@@ -19,4 +19,4 @@ tags:
 - [[hit]] - `reads_from` [EXTRACTED]
 - [[n]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_26

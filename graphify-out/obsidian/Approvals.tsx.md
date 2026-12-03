@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Approvals.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_45
 ---
 
 # Approvals.tsx
@@ -17,14 +17,14 @@ tags:
 - [[Approvals]] - `imports_from` [EXTRACTED]
 - [[Approvals()_1]] - `contains` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ConfirmButton()]] - `imports` [EXTRACTED]
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[fmtDate()_1]] - `imports` [EXTRACTED]
+- [[fmtDate()]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[useRevokeProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_45

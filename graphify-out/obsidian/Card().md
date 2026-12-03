@@ -1,77 +1,25 @@
 ---
-source_file: "src/components/ui.tsx"
+source_file: "src/components/ReviewChat.tsx"
 type: "code"
-community: "Community 66"
-location: "L10"
+community: "Community 11"
+location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_11
 ---
 
-# Card()
+# card()
 
 ## Connections
-- [[Approvals()_1]] - `calls` [EXTRACTED]
-- [[Approvals.tsx]] - `imports` [EXTRACTED]
-- [[Book()]] - `calls` [EXTRACTED]
-- [[Book.tsx]] - `imports` [EXTRACTED]
-- [[BookConfirm()]] - `calls` [EXTRACTED]
-- [[BookConfirm.tsx]] - `imports` [EXTRACTED]
-- [[Bookings()]] - `calls` [EXTRACTED]
-- [[Bookings.tsx]] - `imports` [EXTRACTED]
-- [[BuildingDetail()]] - `calls` [EXTRACTED]
-- [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
-- [[Buildings()]] - `calls` [EXTRACTED]
-- [[Buildings.tsx]] - `imports` [EXTRACTED]
-- [[BulkImport()]] - `calls` [EXTRACTED]
-- [[ChangePassword()]] - `calls` [EXTRACTED]
-- [[ChangePassword.tsx]] - `imports` [EXTRACTED]
-- [[DayTimetable()]] - `calls` [EXTRACTED]
-- [[Departments()]] - `calls` [EXTRACTED]
-- [[Departments.tsx]] - `imports` [EXTRACTED]
-- [[DirectTimes()]] - `calls` [EXTRACTED]
-- [[ErrorState()]] - `calls` [EXTRACTED]
-- [[ImportReview()]] - `calls` [EXTRACTED]
-- [[ImportReview.tsx]] - `imports` [EXTRACTED]
-- [[ImportRoomsDialog()]] - `calls` [EXTRACTED]
-- [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
-- [[NotificationSettings()]] - `calls` [EXTRACTED]
-- [[Notifications()]] - `calls` [EXTRACTED]
-- [[Notifications.tsx]] - `imports` [EXTRACTED]
-- [[PhotoReview()]] - `calls` [EXTRACTED]
-- [[PhotoReview.tsx]] - `imports` [EXTRACTED]
-- [[ResetLinkCard()]] - `calls` [EXTRACTED]
-- [[ResetLinkCard.tsx]] - `imports` [EXTRACTED]
-- [[ReviewCard()]] - `calls` [EXTRACTED]
-- [[ReviewChat()]] - `calls` [EXTRACTED]
-- [[ReviewChat.tsx]] - `imports` [EXTRACTED]
-- [[RoomPhoto()]] - `calls` [EXTRACTED]
-- [[RoomPhoto.tsx]] - `imports` [EXTRACTED]
-- [[RoomResults()]] - `calls` [EXTRACTED]
-- [[RoomResults.tsx]] - `imports` [EXTRACTED]
-- [[RoomScan()]] - `calls` [EXTRACTED]
-- [[RoomScan.tsx]] - `imports` [EXTRACTED]
-- [[SavedAnswers()]] - `calls` [EXTRACTED]
-- [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
-- [[Scan()]] - `calls` [EXTRACTED]
-- [[Scan.tsx]] - `imports` [EXTRACTED]
-- [[Schedule()]] - `calls` [EXTRACTED]
-- [[Schedule.tsx]] - `imports` [EXTRACTED]
-- [[ScheduleImport()]] - `calls` [EXTRACTED]
-- [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
-- [[StatCard()]] - `calls` [EXTRACTED]
-- [[Users()]] - `calls` [EXTRACTED]
-- [[Users.tsx]] - `imports` [EXTRACTED]
-- [[VenueBooking()]] - `calls` [EXTRACTED]
-- [[VenueBooking.tsx]] - `imports` [EXTRACTED]
-- [[VenueDetail()]] - `calls` [EXTRACTED]
-- [[VenueDetail.tsx]] - `imports` [EXTRACTED]
-- [[VenueReservations()]] - `calls` [EXTRACTED]
-- [[VenueReservations.tsx]] - `imports` [EXTRACTED]
-- [[VenueScan()]] - `calls` [EXTRACTED]
-- [[VenueScan.tsx]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
-- [[ui.tsx]] - `contains` [EXTRACTED]
+- [[Actions()_1]] - `calls` [EXTRACTED]
+- [[ReviewChat()]] - `contains` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
+- [[groupQuestion()]] - `calls` [EXTRACTED]
+- [[issueKey()]] - `calls` [EXTRACTED]
+- [[pageOf()]] - `calls` [EXTRACTED]
+- [[place()]] - `calls` [EXTRACTED]
+- [[questionFor()]] - `calls` [EXTRACTED]
+- [[twinsOf()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_11

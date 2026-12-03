@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 45"
+community: "Community 89"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_89
 ---
 
 # useBooking.ts
@@ -24,7 +24,7 @@ tags:
 - [[RoomResults.tsx]] - `imports_from` [EXTRACTED]
 - [[SeriesResult]] - `contains` [EXTRACTED]
 - [[WaitRow]] - `contains` [EXTRACTED]
-- [[rpc()_1]] - `contains` [EXTRACTED]
+- [[rpc()_3]] - `contains` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[useBook()]] - `contains` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[useLeaveWaitlist()]] - `contains` [EXTRACTED]
 - [[useMyWaitlist()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_89

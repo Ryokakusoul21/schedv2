@@ -1,11 +1,11 @@
 ---
 type: community
-members: 66
+members: 65
 ---
 
 # Community 32
 
-**Members:** 66 nodes
+**Members:** 65 nodes
 
 ## Members
 - [[BoxItem]] - code - src/components/FloorPlanScene.tsx
@@ -18,7 +18,6 @@ members: 66
 - [[FloorPlanItem]] - code - src/hooks/useStaffData.ts
 - [[FloorPlanScene()]] - code - src/components/FloorPlanScene.tsx
 - [[FloorPlanScene.tsx]] - code - src/components/FloorPlanScene.tsx
-- [[FloorPlanSceneProps]] - code - src/components/FloorPlanScene.tsx
 - [[FurnitureGlyph()]] - code - src/components/FloorPlanScene.tsx
 - [[RoomShape]] - code - src/components/FloorPlanScene.tsx
 - [[RoomSymbol()]] - code - src/components/FloorPlanScene.tsx
@@ -83,20 +82,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 10]]
-- 8 edges to [[_COMMUNITY_Community 24]]
-- 7 edges to [[_COMMUNITY_Community 78]]
-- 6 edges to [[_COMMUNITY_Community 85]]
+- 8 edges to [[_COMMUNITY_Community 86]]
+- 7 edges to [[_COMMUNITY_Community 38]]
+- 7 edges to [[_COMMUNITY_Community 10]]
+- 5 edges to [[_COMMUNITY_Community 31]]
+- 3 edges to [[_COMMUNITY_Community 18]]
 - 3 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 42]]
-- 2 edges to [[_COMMUNITY_Community 19]]
-- 2 edges to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 18]]
+- 3 edges to [[_COMMUNITY_Community 37]]
+- 2 edges to [[_COMMUNITY_Community 83]]
+- 2 edges to [[_COMMUNITY_Community 129]]
+- 1 edge to [[_COMMUNITY_Community 19]]
 
 ## Top bridge nodes
 - [[FloorPlan.tsx]] - degree 39, connects to 10 communities
-- [[FloorPlanScene.tsx]] - degree 26, connects to 4 communities
+- [[FloorPlanScene.tsx]] - degree 26, connects to 5 communities
 - [[FloorPlanEditor()]] - degree 29, connects to 3 communities
 - [[FloorPlanScene()]] - degree 9, connects to 2 communities
-- [[FloorPlanSceneProps]] - degree 4, connects to 2 communities
+- [[FloorPlanItem]] - degree 5, connects to 2 communities

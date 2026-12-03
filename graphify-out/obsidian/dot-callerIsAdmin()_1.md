@@ -1,17 +1,17 @@
 ---
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 94"
-location: "L51"
+community: "Community 33"
+location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_94
+  - community/Community_33
 ---
 
 # .callerIsAdmin()
 
 ## Connections
-- [[CreateDeps]] - `method` [EXTRACTED]
+- [[TempDeps]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_94
+#graphify/code #graphify/EXTRACTED #community/Community_33

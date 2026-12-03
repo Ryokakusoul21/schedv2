@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0011_department_schedules.sql"
 type: "code"
-community: "Community 16"
+community: "Community 8"
 location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_8
 ---
 
 # department_timetable()
@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[0011_department_schedules.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_8

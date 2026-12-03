@@ -20,6 +20,6 @@ tags:
 - [[rowsFromTable()]] - `calls` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports` [EXTRACTED]
 - [[schedule.ts]] - `contains` [EXTRACTED]
-- [[squash()_3]] - `calls` [EXTRACTED]
+- [[squash()_2]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_6

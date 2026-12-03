@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[FileDrop()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
 - [[ImportReview()]] - `calls` [EXTRACTED]
@@ -21,8 +21,8 @@ tags:
 - [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `contains` [EXTRACTED]
 - [[begin()]] - `contains` [EXTRACTED]
-- [[check()_9]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[check()_10]] - `contains` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[edit()_1]] - `contains` [EXTRACTED]
 - [[finish()_1]] - `contains` [EXTRACTED]
 - [[fmtDay()]] - `calls` [EXTRACTED]

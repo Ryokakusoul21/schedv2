@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/passwordReset.ts"
 type: "code"
-community: "Community 71"
+community: "Community 3"
 location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_3
 ---
 
 # LookupRow
@@ -15,4 +15,4 @@ tags:
 - [[passwordLinks.ts]] - `imports` [EXTRACTED]
 - [[passwordReset.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_3

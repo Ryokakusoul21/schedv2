@@ -1,19 +1,19 @@
 ---
 source_file: "src/pages/Notifications.tsx"
 type: "code"
-community: "Community 58"
+community: "Community 53"
 location: "L54"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_53
 ---
 
 # Notifications()
 
 ## Connections
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[NotificationSettings()]] - `calls` [EXTRACTED]
@@ -21,9 +21,9 @@ tags:
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[action()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[useDecide()]] - `calls` [EXTRACTED]
 - [[useNotifications()]] - `calls` [EXTRACTED]
 - [[useView()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_53

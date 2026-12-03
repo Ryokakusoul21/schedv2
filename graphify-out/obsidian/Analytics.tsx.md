@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 10"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_10
 ---
 
 # Analytics.tsx
@@ -24,7 +24,7 @@ tags:
 - [[Approvals()]] - `contains` [EXTRACTED]
 - [[Bars()]] - `contains` [EXTRACTED]
 - [[BookingInsights()]] - `contains` [EXTRACTED]
-- [[DAYS_1]] - `contains` [EXTRACTED]
+- [[DAYS]] - `contains` [EXTRACTED]
 - [[Empty()]] - `imports` [EXTRACTED]
 - [[Heatmap()]] - `contains` [EXTRACTED]
 - [[InlineError()]] - `imports` [EXTRACTED]
@@ -37,15 +37,15 @@ tags:
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[Split()]] - `contains` [EXTRACTED]
 - [[Trend()]] - `contains` [EXTRACTED]
-- [[addDays()_2]] - `contains` [EXTRACTED]
+- [[addDays()]] - `contains` [EXTRACTED]
 - [[callFunction()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[hourLabel()]] - `contains` [EXTRACTED]
-- [[longDate()_1]] - `contains` [EXTRACTED]
+- [[longDate()]] - `contains` [EXTRACTED]
 - [[missingMigration()]] - `contains` [EXTRACTED]
-- [[pct()_1]] - `contains` [EXTRACTED]
+- [[pct()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[today()]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
@@ -56,4 +56,4 @@ tags:
 - [[useView()]] - `imports` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_10

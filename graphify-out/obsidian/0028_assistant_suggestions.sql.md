@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0028_assistant_suggestions.sql"
 type: "code"
-community: "Community 34"
+community: "Community 76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_76
 ---
 
 # 0028_assistant_suggestions.sql
@@ -19,4 +19,4 @@ tags:
 - [[my_next_booking()]] - `contains` [EXTRACTED]
 - [[rank_rooms()_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_76

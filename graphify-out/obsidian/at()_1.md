@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/ScheduleImport.tsx"
+source_file: "scripts/test-ai.mjs"
 type: "code"
-community: "Community 31"
-location: "L106"
+community: "Community 52"
+location: "L109"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_52
 ---
 
 # at()
 
 ## Connections
-- [[printApproved()]] - `contains` [EXTRACTED]
+- [[test-ai.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_52

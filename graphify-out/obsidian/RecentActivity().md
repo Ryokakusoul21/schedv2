@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 27"
 location: "L228"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_27
 ---
 
 # RecentActivity()
@@ -19,9 +19,9 @@ tags:
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Pill()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
-- [[errMsg()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
+- [[errMsg()]] - `calls` [EXTRACTED]
 - [[relTime()]] - `calls` [EXTRACTED]
 - [[useNotifications()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_27

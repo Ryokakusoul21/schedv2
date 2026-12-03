@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 10"
 location: "L143"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_10
 ---
 
 # Accounts()
@@ -19,8 +19,8 @@ tags:
 - [[Kpi()]] - `calls` [EXTRACTED]
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[missingMigration()]] - `calls` [EXTRACTED]
 - [[useAccountAnalytics()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_10

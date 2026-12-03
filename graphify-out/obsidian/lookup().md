@@ -1,18 +1,21 @@
 ---
-source_file: "api/complete-password-reset.ts"
+source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 3"
-location: "L11"
+community: "Community 37"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_37
 ---
 
 # lookup()
 
 ## Connections
-- [[POST()]] - `contains` [EXTRACTED]
-- [[lookupToken()]] - `calls` [EXTRACTED]
+- [[buildingStatusLabel()]] - `calls` [EXTRACTED]
+- [[campus.ts]] - `contains` [EXTRACTED]
+- [[purposeLabel()]] - `calls` [EXTRACTED]
+- [[roomStatusLabel()]] - `calls` [EXTRACTED]
+- [[typeLabel()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_37

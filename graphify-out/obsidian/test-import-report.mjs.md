@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-report.mjs"
 type: "code"
-community: "Community 87"
+community: "Community 72"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_72
 ---
 
 # test-import-report.mjs
@@ -16,7 +16,7 @@ tags:
 - [[before50]] - `contains` [EXTRACTED]
 - [[buildImport()]] - `imports` [EXTRACTED]
 - [[buildReport()]] - `imports` [EXTRACTED]
-- [[check()_10]] - `contains` [EXTRACTED]
+- [[check()_11]] - `contains` [EXTRACTED]
 - [[checkImport()]] - `imports` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
 - [[diffImport()]] - `imports` [EXTRACTED]
@@ -30,12 +30,12 @@ tags:
 - [[m_3]] - `contains` [EXTRACTED]
 - [[pages_4]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports_from` [EXTRACTED]
+- [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms_14]] - `contains` [EXTRACTED]
+- [[rooms_12]] - `contains` [EXTRACTED]
 - [[rooms50]] - `contains` [EXTRACTED]
 - [[rows_4]] - `contains` [EXTRACTED]
-- [[task_5]] - `contains` [EXTRACTED]
+- [[task_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_72

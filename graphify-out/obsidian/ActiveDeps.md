@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
 community: "Community 43"
-location: "L79"
+location: "L117"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # ActiveDeps
 
 ## Connections
-- [[dot-callerIsAdmin()]] - `method` [EXTRACTED]
+- [[dot-callerIsAdmin()_2]] - `method` [EXTRACTED]
 - [[dot-setBanned()]] - `method` [EXTRACTED]
 - [[dot-updateActiveAsCaller()]] - `method` [EXTRACTED]
 - [[credentials.ts]] - `contains` [EXTRACTED]

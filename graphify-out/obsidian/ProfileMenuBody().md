@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AppShell.tsx"
 type: "code"
-community: "Community 33"
+community: "Community 60"
 location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_60
 ---
 
 # ProfileMenuBody()
@@ -17,4 +17,4 @@ tags:
 - [[Avatar()]] - `calls` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_60

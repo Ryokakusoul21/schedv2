@@ -1,19 +1,19 @@
 ---
 source_file: "src/components/AuthCard.tsx"
 type: "code"
-community: "Community 91"
-location: "L4"
+community: "Community 49"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_49
 ---
 
 # authField
 
 ## Connections
 - [[AuthCard.tsx]] - `contains` [EXTRACTED]
-- [[ForgotPassword.tsx]] - `imports` [EXTRACTED]
+- [[ForgotForm.tsx]] - `imports` [EXTRACTED]
 - [[ResetPassword.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_49

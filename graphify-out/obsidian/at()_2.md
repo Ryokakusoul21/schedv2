@@ -1,18 +1,17 @@
 ---
-source_file: "scripts/test-room-timeline-browser.mjs"
+source_file: "src/lib/fileKind.ts"
 type: "code"
-community: "Community 47"
-location: "L19"
+community: "Community 52"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_52
 ---
 
 # at()
 
 ## Connections
-- [[day()_1]] - `calls` [EXTRACTED]
-- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
+- [[sniffKind()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_52

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/PhotoReview.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 45"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_45
 ---
 
 # PhotoReview.tsx
@@ -15,7 +15,7 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
@@ -26,7 +26,7 @@ tags:
 - [[ReviewRow]] - `imports` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
 - [[label]] - `contains` [EXTRACTED]
@@ -37,4 +37,4 @@ tags:
 - [[useReviewQueue()]] - `imports` [EXTRACTED]
 - [[useSignedUrl()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_45

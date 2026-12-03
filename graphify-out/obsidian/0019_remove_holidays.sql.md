@@ -11,7 +11,7 @@ tags:
 # 0019_remove_holidays.sql
 
 ## Connections
-- [[book_recurring()_1]] - `contains` [EXTRACTED]
+- [[book_recurring()]] - `contains` [EXTRACTED]
 - [[confirm_schedule_import()_1]] - `contains` [EXTRACTED]
 - [[room_day()_1]] - `contains` [EXTRACTED]
 - [[schedule_analyze()_1]] - `contains` [EXTRACTED]

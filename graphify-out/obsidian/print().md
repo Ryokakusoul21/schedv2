@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BuildingQrExportDialog.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 78"
 location: "L36"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # print()
@@ -16,4 +16,4 @@ tags:
 - [[printDocument()]] - `calls` [EXTRACTED]
 - [[sheet()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

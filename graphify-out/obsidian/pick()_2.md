@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/ImportReview.tsx"
+source_file: "src/components/AvatarEditor.tsx"
 type: "code"
-community: "Community 5"
-location: "L173"
+community: "Community 83"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_83
 ---
 
 # pick()
 
 ## Connections
-- [[ImportReview()]] - `contains` [EXTRACTED]
+- [[PhotoMenu()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_83

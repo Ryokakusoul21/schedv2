@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Users.tsx"
+source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 128"
-location: "L15"
+community: "Community 43"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_128
+  - community/Community_43
 ---
 
 # ROLES
 
 ## Connections
-- [[Users.tsx]] - `contains` [EXTRACTED]
+- [[credentials.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_128
+#graphify/code #graphify/EXTRACTED #community/Community_43

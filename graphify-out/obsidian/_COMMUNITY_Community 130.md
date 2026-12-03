@@ -1,22 +1,23 @@
 ---
 type: community
-members: 9
+members: 10
 ---
 
 # Community 130
 
-**Members:** 9 nodes
+**Members:** 10 nodes
 
 ## Members
-- [[Ctx_1]] - code - src/lib/view.tsx
-- [[View]] - code - src/lib/view.tsx
-- [[ViewProvider()]] - code - src/lib/view.tsx
-- [[ViewState]] - code - src/lib/view.tsx
-- [[read()]] - code - src/lib/view.tsx
-- [[setView()]] - code - src/lib/view.tsx
-- [[view.tsx]] - code - src/lib/view.tsx
-- [[viewLabel]] - code - src/lib/view.tsx
-- [[write()]] - code - src/lib/view.tsx
+- [[Scan()]] - code - src/pages/Scan.tsx
+- [[Scan.tsx]] - code - src/pages/Scan.tsx
+- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
+- [[qr-scanner]] - code - qr-scanner
+- [[qr-scanner_1]] - concept - package.json
+- [[qr.ts]] - code - src/lib/qr.ts
+- [[routeFromQr()]] - code - src/lib/qr.ts
+- [[submit()]] - code - src/pages/Scan.tsx
+- [[venueToken]] - code - src/lib/qr.ts
+- [[venueTypedCode]] - code - src/lib/qr.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,21 +27,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 33]]
-- 2 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 2 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 21]]
+- 4 edges to [[_COMMUNITY_Community 31]]
+- 3 edges to [[_COMMUNITY_Community 66]]
+- 3 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 52]]
+- 2 edges to [[_COMMUNITY_Community 45]]
 - 2 edges to [[_COMMUNITY_Community 83]]
-- 2 edges to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 92]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 78]]
+- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[view.tsx]] - degree 22, connects to 12 communities
-- [[viewLabel]] - degree 4, connects to 3 communities
-- [[ViewProvider()]] - degree 5, connects to 2 communities
-- [[View]] - degree 2, connects to 1 community
+- [[VenueScan.tsx]] - degree 14, connects to 8 communities
+- [[Scan.tsx]] - degree 15, connects to 6 communities
+- [[Scan()]] - degree 7, connects to 3 communities
+- [[qr-scanner_1]] - degree 4, connects to 2 communities
+- [[qr.ts]] - degree 6, connects to 1 community

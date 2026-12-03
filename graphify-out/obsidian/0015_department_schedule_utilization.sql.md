@@ -11,6 +11,6 @@ tags:
 # 0015_department_schedule_utilization.sql
 
 ## Connections
-- [[department_schedules()_2]] - `contains` [EXTRACTED]
+- [[department_schedules()_1]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

@@ -1,44 +1,19 @@
 ---
-source_file: "supabase/migrations/0001_core.sql"
+source_file: "src/App.tsx"
 type: "code"
-community: "Community 16"
-location: "L18"
+community: "Community 21"
+location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_16
+  - community/Community_21
 ---
 
-# departments
+# Departments
 
 ## Connections
-- [[0001_core.sql]] - `contains` [EXTRACTED]
-- [[account_analytics()_1]] - `reads_from` [EXTRACTED]
-- [[account_analytics()]] - `reads_from` [EXTRACTED]
-- [[account_email_deliveries]] - `references` [EXTRACTED]
-- [[analytics()_1]] - `reads_from` [EXTRACTED]
-- [[book_room()]] - `reads_from` [EXTRACTED]
-- [[book_room()_1]] - `reads_from` [EXTRACTED]
-- [[book_room()_2]] - `reads_from` [EXTRACTED]
-- [[book_room()_5]] - `reads_from` [EXTRACTED]
-- [[book_room()_3]] - `reads_from` [EXTRACTED]
-- [[book_room()_4]] - `reads_from` [EXTRACTED]
-- [[bookings_2]] - `references` [EXTRACTED]
-- [[can_review_room()]] - `reads_from` [EXTRACTED]
-- [[department_schedules()]] - `reads_from` [EXTRACTED]
-- [[department_schedules()_1]] - `reads_from` [EXTRACTED]
-- [[department_schedules()_2]] - `reads_from` [EXTRACTED]
-- [[faculty_dashboard()]] - `reads_from` [EXTRACTED]
-- [[head_dashboard()]] - `reads_from` [EXTRACTED]
-- [[import_aliases]] - `references` [EXTRACTED]
-- [[import_rules]] - `references` [EXTRACTED]
-- [[photo_recipients()]] - `reads_from` [EXTRACTED]
-- [[profiles]] - `references` [EXTRACTED]
-- [[registrar_dashboard()]] - `reads_from` [EXTRACTED]
-- [[revoke_provisional()]] - `reads_from` [EXTRACTED]
-- [[rooms_3]] - `references` [EXTRACTED]
-- [[schedule_analyze()]] - `reads_from` [EXTRACTED]
-- [[schedule_analyze()_1]] - `reads_from` [EXTRACTED]
-- [[schedule_imports]] - `references` [EXTRACTED]
+- [[App()]] - `calls` [EXTRACTED]
+- [[App.tsx]] - `contains` [EXTRACTED]
+- [[Departments.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_16
+#graphify/code #graphify/EXTRACTED #community/Community_21

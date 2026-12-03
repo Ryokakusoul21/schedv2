@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/nlp-booking/index.ts"
+source_file: "supabase/functions/change-password/index.ts"
 type: "code"
 community: "Community 17"
-location: "L11"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # cors
 
 ## Connections
-- [[nlp-bookingindex.ts]] - `contains` [EXTRACTED]
+- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

@@ -1,22 +1,21 @@
 ---
-source_file: "api/request-password-reset.ts"
+source_file: "api/deliver-notification-emails.ts"
 type: "code"
-community: "Community 3"
-location: "L6"
+community: "Community 4"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # POST()
 
 ## Connections
-- [[handleRequestReset()]] - `calls` [EXTRACTED]
-- [[issueDeps()]] - `calls` [EXTRACTED]
-- [[json()]] - `calls` [EXTRACTED]
+- [[deliver-notification-emails.ts]] - `contains` [EXTRACTED]
+- [[gmailMailer()]] - `calls` [EXTRACTED]
 - [[mailFailureReason()]] - `calls` [EXTRACTED]
-- [[request-password-reset.ts]] - `contains` [EXTRACTED]
-- [[serviceClient()]] - `calls` [EXTRACTED]
+- [[notificationEmail()]] - `calls` [EXTRACTED]
+- [[pathFor()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

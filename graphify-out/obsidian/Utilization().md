@@ -17,7 +17,7 @@ tags:
 - [[InlineError()]] - `calls` [EXTRACTED]
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
-- [[errMsg()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
+- [[errMsg()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_27

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 7"
+community: "Community 78"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_78
 ---
 
 # supabase.ts
@@ -40,7 +40,7 @@ tags:
 - [[avatar.ts]] - `imports_from` [EXTRACTED]
 - [[configured]] - `contains` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
-- [[key_1]] - `contains` [EXTRACTED]
+- [[key]] - `contains` [EXTRACTED]
 - [[push.ts]] - `imports_from` [EXTRACTED]
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useVenues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_78

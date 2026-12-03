@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-ai-scheduling-browser.mjs"
+source_file: "scripts/test-timetable-browser.mjs"
 type: "code"
-community: "Community 86"
-location: "L12"
+community: "Community 82"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_82
 ---
 
 # errors
 
 ## Connections
-- [[test-ai-scheduling-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-timetable-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_82

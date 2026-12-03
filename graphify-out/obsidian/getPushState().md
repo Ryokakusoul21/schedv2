@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/push.ts"
 type: "code"
-community: "Community 63"
+community: "Community 95"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_95
 ---
 
 # getPushState()
@@ -15,6 +15,6 @@ tags:
 - [[Notifications.tsx]] - `imports` [EXTRACTED]
 - [[push.ts]] - `contains` [EXTRACTED]
 - [[pushSupported()]] - `calls` [EXTRACTED]
-- [[refresh()]] - `calls` [EXTRACTED]
+- [[refresh()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_95

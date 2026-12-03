@@ -15,7 +15,7 @@ tags:
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[f]] - `writes_to` [EXTRACTED]
-- [[floors_1]] - `writes_to` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[floors_4]] - `writes_to` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

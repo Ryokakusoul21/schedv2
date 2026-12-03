@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/passwordReset.ts"
 type: "code"
-community: "Community 96"
+community: "Community 3"
 location: "L87"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_3
 ---
 
 # .consume()
@@ -15,4 +15,4 @@ tags:
 - [[CompleteDeps]] - `method` [EXTRACTED]
 - [[handleCompleteReset()]] - `calls` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_3

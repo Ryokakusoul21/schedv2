@@ -1,12 +1,12 @@
 ---
 source_file: "api/complete-password-reset.ts"
 type: "code"
-community: "Community 3"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # complete-password-reset.ts
@@ -25,4 +25,4 @@ tags:
 - [[serviceClient()]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

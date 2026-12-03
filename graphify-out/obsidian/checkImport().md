@@ -1,18 +1,18 @@
 ---
 source_file: "src/lib/importCheck.ts"
 type: "code"
-community: "Community 22"
+community: "Community 24"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_24
 ---
 
 # checkImport()
 
 ## Connections
-- [[add()]] - `contains` [EXTRACTED]
+- [[add()_1]] - `contains` [EXTRACTED]
 - [[clashes()]] - `calls` [EXTRACTED]
 - [[describe()]] - `contains` [EXTRACTED]
 - [[fmt()_1]] - `calls` [EXTRACTED]
@@ -27,4 +27,4 @@ tags:
 - [[test-import-check.mjs]] - `imports` [EXTRACTED]
 - [[test-import-report.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_24

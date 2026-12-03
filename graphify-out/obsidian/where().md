@@ -15,10 +15,11 @@ tags:
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[buildReport()]] - `calls` [EXTRACTED]
-- [[clock()_1]] - `calls` [EXTRACTED]
+- [[clock()_3]] - `calls` [EXTRACTED]
 - [[finish()]] - `calls` [EXTRACTED]
 - [[importQuestions.ts]] - `imports` [EXTRACTED]
 - [[importReport.ts]] - `contains` [EXTRACTED]
+- [[placeOf()]] - `calls` [EXTRACTED]
 - [[questionFor()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_1

@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Departments.tsx"
+source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 66"
-location: "L32"
+community: "Community 60"
+location: "L40"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_60
 ---
 
 # choose()
 
 ## Connections
-- [[PersonPicker()]] - `contains` [EXTRACTED]
+- [[usePalette()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_60

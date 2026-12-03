@@ -1,26 +1,24 @@
 ---
 type: community
-members: 13
+members: 11
 ---
 
 # Community 91
 
-**Members:** 13 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[AuthCard()]] - code - src/components/AuthCard.tsx
-- [[AuthCard.tsx]] - code - src/components/AuthCard.tsx
-- [[ForgotPassword()]] - code - src/pages/ForgotPassword.tsx
-- [[ForgotPassword.tsx]] - code - src/pages/ForgotPassword.tsx
-- [[MIN_PASSWORD_LENGTH]] - code - supabase/functions/_shared/password.ts
-- [[PasswordField()]] - code - src/pages/ResetPassword.tsx
-- [[ResetPassword()]] - code - src/pages/ResetPassword.tsx
-- [[ResetPassword.tsx]] - code - src/pages/ResetPassword.tsx
-- [[authButton]] - code - src/components/AuthCard.tsx
-- [[authField]] - code - src/components/AuthCard.tsx
-- [[post()_5]] - code - src/pages/ResetPassword.tsx
-- [[submit()_8]] - code - src/pages/ForgotPassword.tsx
-- [[submit()_9]] - code - src/pages/ResetPassword.tsx
+- [[@typesqrcode]] - concept - package.json
+- [[@typesqrcode@1.5.6]] - code - package.json
+- [[glob]] - code - package.json
+- [[name]] - code - package.json
+- [[overrides]] - code - package.json
+- [[package.json]] - code - package.json
+- [[postcss]] - concept - package.json
+- [[postcss@8.5.33]] - code - package.json
+- [[private]] - code - package.json
+- [[type]] - code - package.json
+- [[version]] - code - package.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -30,15 +28,21 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 43]]
-- 4 edges to [[_COMMUNITY_Community 21]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 66]]
+- 10 edges to [[_COMMUNITY_Community 35]]
+- 5 edges to [[_COMMUNITY_Community 61]]
+- 3 edges to [[_COMMUNITY_Community 80]]
+- 2 edges to [[_COMMUNITY_Community 31]]
+- 1 edge to [[_COMMUNITY_Community 121]]
+- 1 edge to [[_COMMUNITY_Community 130]]
+- 1 edge to [[_COMMUNITY_Community 131]]
+- 1 edge to [[_COMMUNITY_Community 14]]
+- 1 edge to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 77]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[ResetPassword.tsx]] - degree 17, connects to 5 communities
-- [[ForgotPassword.tsx]] - degree 10, connects to 3 communities
-- [[MIN_PASSWORD_LENGTH]] - degree 3, connects to 2 communities
-- [[AuthCard.tsx]] - degree 6, connects to 1 community
-- [[submit()_9]] - degree 2, connects to 1 community
+- [[package.json]] - degree 34, connects to 13 communities
+- [[postcss@8.5.33]] - degree 2, connects to 1 community
+- [[@typesqrcode@1.5.6]] - degree 2, connects to 1 community

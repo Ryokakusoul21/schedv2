@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/ChangePassword.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_31
 ---
 
 # ChangePassword.tsx
@@ -17,7 +17,7 @@ tags:
 - [[Account.tsx]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[ChangePassword]] - `imports_from` [EXTRACTED]
 - [[ChangePassword()]] - `contains` [EXTRACTED]
 - [[Field()]] - `imports` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[validateNewPassword()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_31

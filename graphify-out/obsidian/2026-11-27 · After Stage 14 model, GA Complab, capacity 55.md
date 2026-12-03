@@ -1,12 +1,12 @@
 ---
 source_file: "docs/activity-log.md"
 type: "document"
-community: "Community 4"
+community: "Community 72"
 location: "L90"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_72
 ---
 
 # 2026-11-27 · After Stage 14: model, GA Complab, capacity 55
@@ -15,4 +15,4 @@ tags:
 - [[Activity log]] - `contains` [EXTRACTED]
 - [[diffImport()]] - `references` [INFERRED]
 
-#graphify/document #graphify/EXTRACTED #community/Community_4
+#graphify/document #graphify/EXTRACTED #community/Community_72

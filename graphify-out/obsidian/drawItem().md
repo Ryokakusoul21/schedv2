@@ -16,7 +16,7 @@ tags:
 - [[DoorWindow()]] - `calls` [EXTRACTED]
 - [[FloorPlanScene()]] - `contains` [EXTRACTED]
 - [[RoomSymbol()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[openingGeometry()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_32

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/view.tsx"
 type: "code"
-community: "Community 130"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_130
+  - community/Community_28
 ---
 
 # view.tsx
@@ -17,7 +17,7 @@ tags:
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[AppShell.tsx]] - `imports_from` [EXTRACTED]
 - [[Book.tsx]] - `imports_from` [EXTRACTED]
-- [[Ctx_1]] - `contains` [EXTRACTED]
+- [[Ctx_2]] - `contains` [EXTRACTED]
 - [[DashboardFrame.tsx]] - `imports_from` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomScan.tsx]] - `imports_from` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[viewLabel]] - `contains` [EXTRACTED]
 - [[write()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_130
+#graphify/code #graphify/EXTRACTED #community/Community_28

@@ -1,18 +1,18 @@
 ---
-source_file: "src/components/AssistantChat.tsx"
+source_file: "src/pages/RoomPhoto.tsx"
 type: "code"
-community: "Community 56"
-location: "L118"
+community: "Community 45"
+location: "L46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_45
 ---
 
 # send()
 
 ## Connections
-- [[AssistantChat()]] - `contains` [EXTRACTED]
-- [[say()_1]] - `calls` [EXTRACTED]
+- [[RoomPhoto()]] - `contains` [EXTRACTED]
+- [[canvasToJpegBase64()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_45

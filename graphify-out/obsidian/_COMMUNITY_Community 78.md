@@ -1,37 +1,33 @@
 ---
 type: community
-members: 24
+members: 20
 ---
 
 # Community 78
 
-**Members:** 24 nodes
+**Members:** 20 nodes
 
 ## Members
-- [[BarList()]] - code - src/components/charts.tsx
-- [[ColumnChart()]] - code - src/components/charts.tsx
-- [[DAYS_3]] - code - src/components/DepartmentSchedules.tsx
-- [[DepartmentSchedules()]] - code - src/components/DepartmentSchedules.tsx
-- [[DepartmentSchedules.tsx]] - code - src/components/DepartmentSchedules.tsx
-- [[DeptCard()]] - code - src/components/DepartmentSchedules.tsx
-- [[Empty()]] - code - src/components/dash.tsx
-- [[Pill()]] - code - src/components/dash.tsx
-- [[RecentActivity()]] - code - src/pages/HeadDashboard.tsx
-- [[TimetableModal()]] - code - src/components/DepartmentSchedules.tsx
-- [[addDays()_4]] - code - src/components/DepartmentSchedules.tsx
-- [[band()]] - code - src/components/DepartmentSchedules.tsx
-- [[charts.tsx]] - code - src/components/charts.tsx
-- [[cx()_1]] - code - src/components/ui.tsx
-- [[dash.tsx]] - code - src/components/dash.tsx
-- [[hrs()]] - code - src/components/DepartmentSchedules.tsx
-- [[localDay()]] - code - src/components/DepartmentSchedules.tsx
-- [[longDay()]] - code - src/components/DepartmentSchedules.tsx
-- [[missing()]] - code - src/components/DepartmentSchedules.tsx
-- [[mondayOf()_1]] - code - src/components/DepartmentSchedules.tsx
-- [[time()]] - code - src/components/DepartmentSchedules.tsx
-- [[todayKey()_2]] - code - src/components/DepartmentSchedules.tsx
-- [[useDepartmentSchedules()]] - code - src/hooks/useStaffData.ts
-- [[useDepartmentTimetable()]] - code - src/hooks/useStaffData.ts
+- [[BuildingQrExportDialog()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[BuildingQrExportDialog.tsx]] - code - src/components/BuildingQrExportDialog.tsx
+- [[ExportRoom]] - code - src/lib/roomQrExport.ts
+- [[RoomQrExport]] - code - src/lib/roomQrExport.ts
+- [[RoomQrLabel]] - code - src/lib/roomQrExport.ts
+- [[allActiveRooms()]] - code - src/lib/roomQrExport.ts
+- [[createRoomQrSheet()]] - code - src/lib/roomQrExport.ts
+- [[generate()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[key]] - code - src/lib/supabase.ts
+- [[loadBuildingQrExport()]] - code - src/lib/roomQrExport.ts
+- [[print()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[print.ts]] - code - src/lib/print.ts
+- [[printDocument()]] - code - src/lib/print.ts
+- [[printRoomQr()]] - code - src/lib/print.ts
+- [[roomQrExport.ts]] - code - src/lib/roomQrExport.ts
+- [[sheet()]] - code - src/components/BuildingQrExportDialog.tsx
+- [[supabase.ts]] - code - src/lib/supabase.ts
+- [[text()_2]] - code - src/lib/print.ts
+- [[text()_3]] - code - src/lib/roomQrExport.ts
+- [[url]] - code - src/lib/supabase.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -41,34 +37,31 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 27]]
-- 15 edges to [[_COMMUNITY_Community 72]]
-- 15 edges to [[_COMMUNITY_Community 10]]
-- 12 edges to [[_COMMUNITY_Community 64]]
-- 10 edges to [[_COMMUNITY_Community 66]]
-- 7 edges to [[_COMMUNITY_Community 32]]
-- 6 edges to [[_COMMUNITY_Community 90]]
-- 6 edges to [[_COMMUNITY_Community 121]]
-- 5 edges to [[_COMMUNITY_Community 2]]
-- 5 edges to [[_COMMUNITY_Community 38]]
-- 4 edges to [[_COMMUNITY_Community 24]]
+- 14 edges to [[_COMMUNITY_Community 38]]
+- 6 edges to [[_COMMUNITY_Community 31]]
+- 5 edges to [[_COMMUNITY_Community 53]]
+- 5 edges to [[_COMMUNITY_Community 83]]
+- 5 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 37]]
 - 4 edges to [[_COMMUNITY_Community 58]]
-- 4 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 20]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 128]]
-- 2 edges to [[_COMMUNITY_Community 19]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 2 edges to [[_COMMUNITY_Community 42]]
-- 2 edges to [[_COMMUNITY_Community 56]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 73]]
-- 2 edges to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 5]]
+- 3 edges to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 44]]
+- 2 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 130]]
+- 1 edge to [[_COMMUNITY_Community 2]]
+- 1 edge to [[_COMMUNITY_Community 61]]
+- 1 edge to [[_COMMUNITY_Community 7]]
+- 1 edge to [[_COMMUNITY_Community 89]]
+- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 92]]
 
 ## Top bridge nodes
-- [[cx()_1]] - degree 87, connects to 22 communities
-- [[DepartmentSchedules.tsx]] - degree 30, connects to 7 communities
-- [[dash.tsx]] - degree 14, connects to 5 communities
-- [[RecentActivity()]] - degree 11, connects to 4 communities
-- [[TimetableModal()]] - degree 15, connects to 3 communities
+- [[supabase.ts]] - degree 42, connects to 20 communities
+- [[BuildingQrExportDialog.tsx]] - degree 18, connects to 7 communities
+- [[BuildingQrExportDialog()]] - degree 9, connects to 4 communities
+- [[roomQrExport.ts]] - degree 12, connects to 3 communities
+- [[print.ts]] - degree 5, connects to 2 communities

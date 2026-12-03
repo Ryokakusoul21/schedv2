@@ -1,19 +1,24 @@
 ---
-source_file: "supabase/functions/_shared/schedule.ts"
+source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 6"
-location: "L201"
+community: "Community 19"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_19
 ---
 
 # hhmm()
 
 ## Connections
-- [[cellToString()]] - `calls` [EXTRACTED]
-- [[pad()]] - `calls` [EXTRACTED]
-- [[schedule.ts]] - `contains` [EXTRACTED]
+- [[BuildingDialog()]] - `calls` [EXTRACTED]
+- [[BuildingDialog.tsx]] - `imports` [EXTRACTED]
+- [[TimetableDialog()]] - `calls` [EXTRACTED]
+- [[TimetableDialog.tsx]] - `imports` [EXTRACTED]
+- [[buildingsCsv()]] - `calls` [EXTRACTED]
+- [[campus.ts]] - `contains` [EXTRACTED]
+- [[layoutBlocks()]] - `calls` [EXTRACTED]
+- [[to12()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_19

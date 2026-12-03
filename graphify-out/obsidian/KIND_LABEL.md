@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # KIND_LABEL
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[SavedAnswers.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

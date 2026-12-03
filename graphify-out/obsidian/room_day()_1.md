@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0019_remove_holidays.sql"
 type: "code"
-community: "Community 29"
+community: "Community 34"
 location: "L171"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_34
 ---
 
 # room_day()
@@ -16,7 +16,7 @@ tags:
 - [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[buildings_1]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
-- [[rooms_3]] - `reads_from` [EXTRACTED]
+- [[rooms_5]] - `reads_from` [EXTRACTED]
 - [[v_dept]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_34

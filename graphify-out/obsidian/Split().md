@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 10"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_10
 ---
 
 # Split()
@@ -14,6 +14,6 @@ tags:
 ## Connections
 - [[Analytics.tsx]] - `contains` [EXTRACTED]
 - [[Mix()]] - `calls` [EXTRACTED]
-- [[pct()_1]] - `calls` [EXTRACTED]
+- [[pct()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_10

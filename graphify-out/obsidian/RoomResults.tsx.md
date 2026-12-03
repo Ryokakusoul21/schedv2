@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomResults.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_31
 ---
 
 # RoomResults.tsx
@@ -16,7 +16,7 @@ tags:
 - [[AssistantChat.tsx]] - `imports_from` [EXTRACTED]
 - [[Book.tsx]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[FindResult]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[FoundRoom]] - `imports` [EXTRACTED]
@@ -34,4 +34,4 @@ tags:
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useJoinWaitlist()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_31

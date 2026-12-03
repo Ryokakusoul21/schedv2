@@ -1,18 +1,18 @@
 ---
-source_file: "src/lib/importCommand.ts"
+source_file: "src/lib/importReport.ts"
 type: "code"
-community: "Community 36"
-location: "L16"
+community: "Community 72"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_72
 ---
 
 # clock()
 
 ## Connections
-- [[importCommand.ts]] - `contains` [EXTRACTED]
-- [[label()_1]] - `calls` [EXTRACTED]
+- [[importReport.ts]] - `contains` [EXTRACTED]
+- [[where()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_72

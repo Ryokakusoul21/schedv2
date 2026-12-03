@@ -1,12 +1,12 @@
 ---
 source_file: "docs/activity-log.md"
 type: "document"
-community: "Community 13"
+community: "Community 46"
 location: "L62"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_46
 ---
 
 # 2026-11-27 · Schedule import accuracy: Stage 11 (typed corrections)
@@ -15,4 +15,4 @@ tags:
 - [[Activity log]] - `contains` [EXTRACTED]
 - [[ImportCommand]] - `references` [INFERRED]
 
-#graphify/document #graphify/EXTRACTED #community/Community_13
+#graphify/document #graphify/EXTRACTED #community/Community_46

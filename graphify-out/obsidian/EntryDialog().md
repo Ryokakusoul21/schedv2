@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Calendar.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 20"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_20
 ---
 
 # EntryDialog()
@@ -19,7 +19,7 @@ tags:
 - [[Field()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
 - [[levelLabel()]] - `calls` [EXTRACTED]
-- [[save()_6]] - `contains` [EXTRACTED]
+- [[save()]] - `contains` [EXTRACTED]
 - [[useWrite()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_20

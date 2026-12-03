@@ -1,17 +1,18 @@
 ---
-source_file: "src/components/BookConfirm.tsx"
+source_file: "src/pages/ResetPassword.tsx"
 type: "code"
-community: "Community 45"
-location: "L57"
+community: "Community 49"
+location: "L46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_49
 ---
 
 # submit()
 
 ## Connections
-- [[BookConfirm()]] - `contains` [EXTRACTED]
+- [[ResetPassword()]] - `contains` [EXTRACTED]
+- [[validateNewPassword()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_49

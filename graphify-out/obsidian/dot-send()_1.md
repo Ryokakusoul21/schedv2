@@ -1,19 +1,17 @@
 ---
-source_file: "api/_lib/passwordLinks.ts"
+source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
-community: "Community 3"
-location: "L40"
+community: "Community 33"
+location: "L91"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_33
 ---
 
 # .send()
 
 ## Connections
-- [[gmailMailer()]] - `calls` [EXTRACTED]
-- [[issueDeps()]] - `method` [EXTRACTED]
-- [[resetLinkEmail()]] - `calls` [EXTRACTED]
+- [[TempDeps]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_33

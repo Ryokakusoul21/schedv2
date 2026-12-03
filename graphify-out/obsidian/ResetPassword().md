@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/ResetPassword.tsx"
 type: "code"
-community: "Community 91"
+community: "Community 49"
 location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_49
 ---
 
 # ResetPassword()
@@ -16,6 +16,6 @@ tags:
 - [[PasswordField()]] - `calls` [EXTRACTED]
 - [[ResetPassword.tsx]] - `contains` [EXTRACTED]
 - [[post()_5]] - `calls` [EXTRACTED]
-- [[submit()_9]] - `contains` [EXTRACTED]
+- [[submit()_4]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_49

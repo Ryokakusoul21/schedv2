@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # SavedAnswers.tsx
@@ -14,14 +14,14 @@ tags:
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[Card()]] - `imports` [EXTRACTED]
+- [[Card()_1]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
 - [[KIND_LABEL]] - `contains` [EXTRACTED]
 - [[SavedAlias]] - `imports` [EXTRACTED]
 - [[SavedAnswers()]] - `contains` [EXTRACTED]
 - [[SavedRule]] - `imports` [EXTRACTED]
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[day()]] - `contains` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[importLearning.ts]] - `imports_from` [EXTRACTED]
@@ -34,4 +34,4 @@ tags:
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

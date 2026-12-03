@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # ui.tsx
@@ -31,7 +31,7 @@ tags:
 - [[Buildings.tsx]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `contains` [EXTRACTED]
 - [[Calendar.tsx]] - `imports_from` [EXTRACTED]
-- [[Card()]] - `contains` [EXTRACTED]
+- [[Card()_1]] - `contains` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
 - [[Departments.tsx]] - `imports_from` [EXTRACTED]
@@ -71,7 +71,7 @@ tags:
 - [[Status]] - `contains` [EXTRACTED]
 - [[StatusDot()]] - `contains` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
-- [[Tone]] - `contains` [EXTRACTED]
+- [[Tone_1]] - `contains` [EXTRACTED]
 - [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueBooking.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueDetail.tsx]] - `imports_from` [EXTRACTED]
@@ -80,9 +80,9 @@ tags:
 - [[VenueReservations.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueScan.tsx]] - `imports_from` [EXTRACTED]
 - [[charts.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()_1]] - `contains` [EXTRACTED]
+- [[cx()]] - `contains` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

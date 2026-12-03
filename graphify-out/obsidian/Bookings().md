@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[Bookings.tsx]] - `contains` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[ConfirmButton()]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
@@ -23,7 +23,7 @@ tags:
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[VenueReservations()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[parseRange()]] - `calls` [EXTRACTED]
 - [[upcomingInSeries()]] - `contains` [EXTRACTED]

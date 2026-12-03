@@ -12,7 +12,7 @@ tags:
 # personKey()
 
 ## Connections
-- [[add()_1]] - `calls` [EXTRACTED]
+- [[add()]] - `calls` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]
 - [[importNorm()]] - `calls` [EXTRACTED]
 - [[matchInstructor()]] - `calls` [EXTRACTED]

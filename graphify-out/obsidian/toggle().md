@@ -1,18 +1,17 @@
 ---
-source_file: "src/components/SchedulingCopilot.tsx"
+source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 132"
-location: "L26"
+community: "Community 37"
+location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_132
+  - community/Community_37
 ---
 
 # toggle()
 
 ## Connections
-- [[SchedulingCopilot()]] - `contains` [EXTRACTED]
-- [[saveOpen()]] - `calls` [EXTRACTED]
+- [[BuildingDetail()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_132
+#graphify/code #graphify/EXTRACTED #community/Community_37

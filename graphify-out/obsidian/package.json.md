@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "code"
-community: "Community 35"
+community: "Community 91"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_35
+  - community/Community_91
 ---
 
 # package.json
@@ -27,7 +27,8 @@ tags:
 - [[imagescript_1]] - `imports` [EXTRACTED]
 - [[name]] - `contains` [EXTRACTED]
 - [[nodemailer]] - `imports` [EXTRACTED]
-- [[pdfjs-dist_1]] - `imports` [EXTRACTED]
+- [[overrides]] - `contains` [EXTRACTED]
+- [[pdfjs-dist]] - `imports` [EXTRACTED]
 - [[postcss]] - `imports` [EXTRACTED]
 - [[private]] - `contains` [EXTRACTED]
 - [[qr-scanner_1]] - `imports` [EXTRACTED]
@@ -46,4 +47,4 @@ tags:
 - [[write-excel-file]] - `imports` [EXTRACTED]
 - [[zod_6]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_35
+#graphify/code #graphify/EXTRACTED #community/Community_91

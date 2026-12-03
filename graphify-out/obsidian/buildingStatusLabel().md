@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 95"
+community: "Community 37"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_37
 ---
 
 # buildingStatusLabel()
@@ -21,6 +21,6 @@ tags:
 - [[Campus3D.tsx]] - `imports` [EXTRACTED]
 - [[buildingsCsv()]] - `calls` [EXTRACTED]
 - [[campus.ts]] - `contains` [EXTRACTED]
-- [[lookup()_1]] - `calls` [EXTRACTED]
+- [[lookup()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_37

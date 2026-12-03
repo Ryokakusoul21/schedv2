@@ -15,7 +15,7 @@ tags:
 - [[0030_account_email_delivery.sql]] - `contains` [EXTRACTED]
 - [[account_analytics()_1]] - `reads_from` [EXTRACTED]
 - [[account_email_department_created]] - `indexes` [EXTRACTED]
-- [[departments]] - `references` [EXTRACTED]
+- [[departments_1]] - `references` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_16

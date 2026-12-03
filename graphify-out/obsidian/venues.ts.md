@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/venues.ts"
 type: "code"
-community: "Community 10"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_18
 ---
 
 # venues.ts
@@ -18,4 +18,4 @@ tags:
 - [[campuses]] - `contains` [EXTRACTED]
 - [[venueChoices]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_18

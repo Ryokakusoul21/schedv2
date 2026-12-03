@@ -8,17 +8,17 @@ members: 11
 **Members:** 11 nodes
 
 ## Members
-- [[dot-clearMustChange()_1]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-consume()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-logEvent()_1]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-lookup()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-notifyChanged()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-release()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-revokeSessions()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[dot-setPassword()_1]] - code - supabase/functions/_shared/passwordReset.ts
-- [[CompleteDeps]] - code - supabase/functions/_shared/passwordReset.ts
-- [[TokenDeps]] - code - supabase/functions/_shared/passwordReset.ts
-- [[handleCompleteReset()]] - code - supabase/functions/_shared/passwordReset.ts
+- [[Departments()]] - code - src/pages/Departments.tsx
+- [[Departments.tsx]] - code - src/pages/Departments.tsx
+- [[Person]] - code - src/pages/Departments.tsx
+- [[PersonPicker()]] - code - src/pages/Departments.tsx
+- [[RANK_1]] - code - src/pages/Departments.tsx
+- [[STATUS_LABEL]] - code - src/pages/Departments.tsx
+- [[Status_1]] - code - src/pages/Departments.tsx
+- [[add()_2]] - code - src/pages/Departments.tsx
+- [[choose()_2]] - code - src/pages/Departments.tsx
+- [[pick()_3]] - code - src/pages/Departments.tsx
+- [[statusOf()]] - code - src/pages/Departments.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -28,11 +28,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 71]]
-- 2 edges to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 43]]
+- 5 edges to [[_COMMUNITY_Community 31]]
+- 4 edges to [[_COMMUNITY_Community 90]]
+- 4 edges to [[_COMMUNITY_Community 45]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 4 edges to [[_COMMUNITY_Community 83]]
+- 3 edges to [[_COMMUNITY_Community 75]]
+- 2 edges to [[_COMMUNITY_Community 20]]
+- 2 edges to [[_COMMUNITY_Community 66]]
+- 2 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 121]]
 
 ## Top bridge nodes
-- [[handleCompleteReset()]] - degree 13, connects to 3 communities
-- [[CompleteDeps]] - degree 9, connects to 1 community
-- [[TokenDeps]] - degree 3, connects to 1 community
+- [[Departments.tsx]] - degree 29, connects to 11 communities
+- [[Departments()]] - degree 16, connects to 8 communities

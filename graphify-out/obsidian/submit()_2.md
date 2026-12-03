@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/VenueBooking.tsx"
+source_file: "src/components/ForgotForm.tsx"
 type: "code"
-community: "Community 38"
-location: "L34"
+community: "Community 49"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_49
 ---
 
 # submit()
 
 ## Connections
-- [[VenueBooking()]] - `contains` [EXTRACTED]
+- [[ForgotForm()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_49

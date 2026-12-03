@@ -13,8 +13,8 @@ tags:
 
 ## Connections
 - [[0001_core.sql]] - `contains` [EXTRACTED]
+- [[book_recurring()_1]] - `reads_from` [EXTRACTED]
 - [[book_recurring()_2]] - `reads_from` [EXTRACTED]
-- [[book_recurring()]] - `reads_from` [EXTRACTED]
 - [[confirm_schedule_import()]] - `reads_from` [EXTRACTED]
 - [[confirm_schedule_import()_1]] - `reads_from` [EXTRACTED]
 - [[room_day()]] - `reads_from` [EXTRACTED]

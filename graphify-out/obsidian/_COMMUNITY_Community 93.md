@@ -10,9 +10,9 @@ members: 6
 ## Members
 - [[DAYS_4]] - code - scripts/test-import-expected.mjs
 - [[E_2]] - code - scripts/test-import-expected.mjs
-- [[check()_12]] - code - scripts/test-import-expected.mjs
+- [[check()_13]] - code - scripts/test-import-expected.mjs
 - [[mins()]] - code - scripts/test-import-expected.mjs
-- [[rooms_15]] - code - scripts/test-import-expected.mjs
+- [[rooms_16]] - code - scripts/test-import-expected.mjs
 - [[test-import-expected.mjs]] - code - scripts/test-import-expected.mjs
 
 ## Live Query (requires Dataview plugin)

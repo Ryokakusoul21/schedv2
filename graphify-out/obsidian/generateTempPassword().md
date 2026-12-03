@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 43"
+community: "Community 70"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_70
 ---
 
 # generateTempPassword()
@@ -16,4 +16,4 @@ tags:
 - [[password.ts]] - `contains` [EXTRACTED]
 - [[pick()_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_70

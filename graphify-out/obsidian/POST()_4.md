@@ -1,21 +1,24 @@
 ---
-source_file: "api/send-password-notice.ts"
+source_file: "api/send-temp-password.ts"
 type: "code"
-community: "Community 44"
-location: "L7"
+community: "Community 4"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # POST()
 
 ## Connections
 - [[gmailMailer()]] - `calls` [EXTRACTED]
-- [[json()_1]] - `calls` [EXTRACTED]
+- [[handleSendTempPassword()]] - `calls` [EXTRACTED]
+- [[json()]] - `calls` [EXTRACTED]
 - [[mailFailureReason()]] - `calls` [EXTRACTED]
-- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
-- [[send-password-notice.ts]] - `contains` [EXTRACTED]
+- [[send-temp-password.ts]] - `contains` [EXTRACTED]
+- [[serviceClient()]] - `calls` [EXTRACTED]
+- [[supabaseConfig()]] - `calls` [EXTRACTED]
+- [[tempPasswordEmail()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

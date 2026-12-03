@@ -1,11 +1,11 @@
 ---
 source_file: ""
 type: "concept"
-community: "Community 28"
+community: "Community 7"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_7
 ---
 
 # src_styles_index
@@ -14,4 +14,4 @@ tags:
 - [[import-review-harness.tsx]] - `imports_from` [EXTRACTED]
 - [[main.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_28
+#graphify/concept #graphify/EXTRACTED #community/Community_7

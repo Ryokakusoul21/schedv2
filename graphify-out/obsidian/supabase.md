@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/supabase.ts"
 type: "code"
-community: "Community 7"
+community: "Community 38"
 location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_38
 ---
 
 # supabase
@@ -50,4 +50,4 @@ tags:
 - [[useStaffData.ts]] - `imports` [EXTRACTED]
 - [[useVenues.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_38

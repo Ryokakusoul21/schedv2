@@ -13,9 +13,9 @@ members: 11
 - [[F()]] - code - scripts/test-ui.mjs
 - [[R()]] - code - scripts/test-ui.mjs
 - [[buildings_3]] - code - scripts/test-ui.mjs
-- [[ctx_2]] - code - scripts/test-ui.mjs
-- [[floors_3]] - code - scripts/test-ui.mjs
-- [[rooms_5]] - code - scripts/test-ui.mjs
+- [[ctx_3]] - code - scripts/test-ui.mjs
+- [[floors_2]] - code - scripts/test-ui.mjs
+- [[rooms_8]] - code - scripts/test-ui.mjs
 - [[table()]] - code - scripts/test-ui.mjs
 - [[test()_3]] - code - scripts/test-ui.mjs
 - [[test-ui.mjs]] - code - scripts/test-ui.mjs
@@ -28,7 +28,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 19]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 - 1 edge to [[_COMMUNITY_Community 6]]
 

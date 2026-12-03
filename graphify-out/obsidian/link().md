@@ -13,6 +13,6 @@ tags:
 
 ## Connections
 - [[AppShell()]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_60

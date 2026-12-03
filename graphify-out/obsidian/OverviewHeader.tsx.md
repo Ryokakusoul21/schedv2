@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/OverviewHeader.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # OverviewHeader.tsx
@@ -15,4 +15,4 @@ tags:
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
 - [[OverviewHeader()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

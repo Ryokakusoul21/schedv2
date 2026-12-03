@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SchedulingCopilot.tsx"
 type: "code"
-community: "Community 132"
+community: "Community 60"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_132
+  - community/Community_60
 ---
 
 # SchedulingCopilot()
@@ -17,7 +17,7 @@ tags:
 - [[AssistantChat()]] - `calls` [EXTRACTED]
 - [[SchedulingCopilot.tsx]] - `contains` [EXTRACTED]
 - [[readOpen()]] - `indirect_call` [INFERRED]
-- [[toggle()]] - `contains` [EXTRACTED]
+- [[toggle()_1]] - `contains` [EXTRACTED]
 - [[useMyBookings()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_132
+#graphify/code #graphify/EXTRACTED #community/Community_60

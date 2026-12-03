@@ -1,25 +1,20 @@
 ---
 type: community
-members: 12
+members: 7
 ---
 
 # Community 85
 
-**Members:** 12 nodes
+**Members:** 7 nodes
 
 ## Members
-- [[Availability]] - code - src/components/RoomDirectory.tsx
-- [[AvailabilityLabel()]] - code - src/components/RoomDirectory.tsx
-- [[DirectoryRoom]] - code - src/components/RoomDirectory.tsx
-- [[DirectoryRoomDetails()]] - code - src/components/RoomDirectory.tsx
-- [[Floor]] - code - src/hooks/useStaffData.ts
-- [[Reservation()]] - code - src/components/RoomDirectory.tsx
-- [[RoomDirectory.tsx]] - code - src/components/RoomDirectory.tsx
-- [[floorName()_2]] - code - src/components/RoomDirectory.tsx
-- [[isRoomFree()]] - code - src/lib/roomDay.ts
-- [[overlaps()]] - code - src/lib/roomDay.ts
-- [[roomAvailability()]] - code - src/components/RoomDirectory.tsx
-- [[statusLabel]] - code - src/components/RoomDirectory.tsx
+- [[0029_floor_plan_layouts.sql]] - code - supabase/migrations/0029_floor_plan_layouts.sql
+- [[draft_1]] - code
+- [[floor_plan_drafts]] - code - supabase/migrations/0029_floor_plan_layouts.sql
+- [[floor_plan_layouts]] - code - supabase/migrations/0029_floor_plan_layouts.sql
+- [[floors_4]] - code - supabase/migrations/0009_campus_structure.sql
+- [[publish_floor_plan()]] - code - supabase/migrations/0029_floor_plan_layouts.sql
+- [[save_floor_plan_draft()]] - code - supabase/migrations/0029_floor_plan_layouts.sql
 
 ## Live Query (requires Dataview plugin)
 
@@ -29,21 +24,13 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 19 edges to [[_COMMUNITY_Community 2]]
-- 9 edges to [[_COMMUNITY_Community 24]]
-- 6 edges to [[_COMMUNITY_Community 32]]
-- 5 edges to [[_COMMUNITY_Community 10]]
-- 3 edges to [[_COMMUNITY_Community 38]]
-- 3 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 90]]
-- 2 edges to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 42]]
+- 5 edges to [[_COMMUNITY_Community 34]]
+- 2 edges to [[_COMMUNITY_Community 15]]
+- 2 edges to [[_COMMUNITY_Community 16]]
 
 ## Top bridge nodes
-- [[RoomDirectory.tsx]] - degree 33, connects to 9 communities
-- [[Floor]] - degree 8, connects to 6 communities
-- [[DirectoryRoom]] - degree 9, connects to 5 communities
-- [[DirectoryRoomDetails()]] - degree 12, connects to 3 communities
-- [[roomAvailability()]] - degree 6, connects to 2 communities
+- [[publish_floor_plan()]] - degree 7, connects to 2 communities
+- [[floors_4]] - degree 6, connects to 1 community
+- [[floor_plan_drafts]] - degree 5, connects to 1 community
+- [[floor_plan_layouts]] - degree 4, connects to 1 community
+- [[save_floor_plan_draft()]] - degree 4, connects to 1 community

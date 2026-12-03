@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[0010_analytics.sql]] - `contains` [EXTRACTED]
 - [[audit_log]] - `reads_from` [EXTRACTED]
-- [[departments]] - `reads_from` [EXTRACTED]
+- [[departments_1]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_16

@@ -1,31 +1,37 @@
 ---
 type: community
-members: 18
+members: 24
 ---
 
 # Community 42
 
-**Members:** 18 nodes
+**Members:** 24 nodes
 
 ## Members
-- [[BuildingDetail()]] - code - src/pages/BuildingDetail.tsx
-- [[BuildingDetail.tsx]] - code - src/pages/BuildingDetail.tsx
-- [[RoomFilter]] - code - src/lib/campus.ts
-- [[STATUS_CHIPS]] - code - src/pages/BuildingDetail.tsx
-- [[designationLabel()]] - code - src/lib/campus.ts
-- [[filterRooms()]] - code - src/lib/campus.ts
-- [[floorName()_1]] - code - src/lib/campus.ts
-- [[lookup()_1]] - code - src/lib/campus.ts
-- [[printStatus()]] - code - src/pages/BuildingDetail.tsx
-- [[purposeLabel()]] - code - src/lib/campus.ts
-- [[roomIsOpen()]] - code - src/lib/campus.ts
-- [[roomStatusLabel()]] - code - src/lib/campus.ts
-- [[roomsCsv()]] - code - src/lib/campus.ts
-- [[toggle()_1]] - code - src/pages/BuildingDetail.tsx
-- [[typeLabel()]] - code - src/lib/campus.ts
-- [[usePublishFloorPlan()]] - code - src/hooks/useStaffData.ts
+- [[Meter()]] - code - src/pages/RegistrarDashboard.tsx
+- [[Order]] - code - src/pages/RegistrarDashboard.tsx
+- [[PeakHours()]] - code - src/pages/RegistrarDashboard.tsx
+- [[RegistrarDashboard()]] - code - src/pages/RegistrarDashboard.tsx
+- [[RegistrarDashboard.tsx]] - code - src/pages/RegistrarDashboard.tsx
+- [[Stat()_1]] - code - src/pages/RegistrarDashboard.tsx
+- [[activityTotal()]] - code - src/lib/overview.ts
+- [[buildingPct()]] - code - src/pages/RegistrarDashboard.tsx
+- [[errMsg()_1]] - code - src/pages/RegistrarDashboard.tsx
+- [[facilityIssues()]] - code - src/lib/overview.ts
+- [[hourLabel()_1]] - code - src/pages/RegistrarDashboard.tsx
+- [[hourLong()]] - code - src/pages/RegistrarDashboard.tsx
+- [[issues]] - code - scripts/test-overview.mjs
+- [[leastUsedRooms()]] - code - src/lib/overview.ts
+- [[liveRooms]] - code - scripts/test-overview.mjs
+- [[occupancySummary()]] - code - src/lib/overview.ts
+- [[overview.ts]] - code - src/lib/overview.ts
+- [[refresh()]] - code - src/pages/RegistrarDashboard.tsx
+- [[room()_1]] - code - scripts/test-overview.mjs
+- [[rooms_6]] - code - scripts/test-overview.mjs
+- [[test-overview.mjs]] - code - scripts/test-overview.mjs
+- [[useRegistrarDash()]] - code - src/hooks/useStaffData.ts
 - [[useRoomUtilization()]] - code - src/hooks/useStaffData.ts
-- [[useSaveFloorPlanDraft()]] - code - src/hooks/useStaffData.ts
+- [[validPercent()]] - code - src/lib/overview.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -35,27 +41,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 26 edges to [[_COMMUNITY_Community 38]]
-- 13 edges to [[_COMMUNITY_Community 18]]
-- 11 edges to [[_COMMUNITY_Community 95]]
-- 10 edges to [[_COMMUNITY_Community 37]]
-- 10 edges to [[_COMMUNITY_Community 90]]
-- 9 edges to [[_COMMUNITY_Community 19]]
-- 7 edges to [[_COMMUNITY_Community 121]]
-- 7 edges to [[_COMMUNITY_Community 66]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 3 edges to [[_COMMUNITY_Community 32]]
-- 3 edges to [[_COMMUNITY_Community 33]]
-- 3 edges to [[_COMMUNITY_Community 73]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 2 edges to [[_COMMUNITY_Community 78]]
+- 9 edges to [[_COMMUNITY_Community 121]]
+- 6 edges to [[_COMMUNITY_Community 27]]
+- 6 edges to [[_COMMUNITY_Community 90]]
+- 6 edges to [[_COMMUNITY_Community 10]]
+- 6 edges to [[_COMMUNITY_Community 58]]
+- 5 edges to [[_COMMUNITY_Community 71]]
+- 3 edges to [[_COMMUNITY_Community 31]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 37]]
+- 2 edges to [[_COMMUNITY_Community 53]]
 - 2 edges to [[_COMMUNITY_Community 21]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 85]]
+- 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[BuildingDetail.tsx]] - degree 70, connects to 16 communities
-- [[BuildingDetail()]] - degree 46, connects to 11 communities
-- [[typeLabel()]] - degree 8, connects to 2 communities
-- [[purposeLabel()]] - degree 7, connects to 2 communities
+- [[RegistrarDashboard.tsx]] - degree 42, connects to 11 communities
+- [[RegistrarDashboard()]] - degree 25, connects to 6 communities
+- [[overview.ts]] - degree 13, connects to 4 communities
 - [[useRoomUtilization()]] - degree 5, connects to 2 communities
+- [[test-overview.mjs]] - degree 11, connects to 1 community

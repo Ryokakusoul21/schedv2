@@ -1,67 +1,33 @@
 ---
 type: community
-members: 54
+members: 20
 ---
 
 # Community 66
 
-**Members:** 54 nodes
+**Members:** 20 nodes
 
 ## Members
-- [[@tanstackreact-query]] - concept - package.json
-- [[Card()]] - code - src/components/ui.tsx
-- [[Departments()]] - code - src/pages/Departments.tsx
-- [[Departments.tsx]] - code - src/pages/Departments.tsx
-- [[EmptyState()]] - code - src/components/ui.tsx
-- [[ErrorState()]] - code - src/components/ui.tsx
-- [[Notifications.tsx]] - code - src/pages/Notifications.tsx
-- [[Person]] - code - src/pages/Departments.tsx
-- [[PersonPicker()]] - code - src/pages/Departments.tsx
-- [[PhotoReview()]] - code - src/pages/PhotoReview.tsx
-- [[PhotoReview.tsx]] - code - src/pages/PhotoReview.tsx
-- [[Picture()]] - code - src/pages/PhotoReview.tsx
-- [[RANK_1]] - code - src/pages/Departments.tsx
-- [[ReviewCard()]] - code - src/pages/PhotoReview.tsx
-- [[ReviewRow]] - code - src/hooks/usePhotos.ts
-- [[RoomPhoto()]] - code - src/pages/RoomPhoto.tsx
-- [[RoomPhoto.tsx]] - code - src/pages/RoomPhoto.tsx
-- [[RoomScan()]] - code - src/pages/RoomScan.tsx
-- [[RoomScan.tsx]] - code - src/pages/RoomScan.tsx
-- [[STATUS_LABEL]] - code - src/pages/Departments.tsx
-- [[Scan]] - code - src/pages/RoomScan.tsx
-- [[Scan()]] - code - src/pages/Scan.tsx
-- [[Scan.tsx]] - code - src/pages/Scan.tsx
-- [[Schedule()]] - code - src/pages/Schedule.tsx
-- [[Schedule.tsx]] - code - src/pages/Schedule.tsx
-- [[SectionTitle()]] - code - src/components/ui.tsx
+- [[BulkImport()]] - code - src/pages/Users.tsx
+- [[Card()_1]] - code - src/components/ui.tsx
+- [[CreateUserForm()]] - code - src/pages/Users.tsx
+- [[ImportRow]] - code - src/pages/Users.tsx
+- [[ROLES_1]] - code - src/pages/Users.tsx
+- [[ResetLinkCard()]] - code - src/components/ResetLinkCard.tsx
+- [[ResetLinkCard.tsx]] - code - src/components/ResetLinkCard.tsx
+- [[RolePicker()]] - code - src/pages/Users.tsx
+- [[Sent]] - code - src/pages/Users.tsx
 - [[StatCard()]] - code - src/components/ui.tsx
-- [[Status_1]] - code - src/pages/Departments.tsx
-- [[VenueScan()]] - code - src/pages/VenueScan.tsx
-- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
-- [[add()_2]] - code - src/pages/Departments.tsx
-- [[canvasToJpegBase64()]] - code - src/hooks/usePhotos.ts
-- [[capture()_1]] - code - src/pages/RoomPhoto.tsx
-- [[choose()]] - code - src/pages/Departments.tsx
-- [[close()]] - code - src/pages/Schedule.tsx
-- [[decide()]] - code - src/pages/PhotoReview.tsx
-- [[getPosition()]] - code - src/pages/RoomScan.tsx
-- [[label]] - code - src/pages/PhotoReview.tsx
-- [[label_1]] - code - src/pages/RoomScan.tsx
-- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
-- [[pick()_3]] - code - src/pages/Departments.tsx
-- [[qr-scanner]] - code - qr-scanner
-- [[qr-scanner_1]] - concept - package.json
-- [[qr.ts]] - code - src/lib/qr.ts
-- [[react-router-dom]] - concept - package.json
-- [[routeFromQr()]] - code - src/lib/qr.ts
-- [[send()_3]] - code - src/pages/RoomPhoto.tsx
-- [[statusOf()]] - code - src/pages/Departments.tsx
-- [[submit()_6]] - code - src/pages/Scan.tsx
-- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
-- [[useReviewQueue()]] - code - src/hooks/usePhotos.ts
-- [[useSignedUrl()]] - code - src/hooks/usePhotos.ts
-- [[venueToken]] - code - src/lib/qr.ts
-- [[venueTypedCode]] - code - src/lib/qr.ts
+- [[UserEditor()]] - code - src/pages/Users.tsx
+- [[Users()]] - code - src/pages/Users.tsx
+- [[Users.tsx]] - code - src/pages/Users.tsx
+- [[dName()]] - code - src/pages/Users.tsx
+- [[roleText()]] - code - src/pages/Users.tsx
+- [[run()_2]] - code - src/pages/Users.tsx
+- [[save()_7]] - code - src/pages/Users.tsx
+- [[setAdding()]] - code - src/pages/Users.tsx
+- [[submit()_6]] - code - src/pages/Users.tsx
+- [[useSetActive()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -71,47 +37,31 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 42 edges to [[_COMMUNITY_Community 10]]
-- 34 edges to [[_COMMUNITY_Community 7]]
-- 23 edges to [[_COMMUNITY_Community 121]]
-- 22 edges to [[_COMMUNITY_Community 45]]
-- 21 edges to [[_COMMUNITY_Community 38]]
-- 20 edges to [[_COMMUNITY_Community 21]]
-- 18 edges to [[_COMMUNITY_Community 53]]
-- 11 edges to [[_COMMUNITY_Community 58]]
-- 11 edges to [[_COMMUNITY_Community 128]]
-- 11 edges to [[_COMMUNITY_Community 72]]
-- 10 edges to [[_COMMUNITY_Community 78]]
-- 9 edges to [[_COMMUNITY_Community 19]]
-- 7 edges to [[_COMMUNITY_Community 63]]
-- 7 edges to [[_COMMUNITY_Community 24]]
-- 7 edges to [[_COMMUNITY_Community 42]]
-- 7 edges to [[_COMMUNITY_Community 90]]
-- 6 edges to [[_COMMUNITY_Community 2]]
-- 5 edges to [[_COMMUNITY_Community 60]]
-- 4 edges to [[_COMMUNITY_Community 33]]
-- 3 edges to [[_COMMUNITY_Community 25]]
-- 3 edges to [[_COMMUNITY_Community 75]]
-- 3 edges to [[_COMMUNITY_Community 35]]
-- 3 edges to [[_COMMUNITY_Community 61]]
-- 3 edges to [[_COMMUNITY_Community 83]]
-- 3 edges to [[_COMMUNITY_Community 92]]
-- 2 edges to [[_COMMUNITY_Community 56]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 130]]
-- 2 edges to [[_COMMUNITY_Community 28]]
-- 2 edges to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 18]]
-- 1 edge to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 132]]
-- 1 edge to [[_COMMUNITY_Community 27]]
-- 1 edge to [[_COMMUNITY_Community 49]]
-- 1 edge to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 95]]
+- 19 edges to [[_COMMUNITY_Community 45]]
+- 17 edges to [[_COMMUNITY_Community 83]]
+- 16 edges to [[_COMMUNITY_Community 31]]
+- 14 edges to [[_COMMUNITY_Community 58]]
+- 12 edges to [[_COMMUNITY_Community 53]]
+- 12 edges to [[_COMMUNITY_Community 90]]
+- 6 edges to [[_COMMUNITY_Community 38]]
+- 5 edges to [[_COMMUNITY_Community 121]]
+- 4 edges to [[_COMMUNITY_Community 10]]
+- 4 edges to [[_COMMUNITY_Community 7]]
+- 3 edges to [[_COMMUNITY_Community 130]]
+- 3 edges to [[_COMMUNITY_Community 86]]
+- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 37]]
+- 2 edges to [[_COMMUNITY_Community 96]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 25]]
+- 1 edge to [[_COMMUNITY_Community 44]]
+- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 6]]
 
 ## Top bridge nodes
-- [[react-router-dom]] - degree 34, connects to 23 communities
-- [[@tanstackreact-query]] - degree 31, connects to 19 communities
-- [[Card()]] - degree 61, connects to 16 communities
-- [[Notifications.tsx]] - degree 36, connects to 15 communities
-- [[ErrorState()]] - degree 41, connects to 12 communities
+- [[Card()_1]] - degree 61, connects to 14 communities
+- [[Users.tsx]] - degree 51, connects to 12 communities
+- [[Users()]] - degree 18, connects to 6 communities
+- [[UserEditor()]] - degree 12, connects to 5 communities
+- [[CreateUserForm()]] - degree 10, connects to 4 communities

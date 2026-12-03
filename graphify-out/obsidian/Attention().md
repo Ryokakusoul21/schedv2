@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 27"
 location: "L78"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_27
 ---
 
 # Attention()
@@ -18,7 +18,7 @@ tags:
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Pill()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
-- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_27

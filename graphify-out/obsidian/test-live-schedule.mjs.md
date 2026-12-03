@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-live-schedule.mjs"
 type: "code"
-community: "Community 6"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_13
 ---
 
 # test-live-schedule.mjs
@@ -19,8 +19,8 @@ tags:
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
-- [[cfg_1]] - `contains` [EXTRACTED]
-- [[client_2]] - `contains` [EXTRACTED]
+- [[cfg]] - `contains` [EXTRACTED]
+- [[client]] - `contains` [EXTRACTED]
 - [[file()]] - `indirect_call` [INFERRED]
 - [[load-local-ai-env.mjs]] - `imports_from` [EXTRACTED]
 - [[loadLocalAiEnv()]] - `imports` [EXTRACTED]
@@ -28,9 +28,9 @@ tags:
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[ref_node_timers]] - `imports_from` [EXTRACTED]
-- [[rooms_9]] - `contains` [EXTRACTED]
+- [[rooms_2]] - `contains` [EXTRACTED]
 - [[rowsFromParsed()]] - `imports` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
 - [[sniffScheduleFile()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_13

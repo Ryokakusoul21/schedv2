@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AvatarEditor.tsx"
 type: "code"
-community: "Community 33"
+community: "Community 83"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_33
+  - community/Community_83
 ---
 
 # Avatar()
@@ -23,4 +23,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useAvatarUrl()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_33
+#graphify/code #graphify/EXTRACTED #community/Community_83

@@ -1,17 +1,22 @@
 ---
-source_file: "scripts/test-timetable-browser.mjs"
+source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
-community: "Community 82"
-location: "L24"
+community: "Community 85"
+location: "L58"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_82
+  - community/Community_85
 ---
 
 # floors
 
 ## Connections
-- [[test-timetable-browser.mjs]] - `contains` [EXTRACTED]
+- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
+- [[buildings_1]] - `references` [EXTRACTED]
+- [[floor_plan_drafts]] - `references` [EXTRACTED]
+- [[floor_plan_layouts]] - `references` [EXTRACTED]
+- [[rooms_sync()]] - `writes_to` [EXTRACTED]
+- [[save_floor_plan_draft()]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_82
+#graphify/code #graphify/EXTRACTED #community/Community_85

@@ -1,19 +1,17 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "scripts/test-import-all.mjs"
 type: "code"
-community: "Community 24"
-location: "L104"
+community: "Community 55"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_24
+  - community/Community_55
 ---
 
 # run()
 
 ## Connections
-- [[Book()]] - `contains` [EXTRACTED]
-- [[submit()]] - `calls` [EXTRACTED]
-- [[toIso()]] - `calls` [EXTRACTED]
+- [[test-import-all.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_24
+#graphify/code #graphify/EXTRACTED #community/Community_55

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/TimetableDialog.tsx"
 type: "code"
-community: "Community 73"
+community: "Community 19"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_19
 ---
 
 # TimetableDialog()
@@ -18,15 +18,15 @@ tags:
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `contains` [EXTRACTED]
-- [[cx()_1]] - `calls` [EXTRACTED]
+- [[cx()]] - `calls` [EXTRACTED]
 - [[dayLabel()]] - `calls` [EXTRACTED]
-- [[hhmm()_2]] - `calls` [EXTRACTED]
+- [[hhmm()_1]] - `calls` [EXTRACTED]
 - [[layoutBlocks()]] - `calls` [EXTRACTED]
 - [[shiftWeek()]] - `calls` [EXTRACTED]
-- [[to12()_1]] - `calls` [EXTRACTED]
-- [[todayKey()_1]] - `calls` [EXTRACTED]
+- [[to12()]] - `calls` [EXTRACTED]
+- [[todayKey()]] - `calls` [EXTRACTED]
 - [[useBusyBlocks()]] - `calls` [EXTRACTED]
 - [[weekDays()]] - `calls` [EXTRACTED]
 - [[weekStart()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_19

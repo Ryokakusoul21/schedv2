@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/deliver-notifications/index.ts"
+source_file: "supabase/functions/account-email-webhook/index.ts"
 type: "code"
-community: "Community 54"
-location: "L8"
+community: "Community 92"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_92
 ---
 
 # env()
 
 ## Connections
-- [[deliver-notificationsindex.ts]] - `contains` [EXTRACTED]
+- [[account-email-webhookindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_92

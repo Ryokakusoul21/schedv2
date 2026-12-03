@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0001_core.sql"
 type: "code"
-community: "Community 8"
+community: "Community 64"
 location: "L91"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_64
 ---
 
 # waitlist
@@ -18,7 +18,7 @@ tags:
 - [[join_waitlist()]] - `writes_to` [EXTRACTED]
 - [[leave_waitlist()]] - `writes_to` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
-- [[release_no_shows()]] - `writes_to` [EXTRACTED]
-- [[rooms_3]] - `references` [EXTRACTED]
+- [[release_no_shows()_1]] - `writes_to` [EXTRACTED]
+- [[rooms_5]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_64

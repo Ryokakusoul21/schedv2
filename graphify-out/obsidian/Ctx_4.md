@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/auth.tsx"
+source_file: "scripts/test-ai.mjs"
 type: "code"
-community: "Community 92"
-location: "L8"
+community: "Community 52"
+location: "L147"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_52
 ---
 
-# Ctx
+# ctx
 
 ## Connections
-- [[auth.tsx]] - `contains` [EXTRACTED]
+- [[test-ai.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_52

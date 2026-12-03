@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 72"
+community: "Community 27"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_27
 ---
 
 # HeadDashboard.tsx
@@ -32,16 +32,16 @@ tags:
 - [[Pill()]] - `imports` [EXTRACTED]
 - [[RecentActivity()]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[Stat()_1]] - `contains` [EXTRACTED]
+- [[Stat()]] - `contains` [EXTRACTED]
 - [[Stats()]] - `contains` [EXTRACTED]
-- [[Tone_1]] - `imports` [EXTRACTED]
+- [[Tone]] - `imports` [EXTRACTED]
 - [[Utilization()]] - `contains` [EXTRACTED]
 - [[WEEK_ORDER]] - `contains` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()_1]] - `imports` [EXTRACTED]
+- [[cx()]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
-- [[errMsg()_1]] - `contains` [EXTRACTED]
-- [[fmtDate()_1]] - `imports` [EXTRACTED]
+- [[errMsg()]] - `contains` [EXTRACTED]
+- [[fmtDate()]] - `imports` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[parseRange()]] - `imports` [EXTRACTED]
@@ -61,4 +61,4 @@ tags:
 - [[useProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_27

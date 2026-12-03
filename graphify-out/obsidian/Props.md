@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 56"
+community: "Community 44"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_44
 ---
 
 # Props
@@ -17,4 +17,4 @@ tags:
 - [[Focus]] - `references` [EXTRACTED]
 - [[FoundRoom]] - `references` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_44

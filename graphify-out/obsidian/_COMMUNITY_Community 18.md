@@ -1,39 +1,48 @@
 ---
 type: community
-members: 26
+members: 35
 ---
 
 # Community 18
 
-**Members:** 26 nodes
+**Members:** 35 nodes
 
 ## Members
+- [[ActionsMenu()]] - code - src/components/ActionsMenu.tsx
+- [[ActionsMenu.tsx]] - code - src/components/ActionsMenu.tsx
 - [[BUILDING_STATUSES]] - code - src/lib/campus.ts
-- [[BlockBox]] - code - src/lib/campus.ts
-- [[BuildingSort]] - code - src/lib/campus.ts
-- [[BuildingStats]] - code - src/lib/campus.ts
-- [[BuildingStatus]] - code - src/hooks/useStaffData.ts
-- [[CampusSummary]] - code - src/lib/campus.ts
-- [[Department]] - code - src/hooks/useStaffData.ts
-- [[Designation]] - code - src/hooks/useStaffData.ts
-- [[FLOOR_WORDS]] - code - src/lib/campus.ts
-- [[HEAD]] - code - src/lib/campus.ts
-- [[ORDINALS]] - code - src/lib/campus.ts
+- [[Building]] - code - src/hooks/useStaffData.ts
+- [[BuildingDialog()]] - code - src/components/BuildingDialog.tsx
+- [[BuildingDialog.tsx]] - code - src/components/BuildingDialog.tsx
+- [[BuildingIdentity()]] - code - src/pages/Buildings.tsx
+- [[BuildingMetrics()]] - code - src/pages/Buildings.tsx
+- [[BuildingStatus()]] - code - src/pages/Buildings.tsx
+- [[Buildings()]] - code - src/pages/Buildings.tsx
+- [[Buildings.tsx]] - code - src/pages/Buildings.tsx
+- [[OperatingHours()]] - code - src/pages/Buildings.tsx
 - [[PURPOSES]] - code - src/lib/campus.ts
-- [[ROOM_IMPORT_TEMPLATE]] - code - src/lib/campus.ts
-- [[ROOM_STATUSES]] - code - src/lib/campus.ts
-- [[ROOM_TYPES]] - code - src/lib/campus.ts
-- [[RoomImportRow]] - code - src/lib/campus.ts
-- [[RoomStatusValue]] - code - src/hooks/useStaffData.ts
-- [[buildingsCsv()]] - code - src/lib/campus.ts
-- [[campus.ts]] - code - src/lib/campus.ts
-- [[csvCell()]] - code - src/lib/campus.ts
-- [[floorLevelFromText()]] - code - src/lib/campus.ts
-- [[get()_1]] - code - src/lib/campus.ts
-- [[headKey()]] - code - src/lib/campus.ts
-- [[norm()]] - code - src/lib/campus.ts
-- [[rowsFromRoomTable()]] - code - src/lib/campus.ts
-- [[toCsv()]] - code - src/lib/campus.ts
+- [[VenueIdentity()]] - code - src/pages/Buildings.tsx
+- [[actions()]] - code - src/pages/Buildings.tsx
+- [[buildingCampus()]] - code - src/lib/campus.ts
+- [[campuses]] - code - src/lib/venues.ts
+- [[clear()]] - code - src/pages/Buildings.tsx
+- [[compactVenue()]] - code - src/pages/Buildings.tsx
+- [[filterBuildings()]] - code - src/lib/campus.ts
+- [[fmtHours()]] - code - src/lib/campus.ts
+- [[openBuilding()]] - code - src/pages/Buildings.tsx
+- [[photo()]] - code - src/pages/Buildings.tsx
+- [[readView()]] - code - src/pages/Buildings.tsx
+- [[rowOpen()]] - code - src/pages/Buildings.tsx
+- [[s()_1]] - code - src/lib/campus.ts
+- [[setView()]] - code - src/pages/Buildings.tsx
+- [[sortBuildings()]] - code - src/lib/campus.ts
+- [[statsFor()]] - code - src/lib/campus.ts
+- [[summarize()]] - code - src/lib/campus.ts
+- [[take()]] - code - src/components/BuildingDialog.tsx
+- [[useBuildingPhotoUrls()]] - code - src/hooks/useCampus.ts
+- [[venueActions()]] - code - src/pages/Buildings.tsx
+- [[venueChoices]] - code - src/lib/venues.ts
+- [[venues.ts]] - code - src/lib/venues.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -43,23 +52,29 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 14 edges to [[_COMMUNITY_Community 38]]
-- 13 edges to [[_COMMUNITY_Community 19]]
-- 13 edges to [[_COMMUNITY_Community 42]]
-- 11 edges to [[_COMMUNITY_Community 73]]
-- 5 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 95]]
-- 2 edges to [[_COMMUNITY_Community 64]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 85]]
-- 1 edge to [[_COMMUNITY_Community 128]]
-- 1 edge to [[_COMMUNITY_Community 48]]
-- 1 edge to [[_COMMUNITY_Community 32]]
+- 23 edges to [[_COMMUNITY_Community 38]]
+- 19 edges to [[_COMMUNITY_Community 19]]
+- 19 edges to [[_COMMUNITY_Community 37]]
+- 15 edges to [[_COMMUNITY_Community 58]]
+- 15 edges to [[_COMMUNITY_Community 31]]
+- 9 edges to [[_COMMUNITY_Community 83]]
+- 9 edges to [[_COMMUNITY_Community 53]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 4 edges to [[_COMMUNITY_Community 121]]
+- 3 edges to [[_COMMUNITY_Community 32]]
+- 3 edges to [[_COMMUNITY_Community 90]]
+- 3 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 2 edges to [[_COMMUNITY_Community 42]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 66]]
+- 2 edges to [[_COMMUNITY_Community 45]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 129]]
 
 ## Top bridge nodes
-- [[campus.ts]] - degree 65, connects to 11 communities
-- [[buildingsCsv()]] - degree 5, connects to 3 communities
-- [[Department]] - degree 4, connects to 3 communities
-- [[rowsFromRoomTable()]] - degree 7, connects to 2 communities
-- [[toCsv()]] - degree 6, connects to 2 communities
+- [[Buildings.tsx]] - degree 67, connects to 14 communities
+- [[Buildings()]] - degree 45, connects to 10 communities
+- [[BuildingDialog.tsx]] - degree 29, connects to 8 communities
+- [[Building]] - degree 11, connects to 7 communities
+- [[ActionsMenu.tsx]] - degree 8, connects to 5 communities

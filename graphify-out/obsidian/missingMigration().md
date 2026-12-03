@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Analytics.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 10"
 location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_10
 ---
 
 # missingMigration()
@@ -16,4 +16,4 @@ tags:
 - [[Analytics()]] - `calls` [EXTRACTED]
 - [[Analytics.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_10

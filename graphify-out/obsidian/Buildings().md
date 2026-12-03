@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 19"
+community: "Community 18"
 location: "L54"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_19
+  - community/Community_18
 ---
 
 # Buildings()
@@ -19,7 +19,7 @@ tags:
 - [[BuildingStatus()]] - `calls` [EXTRACTED]
 - [[Buildings.tsx]] - `contains` [EXTRACTED]
 - [[Button()]] - `calls` [EXTRACTED]
-- [[Card()]] - `calls` [EXTRACTED]
+- [[Card()_1]] - `calls` [EXTRACTED]
 - [[DashboardTile()]] - `calls` [EXTRACTED]
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
@@ -45,7 +45,7 @@ tags:
 - [[purposeLabel()]] - `calls` [EXTRACTED]
 - [[readView()]] - `indirect_call` [INFERRED]
 - [[rowOpen()]] - `contains` [EXTRACTED]
-- [[setView()_1]] - `contains` [EXTRACTED]
+- [[setView()]] - `contains` [EXTRACTED]
 - [[sortBuildings()]] - `calls` [EXTRACTED]
 - [[statsFor()]] - `calls` [EXTRACTED]
 - [[summarize()]] - `calls` [EXTRACTED]
@@ -58,4 +58,4 @@ tags:
 - [[useWrite()]] - `calls` [EXTRACTED]
 - [[venueActions()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_19
+#graphify/code #graphify/EXTRACTED #community/Community_18

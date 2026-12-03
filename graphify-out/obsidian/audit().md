@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0001_core.sql"
 type: "code"
-community: "Community 8"
+community: "Community 16"
 location: "L163"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_16
 ---
 
 # audit()
@@ -15,4 +15,4 @@ tags:
 - [[0001_core.sql]] - `contains` [EXTRACTED]
 - [[audit_log]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_16

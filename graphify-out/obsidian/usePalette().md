@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 74"
+community: "Community 60"
 location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_60
 ---
 
 # usePalette()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[Account.tsx]] - `imports` [EXTRACTED]
 - [[Appearance()]] - `calls` [EXTRACTED]
-- [[choose()_1]] - `contains` [EXTRACTED]
+- [[choose()]] - `contains` [EXTRACTED]
 - [[readPalette()]] - `indirect_call` [INFERRED]
 - [[theme.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_60

@@ -1,21 +1,21 @@
 ---
 source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
-community: "Community 44"
-location: "L62"
+community: "Community 4"
+location: "L84"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # notificationEmail()
 
 ## Connections
-- [[POST()_3]] - `calls` [EXTRACTED]
+- [[POST()_1]] - `calls` [EXTRACTED]
 - [[appUrl()]] - `calls` [EXTRACTED]
 - [[deliver-notification-emails.ts]] - `imports` [EXTRACTED]
-- [[esc()_1]] - `calls` [EXTRACTED]
+- [[esc()]] - `calls` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

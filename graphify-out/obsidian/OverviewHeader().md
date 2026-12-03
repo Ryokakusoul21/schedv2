@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/OverviewHeader.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 31"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_31
 ---
 
 # OverviewHeader()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[OverviewHeader.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_31

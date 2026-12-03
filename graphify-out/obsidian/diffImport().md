@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importDiff.ts"
 type: "code"
-community: "Community 4"
+community: "Community 72"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_72
 ---
 
 # diffImport()
@@ -25,8 +25,8 @@ tags:
 - [[personWords()]] - `calls` [EXTRACTED]
 - [[printApproved()]] - `calls` [EXTRACTED]
 - [[span()]] - `calls` [EXTRACTED]
-- [[squash()_2]] - `calls` [EXTRACTED]
+- [[squash()_3]] - `calls` [EXTRACTED]
 - [[test-import-diff.mjs]] - `imports` [EXTRACTED]
 - [[test-import-report.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_72

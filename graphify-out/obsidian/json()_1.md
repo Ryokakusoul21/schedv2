@@ -1,18 +1,18 @@
 ---
 source_file: "api/send-password-notice.ts"
 type: "code"
-community: "Community 44"
+community: "Community 4"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # json()
 
 ## Connections
-- [[POST()_4]] - `calls` [EXTRACTED]
+- [[POST()_3]] - `calls` [EXTRACTED]
 - [[send-password-notice.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

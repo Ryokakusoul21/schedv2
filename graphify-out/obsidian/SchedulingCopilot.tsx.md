@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SchedulingCopilot.tsx"
 type: "code"
-community: "Community 132"
+community: "Community 60"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_132
+  - community/Community_60
 ---
 
 # SchedulingCopilot.tsx
@@ -24,4 +24,4 @@ tags:
 - [[useData.ts]] - `imports_from` [EXTRACTED]
 - [[useMyBookings()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_132
+#graphify/code #graphify/EXTRACTED #community/Community_60

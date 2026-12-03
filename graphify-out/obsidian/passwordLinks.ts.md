@@ -1,12 +1,12 @@
 ---
 source_file: "api/_lib/passwordLinks.ts"
 type: "code"
-community: "Community 3"
+community: "Community 4"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_4
 ---
 
 # passwordLinks.ts
@@ -26,9 +26,9 @@ tags:
 - [[passwordReset.ts]] - `imports_from` [EXTRACTED]
 - [[request-password-reset.ts]] - `imports_from` [EXTRACTED]
 - [[resetLinkEmail()]] - `imports` [EXTRACTED]
-- [[send-reset-link.ts]] - `imports_from` [EXTRACTED]
+- [[send-temp-password.ts]] - `imports_from` [EXTRACTED]
 - [[serviceClient()]] - `contains` [EXTRACTED]
 - [[supabaseConfig()]] - `contains` [EXTRACTED]
 - [[templates.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_4

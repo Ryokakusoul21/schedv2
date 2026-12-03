@@ -2,7 +2,7 @@
 source_file: "src/lib/importReviewState.ts"
 type: "code"
 community: "Community 36"
-location: "L21"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED

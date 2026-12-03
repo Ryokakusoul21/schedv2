@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[RoomTimeline()]] - `calls` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `contains` [EXTRACTED]
-- [[longDate()]] - `calls` [EXTRACTED]
+- [[longDate()_1]] - `calls` [EXTRACTED]
 - [[mondayOf()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

@@ -26,6 +26,7 @@ tags:
 - [[test-format.mjs]] - `imports_from` [EXTRACTED]
 - [[test-head-workspace-browser.mjs]] - `imports_from` [EXTRACTED]
 - [[test-import-browser.mjs]] - `imports_from` [EXTRACTED]
+- [[test-import-same.mjs]] - `imports_from` [EXTRACTED]
 - [[test-live-schedule.mjs]] - `imports_from` [EXTRACTED]
 - [[test-nlp-accuracy.mjs]] - `imports_from` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports_from` [EXTRACTED]

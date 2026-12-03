@@ -1,18 +1,18 @@
 ---
 source_file: "package.json"
 type: "code"
-community: "Community 87"
+community: "Community 56"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_56
 ---
 
 # pdfjs-dist@6.5.438
 
 ## Connections
 - [[dependencies]] - `contains` [EXTRACTED]
-- [[pdfjs-dist_1]] - `declares` [EXTRACTED]
+- [[pdfjs-dist]] - `declares` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_56

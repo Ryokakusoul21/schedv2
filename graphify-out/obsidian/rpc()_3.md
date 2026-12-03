@@ -1,22 +1,22 @@
 ---
-source_file: "src/hooks/useSchedule.ts"
+source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 7"
-location: "L6"
+community: "Community 89"
+location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_89
 ---
 
 # rpc()
 
 ## Connections
-- [[useCancelImport()]] - `calls` [EXTRACTED]
-- [[useConfirmImport()]] - `calls` [EXTRACTED]
-- [[useLearningActions()]] - `calls` [EXTRACTED]
-- [[useSaveReview()]] - `calls` [EXTRACTED]
-- [[useSchedule.ts]] - `contains` [EXTRACTED]
-- [[useStageImport()]] - `calls` [EXTRACTED]
+- [[useBook()]] - `calls` [EXTRACTED]
+- [[useBooking.ts]] - `contains` [EXTRACTED]
+- [[useCancelBooking()]] - `calls` [EXTRACTED]
+- [[useFindRooms()]] - `calls` [EXTRACTED]
+- [[useJoinWaitlist()]] - `calls` [EXTRACTED]
+- [[useLeaveWaitlist()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_89

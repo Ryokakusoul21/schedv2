@@ -13,6 +13,6 @@ tags:
 ## Connections
 - [[book_room()_2]] - `contains` [EXTRACTED]
 - [[can_book_now()_1]] - `contains` [EXTRACTED]
-- [[has_role()_1]] - `contains` [EXTRACTED]
+- [[has_role()_2]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_16
