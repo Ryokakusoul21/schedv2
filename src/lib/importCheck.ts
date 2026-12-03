@@ -48,7 +48,7 @@ export function checkImport(pages: ExtractedPage[], classes: MatchedClass[], roo
       if (l.units && m !== l.units * 60) add({ page: p.page, cell_key: `p${p.page}:legend:${l.code}`, field: 'time', severity: 'yellow', code: 'hours_units_mismatch', message: `${l.code} meets ${hours(m)} a week for ${l.units} units`, extracted_value: hours(m), imported_value: `${l.units} units` })
     }
     // Two classes of the same section at the same time.
-    for (const [a, b] of clashes(slots(mine), () => section)) add({ page: p.page, cell_key: b.c.cellKey, field: 'time', severity: 'red', code: 'section_overlap', message: `${section} has two classes on ${DAY[b.day]} at ${fmt(b.c.start)}`, extracted_value: `${a.c.subjectTitle} / ${b.c.subjectTitle}` })
+    for (const [a, b] of clashes(slots(mine), () => section)) add({ page: p.page, cell_key: b.c.cellKey, field: 'time', severity: 'red', code: 'section_overlap', message: `${section} has two classes on ${DAY[b.day]} at ${fmt(b.c.start)}`, extracted_value: `${a.c.subjectTitle} / ${b.c.subjectTitle}`, suggestions: [a.c.cellKey] })
     // Class size against the smallest room the section uses.
     if (p.students) {
       const small = mine.map((c) => (c.roomId ? roomById.get(c.roomId) : undefined)).filter((r): r is RoomCap => !!r && r.capacity < p.students!)

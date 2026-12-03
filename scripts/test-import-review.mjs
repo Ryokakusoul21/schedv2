@@ -25,6 +25,12 @@ const caps50 = caps.map((c) => ({ ...c, capacity: c.code === 'GD-302' ? 60 : 50 
 const start50 = reviewIssues(pages, m.classes, m.issues, new Map(), caps50)
 const find = (code, val) => start.all.find((i) => i.code === code && (val == null || i.extracted_value === val || i.message.includes(val)))
 
+await check('a room clash can move either class: the chosen one changes, the other stays', () => {
+  const i = start.all.find((x) => x.code === 'room_conflict'), other = i.suggestions[0], room = (cs, k) => cs.find((c) => c.cellKey === k).roomId
+  const a = applyAnswer(m.classes, i, { type: 'room', roomId: 'GA-408' }, caps), b = applyAnswer(m.classes, i, { type: 'room', roomId: 'GA-408', cellKey: other }, caps)
+  eq([room(a.classes, i.cell_key), room(a.classes, other) === room(m.classes, other)], ['GA-408', true])
+  eq([room(b.classes, other), room(b.classes, i.cell_key) === room(m.classes, i.cell_key)], ['GA-408', true]); eq(b.answer.resolution.moved, other); eq(a.answer.key, b.answer.key)
+})
 await check('the review opens with every known problem open: 16 must fix and 30 to check', () => { eq([start.red, start.yellow], [16, 30]) })
 await check('choosing a suggested subject changes that class and remembers the printed text as an alias', () => {
   const i = find('subject_variant', 'System Admin BSIT 3B')

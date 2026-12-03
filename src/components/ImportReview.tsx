@@ -17,6 +17,7 @@ import { applyAnswer, applyAnswerToAll, issueKey, reviewIssues, twinsOf, type An
 import { ImportReportPrint } from './ImportReportPrint'
 import { ReviewChat } from './ReviewChat'
 import { Button, Card, cx } from './ui'
+import { useAuth } from '../lib/auth'
 import { inputCls } from './form'
 
 export type ReviewResult = { rows: PreviewRow[]; extracted: ExtractedPage[]; issues: ReviewIssue[]; answers: ReviewAnswer[]; rules: Rule[]
@@ -36,6 +37,9 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   const aliasesQ = useLearning()
   const caps = useMemo(() => rooms.filter((r) => r.active).map((r) => ({ id: r.id, code: r.code, capacity: r.capacity })), [rooms])
   const refs = useMemo(() => rooms.filter((r) => r.active).map((r) => ({ id: r.id, name: r.name, code: r.code, short_code: r.short_code })), [rooms])
+  // The picker offers only the head's own department rooms and shared rooms; matching still knows every room.
+  const { profile } = useAuth()
+  const pickRooms = useMemo(() => rooms.filter((r) => r.active && (r.designation === 'shared' || (!!profile?.department_id && r.owner_department_id === profile.department_id))), [rooms, profile?.department_id])
   const codeOf = useMemo(() => { const m = new Map(rooms.map((r) => [r.id, r.code])); return (id: string) => m.get(id) }, [rooms])
   // Saved names, subjects and room rules are applied before matching; what was used is listed in the review.
   const matched = useMemo(() => (aliasesQ.data ? buildImport(pages, refs, [...aliasesQ.data.aliases, ...aliasesFromRules(aliasesQ.data.rules, caps)]) : null), [aliasesQ.data, pages, refs, caps])
@@ -118,7 +122,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
       const iss = reviewIssues(pages, cs, matched.issues, next, caps).all.find((x) => issueKey(x) === a.key)
       if (!iss) continue
       if (a.resolution.typed || a.resolution.rule || a.resolution.learned) { next.set(a.key, a); continue }
-      const ch: Choice = a.status === 'dismissed' ? { type: 'keep' } : a.resolution.room ? { type: 'room', roomId: rooms.find((r) => r.code === a.resolution.room)!.id } : { type: 'suggestion', value: a.label }
+      const ch: Choice = a.status === 'dismissed' ? { type: 'keep' } : a.resolution.room ? { type: 'room', roomId: rooms.find((r) => r.code === a.resolution.room)!.id, cellKey: a.resolution.moved as string | undefined } : { type: 'suggestion', value: a.label }
       const r = applyAnswer(cs, iss, ch, caps); cs = r.classes; next.set(a.key, r.answer)
     }
     setClasses(cs); setAnswers(next); setNote(null)
@@ -212,8 +216,8 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
         ))}
       </div>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-4">
-        <section aria-label="Problems" className={cx(tab === 'problems' ? 'block' : 'hidden', 'space-y-3 lg:block')}>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start lg:gap-4">
+        <section aria-label="Problems" className={cx(tab === 'problems' ? 'block' : 'hidden', 'space-y-3 lg:order-2 lg:block')}>
           <h3 className="text-sm font-semibold text-ink-soft">Questions</h3>
           {(() => {
             const notes = learnedNotes(matched.learned, aliasesQ.data?.aliases ?? [], codeOf)
@@ -230,12 +234,12 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
               <button onClick={() => undo(note.key)} className="shrink-0 font-semibold underline">Undo</button>
             </div>
           )}
-          <ReviewChat issues={state.all} pages={pages} pageNo={pageNo} classes={classes} answers={answers} selected={selected} rooms={rooms} roomCode={codeOf}
+          <ReviewChat issues={state.all} pages={pages} pageNo={pageNo} classes={classes} answers={answers} selected={selected} rooms={pickRooms} roomCode={codeOf}
             onAnswer={answer} onAnswerOne={answerOne} onUndo={undo} onSelect={show} />
           <ReviewTyping log={log} busy={chat.isPending} onSend={send} onConfirm={confirmPlan} onCancel={cancelPlan} />
         </section>
 
-        <section aria-label="Preview" className={cx(tab === 'preview' ? 'block' : 'hidden', 'mt-3 lg:sticky lg:top-3 lg:mt-0 lg:block')}>
+        <section aria-label="Preview" className={cx(tab === 'preview' ? 'block' : 'hidden', 'mt-3 lg:sticky lg:top-3 lg:order-1 lg:mt-0 lg:block')}>
           <div className="mb-1 flex items-center justify-between gap-2">
             <div role="tablist" aria-label="Preview of" className="inline-flex rounded-full bg-surface-muted p-1">
               {(['pdf', 'imported'] as const).map((v) => (

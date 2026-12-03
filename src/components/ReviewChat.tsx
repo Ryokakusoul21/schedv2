@@ -20,10 +20,10 @@ const sectionName = (p: ExtractedPage) => (p.section ?? `Page ${p.page}`).replac
 type Group = { id: string; kind: string; items: AnyIssue[] }
 
 /** The answer buttons for one question: a room picker, suggestion buttons and Keep. */
-function Actions({ q, rooms, onPick }: { q: Question; rooms: Room[]; onPick: (c: Choice) => void }) {
+function Actions({ q, rooms, onPick, mover }: { q: Question; rooms: Room[]; onPick: (c: Choice) => void; mover?: string }) {
   return <>
     {q.actions.map((act) => act.kind === 'room' ? (
-      <select key={act.label} aria-label={act.label} value="" onChange={(e) => e.target.value && onPick({ type: 'room', roomId: e.target.value })} className={cx(inputCls, 'h-10 w-auto min-w-[10rem] text-sm font-medium')}>
+      <select key={act.label} aria-label={act.label} value="" onChange={(e) => e.target.value && onPick({ type: 'room', roomId: e.target.value, cellKey: mover })} className={cx(inputCls, 'h-10 w-auto min-w-[10rem] text-sm font-medium')}>
         <option value="">{act.label}…</option>
         {rooms.filter((r) => r.active).map((r) => <option key={r.id} value={r.id}>{r.code} · {r.capacity} seats</option>)}
       </select>
@@ -46,6 +46,7 @@ export function ReviewChat({ issues, pages, pageNo, classes, answers, selected, 
 }) {
   const [only, setOnly] = useState<number | 'all'>('all')
   const [by, setBy] = useState<'problem' | 'section'>('problem')
+  const [moving, setMoving] = useState<Record<string, string>>({}) // which class of a clash gets the new room
   const pageOf = (i: AnyIssue) => pages.find((p) => p.page === i.page)!
   const open = useMemo(() => issues.filter((i) => !answers.has(issueKey(i))), [issues, answers])
   const idOf = (i: AnyIssue) => (sameKey(i) ?? issueKey(i)) + (by === 'section' ? `|p${i.page}` : '')
@@ -77,12 +78,24 @@ export function ReviewChat({ issues, pages, pageNo, classes, answers, selected, 
     const single = questionFor(lead, pageOf(lead), classes, roomCode)
     const parts = n > 1 ? groupQuestion(lead, pageOf(lead)) ?? single.parts : single.parts
     const elsewhere = twinsOf(lead, open).length - (n - 1)
+    const mk = single.movable, mover = mk ? (moving[issueKey(lead)] ?? lead.cell_key) : undefined
     return (
       <li key={g.id} className={cx('overflow-hidden rounded-2xl border bg-surface shadow-soft', g.items.some((i) => i.cell_key === selected) ? 'border-primary ring-2 ring-primary' : red ? 'border-danger' : 'border-warning')}>
         <button onClick={() => onSelect(lead)} aria-label="Show in the preview" className="flex w-full items-start gap-3 p-3 text-left text-sm">
           <span className={cx('grid h-7 min-w-7 shrink-0 place-items-center rounded-full px-1.5 text-xs font-bold text-white', red ? 'bg-danger' : 'bg-warning')} title={n > 1 ? `${n} classes` : undefined}>{n > 1 ? n : '!'}</span>
           <span className="min-w-0 leading-relaxed">{parts.map((x, k) => (x.b ? <strong key={k} className="font-semibold">{x.t}</strong> : <span key={k}>{x.t}</span>))}</span>
         </button>
+        {mk && (
+          <div role="radiogroup" aria-label="Class to move" className="space-y-1.5 border-t border-line px-3 py-2">
+            <p className="text-xs font-medium text-ink-soft">Class to move</p>
+            {mk.map((m) => (
+              <button key={m.cellKey} role="radio" aria-checked={mover === m.cellKey} onClick={() => setMoving((x) => ({ ...x, [issueKey(lead)]: m.cellKey }))}
+                className={cx('flex min-h-10 w-full items-center gap-2 rounded-xl border px-3 py-1.5 text-left text-sm', mover === m.cellKey ? 'border-primary bg-primary/10 font-semibold text-primary' : 'border-line')}>
+                <span className={cx('h-4 w-4 shrink-0 rounded-full border', mover === m.cellKey ? 'border-4 border-primary' : 'border-line')} />{m.label}
+              </button>
+            ))}
+          </div>
+        )}
         {n > 1 && (
           <div className="space-y-1 border-t border-line px-3 py-2 text-sm">
             <details>
@@ -102,7 +115,7 @@ export function ReviewChat({ issues, pages, pageNo, classes, answers, selected, 
         )}
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-surface-muted px-3 py-2">
           <span className="mr-auto text-xs font-medium text-ink-soft">{n > 1 ? `Answers all ${n}` : ''}{elsewhere > 0 ? `${n > 1 ? ' · ' : ''}also ${elsewhere} in other sections` : ''}</span>
-          <Actions q={single} rooms={rooms} onPick={(c) => onAnswer(lead, c)} />
+          <Actions q={single} rooms={rooms} mover={mover} onPick={(c) => onAnswer(lead, c)} />
         </div>
       </li>
     )

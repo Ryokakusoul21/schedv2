@@ -7,12 +7,19 @@ import { where } from './importReport.ts'
 
 export type Part = { t: string; b?: boolean }
 export type Action = { kind: 'suggestion'; label: string; value: string } | { kind: 'room'; label: string } | { kind: 'keep'; label: string }
-export type Question = { parts: Part[]; actions: Action[] }
+/** `movable`: the classes that share a clash, so the head chooses which one moves. */
+export type Question = { parts: Part[]; actions: Action[]; movable?: { cellKey: string; label: string }[] }
 
 const b = (t: string): Part => ({ t, b: true })
 const p = (t: string): Part => ({ t })
 const clock = (t: string) => `${Number(t.slice(0, 2)) % 12 || 12}:${t.slice(3)}`
 const sec = (s: string | null) => (s ?? '').replace(/\s*[–-]\s*/, '-')
+
+/** The two classes in a clash, each named by section, subject and time. */
+function movables(a: MatchedClass | undefined, b: MatchedClass | undefined): Question['movable'] {
+  const name = (c: MatchedClass) => ({ cellKey: c.cellKey, label: `${sec(c.section)} ${c.subjectTitle ?? c.subjectText}, ${clock(c.start)}–${clock(c.end)}` })
+  return a && b ? [name(a), name(b)] : undefined
+}
 
 export function questionFor(issue: AnyIssue, page: ExtractedPage, classes: MatchedClass[], roomCode: (id: string) => string | undefined): Question {
   const section = sec(page.section) || `Page ${page.page}`
@@ -44,7 +51,7 @@ export function questionFor(issue: AnyIssue, page: ExtractedPage, classes: Match
       const other = classes.find((x) => x.cellKey === issue.suggestions[0])
       const room = c?.roomId ? roomCode(c.roomId) ?? v : v
       const them = other ? [b(`${other.section} ${other.subjectTitle ?? other.subjectText}`), p(` also uses it, ${clock(other.start)}–${clock(other.end)}`)] : [p('another section also uses it')]
-      return { parts: [...lead, p('it is in '), b(room), p(', but '), ...them, p('. Move this class to another room, or keep it?')], actions: [{ kind: 'room', label: 'Move to a room' }, keep] }
+      return { parts: [...lead, p('it is in '), b(room), p(', but '), ...them, p('. Move one of them to another room, or keep it?')], actions: [{ kind: 'room', label: 'Move to a room' }, keep], movable: movables(c, other) }
     }
     case 'instructor_conflict': {
       const other = classes.find((x) => x.cellKey === issue.suggestions[0])
@@ -62,7 +69,7 @@ export function questionFor(issue: AnyIssue, page: ExtractedPage, classes: Match
     case 'legend_not_in_grid':
       return { parts: [b(section), p(': '), b(subj), p(' is listed but has no class in the timetable, so nothing will be booked for it. Keep it that way?')], actions: [{ kind: 'keep', label: 'Yes, keep it' }] }
     case 'section_overlap':
-      return { parts: [...lead, p('this section already has '), b(v), p(' at the same time. Move one to another room, or keep it?')], actions: [{ kind: 'room', label: 'Move to a room' }, keep] }
+      return { parts: [...lead, p('this section already has '), b(v), p(' at the same time. Move one to another room, or keep it?')], actions: [{ kind: 'room', label: 'Move to a room' }, keep], movable: movables(c, classes.find((x) => x.cellKey === issue.suggestions[0])) }
     case 'over_capacity':
       return { parts: [b(section), p(' has '), b(`${v} students`), p(', but '), b(issue.suggestions.join(', ')), p(issue.suggestions.length === 1 ? ' holds ' : ' hold '), b(issue.message.split(' ').pop() ?? ''), p('. Pick a bigger room for those classes, or keep it?')], actions: [{ kind: 'room', label: 'Pick a bigger room' }, keep] }
     default:

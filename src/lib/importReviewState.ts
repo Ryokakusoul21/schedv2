@@ -6,7 +6,7 @@ import { checkImport, type RoomCap } from './importCheck.ts'
 import { importNorm } from './importMatch.ts'
 
 export type AnyIssue = Issue | CheckIssue
-export type Choice = { type: 'suggestion'; value: string } | { type: 'room'; roomId: string } | { type: 'keep' }
+export type Choice = { type: 'suggestion'; value: string } | { type: 'room'; roomId: string; cellKey?: string } | { type: 'keep' }
 export type Answer = {
   key: string; cell_key: string; field: string; code: string; status: 'resolved' | 'dismissed'; label: string
   resolution: Record<string, unknown>; alias?: { kind: 'room' | 'subject' | 'instructor'; alias: string; target: string }
@@ -32,10 +32,10 @@ export function applyAnswer(classes: MatchedClass[], issue: AnyIssue, choice: Ch
     const small = issue.code === 'over_capacity' ? new Set(issue.suggestions) : null
     const next = classes.map((c) => {
       if (small) return c.page === page && c.roomId && small.has(rooms.find((r) => r.id === c.roomId)?.code ?? '') ? { ...c, roomId: room.id } : c
-      return c.cellKey === issue.cell_key ? { ...c, roomId: room.id } : c
+      return c.cellKey === (choice.cellKey ?? issue.cell_key) ? { ...c, roomId: room.id } : c
     })
     const learn = ['room_unknown', 'room_ambiguous'].includes(issue.code) && issue.extracted_value
-    return { classes: next, answer: { ...base, status: 'resolved', label: room.code, resolution: { room: room.code }, ...(learn ? { alias: { kind: 'room' as const, alias: issue.extracted_value, target: room.id } } : {}) } }
+    return { classes: next, answer: { ...base, status: 'resolved', label: room.code, resolution: { room: room.code, ...(choice.cellKey ? { moved: choice.cellKey } : {}) }, ...(learn ? { alias: { kind: 'room' as const, alias: issue.extracted_value, target: room.id } } : {}) } }
   }
   // Only name and subject questions take a suggestion (a clash, for example, cannot be answered with a name).
   if (!SUGGESTABLE.has(issue.code) || !choice.value.trim()) throw new Error('That answer does not fit this question')
