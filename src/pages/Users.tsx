@@ -75,9 +75,9 @@ function UserEditor({ p, isSelf, onClose, onSent }: { p: AdminUser; isSelf: bool
       {!isSelf && (
         <div className="space-y-2 border-t border-line pt-3">
           <div className="text-sm font-medium">Forgot their password?</div>
-          <p className="text-xs text-ink-soft">Emails a link to choose a new password. It works once and expires in 30 minutes.</p>
+          <p className="text-xs text-ink-soft">Emails a temporary password. It expires in 24 hours and must be replaced at sign-in.</p>
           <FormError error={reset.error} />
-          <ConfirmButton label="Send a reset link" confirmLabel="Tap again to confirm" disabled={reset.isPending}
+          <ConfirmButton label="Send a temporary password" confirmLabel="Tap again to confirm" disabled={reset.isPending}
             onConfirm={() => reset.mutate(p.id, { onSuccess: (r) => { onSent({ name: p.full_name, emailedTo: r.emailed ? r.email : undefined, emailStatus: r.email_status, emailReason: r.email_reason }); onClose() } })} />
         </div>
       )}
@@ -108,7 +108,7 @@ function CreateUserForm({ onDone, onCreated }: { onDone: () => void; onCreated: 
           <Field label="Given name"><input required maxLength={60} autoComplete="given-name" value={givenName} onChange={(e) => setGivenName(e.target.value)} className={inputCls} /></Field>
           <Field label="Middle initial" hint="Optional"><input maxLength={2} aria-label="Middle initial (optional)" value={middleInitial} onChange={(e) => setMiddleInitial(e.target.value)} className={inputCls} /></Field>
         </div>
-        <Field label="School email" hint="Used to sign in. A link to set the password is emailed here.">
+        <Field label="School email" hint="Used to sign in. A temporary password is emailed here.">
           <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
         </Field>
         <Field label="Department">
@@ -195,7 +195,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
     {results && <>
       <p className="text-sm font-semibold">{results.filter(r=>!r.error).length} accounts created · {results.filter(r=>r.emailStatus==='success').length} delivered · {results.filter(r=>r.emailStatus==='pending').length} pending · {results.filter(r=>r.emailStatus==='declined').length} declined</p>
       <div className="max-h-56 overflow-auto rounded-xl border border-line">{[...new Set(results.map(r=>r.row.department))].map(dept=><section key={dept}><h4 className="bg-surface-muted px-3 py-2 text-sm font-semibold">{dept}</h4>{results.filter(r=>r.row.department===dept).map((r,i)=><p key={r.row.email+i} className="px-3 py-2 text-sm">{r.row.name} · {r.error || r.emailStatus}{r.error && <span className="text-danger"> · {r.error}</span>}</p>)}</section>)}</div>
-      <p className="text-xs text-ink-soft">Each person was emailed a link to set their own password.</p>
+      <p className="text-xs text-ink-soft">Each person was emailed a temporary password that expires in 24 hours.</p>
       <Button className="w-full" onClick={onClose}>Done</Button>
     </>}
   </Card>

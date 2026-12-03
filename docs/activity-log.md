@@ -136,3 +136,4 @@ Added a Duplicate action for selected non-room plan objects, including structure
 ## 2026-12-02 · Password links
 
 Replaced temporary passwords and the Supabase recovery session with single-use emailed links: migration 0032, `_shared/passwordReset.ts`, three Vercel routes, Forgot password and Reset password pages, Users page notice, tests. Not committed or deployed.
+- 2026-12-03: Super Administrator and bulk import now email a temporary password (api/send-temp-password, migration 0033, auth tests 42/42).

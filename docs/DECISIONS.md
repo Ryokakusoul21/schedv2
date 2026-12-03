@@ -493,3 +493,7 @@ Approved by the user ("go"). The schedule review lists every open question in th
 ## 2026-12-02: Import review as decisions
 
 Approved by the user ("go"). Supersedes the question list from earlier the same day. Identical questions are one card with the affected classes listed under it, and the review counts decisions (for example 6) beside classes (for example 63). Layout: questions are the main column; the PDF and imported pages are one side preview with an In the PDF / Imported switch (a Preview tab on phones). The section chips became a Section dropdown with a By problem / By section switch. Each grouped card has "It's different for some classes" for per-class answers. Bulk answers show a banner with Undo.
+
+## 2026-12-03: Temporary password by email
+
+Approved by the user (option 2). Supersedes the 2026-12-02 rule that no password is ever emailed, for admin actions only. New accounts, bulk import and the Super Administrator's "Send a temporary password" button call `/api/send-temp-password`: it sets a random password, flags `must_change_password`, records a 24 hour expiry (`temp_password_expires_at`, migration 0033), ends old sessions and emails it. Never shown on screen or returned to the browser (my defaults, not objected to). After 24 hours `change-password` refuses it. Forgot password keeps the single-use link. Removed: `/api/send-reset-link`. Needs migration 0033 applied and `change-password` redeployed.

@@ -1,7 +1,7 @@
 // Account handlers (create user, change password, activate/deactivate). Password resets live in passwordReset.ts.
 // Framework-free: each handler takes its dependencies as arguments so every refusal path can be tested with fakes.
-// Server-side only. Passwords are never stored by us and never logged. A new account gets a random password nobody sees;
-// the person sets their own through an emailed link.
+// Server-side only. Passwords are never stored by us and never logged. A temporary password is emailed to the person and
+// never returned to the browser; it works for 24 hours and must be replaced at first sign-in.
 import { z } from 'zod'
 import { generateTempPassword, validateNewPassword } from './password.ts'
 
@@ -17,6 +17,8 @@ export interface ChangeDeps {
   user: { id: string; email: string }
   rateOk(): Promise<boolean>
   verifyPassword(email: string, password: string): Promise<boolean>
+  /** True when the emailed temporary password is past its 24 hours. */
+  tempExpired?(userId: string): Promise<boolean>
   setPassword(userId: string, password: string): Promise<void>
   clearMustChange(userId: string): Promise<void>
   logEvent(action: string): Promise<void>
@@ -28,6 +30,7 @@ export async function handleChangePassword(body: unknown, d: ChangeDeps): Promis
   if (!(await d.rateOk())) return reply(429, { code: 'rate_limited', error: 'Too many attempts. Please wait a minute and try again.' })
   // Proving the current password stops a stolen session from silently taking over the account.
   if (!(await d.verifyPassword(d.user.email, b.data.current_password))) return reply(403, { code: 'wrong_current', error: 'Your current password is not correct.' })
+  if (await d.tempExpired?.(d.user.id)) return reply(403, { code: 'temp_expired', error: 'This temporary password has expired. Ask the Super Administrator to send a new one.' })
   const why = validateNewPassword(b.data.new_password, { email: d.user.email, current: b.data.current_password })
   if (why) return reply(400, { code: 'weak_password', error: why })
   await d.setPassword(d.user.id, b.data.new_password)
@@ -61,7 +64,7 @@ export async function handleCreateUser(body: unknown, d: CreateDeps): Promise<Re
   const email = b.success ? b.data.email.trim().toLowerCase() : ''
   const name = b.success ? b.data.full_name.trim() : ''
   if (!b.success || !EMAIL.test(email) || name.length < 2 || name.length > 120) return reply(400, { code: 'bad_request', error: 'Enter a valid name, email and roles.' })
-  const temp = (d.tempPassword ?? generateTempPassword)() // random and never shown: the person sets their own by link
+  const temp = (d.tempPassword ?? generateTempPassword)() // random and never shown: replaced by the emailed temporary password right after
   const created = await d.createAuthUser(email, temp)
   if ('error' in created) return reply(409, { code: created.error, error: created.error === 'exists' ? 'An account with that email already exists.' : 'Could not create the account.' })
   const roles = [...new Set(b.data.roles)]
@@ -71,6 +74,41 @@ export async function handleCreateUser(body: unknown, d: CreateDeps): Promise<Re
     return reply(409, { code: 'profile_failed', error: 'Could not set up the account.' })
   }
   return reply(200, { id: created.id })
+}
+
+// ---------------- admin: email a temporary password (new account or reset) ----------------
+export const TEMP_PASSWORD_HOURS = 24
+const TempBody = z.object({ profile_id: z.string().uuid() })
+
+export interface TempDeps {
+  caller: { id: string }
+  callerIsAdmin(): Promise<boolean>
+  findTarget(id: string): Promise<{ id: string; full_name: string; email: string } | null>
+  setPassword(userId: string, password: string): Promise<void>
+  /** Flags the account to change its password and records when the temporary one stops working. */
+  markTemporary(userId: string, expiresAt: Date): Promise<void>
+  revokeSessions(userId: string): Promise<void>
+  send(to: { email: string; name: string }, password: string, hours: number): Promise<void>
+  tempPassword?: () => string
+  now?: () => Date
+}
+
+/** Sets a random temporary password and emails it. The password is never returned to the caller. */
+export async function handleSendTempPassword(body: unknown, d: TempDeps): Promise<Reply & { sent?: boolean }> {
+  if (!(await d.callerIsAdmin())) return FORBIDDEN_ADMIN
+  const b = TempBody.safeParse(body)
+  if (!b.success) return reply(400, { code: 'bad_request', error: 'Choose a user.' })
+  if (b.data.profile_id === d.caller.id) return reply(400, { code: 'self', error: 'You can’t send a temporary password to your own account.' })
+  const target = await d.findTarget(b.data.profile_id)
+  if (!target) return reply(404, { code: 'not_found', error: 'That account is not active.' })
+  const temp = (d.tempPassword ?? generateTempPassword)()
+  await d.setPassword(target.id, temp)
+  await d.markTemporary(target.id, new Date((d.now?.() ?? new Date()).getTime() + TEMP_PASSWORD_HOURS * 3_600_000))
+  await d.revokeSessions(target.id).catch(() => undefined)
+  try { await d.send({ email: target.email, name: target.full_name }, temp, TEMP_PASSWORD_HOURS) } catch (e) {
+    return { ...reply(200, { emailed: false, email_status: 'declined', reason: (e as { code?: string }).code ?? 'mail_failed' }), sent: false }
+  }
+  return { ...reply(200, { emailed: true, email_status: 'pending', email: target.email }), sent: true }
 }
 
 // ---------------- admin: activate / deactivate (also blocks the login itself) ----------------

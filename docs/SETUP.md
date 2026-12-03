@@ -40,7 +40,7 @@ Use the CLI migration history for staging. The full sequence creates the no-doub
 Authentication includes **Sign in**, **Forgot password**, **Reset password** (opened from the emailed link) and **Change password**. Accounts are created by an administrator. Nobody ever sees or receives a password: every set or reset goes through a single-use link (30 minutes for a forgotten password, 24 hours for a new account). Links are stored only as a SHA-256 hash in `password_reset_tokens` (migration 0032). There is no registration.
 1. An **admin** opens **Users -> Add user**. The app creates the account with a random password nobody sees and emails the person a link to set their own.
 2. The person opens the link, chooses a password, and signs in. Until then the account shows **Not set up yet**.
-3. People who forget their password use **Forgot password?** on the sign-in screen. An admin can also open their row and choose **Send a reset link**.
+3. People who forget their password use **Forgot password?** on the sign-in screen. An admin can also open their row and choose **Send a temporary password**.
 4. Deactivating a user also blocks their login.
 
 **Test account:** to try every screen with one login, create `superadmin@gsct.com` in the dashboard (any password you choose, *Auto Confirm User*), run `supabase/seed.sql` then `supabase/dev-superadmin.sql`, and sign in on the normal Sign in page. Use the workspace switcher in the top bar. **Delete this account before real use.**
@@ -59,7 +59,7 @@ npx supabase secrets set SCHOOL_LAT=<lat> SCHOOL_LNG=<lng> SCHOOL_RADIUS_M=150 S
 # AI features:
 npx supabase secrets set GEMINI_API_KEY=<key>
 # All application email is sent by Vercel API routes, not Supabase Functions.
-# Link emails and the link pages use the Vercel routes request-password-reset, complete-password-reset and send-reset-link. They need server-only SUPABASE_SERVICE_ROLE_KEY and VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY in Vercel, plus
+# Link emails and the link pages use the Vercel routes request-password-reset, complete-password-reset and send-temp-password. They need server-only SUPABASE_SERVICE_ROLE_KEY and VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY in Vercel, plus
 # SMTP defaults to smtp.gmail.com:465; SMTP_USER (full Workspace mailbox) and SMTP_PASSWORD (its Google App Password)
 # provide authentication. SMTP_HOST and SMTP_PORT can override those defaults.
 # Set EMAIL_FROM (same verified mailbox). APP_URL is the site address put in every link (falls back to Vercel's production domain); set it to the public address. SMTP auth is used when both

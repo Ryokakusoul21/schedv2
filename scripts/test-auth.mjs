@@ -203,6 +203,39 @@ await test('create user: if the profile cannot be written the new login is delet
 })
 await test('create user: a user with no roles (awaiting assignment) is allowed', async () => { assert.equal((await create({ ...good, roles: [] })).r.status, 200) })
 
+// ============================ admin: email a temporary password ============================
+const tempDeps = (over = {}) => {
+  const calls = []
+  return { calls, d: { caller: { id: ADMIN }, callerIsAdmin: async () => true, findTarget: async (id) => ({ id, full_name: 'Jane Cruz', email: 'jane@school.edu' }), setPassword: async (id, pw) => { calls.push(['set', id, pw]) },
+    markTemporary: async (id, at) => { calls.push(['mark', id, at.toISOString()]) }, revokeSessions: async (id) => { calls.push(['revoke', id]) }, send: async (to, pw, h) => { calls.push(['send', to.email, pw, h]) },
+    tempPassword: () => 'Tmp-Fixed-77!zK', now: () => new Date('2026-12-03T00:00:00Z'), ...over } }
+}
+const sendTemp = (body, over) => { const x = tempDeps(over); return C.handleSendTempPassword(body, x.d).then((r) => ({ r, calls: x.calls })) }
+
+await test('temp password: sets it, flags the account with a 24 hour expiry, ends old sessions, emails it, and never returns it', async () => {
+  const { r, calls } = await sendTemp({ profile_id: UUID })
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { emailed: true, email_status: 'pending', email: 'jane@school.edu' })
+  assert.ok(!JSON.stringify(r).includes('Tmp-Fixed'))
+  assert.deepEqual(calls.map((c) => c[0]), ['set', 'mark', 'revoke', 'send']); assert.equal(calls[1][2], '2026-12-04T00:00:00.000Z'); assert.deepEqual(calls[3], ['send', 'jane@school.edu', 'Tmp-Fixed-77!zK', 24])
+})
+await test('temp password: refused for non-admins, yourself, bad input and inactive accounts; nothing is touched', async () => {
+  assert.equal((await sendTemp({ profile_id: UUID }, { callerIsAdmin: async () => false })).r.status, 403)
+  assert.equal((await sendTemp({ profile_id: ADMIN })).r.status, 400)
+  assert.equal((await sendTemp({ profile_id: 'x' })).r.status, 400)
+  const { r, calls } = await sendTemp({ profile_id: UUID }, { findTarget: async () => null }); assert.equal(r.status, 404); assert.deepEqual(calls, [])
+})
+await test('temp password: a mail failure is reported as not emailed (the admin can send again)', async () => {
+  const { r } = await sendTemp({ profile_id: UUID }, { send: async () => { throw Object.assign(new Error('x'), { code: 'EAUTH' }) } })
+  assert.equal(r.status, 200); assert.deepEqual(r.body, { emailed: false, email_status: 'declined', reason: 'EAUTH' })
+})
+await test('change password: an expired temporary password is refused before any change', async () => {
+  const { r, calls } = await change('Temp-Pass-9x!Q', 'river-Lamp-4821', { tempExpired: async () => true }); assert.equal(r.status, 403); assert.equal(r.body.code, 'temp_expired'); assert.deepEqual(calls, [])
+})
+await test('temp password email: shows the password once, escapes the name, states the 24 hours', () => {
+  const m = T.tempPasswordEmail((k) => (k === 'APP_URL' ? 'https://app.example.edu' : undefined), { name: 'Jane <b>' }, 'Tmp-Fixed-77!zK', 24)
+  assert.match(m.text, /Tmp-Fixed-77!zK/); assert.match(m.html, /expires in 24 hours/); assert.ok(!m.html.includes('<b>')); assert.match(m.text, /https:\/\/app\.example\.edu/)
+})
+
 // ============================ admin: set active ============================
 const activeDeps = (over = {}) => {
   const calls = []

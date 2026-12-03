@@ -48,6 +48,28 @@ ${INSTITUTION}. This is an automated message. Please do not reply.`,
   }
 }
 
+/** The temporary password an administrator sent. It expires and must be replaced at first sign-in. */
+export function tempPasswordEmail(env: Env, to: { name: string }, password: string, hours: number): Email {
+  const link = linkOf(env)
+  const note = `It expires in ${hours} hours. You will be asked to choose your own password when you sign in.`
+  const ignore = 'If you were not expecting this email, tell the system administrator.'
+  return {
+    subject: `Your ${SENDER_NAME} temporary password`,
+    html: `<h2>Your temporary password</h2><p>Hello ${esc(to.name)},</p><p>An administrator set up your account at ${INSTITUTION}. Sign in with this temporary password:</p><p style="font-family:monospace;font-size:18px;background:#F1F5F9;padding:12px 16px;border-radius:8px;display:inline-block">${esc(password)}</p>${link ? `<p><a href="${esc(link)}">Sign in</a></p>` : ''}<p>${note}</p><p>${ignore}</p><p style="color:#64748B;font-size:12px">${INSTITUTION}. This is an automated message. Please do not reply.</p>`,
+    text: `Hello ${to.name},
+
+An administrator set up your account at ${INSTITUTION}. Sign in with this temporary password:
+
+${password}
+${link ? `\nSign in: ${link}\n` : ''}
+${note}
+
+${ignore}
+
+${INSTITUTION}. This is an automated message. Please do not reply.`,
+  }
+}
+
 /** Security notice after a person changes or recovers their own password. */
 export function passwordChangedEmail(env: Env, to: { name: string }): Email {
   const link = linkOf(env)

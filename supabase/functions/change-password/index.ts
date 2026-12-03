@@ -36,8 +36,9 @@ Deno.serve(async (req) => {
         const { error } = await probe.auth.signInWithPassword({ email, password })
         return !error
       },
+      tempExpired: async (id) => { const { data } = await service.from('profiles').select('temp_password_expires_at').eq('id', id).maybeSingle(); return !!data?.temp_password_expires_at && new Date(data.temp_password_expires_at).getTime() < Date.now() },
       setPassword: async (id, password) => { const { error } = await service.auth.admin.updateUserById(id, { password }); if (error) throw error },
-      clearMustChange: async (id) => { const { error } = await service.from('profiles').update({ must_change_password: false }).eq('id', id); if (error) throw error },
+      clearMustChange: async (id) => { const { error } = await service.from('profiles').update({ must_change_password: false, temp_password_expires_at: null }).eq('id', id); if (error) throw error },
       logEvent: async (action) => { await service.from('audit_log').insert({ actor_id: user.id, action, entity: 'profile', entity_id: user.id, detail: {} }) },
     })
     if (out.status === 200) {
