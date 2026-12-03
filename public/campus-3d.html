@@ -79,27 +79,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 6px}
 .empty{color:var(--mute);padding:10px 0}
 #bar{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mute)}
+#opt{display:none}
 #bar button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
 #bar input{width:150px;accent-color:var(--accent)}
 #bar label{display:flex;align-items:center;gap:8px;color:var(--ink)}
 #bar i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 body.mode #panel{display:none}
 @media (max-width:640px){
- #panel{top:auto;bottom:96px;left:12px;width:auto;max-height:34%}
- #left{flex-direction:row;flex-wrap:wrap;right:12px;width:auto}
- #actions{flex-direction:row;margin-bottom:0}#tabs{flex-direction:row;flex-wrap:wrap}
- #drawer{top:auto;bottom:96px;right:12px;width:auto;max-height:50%}
- #drawer.find{max-height:62%;padding:10px 12px;display:flex;flex-direction:column;overflow:hidden}
- #drawer.find .dh,#drawer.find .fld,#drawer.find .chk{flex:none}
- #drawer.find .dh{margin-bottom:4px}
- #drawer.find .dh .sub{display:none}
- #drawer.find .x{width:36px;height:36px}
- #drawer.find .fld{gap:6px;margin-bottom:4px}
- #drawer.find .fld input,#drawer.find .fld select{padding:7px 8px}
- #drawer.find .chk{margin:2px 0 6px;min-height:28px}
- #drawer.find .res{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
- body.mode #stage #left{display:none}
+ #opt{display:inline-block}
+ #bar{flex-wrap:nowrap;gap:8px;padding:6px 10px}
+ #bar span{font-size:0;display:inline-flex}#bar span i{margin-right:0}
+ body.opts #bar{flex-wrap:wrap}body.opts #bar span{font-size:12px}body.opts #bar span i{margin-right:5px}
+ #panel{top:auto;bottom:60px;left:12px;width:auto;max-height:30%;padding:10px 12px}
+ body.opts #panel{display:none}
+ #left{display:none;flex-direction:column;top:auto;bottom:60px;left:12px;right:12px;width:auto;max-height:55%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 6px 24px rgba(10,20,40,.12)}
+ body.opts #left{display:flex;bottom:96px}
+ body.opts.mode #left{display:none}
+ #actions{flex-direction:row;margin-bottom:0}#actions .act{flex:1}#tabs{flex-direction:row;flex-wrap:wrap}
+ header{padding:8px 12px 6px}header p{display:none!important}
+ #drawer{top:auto;bottom:60px;left:8px;right:8px;width:auto;max-height:none;padding:0 12px 10px;flex-direction:column;overflow:hidden}
+ #drawer.show{display:flex}
+ #drawer[data-s=half]{height:min(56%,calc(100% - 70px))}
+ #drawer[data-s=full]{height:calc(100% - 70px)}
+ #drawer[data-s=peek]{height:auto}
+ #drawer[data-s=peek]>:not(.grab):not(.dh):not(#pick):not(.chips){display:none}
+ #drawer .grab{display:block;flex:none;height:22px;position:relative;cursor:grab;touch-action:none;order:0}
+ .grab::after{content:"";position:absolute;left:50%;top:9px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+ #drawer .dh{flex:none;order:1;margin-bottom:6px;touch-action:none}
+ #drawer .dh .sub{margin:0!important}
+ #drawer .x{width:36px;height:36px}
+ #pick{order:2}
+ .fld{order:3;flex:none;grid-template-columns:4.5rem 1fr 1fr;gap:6px;margin-bottom:6px}
+ #drawer .fld .wide{grid-column:auto}
+ .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .fld input,.fld select{padding:8px;min-height:40px}
+ .chk{order:4;flex:none;align-self:flex-start;display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 0 6px;min-height:36px}
+ #res{order:5;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #drawer .chips{order:2;flex:none;flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px;padding-bottom:2px}
+ #drawer .chip{flex:none;min-height:34px}
+ #drawer .ftabs{order:3;display:flex;flex:none;gap:6px;margin-bottom:6px}
+ .ftabs .chip{flex:1;text-align:center}
+ .sb{order:4;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .sec{display:none}.sec.on{display:block}.sec .h3{display:none}
+ .hit{min-height:44px}
 }
+.grab,.ftabs{display:none}
+.fld .wide{grid-column:1/3}
+.trow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.trow b{font-size:13px;display:block}.trow span{color:var(--mute)}.trow em{font-style:normal;font-weight:600}
+.trow .seg{grid-column:1/3;height:4px}
 #drawer.find input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #drawer.find input[type=number]::-webkit-inner-spin-button,#drawer.find input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 *{box-sizing:border-box}
@@ -122,7 +150,7 @@ header{display:flex;align-items:center;gap:12px}
 </div><div id="tabs"></div></div>
 <div id="drawer"></div>
 <div id="panel"></div><div id="msg"></div>
-<div id="bar"><button id="dn">Switch to night</button>
+<div id="bar"><button id="opt" type="button" aria-expanded="false" aria-controls="left">Menu</button><button id="dn">Switch to night</button>
 <span><i style="background:#2bd67b"></i>Available</span><span><i style="background:#ff4d4d"></i>In use</span><span><i style="background:#ffb020"></i>Maintenance</span><span><i style="background:#8a97a8"></i>Closed to booking</span></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -351,16 +379,17 @@ function panel(){
 
 /* ---------- drawers ---------- */
 var dr=document.getElementById('drawer');
-function head(title,role){return '<div class="dh"><div><h2>'+title+'</h2><div class="sub" style="margin:0">'+role+' · live status</div></div><button class="x" data-close aria-label="Close">&#10005;</button></div>'}
+var sheet='half';function setSheet(v){sheet=v;dr.dataset.s=v}setSheet('half');
+function head(title,sub,id){return '<div class="grab" data-grab role="button" tabindex="0" aria-label="Resize panel"></div><div class="dh"><div><h2>'+title+'</h2><div class="sub"'+(id?' id="'+id+'"':'')+' style="margin:0">'+sub+'</div></div><button class="x" data-close aria-label="Close">&#10005;</button></div>'}
 function buildDrawer(){
  if(!mode){dr.className='';dr.innerHTML='';return}
  dr.className=mode==='find'?'show find':'show';
  if(mode==='find'){
-  dr.innerHTML=head('Find a room','Department head')+
-   '<div class="fld"><label>Seats needed<input id="fq" type="number" min="0" step="5" placeholder="e.g. 40"></label>'+
-   '<label>Room type<select id="ft"><option value="">Any type</option>'+TYPES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></label>'+
-   '<label style="grid-column:1/3">Building<select id="fb"><option value="">All buildings</option>'+DATA.map(function(b,i){return '<option value="'+i+'">'+esc(b.n)+'</option>'}).join('')+'</select></label></div>'+
-   '<label class="chk"><input id="fa" type="checkbox" checked> Only rooms available now</label><div id="pick"></div><div id="res" class="res"></div>';
+  dr.innerHTML=head('Find a room','','cnt')+
+   '<div class="fld"><label><span class="lb">Seats needed</span><input id="fq" type="number" min="0" step="5" placeholder="Seats"></label>'+
+   '<label><span class="lb">Room type</span><select id="ft"><option value="">Any type</option>'+TYPES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></label>'+
+   '<label class="wide"><span class="lb">Building</span><select id="fb"><option value="">All buildings</option>'+DATA.map(function(b,i){return '<option value="'+i+'">'+esc(b.n)+'</option>'}).join('')+'</select></label></div>'+
+   '<label class="chk"><input id="fa" type="checkbox" checked> Available now</label><div id="pick"></div><div id="res" class="res"></div>';
   findRes()}
  else facRes();
 }
@@ -368,7 +397,7 @@ function findRes(){
  var q=+(document.getElementById('fq').value||0),t=document.getElementById('ft').value,bf=document.getElementById('fb').value,av=document.getElementById('fa').checked;
  var l=allRooms().filter(function(o){return o.rm[4]>=q&&(!t||o.rm[1]===t)&&(bf===''||o.b===+bf)&&(!av||o.s==='ok')});
  l.sort(function(a,b){return a.rm[4]-b.rm[4]});
- var h='<div class="sub" style="margin:0 0 2px">'+l.length+' room'+(l.length===1?'':'s')+' match'+(l.length>40?' (first 40 shown)':'')+', best fit first</div>';
+ var h='<div class="sub" style="margin:0 0 2px">best fit first'+(l.length>40?' · first 40 shown':'')+'</div>',cn=document.getElementById('cnt');if(cn)cn.textContent=l.length+' room'+(l.length===1?'':'s')+' match';
  if(!l.length)h+='<div class="empty">No rooms match. Try fewer seats or another type.</div>';
  l.slice(0,40).forEach(function(o){h+='<button class="hit '+o.s+'" data-go="'+o.b+','+o.f+','+o.r+'"><div><b>'+esc(o.rm[0])+' · '+esc(o.rm[1])+'</b><span>'+esc(DATA[o.b].n)+', '+esc(DATA[o.b].f[o.f].name.toLowerCase())+' · '+o.rm[4]+' seats</span></div><em style="color:'+hex(o.s)+'">'+SC[o.s][1]+(o.s==='ok'&&o.rm[5]?' until '+esc(o.rm[5]):'')+'</em></button>'});
  document.getElementById('res').innerHTML=h;
@@ -381,23 +410,27 @@ function pickBar(){
  el.innerHTML='<div><b>'+esc(r[0])+' · '+esc(r[1])+'</b><span>'+esc(DATA[sel].n)+' · '+r[4]+' seats</span></div>'+
   (r[2]==='ok'?'<button class="bk" data-book="'+esc(r[6])+'">'+(r[7]?'Request approval':'Book this room')+'</button>':'<em style="color:'+hex(r[2])+'">'+SC[r[2]][1]+'</em>');
 }
+var ftab='types';
 function facRes(){
  var all=allRooms(),c={ok:0,busy:0,maint:0,closed:0};all.forEach(function(o){c[o.s]++});
- var h=head('Campus facilities','Registrar');
- h+='<div class="stats"><div><b>'+DATA.length+'</b><span>Buildings</span></div><div><b>'+all.length+'</b><span>Rooms</span></div><div><b>'+all.reduce(function(a,o){return a+o.rm[4]},0)+'</b><span>Total seats</span></div></div>';
- h+='<div class="h3">Highlight on campus</div><div class="chips"><button class="chip'+(fstat==='all'?' on':'')+'" data-fs="all">All '+all.length+'</button>';
+ var seats=all.reduce(function(a,o){return a+o.rm[4]},0);
+ if(ftab==='courts'&&!VEN.length)ftab='types';
+ var h=head('Campus facilities',DATA.length+' building'+(DATA.length===1?'':'s')+' · '+all.length+' rooms · '+seats+' seats');
+ h+='<div class="chips"><button class="chip'+(fstat==='all'?' on':'')+'" data-fs="all">All '+all.length+'</button>';
  ['ok','busy','maint','closed'].forEach(function(k){h+='<button class="chip'+(fstat===k?' on':'')+'" data-fs="'+k+'"><i style="background:'+hex(k)+'"></i>'+SC[k][1]+' '+c[k]+'</button>'});
- h+='</div><div class="h3">Facilities by type</div><table class="tbl"><tr><th>Type</th><th>Rooms</th><th>Seats</th><th>Free now</th></tr>';
- TYPES.forEach(function(t){var l=all.filter(function(o){return o.rm[1]===t});if(!l.length)return;
-  h+='<tr><td>'+esc(t)+'</td><td>'+l.length+'</td><td>'+l.reduce(function(a,o){return a+o.rm[4]},0)+'</td><td>'+l.filter(function(o){return o.s==='ok'}).length+'</td></tr>'});
- h+='</table><div class="h3">Buildings</div>';
+ h+='</div><div class="ftabs" role="tablist">'+[['types','Types'],['buildings','Buildings']].concat(VEN.length?[['courts','Courts']]:[]).map(function(t){return '<button class="chip'+(ftab===t[0]?' on':'')+'" role="tab" aria-selected="'+(ftab===t[0])+'" data-ft="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="sb">';
+ h+='<div class="sec'+(ftab==='types'?' on':'')+'"><div class="h3">Facilities by type</div>';
+ TYPES.forEach(function(t){var l=all.filter(function(o){return o.rm[1]===t});if(!l.length)return;var f=l.filter(function(o){return o.s==='ok'}).length;
+  h+='<div class="trow"><div><b>'+esc(t)+'</b><span>'+l.length+' rooms · '+l.reduce(function(a,o){return a+o.rm[4]},0)+' seats</span></div><em style="color:'+hex('ok')+'">'+f+' free</em><div class="seg"><u style="width:'+f/l.length*100+'%;background:'+hex('ok')+'"></u></div></div>'});
+ h+='</div><div class="sec'+(ftab==='buildings'?' on':'')+'"><div class="h3">Buildings</div>';
  DATA.forEach(function(b,i){var l=all.filter(function(o){return o.b===i}),k={ok:0,busy:0,maint:0,closed:0};l.forEach(function(o){k[o.s]++});
   h+='<button class="brow'+(i===sel?' on':'')+'" data-b="'+i+'"><div><b>'+esc(b.n)+'</b><span>'+b.f.length+' floor'+(b.f.length===1?'':'s')+' · '+l.length+' rooms</span></div><div class="seg">'+
    ['ok','busy','maint','closed'].map(function(s){return '<u style="width:'+(l.length?k[s]/l.length*100:0)+'%;background:'+hex(s)+'"></u>'}).join('')+'</div></button>'});
- if(VEN.length){h+='<div class="h3">Courts and stages</div>';VEN.forEach(function(k,i){h+='<button class="brow'+(i===selV?' on':'')+'" data-v="'+i+'"><div><b>'+esc(k.name)+'</b><span style="color:'+hex(k.s)+'">'+esc(k.status)+'</span></div></button>'})}
- dr.innerHTML=h;
+ h+='</div>';
+ if(VEN.length){h+='<div class="sec'+(ftab==='courts'?' on':'')+'"><div class="h3">Courts and stages</div>';VEN.forEach(function(k,i){h+='<button class="brow'+(i===selV?' on':'')+'" data-v="'+i+'"><div><b>'+esc(k.name)+'</b><span style="color:'+hex(k.s)+'">'+esc(k.status)+'</span></div></button>'});h+='</div>'}
+ dr.innerHTML=h+'</div>';
 }
-function setMode(m){mode=m;fstat='all';
+function setMode(m){mode=m;fstat='all';if(m)setSheet('half');
  document.body.classList.toggle('mode',!!m);document.getElementById('left').classList.toggle('hide',!!m&&matchMedia('(max-width:640px)').matches);buildDrawer();upd()}
 function all(){upd();panel();if(mode==='fac')facRes();else if(mode==='find'&&document.getElementById('res')){findRes();pickBar()}}
 
@@ -418,22 +451,37 @@ function setData(c){
 /* ---------- interaction ---------- */
 function fly(b,f,r){selV=-1;sel=b;selF=f;selR=r;goal={x:DATA[b].px,z:DATA[b].pz};radGoal=r>=0?12:15}
 document.getElementById('wrap').addEventListener('click',function(e){
- var el=e.target.closest('[data-mode],[data-close],[data-book],[data-go],[data-fs],[data-v],[data-b],[data-f],[data-r]');if(!el)return;
+ var el=e.target.closest('[data-mode],[data-close],[data-book],[data-go],[data-fs],[data-ft],[data-v],[data-b],[data-f],[data-r]');if(!el)return;
  var d=el.dataset;
  if(d.mode!==undefined){setMode(mode===d.mode?null:d.mode);all();return}
  if(d.close!==undefined){setMode(null);all();return}
  if(d.book!==undefined){if(parent!==window)parent.postMessage({type:'campus-book',roomId:d.book},location.origin);return}
+ if(mode&&el.closest('#drawer')&&(d.go!==undefined||d.v!==undefined||d.b!==undefined))setSheet('peek');
  if(d.go!==undefined){var a=d.go.split(',').map(Number);fly(a[0],a[1],a[2]);all();return}
+ if(d.ft!==undefined){ftab=d.ft;all();return}
  if(d.fs!==undefined){fstat=d.fs;all();return}
  if(d.v!==undefined){selV=+d.v;sel=selF=selR=-1;goal={x:VP.x,z:VP.z};radGoal=15}
  else if(d.b!==undefined){selV=-1;sel=+d.b;selF=-1;selR=-1;goal=sel<0?{x:ALLX,z:0}:{x:DATA[sel].px,z:DATA[sel].pz};radGoal=sel<0?RADALL:15}
  else if(d.f!==undefined){selF=+d.f;selR=-1}
  else selR=+d.r;
  all()});
+(function(){var y0=null,order=['peek','half','full'];
+ function step(n){setSheet(order[Math.max(0,Math.min(2,order.indexOf(sheet)+n))])}
+ function cycle(){setSheet(sheet==='peek'?'half':sheet==='half'?'full':'peek')}
+ dr.addEventListener('pointerdown',function(e){if(e.target.closest('.grab,.dh')&&!e.target.closest('[data-close]'))y0=e.clientY});
+ dr.addEventListener('pointerup',function(e){if(y0===null)return;var dy=e.clientY-y0;y0=null;
+  if(dy<-30)step(1);else if(dy>30)step(-1);else if(e.target.closest('.grab'))cycle()});
+ dr.addEventListener('pointercancel',function(){y0=null});
+ dr.addEventListener('keydown',function(e){if(e.target.closest('.grab')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cycle()}})})();
 dr.addEventListener('input',function(e){if(mode==='find'&&e.target.closest('.fld,.chk'))findRes()});
 document.getElementById('cs').onchange=function(e){useCampus(+e.target.value)};
 document.getElementById('back').onclick=function(){if(parent!==window)parent.postMessage({type:'campus-back'},location.origin);else history.back()};
 document.getElementById('dn').onclick=function(){night=!night;all()};
+/* Phones: the places, actions and legend labels sit behind one Menu button so the scene stays visible. */
+(function(){var o=document.getElementById('opt');function set(v){document.body.classList.toggle('opts',v);o.setAttribute('aria-expanded',v)}
+ o.onclick=function(){if(mode){setMode(null);all();set(true);return}set(!document.body.classList.contains('opts'))};
+ ['tabs','actions'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){if(e.target.closest('button'))set(false)})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
 
 var th=.5,ph=1.05,rad=26,radGoal=26,tgt={x:0,z:0},goal={x:0,z:0},drag=null,moved=0;
 cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});

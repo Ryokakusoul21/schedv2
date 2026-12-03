@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useRoomsNow } from '../hooks/useData'
 import { useVenues } from '../hooks/useVenues'
@@ -32,6 +32,16 @@ export default function Campus3D() {
   const [bookId, setBookId] = useState('')
   const [when, setWhen] = useState(defaultWindow)
   const [saving, setSaving] = useState(false)
+  // On wide screens the scene fills everything under the top bar, to the bottom edge, with no empty strip.
+  const [fill, setFill] = useState<number | undefined>()
+  useLayoutEffect(() => {
+    const size = () => {
+      const el = frame.current
+      setFill(el && matchMedia('(min-width: 1024px)').matches ? Math.max(520, Math.round(innerHeight - (el.getBoundingClientRect().top + scrollY))) : undefined)
+    }
+    size(); addEventListener('resize', size)
+    return () => removeEventListener('resize', size)
+  }, [])
   const buildings = useBuildings(), floors = useFloors(), rooms = useRoomList(), now = useRoomsNow(), venues = useVenues()
 
   const campuses = useMemo(() => {
@@ -87,7 +97,8 @@ export default function Campus3D() {
 
   return <>
     <iframe ref={frame} key={mode} title="3D campus view" src={`/campus-3d.html?mode=${mode}`}
-      className="block h-[calc(100dvh-9rem)] min-h-[520px] w-full rounded-xl border border-line bg-surface" />
+      style={fill ? { height: fill } : undefined}
+      className="block h-[calc(100dvh-9rem)] min-h-[520px] w-full rounded-xl border border-line bg-surface lg:-mb-8" />
     {room && building && <Dialog title="Reserve a room" onClose={closeBook} closeDisabled={saving}>
       <div className="space-y-3">
         <div className="grid grid-cols-3 gap-2">
