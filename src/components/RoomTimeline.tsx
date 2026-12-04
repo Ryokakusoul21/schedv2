@@ -18,6 +18,7 @@ interface TimelineScope {
   onViewChange: (view: 'day' | 'week') => void
   onDateChange: (date: string) => void
   onInspect: (id: string, block?: Busy) => void
+  onInspectBlock?: (block: Busy) => void
 }
 
 const PHONE = '(max-width: 640px)'
@@ -69,6 +70,7 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
   const shown = scope ? pool.filter(r => scope.roomIds.has(r.id)) : pool.filter((r) => (!building || r.building === building) && (!seats || r.capacity >= Number(seats))
     && (!freeNow || (date === today && isFree(r, nowMin, nowMin + STEP))))
   const selection = sel && shown.some(r => r.id === sel.room.id && isFree(r, sel.from, sel.to)) ? sel : null
+  const single = !!scope && shown.length === 1
   const buildings = [...new Set(rooms.map((r) => r.building))]
   const hours = Array.from({ length: Math.floor(span / 60) + 1 }, (_, i) => dayFrom + i * 60).filter((m) => m <= dayTo)
 
@@ -132,11 +134,11 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
       : q.isError ? <ErrorState message={/room_day/.test((q.error as Error).message) ? 'Database update needed: apply migration 0016_room_day.sql.' : (q.error as Error).message} onRetry={() => q.refetch()} />
       : !shown.length ? <div className="rt-empty"><DoorOpen size={20} aria-hidden="true" /><p>No rooms match</p></div>
       : view === 'week' ? <WeekGrid weekStart={mondayOf(date)} rooms={shown} today={today} phone={phone} showRoomNames={!!scope} onOpenDay={(d) => { setDate(d); setView('day'); setSel(null) }} />
-      : phone ? <RoomCards rooms={shown} busy={busy} nowMin={nowMin} want={want} sel={selection} onSelect={setSel} onInspect={scope?.onInspect} />
+      : phone ? <RoomCards rooms={shown} busy={busy} nowMin={nowMin} want={want} sel={selection} onSelect={setSel} onInspect={scope?.onInspect} onInspectBlock={scope?.onInspectBlock} single={single} />
       : <div className="rt-scroll">
         <div className="rt-grid" role="grid" aria-label={`Rooms on ${longDate(date)}`}>
           <div className="rt-row rt-row--head" role="row">
-            <span className="rt-room" role="columnheader">Room <small>{shown.length}</small></span>
+            <span className="rt-room" role="columnheader">{single ? '' : <>Room <small>{shown.length}</small></>}</span>
             <div className="rt-track rt-axis" aria-hidden="true">{hours.map((m) => <span key={m} style={{ left: pct(m) }}>{label(m)}</span>)}</div>
           </div>
           {shown.map((r) => {
@@ -145,7 +147,7 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
             return <div key={r.id} className={cx('rt-row', !r.available && 'is-off')} role="row">
               <div className="rt-room" role="rowheader">
                 {scope ? <button type="button" className="rt-inspect-room" onClick={() => scope.onInspect(r.id)}><strong>{r.code}</strong><span className="rt-room-name" title={r.name}>{roomDisplayName(r)}</span></button> : <><strong>{r.code}</strong><span className="rt-room-name" title={r.name}>{r.name}</span></>}
-                <small>{r.capacity} seats · {scope ? roomTypeLabel(r.room_type) : r.building_code || r.building}{!r.available ? ' · Unavailable' : r.needs_approval ? ' · Needs approval' : ''}</small>
+                {!single && <small>{r.capacity} seats · {scope ? roomTypeLabel(r.room_type) : r.building_code || r.building}{!r.available ? ' · Unavailable' : r.needs_approval ? ' · Needs approval' : ''}</small>}
               </div>
               <div className="rt-track" role="gridcell" aria-label={`${r.code} free times`} onPointerDown={(e) => down(r, e)} onPointerMove={move} onPointerUp={() => { drag.current = null }}>
                 {hours.map((m) => <span key={m} className="rt-line" style={{ left: pct(m) }} aria-hidden="true" />)}
@@ -173,15 +175,15 @@ export function RoomTimeline({ onPick, focus, onClearFocus, scope }: { onPick: (
       </div>}
 
     {selection && <div className="rt-pick" role="status">
-      <span><strong>{selection.room.code}</strong> {scope ? roomDisplayName(selection.room) : selection.room.name} · {label(selection.from)} – {label(selection.to)}</span>
-      <span className={cx('book-tag', selection.room.needs_approval ? 'is-approval' : 'is-instant')}>{selection.room.needs_approval ? 'Needs approval' : 'Instant'}</span>
+      <span>{!single && <><strong>{selection.room.code}</strong> {scope ? roomDisplayName(selection.room) : selection.room.name} · </>}{label(selection.from)} – {label(selection.to)}</span>
+      {!single && <span className={cx('book-tag', selection.room.needs_approval ? 'is-approval' : 'is-instant')}>{selection.room.needs_approval ? 'Needs approval' : 'Instant'}</span>}
       <span className="rt-pick-actions">
         <button type="button" className="rt-link" onClick={() => setSel(null)}>Clear</button>
         <Button onClick={() => onPick({ roomId: selection.room.id, date, start: toHhmm(selection.from), end: toHhmm(selection.to), needsApproval: selection.room.needs_approval, extras: focus?.date === date && rank.has(selection.room.id) ? focus.extras : undefined })}>Continue</Button>
       </span>
     </div>}
 
-    {view === 'day' && !!shown.length && <p className="rt-legend" aria-hidden="true">
+    {view === 'day' && !!shown.length && !(single && phone) && <p className="rt-legend" aria-hidden="true">
       <span className="is-class">Class</span><span className="is-event">Event</span><span className="is-adhoc">Booked</span><span className="is-mine">Yours</span><span className="is-pending">Pending approval</span>
       <span className="rt-hint">{phone ? 'Tap a free time' : 'Click or drag a free time'}</span></p>}
   </section>

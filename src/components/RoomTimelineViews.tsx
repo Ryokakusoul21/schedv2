@@ -55,7 +55,7 @@ export function WeekGrid({ weekStart, rooms, today, phone, showRoomNames = false
 }
 
 /** Phone layout: one card per room with a full-width day strip and tappable free-time chips. */
-export function RoomCards({ rooms, busy, nowMin, want, sel, onSelect, onInspect }: { rooms: DayRoom[]; busy: Map<string, Busy[]>; nowMin: number; want: { from: number; to: number } | null; sel: Sel; onSelect: (s: Sel) => void; onInspect?: (id: string) => void }) {
+export function RoomCards({ rooms, busy, nowMin, want, sel, onSelect, onInspect, onInspectBlock, single }: { single?: boolean; rooms: DayRoom[]; busy: Map<string, Busy[]>; nowMin: number; want: { from: number; to: number } | null; sel: Sel; onSelect: (s: Sel) => void; onInspect?: (id: string) => void; onInspectBlock?: (block: Busy) => void }) {
   return <ul className="rt-cards">{rooms.map((r) => {
     const open = toMin(r.opens_at), close = toMin(r.closes_at), span = close - open
     const at = (m: number) => `${((Math.min(Math.max(m, open), close) - open) / span) * 100}%`
@@ -63,16 +63,21 @@ export function RoomCards({ rooms, busy, nowMin, want, sel, onSelect, onInspect 
     const gaps = freeGaps(r, blocks, nowMin)
     const fits = want && gaps.some((g) => g.from <= want.from && g.to >= want.to)
     return <li key={r.id} className={cx('rt-card', !r.available && 'is-off')}>
-      <div className="rt-card-head">
+      {!single && <div className="rt-card-head">
         {onInspect ? <button type="button" className="rt-inspect-room" onClick={() => onInspect(r.id)}><strong>{r.code}</strong> {roomDisplayName(r)}</button> : <span><strong>{r.code}</strong> {r.name}</span>}
         <span className={cx('book-tag', !r.available ? 'is-off' : r.needs_approval ? 'is-approval' : 'is-instant')}>{!r.available ? 'Unavailable' : r.needs_approval ? 'Needs approval' : 'Instant'}</span>
-      </div>
-      <small className="rt-card-meta">{r.capacity} seats · {onInspect ? roomTypeLabel(r.room_type) : r.building}</small>
+      </div>}
+      {!single && <small className="rt-card-meta">{r.capacity} seats · {onInspect ? roomTypeLabel(r.room_type) : r.building}</small>}
       <div className="rt-strip" aria-hidden="true">
         {nowMin > open && <span className="rt-past" style={{ width: at(nowMin) }} />}
         {want && <span className="rt-want" style={{ left: at(want.from), width: `calc(${at(want.to)} - ${at(want.from)})` }} />}
         {blocks.map((b, i) => <span key={i} className={cx('rt-block', `is-${b.mine ? 'mine' : b.kind}`, b.status === 'pending' && 'is-pending')} style={{ left: at(b.from), width: `calc(${at(b.to)} - ${at(b.from)})` }} title={b.mine && b.title ? b.title : KIND[b.kind]} />)}
       </div>
+      {onInspectBlock && blocks.some(block => block.to > nowMin) && <div className="rt-card-bookings" aria-label="Busy times">
+        {blocks.filter(block => block.to > nowMin).map((block, i) => <button key={`${block.starts}-${i}`} type="button" onClick={() => onInspectBlock(block)}>
+          {KIND[block.kind]} Â· {label(block.from)} â€“ {label(block.to)} <span>Find another room</span>
+        </button>)}
+      </div>}
       <div className="rt-strip-axis" aria-hidden="true"><span>{label(open)}</span><span>{label(Math.round((open + close) / 120) * 60)}</span><span>{label(close)}</span></div>
       {!r.available ? null
         : !gaps.length ? <p className="rt-card-none">No free time left</p>

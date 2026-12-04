@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowDown, DownloadSimple, FileArrowUp, Plus, Users as UsersIcon } from '@phosphor-icons/react'
+import { DownloadSimple, FileArrowUp, MagnifyingGlass, PencilSimple, Plus, Users as UsersIcon, X } from '@phosphor-icons/react'
 import { useAdminUsers, useCreateUser, useDepartments, useResetPassword, useSetActive, useUpdateProfile } from '../hooks/useStaffData'
 import { useAuth } from '../lib/auth'
 import { Button, Card, EmptyState, ErrorState, SectionTitle, Skeleton, cx } from '../components/ui'
@@ -15,6 +15,8 @@ import { detectFile } from '../lib/fileKind'
 const ROLES: { v: Role; label: string }[] = [
   { v: 'faculty', label: 'Faculty' }, { v: 'dept_head', label: 'Head of Department' }, { v: 'registrar', label: 'Registrar' }, { v: 'admin', label: 'Super Administrator' },
 ]
+const ADMIN_ROLES = ROLES.filter((r) => r.v !== 'dept_head')
+const initials = (name: string) => name.split(/[s,]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || '?'
 const roleText = (r: Role[]) => (r.length ? r.map((x) => ROLES.find((y) => y.v === x)?.label ?? x).join(', ') : 'No role yet')
 type Sent = { name: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string }
 type ImportRow = { line: number; name: string; email: string; department: string; roles: Role[]; error?: string }
@@ -23,12 +25,18 @@ function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) 
   return (
     <fieldset className="grid grid-cols-2 gap-1">
       <legend className="mb-1 text-sm font-medium">Roles</legend>
-      {ROLES.map((r) => (
+      {ADMIN_ROLES.map((r) => (
         <label key={r.v} className="flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" className="h-5 w-5" checked={value.includes(r.v)} onChange={(e) => onChange(e.target.checked ? [...value, r.v] : value.filter((x) => x !== r.v))} />
           {r.label}
         </label>
       ))}
+      <div className="col-span-2 border-t border-line pt-2 text-sm">
+        <label className="flex min-h-8 items-center gap-2">
+          <input type="checkbox" className="h-5 w-5" checked={value.includes('dept_head')} disabled readOnly />
+          Head of Department <span className="text-ink-soft">(assigned by Registrar)</span>
+        </label>
+      </div>
     </fieldset>
   )
 }
@@ -158,7 +166,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
         const tokens = rawRoles ? rawRoles.split(/[;,|]/).map(x => x.trim()).filter(Boolean) : []
         const parsedRoles = tokens.map(x => ROLES.find(a => a.label.toLowerCase() === x.toLowerCase() || a.v === x.toLowerCase())?.v)
         const roles = rawRoles ? parsedRoles.filter((x): x is Role => !!x) : ['faculty' as Role]
-        const issues = [splitName && !last ? 'Enter a last name.' : '', splitName && !given ? 'Enter a given name.' : '', !splitName && name.length < 2 ? 'Enter a name.' : '', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email.' : '', !departments.some(d => d.name.toLowerCase() === department.toLowerCase()) ? 'Department must match a listed department.' : '', rawRoles && (roles.length === 0 || parsedRoles.some(x => !x)) ? 'Roles must match the template.' : ''].filter(Boolean)
+        const issues = [splitName && !last ? 'Enter a last name.' : '', splitName && !given ? 'Enter a given name.' : '', !splitName && name.length < 2 ? 'Enter a name.' : '', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email.' : '', !departments.some(d => d.name.toLowerCase() === department.toLowerCase()) ? 'Department must match a listed department.' : '', rawRoles && parsedRoles.includes('dept_head') ? 'Head of Department is assigned by the Registrar in Departments.' : '', rawRoles && (roles.length === 0 || parsedRoles.some(x => !x)) ? 'Roles must match the template.' : ''].filter(Boolean)
         return { line: i + 2, name, email, department, roles, error: issues.join(' ') || undefined }
       }).filter(r => r.name || r.email || r.department)
       const seen = new Set<string>()
@@ -182,7 +190,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
   return <Card className="space-y-3 p-4">
     <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">Bulk import accounts by department</h3><Button variant="ghost" className="min-h-10 px-3" onClick={onClose}>Close</Button></div>
     {!results && <>
-      <p className="text-sm text-ink-soft">Each row belongs to one department. Required: Last name, Given name, Email, Department. Middle initial and Roles are optional. CSV and .xlsx, up to 500 accounts.</p>
+      <p className="text-sm text-ink-soft">Each row belongs to one department. Required: Last name, Given name, Email, Department. Middle initial and roles are optional. Set Head of Department in Departments. CSV and .xlsx, up to 500 accounts.</p>
       <Button variant="outline" className="min-h-10" onClick={() => downloadText('staff-accounts-template.csv', template)}><DownloadSimple size={18} />Download template</Button>
       <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm font-semibold"><FileArrowUp size={20} />Choose CSV or Excel file<input className="sr-only" type="file" accept=".csv,.xlsx,.xls" onChange={e => { const f=e.target.files?.[0]; if (f) void readFile(f) }} /></label>
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
@@ -206,7 +214,8 @@ export default function Users() {
   const depts = useDepartments()
   const { profile } = useAuth()
   const [params, setParams] = useSearchParams()
-  const awaiting = params.get('filter') === 'awaiting'
+  const accessFilter = params.get('filter') ?? ''
+  const awaiting = accessFilter === 'awaiting'
   const [search, setSearch] = useState('')
   const [open, setOpen] = useState<string | null>(null)
   const adding = params.get('new') === '1'
@@ -214,15 +223,31 @@ export default function Users() {
   const [sent, setSent] = useState<Sent | null>(null)
   const [importing, setImporting] = useState(false)
   const [departmentFilter, setDepartmentFilter] = useState('')
+  const [emailFilter, setEmailFilter] = useState('')
+  const [sort, setSort] = useState('newest')
 
   const rows = useMemo(() => {
     const s = search.trim().toLowerCase()
-    return (q.data ?? []).filter((p) => (!awaiting || (p.active && p.roles.length === 0)) && (!departmentFilter || p.department_id === departmentFilter) && (!s || p.full_name.toLowerCase().includes(s) || (p.email ?? '').toLowerCase().includes(s)))
-      .sort((a,b) => Date.parse(b.created_at ?? '') - Date.parse(a.created_at ?? '')
-        || (depts.data?.find(d => d.id === a.department_id)?.name ?? '').localeCompare(depts.data?.find(d => d.id === b.department_id)?.name ?? '')
-        || a.roles.map(role => ROLES.findIndex(r => r.v === role)).sort((x,y) => x-y).join(',').localeCompare(b.roles.map(role => ROLES.findIndex(r => r.v === role)).sort((x,y) => x-y).join(','))
-        || a.full_name.localeCompare(b.full_name))
-  }, [q.data, search, awaiting, departmentFilter, depts.data])
+    const accessState = (p: AdminUser) => !p.active ? 'inactive' : !p.roles.length ? 'needs-role' : p.must_change_password ? 'not-set-up' : 'active'
+    const departmentName = (p: AdminUser) => depts.data?.find(d => d.id === p.department_id)?.name ?? 'No department'
+    const filtered = (q.data ?? []).filter((p) => {
+      const emailStatus = p.email_status ?? 'none'
+      return (!awaiting || (p.active && p.roles.length === 0))
+        && (!accessFilter || accessFilter === 'awaiting' || accessState(p) === accessFilter)
+        && (!departmentFilter || p.department_id === departmentFilter)
+        && (!emailFilter || emailStatus === emailFilter)
+        && (!s || p.full_name.toLowerCase().includes(s) || (p.email ?? '').toLowerCase().includes(s))
+    })
+    const direction = sort === 'oldest' ? -1 : 1
+    return filtered.sort((a, b) => {
+      if (sort === 'name-asc') return a.full_name.localeCompare(b.full_name)
+      if (sort === 'name-desc') return b.full_name.localeCompare(a.full_name)
+      if (sort === 'department') return departmentName(a).localeCompare(departmentName(b)) || a.full_name.localeCompare(b.full_name)
+      return direction * (Date.parse(a.created_at ?? '') - Date.parse(b.created_at ?? '')) || a.full_name.localeCompare(b.full_name)
+    })
+  }, [q.data, search, awaiting, accessFilter, departmentFilter, emailFilter, sort, depts.data])
+  const filtered = !!(search || departmentFilter || emailFilter || accessFilter)
+  const clearFilters = () => { setSearch(''); setDepartmentFilter(''); setEmailFilter(''); setParams(previous => { const next = new URLSearchParams(previous); next.delete('filter'); return next }) }
   const dName = (id: string | null) => depts.data?.find((d) => d.id === id)?.name
 
   return (
@@ -232,11 +257,19 @@ export default function Users() {
       {adding && <CreateUserForm onDone={() => setAdding(false)} onCreated={setSent} />}
       {importing && <BulkImport departments={depts.data ?? []} onClose={() => setImporting(false)} onCreated={() => void q.refetch()} />}
       <div className="staff-filterbar">
-        <input type="search" aria-label="Search users" placeholder="Search name or email" value={search} onChange={(e) => setSearch(e.target.value)} className={inputCls} />
-        <select aria-label="Filter by department" className={inputCls + ' max-w-xs'} value={departmentFilter} onChange={e=>setDepartmentFilter(e.target.value)}><option value="">All departments</option>{depts.data?.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>
-        <Button variant={awaiting ? 'solid' : 'outline'} className="shrink-0 px-3 text-sm" aria-pressed={awaiting}
-          onClick={() => setParams(awaiting ? {} : { filter: 'awaiting' })}>Awaiting role</Button>
+        <label className="staff-search"><MagnifyingGlass size={18} aria-hidden="true" /><input type="search" aria-label="Search users" placeholder="Search name or email" value={search} onChange={(e) => setSearch(e.target.value)} className={inputCls} /></label>
+        <select aria-label="Filter by department" className={inputCls} value={departmentFilter} onChange={e=>setDepartmentFilter(e.target.value)}><option value="">All departments</option>{depts.data?.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select>
+        <select aria-label="Filter by access" className={inputCls} value={accessFilter} onChange={e => { const value = e.target.value; setParams(previous => { const next = new URLSearchParams(previous); if (value) next.set('filter', value); else next.delete('filter'); return next }) }}>
+          <option value="">All access statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="not-set-up">Not set up yet</option><option value="awaiting">Awaiting role</option><option value="needs-role">Needs role</option>
+        </select>
+        <select aria-label="Filter by email delivery" className={inputCls} value={emailFilter} onChange={e => setEmailFilter(e.target.value)}>
+          <option value="">All email statuses</option><option value="success">Success</option><option value="pending">Pending</option><option value="declined">Declined</option><option value="none">No email yet</option>
+        </select>
+        <select aria-label="Sort users" className={inputCls} value={sort} onChange={e => setSort(e.target.value)}>
+          <option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="department">Department A–Z</option>
+        </select>
       </div>
+      {!q.isLoading && !q.isError && <div className="staff-count"><span>{rows.length} {rows.length === 1 ? 'user' : 'users'}</span>{filtered && <button type="button" onClick={clearFilters}><X size={14} />Clear filters</button>}</div>}
       {q.isLoading ? (
         [0, 1, 2].map((i) => <Skeleton key={i} className="h-16" />)
       ) : q.isError ? (
@@ -245,19 +278,21 @@ export default function Users() {
         <Card><EmptyState icon={<UsersIcon size={24} />} title={awaiting ? 'Nobody is waiting for a role' : 'No users found'} /></Card>
       ) : (
         <Card className="divide-y divide-line overflow-hidden">
-          <div className="user-directory-columns" aria-hidden="true"><span>Staff member <ArrowDown size={14} className="inline" /> Newest · department · role</span><span>Department / roles</span><span>Email delivery</span><span>Access</span><span /></div>
-          {rows.map((p) => (
+          <div className="user-directory-columns" aria-hidden="true"><span>Staff member</span><span>Department and roles</span><span>Email and access</span><span /></div>
+          {rows.map((p) => {
+            const emailTone = p.email_status === 'success' ? 'is-success' : p.email_status === 'declined' ? 'is-danger' : p.email_status ? 'is-warning' : 'is-muted'
+            const accessTone = !p.active ? 'is-muted' : !p.roles.length ? 'is-warning' : p.must_change_password ? 'is-muted' : 'is-success'
+            return (
             <div key={p.id}>
               <button className="user-directory-row" aria-label={`Edit ${p.full_name}`} aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
-                <span className="min-w-0"><strong className={cx(!p.active && 'text-ink-soft')}>{p.full_name}</strong><small>{p.email ?? 'Email unavailable'}</small></span>
-                <span className="min-w-0"><span>{dName(p.department_id) ?? 'No department'}</span><small>{roleText(p.roles)}</small></span>
-                <span className={cx('staff-access', p.email_status === 'success' ? 'text-success' : p.email_status === 'declined' ? 'text-danger' : 'text-warning')}>{p.email_status ? p.email_status === 'success' ? 'Success' : p.email_status === 'declined' ? 'Declined' : 'Pending' : 'No email yet'}</span>
-                <span className={cx('staff-access', p.active && !p.roles.length && 'text-warning')}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Not set up yet' : 'Active'}</span>
-                <span className="text-primary text-sm font-semibold">{open === p.id ? 'Close' : 'Edit'}</span>
+                <span className="u-person"><i className={cx('u-avatar', !p.active && 'is-off')} aria-hidden="true">{initials(p.full_name)}</i><span className="min-w-0"><strong className={cx(!p.active && 'text-ink-soft')}>{p.full_name}</strong><small>{p.email ?? 'Email unavailable'}</small></span></span>
+                <span className="min-w-0"><span>{dName(p.department_id) ?? 'No department'}</span><span className="u-chips">{p.roles.length ? p.roles.map(role => <em key={role}>{ROLES.find(x => x.v === role)?.label ?? role}</em>) : <em className="is-empty">No role yet</em>}</span></span>
+                <span className="u-status"><b className={cx('u-badge', emailTone)}>{p.email_status ? p.email_status === 'success' ? 'Email delivered' : p.email_status === 'declined' ? 'Email declined' : 'Email pending' : 'No email yet'}</b><b className={cx('u-badge', accessTone)}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Not set up yet' : 'Active'}</b></span>
+                <span className="u-edit" title={open === p.id ? 'Close' : 'Edit'}>{open === p.id ? <X size={16} /> : <PencilSimple size={16} />}</span>
               </button>
               {open === p.id && <UserEditor key={p.id} p={p} isSelf={p.id === profile?.id} onClose={() => setOpen(null)} onSent={setSent} />}
             </div>
-          ))}
+          )})}
         </Card>
       )}
     </div>
