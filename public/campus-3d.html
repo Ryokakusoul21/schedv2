@@ -156,7 +156,7 @@ header{display:flex;align-items:center;gap:12px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ---------- state (filled by the app through postMessage) ---------- */
-var VP={x:0,z:0},VEN=[],selV=-1,ALLX=0,vlamps=[],vmesh=[],CAMPUSES=[],DATA=[],ci=0,SIG='',night=false,sel=-1,selF=-1,selR=-1,mode=null,fstat='all',TYPES=[],RADALL=26;
+var GEO=null,VP={x:0,z:0,rot:0},VEN=[],selV=-1,ALLX=0,vlamps=[],vmesh=[],CAMPUSES=[],DATA=[],ci=0,SIG='',night=false,sel=-1,selF=-1,selR=-1,mode=null,fstat='all',TYPES=[],RADALL=26;
 var SC={ok:[0x2bd67b,'Available'],busy:[0xff4d4d,'In use'],maint:[0xffb020,'Maintenance'],closed:[0x8a97a8,'Closed to booking']};
 /* room = [code,type,status,name,seats,freeUntil,id] */
 function st(rm){return rm[2]}
@@ -186,6 +186,8 @@ function stoneCanvas(base){var c=cvs(256,256),g=c.getContext('2d');g.fillStyle=r
 function noiseCanvas(base,dots){var c=cvs(256,256),g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);
  for(var k=0;k<dots;k++){g.fillStyle='rgba('+(Math.random()<.5?'0,0,0':'255,255,255')+','+Math.random()*.08+')';g.fillRect(Math.random()*256,Math.random()*256,2,2)}return c}
 var PAL=[{tone:'brick',c:0xb5614a},{tone:'stone',c:0xd9d2c3},{tone:'brick',c:0x9c5a46},{tone:'stone',c:0xcfd3d6}],PALC=PAL.map(function(p){return p.tone==='brick'?brickCanvas(p.c):stoneCanvas(p.c)});
+/* wall texture for a building with its own colour from campus-layout.json */
+var LC={};function lookCan(h){return LC[h]||(LC[h]=stoneCanvas(parseInt(h.slice(1),16)))}
 var grassTex=mkTex(noiseCanvas('#6f9f58',6000),30,30);
 var pathCan=(function(){var c=noiseCanvas('#cfc9bd',2500),g=c.getContext('2d');g.fillStyle='rgba(0,0,0,.12)';for(var i=0;i<256;i+=64){g.fillRect(i,0,2,256);g.fillRect(0,i,256,2)}return c})();
 var asphCan=noiseCanvas('#3a3f46',5000);
@@ -228,8 +230,8 @@ function walk(w,d,x,z){var t=mkTex(pathCan,Math.max(1,w/3),Math.max(1,d/3)),m=ne
  box(w,.05,.08,0xb8b2a6,x,.025,z+d/2+.04);box(w,.05,.08,0xb8b2a6,x,.025,z-d/2-.04)}
 
 function makeBuilding(b,bi){
- var g=new THREE.Group();g.position.set(b.px,0,b.pz);world.add(g);
- var w=b.w,d=b.d,nf=Math.max(1,b.f.length),H=nf*FH,pal=PALC[bi%PAL.length],base=mat(0x8b867b,{r:.9}),cap=mat(0xcfc9bd),hv=mat(0x98a3ad,{r:.5,m:.6});
+ var g=new THREE.Group();g.position.set(b.px,0,b.pz);g.rotation.y=b.rot||0;world.add(g);
+ var w=b.w,d=b.d,nf=Math.max(1,b.f.length),H=nf*FH,pal=b.look?lookCan(b.look.wall):PALC[bi%PAL.length],base=mat(0x8b867b,{r:.9}),cap=mat(0xcfc9bd),hv=mat(0x98a3ad,{r:.5,m:.6});
  bm(w+.5,.14,d+.5,base,0,.07,0,g);
  b.f.forEach(function(f,fi){
   var y0=.14+fi*FH,wh=FH-.1,cy=y0+.1+wh/2;
@@ -239,6 +241,33 @@ function makeBuilding(b,bi){
   var wl=new THREE.Mesh(new THREE.BoxGeometry(w,wh,d),[mx,mx,mo,mo,mz,mz]);
   wl.position.set(0,cy,0);wl.castShadow=wl.receiveShadow=true;g.add(wl);wl.userData={b:bi,f:fi,mats:[mx,mz]};walls.push(wl);
   var n=f.rooms.length;
+  /* Published room rectangles become walkable floor plates and short partition walls in the campus model. */
+  if(f.layout&&f.layout.length){
+   f.layout.forEach(function(it){
+    if(it.kind==='feature'&&(it.feature==='storage'||it.feature==='office')){
+     var sx=w/1000,sz=d/600,x=it.x*sx-w/2,z=it.y*sz-d/2,rw=it.w*sx,rd=it.h*sz;
+     if(it.rotation===90){var ox=(rw-rd)/2,oz=(rd-rw)/2;x+=ox;z+=oz;var q=rw;rw=rd;rd=q}
+     var spaceMat=mat(it.feature==='storage'?0xd8c9a8:0xb9cce0,{r:.85}),partition=mat(0xe5e8eb,{r:.9}),ht=.5,thick=.04;
+     bm(rw,.045,rd,spaceMat,x+rw/2,y0+.115,z+rd/2,g);
+     bm(rw,ht,thick,partition,x+rw/2,y0+.115+ht/2,z,g);bm(rw,ht,thick,partition,x+rw/2,y0+.115+ht/2,z+rd,g);
+     bm(thick,ht,rd,partition,x,y0+.115+ht/2,z+rd/2,g);bm(thick,ht,rd,partition,x+rw,y0+.115+ht/2,z+rd/2,g);
+     var tag=sign(it.label||(it.feature==='storage'?'Storage room':'Office'));tag.scale.set(Math.max(1.2,Math.min(2.4,rw*.75)),.48,1);tag.position.set(x+rw/2,y0+.28,z+rd/2);g.add(tag);return;
+    }
+    if(it.kind!=='room')return;
+    var rm=f.rooms.find(function(v){return v[6]===it.room_id});if(!rm)return;
+    var sx=w/1000,sz=d/600,x=it.x*sx-w/2,z=it.y*sz-d/2,rw=it.w*sx,rd=it.h*sz;
+    if(it.rotation===90){var ox=(rw-rd)/2,oz=(rd-rw)/2;x+=ox;z+=oz;var q=rw;rw=rd;rd=q}
+    var col=SC[rm[2]][0],floorMat=mat(col,{r:.8});
+    bm(rw,.045,rd,floorMat,x+rw/2,y0+.115,z+rd/2,g);
+    var partition=mat(0xdce2e8,{r:.9}),ht=.52,thick=.045;
+    bm(rw,ht,thick,partition,x+rw/2,y0+.115+ht/2,z,g);bm(rw,ht,thick,partition,x+rw/2,y0+.115+ht/2,z+rd,g);
+    bm(thick,ht,rd,partition,x,y0+.115+ht/2,z+rd/2,g);bm(thick,ht,rd,partition,x+rw,y0+.115+ht/2,z+rd/2,g);
+   });
+   f.layout.filter(function(it){return it.kind==='wall'}).forEach(function(it){
+    var sx=w/1000,sz=d/600,len=it.w*sx,th=.06,wallH=.65,x=it.x*sx-w/2,z=it.y*sz-d/2;
+    bm(it.rotation===90?th:len,wallH,it.rotation===90?len:th,mat(0xf1f3f5),x+(it.rotation===90?0:len/2),y0+.44,z+(it.rotation===90?len/2:0),g);
+   });
+  }
   f.rooms.forEach(function(rm,i){[1,-1].forEach(function(sd){
    var ww=w/n*.66,wht=FH*.5,px=-w/2+(i+.5)*w/n,pz=sd*(d/2);
    var m=new THREE.Mesh(new THREE.BoxGeometry(ww,wht,.05),new THREE.MeshStandardMaterial({color:0x22354b,roughness:.12,metalness:.55}));
@@ -250,6 +279,8 @@ function makeBuilding(b,bi){
    bm(.04,FH*.4,wz,new THREE.MeshStandardMaterial({color:0x22354b,roughness:.15,metalness:.5}),sd*(w/2+.03),cy,o*d*.55,g)})});
  });
  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(c){bm(.2,H,.2,trimM,c[0]*w/2,.14+H/2,c[1]*d/2,g)});
+ if(b.look&&b.look.band)bm(w+.2,.22,d+.2,mat(parseInt(b.look.band.slice(1),16),{r:.7}),0,.14+H-.11,0,g);
+ if(b.look&&b.look.escape)fireEscape(g,w/2+.05,nf);
  var ry=.14+H+.06;bm(w+.4,.12,d+.4,base,0,ry,0,g);
  bm(w+.44,.28,.1,cap,0,ry+.2,d/2+.18,g);bm(w+.44,.28,.1,cap,0,ry+.2,-d/2-.18,g);
  bm(.1,.28,d+.4,cap,w/2+.18,ry+.2,0,g);bm(.1,.28,d+.4,cap,-w/2-.18,ry+.2,0,g);
@@ -271,7 +302,8 @@ function courtTex(){var c=cvs(512,256),g=c.getContext('2d');g.fillStyle='#2f6f9a
 function makeVenue(){
  var ic=VEN.findIndex(function(k){return k.kind==='Court'}),is=VEN.findIndex(function(k){return k.kind==='Stage'}),hasC=ic>=0,hasS=is>=0;
  /* long axis runs along x like the building rows: stage at the left end, court beside it, front open to +z */
- var CL=hasC?9:0,SL=hasS?2.8:0,L=CL+SL,W=5.4,sx=-L/2+SL/2,cx=L/2-CL/2,g=new THREE.Group();g.position.set(VP.x,0,VP.z);world.add(g);
+ /* real sizes come from campus-layout.json; the stage may be narrower than the court */
+ var VG=VP.geo,K=GEO&&GEO.scale||.39,CL=hasC?(VG?VG.court.l*K:9):0,SL=hasS?(VG?VG.stage.l*K:2.8):0,L=CL+SL,W=VG?VG.court.d*K:5.4,SW=hasS&&VG?Math.min(W,VG.stage.w*K):W,sx=-L/2+SL/2,cx=L/2-CL/2,g=new THREE.Group();g.position.set(VP.x,0,VP.z);g.rotation.y=VP.rot||0;world.add(g);
  function tag(m,v,base){m.userData={v:v,m:m.material,base:base};vmesh.push(m);return m}
  bm(L+1,.1,W+1,mat(0xb8b2a6),0,.05,0,g);
  if(hasC){var fl=new THREE.Mesh(new THREE.BoxGeometry(CL-.3,.06,W-.4),mat(0xffffff,{r:.6}));fl.material.map=courtTex();
@@ -279,11 +311,11 @@ function makeVenue(){
   [-1,1].forEach(function(sd){var hx=cx+sd*(CL/2-.55);cyl(.04,.04,1.9,0x555d66,hx,1,0,g,8);bm(.05,.7,.95,mat(0xf4f6f8,{r:.3}),hx-sd*.08,1.95,0,g);
    var rim=new THREE.Mesh(new THREE.TorusGeometry(.2,.015,6,16),mat(0xe0572b));rim.rotation.x=Math.PI/2;rim.position.set(hx-sd*.35,1.7,0);g.add(rim)});
   [-1,1].forEach(function(sd){bm(CL,.5,.12,mat(0xd8d2c6),cx,.4,sd*(W/2-.1),g)})}
- if(hasS){var pf=bm(SL-.2,.6,W-.3,mat(0x7a5a3a,{r:.7}),sx,.45,0,g);tag(pf,is,0xffffff);
-  bm(.2,3,W,mat(0xcfc9bd),-L/2+.1,1.6,0,g);bm(SL,3,.2,mat(0xcfc9bd),sx,1.6,-W/2+.1,g);
-  bm(.15,.5,W-.6,mat(0x6a1f2b,{r:.9}),sx+SL/2-.1,2.85,0,g);
-  [-1,1].forEach(function(sd){bm(.08,2.2,1.3,mat(0x7a2431,{r:.95}),sx+SL/2-.15,1.6,sd*(W/2-1.3),g)});
-  bm(.06,2.2,W-3.4,mat(0x4a1520,{r:.95}),-L/2+.25,1.6,0,g);
+ if(hasS){var pf=bm(SL-.2,.6,SW-.3,mat(0x7a5a3a,{r:.7}),sx,.45,0,g);tag(pf,is,0xffffff);
+  bm(.2,3,SW,mat(0xcfc9bd),-L/2+.1,1.6,0,g);bm(SL,3,.2,mat(0xcfc9bd),sx,1.6,-SW/2+.1,g);
+  bm(.15,.5,SW-.6,mat(0x6a1f2b,{r:.9}),sx+SL/2-.1,2.85,0,g);
+  [-1,1].forEach(function(sd){bm(.08,2.2,1.3,mat(0x7a2431,{r:.95}),sx+SL/2-.15,1.6,sd*(SW/2-1.3),g)});
+  bm(.06,2.2,SW-3.4,mat(0x4a1520,{r:.95}),-L/2+.25,1.6,0,g);
   [-1,1].forEach(function(sd){var sp=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffe9a8,emissiveIntensity:.8}));sp.position.set(sx,2.7,sd*1.8);g.add(sp)})}
  [-1,1].forEach(function(sd){[-L/2+.1,0,L/2-.1].forEach(function(x){cyl(.1,.1,3.2,0x5b6672,x,1.7,sd*(W/2+.1),g,10)})});
  var rm=mat(0xb9c2cc,{r:.4,m:.6}),ry=3.55;
@@ -294,10 +326,42 @@ function makeVenue(){
   b.position.set((i-(VEN.length-1)/2)*.5,ry+.9,W/2+.5);g.add(b);vlamps.push({mat:lm,i:i})});
 }
 
-/* lay out the current campus: grid of up to 3 buildings per row */
+/* real layout: buildings listed in campus-layout.json sit where they really are; any other building or venue goes in a row below */
 function layout(){
+ var K=GEO&&GEO.scale||.39,gb=GEO&&GEO.buildings||{},gv=GEO&&GEO.venue,vg=gv&&VEN.length?gv:null;
+ if(!DATA.some(function(b){return gb[b.n]})&&!vg)return layoutGrid();
+ var box={x0:1e9,x1:-1e9,z0:1e9,z1:-1e9};
+ function grow(x,z,w,d,r){var c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r)),hx=c*w/2+s*d/2,hz=s*w/2+c*d/2;
+  box.x0=Math.min(box.x0,x-hx);box.x1=Math.max(box.x1,x+hx);box.z0=Math.min(box.z0,z-hz);box.z1=Math.max(box.z1,z+hz)}
+ DATA.forEach(function(b){var mx=1;b.f.forEach(function(f){mx=Math.max(mx,f.rooms.length)});b.w=b.widthM?b.widthM*K:clamp(mx*.9+.8,3.6,9);b.d=b.lengthM?b.lengthM*K:(mx>8?3.4:3);b.rot=0;b.look=null;
+  var e=gb[b.n];if(e){b.w=(b.widthM||e.w)*K;b.d=(b.lengthM||e.d)*K;b.px=e.x*K;b.pz=e.z*K;b.rot=-(e.rot||0)*Math.PI/180;b.look=e.look||null;grow(b.px,b.pz,b.w,b.d,b.rot)}});
+ var hc=VEN.some(function(k){return k.kind==='Court'}),hs=VEN.some(function(k){return k.kind==='Stage'});
+ if(vg){var r=-(vg.rot||0)*Math.PI/180;VP={x:vg.x*K,z:vg.z*K,rot:r,geo:vg};grow(VP.x,VP.z,((hc?vg.court.l:0)+(hs?vg.stage.l:0))*K,vg.court.d*K,r)}
+ var rowZ=box.z1+6,rx=box.x0;
+ DATA.forEach(function(b){if(!gb[b.n]){b.px=rx+b.w/2;b.pz=rowZ+b.d/2;rx+=b.w+4;grow(b.px,b.pz,b.w,b.d,0)}});
+ if(VEN.length&&!vg){var vl=(hc?9:0)+(hs?2.8:0);VP={x:rx+vl/2,z:rowZ+3,rot:0};grow(VP.x,VP.z,vl,5.4,0)}
+ var cx=(box.x0+box.x1)/2,cz=(box.z0+box.z1)/2;
+ DATA.forEach(function(b){b.px-=cx;b.pz-=cz});if(VEN.length){VP.x-=cx;VP.z-=cz}
+ return {geo:true,ex:box.x1-box.x0+10,ez:box.z1-box.z0+10,minx:box.x0-cx,maxx:box.x1-cx,minz:box.z0-cz,maxz:box.z1-cz,walkZ:(GEO&&GEO.walkZ!=null?GEO.walkZ*K:box.z1)-cz,wx0:(GEO&&GEO.walk?GEO.walk.x0*K:box.x0-2)-cx,wx1:(GEO&&GEO.walk?GEO.walk.x1*K:box.x1+2)-cx,ww:GEO&&GEO.walkW?GEO.walkW*K:1.6}}
+/* a red metal fire escape on one side wall: a landing on each upper floor and a stair between them */
+function fireEscape(g,x,nf){var red=mat(0xb8332b,{r:.5,m:.3}),a=Math.atan2(FH,1.1);
+ for(var i=0;i<nf-1;i++){var y=.14+(i+1)*FH+.1,zl=i%2?.55:-.55;
+  bm(.55,.05,1.1,red,x+.28,y,zl,g);
+  var s=bm(.45,.04,Math.hypot(1.1,FH),red,x+.25,y-FH/2,0,g);s.rotation.x=i%2?-a:a;
+  bm(.04,.5,.04,red,x+.55,y+.27,zl,g)}}
+/* a path along the buildings and trees around the edge; nothing invented inside the campus */
+function geoDeco(L){walk(L.wx1-L.wx0,L.ww,(L.wx0+L.wx1)/2,L.walkZ);
+ /* a short paved spur from each marked door to the main walkway */
+ DATA.forEach(function(b){var e=GEO.buildings[b.n];if(!e||!e.door)return;
+  var dx=b.px+Math.sin(b.rot)*(b.d/2+1),dz=b.pz+Math.cos(b.rot)*(b.d/2+1);walk(1.4,Math.abs(L.walkZ-dz),dx,(L.walkZ+dz)/2)});
+ for(var x=L.minx-3;x<=L.maxx+3;x+=6){tree(x,L.minz-3,1.05);tree(x+1.5,L.maxz+3,.95)}
+ for(var z=L.minz;z<=L.maxz;z+=6){tree(L.minx-4,z,1.1);tree(L.maxx+4,z,1.1)}}
+
+/* lay out the current campus: grid of up to 3 buildings per row */
+function layoutGrid(){
  var hv=VEN.length?1:0,N=DATA.length+hv,cols=Math.min(3,Math.max(1,N)),rows=Math.ceil(N/cols);
- DATA.forEach(function(b){var mx=1;b.f.forEach(function(f){mx=Math.max(mx,f.rooms.length)});b.w=clamp(mx*.9+.8,3.6,9);b.d=mx>8?3.4:3});
+ var K=GEO&&GEO.scale||.39;
+ DATA.forEach(function(b){var mx=1;b.f.forEach(function(f){mx=Math.max(mx,f.rooms.length)});b.w=b.widthM?b.widthM*K:clamp(mx*.9+.8,3.6,9);b.d=b.lengthM?b.lengthM*K:(mx>8?3.4:3)});
  var mw=3.6,md=3;DATA.forEach(function(b){mw=Math.max(mw,b.w);md=Math.max(md,b.d)});
  if(hv){var hc=VEN.some(function(k){return k.kind==='Court'}),hs=VEN.some(function(k){return k.kind==='Stage'});mw=Math.max(mw,(hc?9:0)+(hs?2.8:0))}
  var gx=mw+4,gz=md+(hv?6.5:5.5);
@@ -315,6 +379,7 @@ function build(){
  RADALL=clamp(Math.max(L.ex*.8,L.ez*1.3)+12,24,80);
  sun.target.position.set(ALLX,0,0);sun.position.set(ALLX+12,18,10);sc.left=-half-8;sc.right=half+8;sc.top=half+8;sc.bottom=-half-8;sc.updateProjectionMatrix();
  DATA.forEach(function(b,i){makeBuilding(b,i)});
+ if(L.geo)geoDeco(L);else{
  /* walks in front of each row, lamps, benches, trees */
  for(var r=0;r<L.rows;r++){var z=(r-(L.rows-1)/2)*L.gz+L.md/2+1.9;
   walk(L.ex,1.8,0,z);
@@ -333,6 +398,7 @@ function build(){
  for(var pi=-3;pi<=3;pi++)box(.05,.01,1.6,0xf0f0f0,-L.ex/2-8+pi,.03,pz+.9);
  car(-L.ex/2-10,pz+.9,0xc0392b);car(-L.ex/2-9,pz+.9,0xe8e8ea);car(-L.ex/2-7,pz+.9,0x2f5bea);car(-L.ex/2-6,pz+.9,0x1e1e22);
  cyl(.03,.04,3.2,0xcfd4da,L.ex/2+2,1.6,pz,null,8);box(.6,.36,.02,0x2f5bea,L.ex/2+2.3,3,pz);
+ }
  if(VEN.length)makeVenue();
  goal={x:ALLX,z:0};radGoal=RADALL;rad=RADALL;tgt={x:ALLX,z:0};
  wins.forEach(function(m){m.material=m.material.clone()});
@@ -372,7 +438,10 @@ function panel(){
  else{var b=DATA[sel];
   for(var i=b.f.length-1;i>=0;i--)h+='<button class="fl'+(i===selF?' on':'')+'" data-f="'+i+'"><span>'+esc(b.f[i].name)+'</span><small>'+cnt(b.f[i])+' of '+b.f[i].rooms.length+' available</small></button>';
   if(selF>=0){h+='<div class="sub" style="margin:12px 0 6px">Rooms on '+esc(b.f[selF].name.toLowerCase())+'</div>'+(b.f[selF].rooms.length?'<div class="rooms">':'<div class="empty">No rooms on this floor.</div>');
-   b.f[selF].rooms.forEach(function(rm,i){var s=st(rm);h+='<button class="rm '+s+(i===selR?' on':'')+'" data-r="'+i+'"><b>'+esc(rm[0])+'</b><span>'+esc(rm[1])+' · '+rm[4]+' seats</span><em>'+SC[s][1]+(s==='ok'&&rm[5]?' until '+esc(rm[5]):'')+'</em></button>'});h+='</div>'}
+   b.f[selF].rooms.forEach(function(rm,i){var s=st(rm);h+='<button class="rm '+s+(i===selR?' on':'')+'" data-r="'+i+'"><b>'+esc(rm[0])+'</b><span>'+esc(rm[1])+' · '+rm[4]+' seats</span><em>'+SC[s][1]+(s==='ok'&&rm[5]?' until '+esc(rm[5]):'')+'</em></button>'});h+='</div>';
+   if(selR>=0&&b.f[selF].rooms[selR]){var picked=b.f[selF].rooms[selR];h+='<div class="sub" style="margin-top:10px"><b>'+esc(picked[0])+'</b> · '+esc(picked[3])+'</div>'+(picked[8]?'<img src="'+esc(picked[8])+'" alt="Room '+esc(picked[0])+'" style="display:block;width:100%;max-height:180px;object-fit:cover;border-radius:8px;border:1px solid var(--line)">':'<div class="sub">No room photo added yet.</div>')}
+   if(b.f[selF].sourceImageUrl)h+='<div class="sub" style="margin-top:8px">Published floor plan image guides this 3D floor layout.</div>';
+  }
   h+='<button class="fl" data-b="-1" style="margin-top:10px;justify-content:center">Back to campus</button>'}
  p.innerHTML=h;
 }
@@ -443,9 +512,9 @@ function useCampus(i){ci=i;DATA=(CAMPUSES[i]||{buildings:[]}).buildings;VEN=(CAM
  cs.innerHTML=CAMPUSES.map(function(c,k){return '<option value="'+k+'"'+(k===i?' selected':'')+'>'+esc(c.name)+'</option>'}).join('');
  if(mode)buildDrawer();all()}
 function setData(c){
- var sig=JSON.stringify(c.map(function(cp){return [cp.name,(cp.venues||[]).map(function(v){return v.id}),cp.buildings.map(function(b){return [b.id,b.f.map(function(f){return [f.id,f.rooms.map(function(r){return r[6]})]})]})]}));
+ var sig=JSON.stringify(c.map(function(cp){return [cp.name,(cp.venues||[]).map(function(v){return v.id}),cp.buildings.map(function(b){return [b.id,b.widthM,b.lengthM,b.f.map(function(f){return [f.id,f.rooms.map(function(r){return r[6]})]})]})]}));
  if(sig===SIG&&CAMPUSES.length){var old=DATA;CAMPUSES=c;DATA=c[ci].buildings;VEN=c[ci].venues||[];
-  DATA.forEach(function(b,i){var o=old[i];b.px=o.px;b.pz=o.pz;b.w=o.w;b.d=o.d});all();return}
+  DATA.forEach(function(b,i){var o=old[i];b.px=o.px;b.pz=o.pz;b.w=o.w;b.d=o.d;b.rot=o.rot;b.look=o.look});all();return}
  SIG=sig;CAMPUSES=c;useCampus(ci<c.length?ci:0)}
 
 /* ---------- interaction ---------- */
@@ -503,10 +572,12 @@ function loop(){
  cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));
  cam.lookAt(tgt.x,1.8,tgt.z);R.render(S,cam);requestAnimationFrame(loop)}
 
+/* real layout file; without it the scene keeps its grid */
+var GEOP=fetch('campus-layout.json').then(function(r){return r.json()}).then(function(j){GEO=j&&j.buildings?j:null}).catch(function(){});
 var qm=new URLSearchParams(location.search).get('mode');if(qm==='find'||qm==='fac')mode=qm;
 addEventListener('message',function(e){
  if(e.origin!==location.origin||e.source!==parent)return;var m=e.data;if(!m)return;
- if(m.type==='campus-data')setData(m.campuses||[]);
+ if(m.type==='campus-data')GEOP.then(function(){setData(m.campuses||[])});
  else if(m.type==='campus-state')msg(m.text||'')});
 size();
 if(mode){document.body.classList.add('mode');buildDrawer()}

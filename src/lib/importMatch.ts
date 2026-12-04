@@ -18,6 +18,8 @@ export type MatchedClass = {
   roomText: string | null; roomId: string | null
   instructorText: string | null; instructor: string | null
 }
+export type FacultyCandidate = { id: string; full_name: string }
+export type FacultyMatch = { status: 'matched'; facultyId: string } | { status: 'ambiguous' | 'unmatched' | 'missing'; facultyId: null }
 // A saved answer the matcher used, shown in the review so learning is never silent.
 export type Learned = { cell_key: string; page: number; kind: Alias['kind']; alias_norm: string; target: string; text: string }
 export type ImportResult = { classes: MatchedClass[]; issues: Issue[]; rows: PreviewRow[]; learned: Learned[] }
@@ -85,6 +87,24 @@ function matchSubject(text: string, legend: LegendRow[], aliases: Alias[]): { ro
 
 // A person is the set of name words without titles and initials; the fullest spelling is the one shown.
 const personKey = (s: string) => importNorm(s).split(' ').filter((t) => t.length > 1)
+
+const FACULTY_SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv'])
+const facultyNameKey = (name: string) => {
+  const comma = name.indexOf(',')
+  const reordered = comma >= 0 ? `${name.slice(comma + 1)} ${name.slice(0, comma)}` : name
+  return importNorm(reordered).split(' ').filter((t) => t.length > 1 && !FACULTY_SUFFIXES.has(t)).sort().join(' ')
+}
+
+/** Only a unique full-name match is linked automatically; partial and duplicate names stay unassigned. */
+export function matchFaculty(name: string | null | undefined, candidates: FacultyCandidate[]): FacultyMatch {
+  if (!name?.trim()) return { status: 'missing', facultyId: null }
+  const key = facultyNameKey(name)
+  if (!key || key.split(' ').length < 2) return { status: 'unmatched', facultyId: null }
+  const found = candidates.filter((p) => facultyNameKey(p.full_name) === key)
+  return found.length === 1 ? { status: 'matched', facultyId: found[0].id }
+    : found.length > 1 ? { status: 'ambiguous', facultyId: null }
+      : { status: 'unmatched', facultyId: null }
+}
 
 function people(pages: ExtractedPage[], aliases: Alias[]) {
   const names = new Map<string, string>()

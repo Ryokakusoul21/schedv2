@@ -198,7 +198,10 @@ export default function BuildingDetail() {
             ) : <div className="bd-floor-empty"><DoorOpen size={16} aria-hidden="true" />No rooms on this floor yet.<button type="button" className="bd-link" onClick={() => setRoomDialog({ floorId: f.id })}>Add the first room</button></div>}
               {editingPlanFloor === f.id && <FloorPlanEditor building={building} floor={f} rooms={mine.filter(room => room.floor_id === f.id && room.active)}
                 draft={planDrafts.data?.find(plan => plan.floor_id === f.id)?.layout} published={publishedPlans.data?.find(plan => plan.floor_id === f.id)?.layout}
-                onSave={layout => savePlan.mutateAsync({ floorId: f.id, layout })}
+                sourceImagePath={planDrafts.data?.find(plan => plan.floor_id === f.id)?.source_image_path ?? publishedPlans.data?.find(plan => plan.floor_id === f.id)?.source_image_path}
+                scaleX={planDrafts.data?.find(plan => plan.floor_id === f.id)?.scale_x_m_per_unit ?? publishedPlans.data?.find(plan => plan.floor_id === f.id)?.scale_x_m_per_unit}
+                scaleY={planDrafts.data?.find(plan => plan.floor_id === f.id)?.scale_y_m_per_unit ?? publishedPlans.data?.find(plan => plan.floor_id === f.id)?.scale_y_m_per_unit}
+                onSave={(layout, sourceImagePath, scaleX, scaleY) => savePlan.mutateAsync({ floorId: f.id, layout, sourceImagePath, scaleX, scaleY })}
                 onPublish={async () => { await publishPlan.mutateAsync(f.id); await publishedPlans.refetch() }}
                 busy={savePlan.isPending || publishPlan.isPending} error={(savePlan.error ?? publishPlan.error)?.message} />}</div>}
           </section>

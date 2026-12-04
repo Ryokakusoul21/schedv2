@@ -368,7 +368,7 @@ await test('cleanText strips control characters and caps length', () => { assert
 
 // ============================ schedule AI ============================
 const parsed = { is_schedule: true, rows: [
-  { subject: ' CS 101 ', days: 'MWF', start_time: '9:00 AM', end_time: '10:00 AM', room: 'rm 204', section: 'A', confidence: 'high' },
+  { subject: ' CS 101 ', days: 'MWF', start_time: '9:00 AM', end_time: '10:00 AM', room: 'rm 204', section: 'A', instructor: 'Jane Cruz', confidence: 'high' },
   { subject: 'MATH 2', days: 'Funday', start_time: 'nine', end_time: '', room: 'Gym', section: null, confidence: 'low' },
   { subject: 'LAB', days: 'TTh', start_time: '13:00', end_time: '14:30', room: 'CS Lab', section: null, confidence: 'medium' },
 ], issues: ['Page 2 is cut off', '  '] }
@@ -377,6 +377,7 @@ await test('rowsFromParsed: expands days, maps rooms, flags every doubtful row (
   const { rows, notes } = SA.rowsFromParsed(parsed, rooms)
   assert.equal(rows.filter((r) => r.subject === 'CS 101').length, 3)
   assert.ok(rows.filter((r) => r.subject === 'CS 101').every((r) => r.room_id === 'r204' && r.start === '09:00' && r.problems.length === 0))
+  assert.ok(rows.filter((r) => r.subject === 'CS 101').every((r) => r.instructor === 'Jane Cruz'))
   const math = rows.find((r) => r.subject === 'MATH 2'); assert.equal(math.day, null); assert.ok(math.problems.length >= 4)
   const lab = rows.filter((r) => r.subject === 'LAB'); assert.equal(lab.length, 2); assert.ok(lab.every((r) => r.room_id === null && r.problems.some((p) => /several rooms/.test(p))))
   assert.deepEqual(notes, ['Page 2 is cut off'])

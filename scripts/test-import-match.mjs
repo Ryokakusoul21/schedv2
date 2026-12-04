@@ -2,7 +2,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { collectPage, readPage } from '../src/lib/pdfGrid.ts'
-import { buildImport, cleanText, importNorm, sectionCode } from '../src/lib/importMatch.ts'
+import { buildImport, cleanText, importNorm, matchFaculty, sectionCode } from '../src/lib/importMatch.ts'
+import { rowsFromTable } from '../supabase/functions/_shared/schedule.ts'
 
 let pass = 0, fail = 0
 const check = async (name, fn) => { try { await fn(); pass++; console.log('ok  ', name) } catch (e) { fail++; console.log('FAIL', name, '-', e.message) } }
@@ -21,6 +22,19 @@ await check('cleaning: dashes, line-break hyphens, section codes, names', () => 
   eq(cleanText('Civic Welfare Training Services – 1'), 'Civic Welfare Training Services - 1')
   eq(sectionCode('BSIT – 1A'), 'BSIT-1A')
   eq(importNorm('Mr. Glen  Calvin Doce'), 'glen calvin doce')
+})
+await check('faculty links: unique normalized names match across Last, Given and title formats', () => {
+  eq(matchFaculty('Dr. Jane M. Cruz', [{ id: 'f1', full_name: 'Cruz, Jane M.' }]), { status: 'matched', facultyId: 'f1' })
+})
+await check('faculty links: duplicate, partial and missing names remain unassigned', () => {
+  const people = [{ id: 'f1', full_name: 'Cruz, Jane M.' }, { id: 'f2', full_name: 'Cruz, Jane A.' }]
+  eq(matchFaculty('Jane M. Cruz', people), { status: 'ambiguous', facultyId: null })
+  eq(matchFaculty('Cruz', people), { status: 'unmatched', facultyId: null })
+  eq(matchFaculty(null, people), { status: 'missing', facultyId: null })
+})
+await check('table schedule import retains the optional instructor name', () => {
+  const result = rowsFromTable([['subject', 'day', 'start', 'end', 'room', 'section', 'instructor'], ['Math 1', 'Mon', '09:00', '10:00', 'GA-404', 'A', 'Jane Cruz']], rooms)
+  eq(result.rows[0].instructor, 'Jane Cruz')
 })
 await check('subjects: exact titles need no review; short, plural and labelled forms are suggested in yellow', () => {
   const leg = [L('CC102', 'Computer Programming 1'), L('ITC8', 'Systems Administration and Maintenance'), L('ITC10', 'Systems Analysis and Design'), L('CSC2', 'Discrete Structures-2'), L('NSTP1', 'Civic Welfare Training Services -1')]

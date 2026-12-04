@@ -3,7 +3,7 @@ import { callFunction } from '../lib/functions'
 import { useMemo, useState, type ReactNode } from 'react'
 import { ArrowClockwise, ChartBar, Sparkle } from '@phosphor-icons/react'
 import { useView } from '../lib/view'
-import { useAccountAnalytics, useAnalytics, useDepartments, type Analytics as Data, type AnalyticsScope } from '../hooks/useStaffData'
+import { useAccountAnalytics, useAnalytics, useCalendar, useDepartmentOperationsAnalytics, useDepartments, type Analytics as Data, type AnalyticsScope, type DepartmentOperationsAnalytics } from '../hooks/useStaffData'
 import { Skeleton, cx } from '../components/ui'
 import { Empty, InlineError, Panel } from '../components/dash'
 
@@ -108,15 +108,26 @@ function Mix({ d }: { d: Data }) {
 
 function Rooms({ d, campus }: { d: Data; campus: boolean }) {
   const rooms = d.by_room.map(r => ({ label: r.code, sub: campus ? r.building : r.name, value: r.pct }))
-  const least = [...d.by_room].filter(r => r.pct != null).sort((a, b) => (a.pct! - b.pct!) || a.code.localeCompare(b.code)).slice(0, 5).map(r => ({ label: r.code, sub: r.building, value: r.pct }))
+  const least = [...d.by_room].filter(r => r.pct != null).sort((a, b) => (a.pct! - b.pct!) || a.code.localeCompare(b.code)).slice(0, 5).map(r => ({ label: r.code, sub: campus ? r.building : r.name, value: r.pct }))
   return <div className={cx('an-grid', campus ? 'an-grid--3' : 'an-grid--2')}>
     {campus && <Panel id="an-bld" title="Utilization Rate by building"><Bars rows={d.by_building.map(b => ({ label: b.name, sub: `${b.rooms} rooms`, value: b.pct }))} max={100} /></Panel>}
-    <Panel id="an-room" title={campus ? 'Most-used rooms' : 'Utilization Rate by room'}><Bars rows={campus ? rooms.slice(0, 5) : rooms} max={100} /></Panel>
-    {campus && <Panel id="an-least" title="Least-used rooms"><Bars rows={least} max={100} /></Panel>}
-    {!campus && <Panel id="an-demand" title="Requests from other departments">{d.demand_by_department?.length
-      ? <Bars rows={d.demand_by_department.map(x => ({ label: x.department, value: x.requests }))} unit="" />
-      : <p className="dh-note">None in this period.</p>}</Panel>}
+    <Panel id="an-room" title="Most-used rooms"><Bars rows={rooms.slice(0, 5)} max={100} /></Panel>
+    {!campus && <Panel id="an-room-util" title="Utilization Rate by room"><Bars rows={rooms} max={100} /></Panel>}
+    <Panel id="an-least" title="Least-used rooms"><Bars rows={least} max={100} /></Panel>
   </div>
+}
+
+function RoomBookingMix({ data, analytics }: { data: DepartmentOperationsAnalytics; analytics: Data }) {
+  const utilization = new Map(analytics.by_room.map(r => [r.code, r.pct]))
+  return <Panel id="an-room-mix" title="Scheduled class hours and other bookings" flush>
+    <div className="dh-table-wrap"><table className="dh-table"><thead><tr>
+      <th scope="col">Room</th><th scope="col" className="text-right">Class hours</th><th scope="col" className="text-right">Other booking hours</th><th scope="col" className="text-right">Bookings</th><th scope="col" className="text-right">Utilization Rate</th>
+    </tr></thead><tbody>{data.rooms.map(r => <tr key={r.id}>
+      <th scope="row">{r.code} · {r.name}</th><td className="text-right">{Number(r.class_hours).toLocaleString(undefined, { maximumFractionDigits: 1 })}</td><td className="text-right">{Number(r.other_hours).toLocaleString(undefined, { maximumFractionDigits: 1 })}</td><td className="text-right">{r.bookings}</td><td className="text-right">{utilization.get(r.code) == null ? '—' : `${utilization.get(r.code)}%`}</td>
+    </tr>)}</tbody></table>
+      {!data.rooms.length && <p className="dh-note p-4">No active department rooms to report.</p>}
+    </div>
+  </Panel>
 }
 
 function Approvals({ d, campus }: { d: Data; campus: boolean }) {
@@ -137,6 +148,9 @@ function Approvals({ d, campus }: { d: Data; campus: boolean }) {
         <div><dt>Checked in</dt><dd>{d.no_show.checked_in}</dd></div><div><dt>Released as no-show</dt><dd>{d.no_show.released}</dd></div>
         <div><dt>Walk-ins</dt><dd>{d.no_show.walk_ins}</dd></div><div><dt>Cleanliness flags</dt><dd className={cx(d.flags > 0 && 'is-danger')}>{d.flags}</dd></div>
       </dl></Panel>}
+    {!campus && <Panel id="an-demand" title="Requests from other departments">{d.demand_by_department?.length
+      ? <Bars rows={d.demand_by_department.map(x => ({ label: x.department, value: x.requests }))} unit="" />
+      : <p className="dh-note">None in this period.</p>}</Panel>}
   </div>
 }
 
@@ -144,7 +158,7 @@ function Accounts() {
   const q = useAccountAnalytics(true)
   const a = q.data
   if (q.isLoading) return <Skeleton className="h-40" />
-  if (q.isError) return <InlineError message={missingMigration(q.error) ? 'Database update needed: apply migration 0010_analytics.sql.' : (q.error as Error).message} onRetry={() => q.refetch()} />
+  if (q.isError) return <InlineError message={missingMigration(q.error) ? 'Database update needed: apply the analytics migrations.' : (q.error as Error).message} onRetry={() => q.refetch()} />
   if (!a) return null
   const months = a.monthly.map(m => ({ ...m, label: new Date(m.month + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) }))
   return <>
@@ -234,6 +248,30 @@ function BookingInsights({ d, department }: { d: Data; department: string | null
   </section>
 }
 
+function FacultyActivity({ data }: { data: DepartmentOperationsAnalytics }) {
+  const [search, setSearch] = useState('')
+  const faculty = data.faculty.filter(p => p.name.toLowerCase().includes(search.trim().toLowerCase()))
+  return <Panel id="an-faculty" title="Faculty activity" flush>
+    <div className="an-faculty-summary"><span>{data.active_count} active</span><span>{data.inactive_count} inactive</span><span>{data.faculty_count} total</span></div>
+    <label className="an-faculty-search"><span className="sr-only">Search Faculty</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Faculty" /></label>
+    <div className="dh-table-wrap"><table className="dh-table"><thead><tr>
+      <th scope="col">Faculty</th><th scope="col">Status</th><th scope="col" className="text-right">Bookings</th><th scope="col" className="text-right">Classes</th><th scope="col" className="text-right">Booked hours</th>
+    </tr></thead><tbody>{faculty.map(p => <tr key={p.id}>
+      <th scope="row">{p.name}</th><td>{p.active ? 'Active' : 'Inactive'}</td><td className="text-right">{p.bookings}</td><td className="text-right">{p.classes}</td><td className="text-right">{Number(p.booked_hours).toLocaleString(undefined, { maximumFractionDigits: 1 })}</td>
+    </tr>)}</tbody></table>
+      {!faculty.length && <p className="dh-note p-4">{data.faculty.length ? 'No Faculty match this search.' : 'No Faculty accounts are assigned to this department.'}</p>}
+    </div>
+  </Panel>
+}
+
+function DepartmentSchedule({ data }: { data: DepartmentOperationsAnalytics }) {
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  return <Panel id="an-schedule" title="Confirmed classes by day">
+    <Kpi label="Class sessions" value={data.schedule.confirmed_classes.toLocaleString()} />
+    <Bars rows={data.schedule.by_day.map(row => ({ label: days[row.day], value: row.classes }))} unit="" />
+  </Panel>
+}
+
 export default function Analytics() {
   const { view } = useView()
   const scope: AnalyticsScope = view === 'dept_head' ? 'department' : 'campus'
@@ -241,16 +279,35 @@ export default function Analytics() {
   const [preset, setPreset] = useState<number | 'custom'>(30)
   const [custom, setCustom] = useState({ from: addDays(today(), -29), to: today() })
   const [dept, setDept] = useState('')
+  const [term, setTerm] = useState('')
   const range = useMemo(() => preset === 'custom' ? custom : { from: addDays(today(), -(preset - 1)), to: today() }, [preset, custom])
-  const valid = range.from <= range.to
-  const q = useAnalytics(range.from, range.to, scope, campus && dept ? dept : null)
+  const calendar = useCalendar(view === 'dept_head')
+  const terms = calendar.data?.filter(x => x.kind === 'semester') ?? []
+  const selectedTerm = terms.find(x => x.id === term)
+  const effectiveRange = selectedTerm ? {
+    from: range.from > selectedTerm.start_date ? range.from : selectedTerm.start_date,
+    to: range.to < selectedTerm.end_date ? range.to : selectedTerm.end_date,
+  } : range
+  const valid = effectiveRange.from <= effectiveRange.to
+  const q = useAnalytics(effectiveRange.from, effectiveRange.to, scope, campus && dept ? dept : null, valid)
+  const operations = useDepartmentOperationsAnalytics(effectiveRange.from, effectiveRange.to, view === 'dept_head' && valid)
   const depts = useDepartments()
   const d = valid ? q.data : undefined
 
   return <div className="an">
     <header className="an-head">
-      <div><h1>Analytics</h1><p>{campus ? 'Campus' : 'Your department'} · {longDate(range.from)} to {longDate(range.to)}</p></div>
+      <div><h1>Analytics</h1><p>{campus ? 'Campus' : operations.data?.department ?? 'Your department'} · {longDate(effectiveRange.from)} to {longDate(effectiveRange.to)}</p></div>
       <div className="an-filters">
+        {view === 'dept_head' && <select className="bd-select" aria-label="Academic term" value={term} onChange={e => {
+          const id = e.target.value
+          setTerm(id)
+          const picked = terms.find(x => x.id === id)
+          if (picked) { setPreset('custom'); setCustom({ from: picked.start_date, to: picked.end_date }) }
+          else setPreset(30)
+        }}>
+          <option value="">All terms</option>{terms.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
+        </select>}
+        {view === 'dept_head' && selectedTerm && <span className="an-term-note">Filtered to the term dates</span>}
         <div className="bd-seg" role="group" aria-label="Period">
           {PRESETS.map(([n, l]) => <button key={n} aria-pressed={preset === n} onClick={() => setPreset(n)}>{l}</button>)}
           <button aria-pressed={preset === 'custom'} onClick={() => setPreset('custom')}>Custom</button>
@@ -268,21 +325,36 @@ export default function Analytics() {
 
     {view === 'admin' && <><h2 className="an-section">Accounts</h2><Accounts /><h2 className="an-section">Campus bookings</h2></>}
 
-    {!valid ? <InlineError message="The start date must be on or before the end date." onRetry={() => setPreset(30)} />
+    {!valid ? <InlineError message={range.from > range.to ? 'The start date must be on or before the end date.' : 'This date range does not overlap the selected term.'} onRetry={() => { setTerm(''); setPreset(30) }} />
       : q.isLoading ? <div className="space-y-4"><Skeleton className="h-28" /><Skeleton className="h-64" /></div>
-      : q.isError ? <InlineError message={missingMigration(q.error) ? 'Database update needed: apply migration 0010_analytics.sql.' : (q.error as Error).message} onRetry={() => q.refetch()} />
+      : q.isError ? <InlineError message={missingMigration(q.error) ? 'Database update needed: apply the analytics migrations.' : (q.error as Error).message} onRetry={() => q.refetch()} />
       : d && <>
         <Overview d={d} />
-        {d.bookings === 0
-          ? <div className="dh-panel p-4"><Empty icon={<ChartBar size={18} />} title="No bookings in this period">Choose a longer period, or check back after rooms are used.</Empty></div>
-          : <>
-            <BookingInsights key={JSON.stringify([scope,range.from,range.to,dept])} d={d} department={campus && dept ? dept : null} />
+        {d.bookings > 0 && <BookingInsights key={JSON.stringify([scope,effectiveRange.from,effectiveRange.to,dept])} d={d} department={campus && dept ? dept : null} />}
+        {d.bookings === 0 && <div className="dh-panel p-4"><Empty icon={<ChartBar size={18} />} title="No bookings in this period">Choose a longer period, or check back after rooms are used.</Empty></div>}
+        {view === 'dept_head' && <>
+          <h2 className="an-section">Faculty</h2>
+          {operations.isLoading ? <Skeleton className="h-48" /> : operations.isError
+            ? <InlineError message={(operations.error as Error).message} onRetry={() => operations.refetch()} />
+            : operations.data && <FacultyActivity data={operations.data} />}
+          <h2 className="an-section">Schedule</h2>
+          {operations.data && <DepartmentSchedule data={operations.data} />}
+          <Activity d={d} />
+          <h2 className="an-section">Rooms</h2>
+          <Rooms d={d} campus={false} />
+          {operations.data && <RoomBookingMix data={operations.data} analytics={d} />}
+          <h2 className="an-section">Requests</h2>
+          <Approvals d={d} campus={false} />
+        </>}
+        {d.bookings > 0 && <>
+          {view !== 'dept_head' && <>
             <Activity d={d} />
             {view !== 'admin' && <Rooms d={d} campus={campus} />}
             <Mix d={d} />
             {view !== 'admin' && <Approvals d={d} campus={campus} />}
-            {campus && view === 'registrar' && d.waitlist > 0 && <p className="dh-note">{d.waitlist} waitlist request{d.waitlist === 1 ? '' : 's'} in this period: demand the free rooms didn't meet.</p>}
           </>}
+          {campus && view === 'registrar' && d.waitlist > 0 && <p className="dh-note">{d.waitlist} waitlist request{d.waitlist === 1 ? '' : 's'} in this period: demand the free rooms didn't meet.</p>}
+        </>}
       </>}
   </div>
 }

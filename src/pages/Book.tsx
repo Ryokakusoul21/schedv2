@@ -301,6 +301,7 @@ export default function Book() {
                   : selectedFloor && selectedFloorBuilding ? <FloorPlanView building={selectedFloorBuilding} floor={selectedFloor}
                     floors={floors.filter(item => item.building_id === selectedFloor.building_id)} onChooseFloor={chooseFloor}
                     entries={sortedEntries.filter(entry => entry.floor?.id === selectedFloor.id)} layout={selectedFloorLayoutWithoutArchived}
+                    sourceImagePath={floorPlans.data?.find(plan => plan.floor_id === selectedFloor.id)?.source_image_path}
                     selectedRoom={selectedRoom} onChooseRoom={inspectRoom} onBack={() => setFloorId('')} />
                   : <CampusFloorPicker buildings={activeBuildings} floors={floors} entries={sortedEntries} buildingId={building}
                     onChooseBuilding={id => { setBuilding(id); setFloorId(''); clearSearch() }} onChooseFloor={chooseFloor}

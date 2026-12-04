@@ -64,6 +64,7 @@ export async function handleCreateUser(body: unknown, d: CreateDeps): Promise<Re
   const email = b.success ? b.data.email.trim().toLowerCase() : ''
   const name = b.success ? b.data.full_name.trim() : ''
   if (!b.success || !EMAIL.test(email) || name.length < 2 || name.length > 120) return reply(400, { code: 'bad_request', error: 'Enter a valid name, email and roles.' })
+  if (b.data.roles.includes('dept_head')) return reply(400, { code: 'managed_role', error: 'The Registrar assigns the Head of Department role through department head or deputy assignments.' })
   const temp = (d.tempPassword ?? generateTempPassword)() // random and never shown: replaced by the emailed temporary password right after
   const created = await d.createAuthUser(email, temp)
   if ('error' in created) return reply(409, { code: created.error, error: created.error === 'exists' ? 'An account with that email already exists.' : 'Could not create the account.' })

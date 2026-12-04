@@ -8,7 +8,7 @@ import { DashboardFrame } from '../components/DashboardFrame'
 import { useAuth } from '../lib/auth'
 import { useHeadDash, useProvisional, useDeptRoomBookings, type HeadDash } from '../hooks/useStaffData'
 import { useApprovals } from '../hooks/useApprovals'
-import { useDecide, useNotifications } from '../hooks/useData'
+import { useDecide, useNextClass, useNotifications } from '../hooks/useData'
 import { Skeleton, cx } from '../components/ui'
 import { Empty, InlineError, Panel, Pill, type Tone } from '../components/dash'
 import { fmtDate, fmtTime, parseRange } from '../lib/format'
@@ -161,6 +161,19 @@ function DeptActivity({ d, pending }: { d: HeadDash; pending: number | null }) {
   </section>
 }
 
+function NextClassCard() {
+  const q = useNextClass('department')
+  if (q.isLoading) return <Skeleton className="h-28" />
+  if (q.isError) return <InlineError message={q.error.message} onRetry={() => void q.refetch()} />
+  const next = q.data
+  if (!next) return <Panel id="dh-next-class" title="Next class"><p className="dh-note">No upcoming confirmed classes. <Link className="text-primary" to="/schedule">Open Schedule</Link></p></Panel>
+  const range = safeRange(next.time_range)
+  if (!range) return null
+  return <Panel id="dh-next-class" title={next.starts_today ? "Today's next class" : 'Next scheduled class'} action={<Link className="dh-link" to="/schedule">View schedule</Link>}>
+    <Link to="/schedule" className="dh-next-class-link"><strong>{next.title}</strong><span>{fmtDate(range.start)} · {fmtTime(range.start)} – {fmtTime(range.end)}</span><span>{next.room_name}</span></Link>
+  </Panel>
+}
+
 /* ------------------------------------------------------------------ room utilization */
 
 function Utilization({ d, bookings, onRetry }: { d: HeadDash; bookings: ReturnType<typeof useDeptRoomBookings>; onRetry: () => void }) {
@@ -290,6 +303,7 @@ export default function HeadDashboard() {
     <div className="dh campus-role-content dh-workspace">
     <Attention issues={issues} loading={approvals.isLoading || provisional.isLoading || dash.isLoading} errors={attnErrors} d={d} pending={approvals.isError ? null : approvals.data?.length ?? null} />
     <PendingApprovals q={approvals} />
+    <NextClassCard />
 
     {d && <>
       <DeptActivity d={d} pending={approvals.isError ? null : approvals.data?.length ?? null} />

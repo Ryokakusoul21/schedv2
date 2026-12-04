@@ -5,20 +5,25 @@ import { useDepartments, usePeople, useWrite, type Department } from '../hooks/u
 import { Button, Card, EmptyState, ErrorState, SectionTitle, Skeleton } from '../components/ui'
 import { FormError, inputCls } from '../components/form'
 
-type Person = { id: string; full_name: string }
-type Status = 'none' | 'partial' | 'ok'
-const statusOf = (d: Department): Status => (!d.head_id ? 'none' : !d.deputy_id ? 'partial' : 'ok')
-const STATUS_LABEL: Record<Status, string> = { none: 'No head', partial: 'No deputy', ok: 'Fully set up' }
-const RANK: Record<Status, number> = { none: 0, partial: 1, ok: 2 }
+type Person = { id: string; full_name: string; department_id: string | null; roles: string[] }
+type Status = 'none' | 'partial' | 'ok' | 'invalid'
+const STATUS_LABEL: Record<Status, string> = { none: 'No head department', partial: 'No deputy', ok: 'Fully set up', invalid: 'Reassign head' }
+const RANK: Record<Status, number> = { invalid: 0, none: 1, partial: 2, ok: 3 }
 
-/** Searchable person picker. Only Department Heads are offered (passed in by the page). */
-function PersonPicker({ label, value, options, disabled, onPick }: {
-  label: string; value: string | null; options: Person[]; disabled?: boolean; onPick: (id: string | null) => void
+/** Searchable person picker. Active Faculty and current Department Heads are offered. */
+function PersonPicker({ label, value, options, selected, disabled, onPick }: {
+  label: string; value: string | null; options: Person[]; selected?: Person; disabled?: boolean; onPick: (id: string | null) => void
 }) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
+  const [up, setUp] = useState(false)
   const box = useRef<HTMLDivElement>(null)
-  const current = options.find((p) => p.id === value)
+  // Open upward when the popup would spill past the end of the page.
+  const toggle = () => {
+    if (!open && box.current) setUp(box.current.getBoundingClientRect().bottom + 340 > document.documentElement.scrollHeight - window.scrollY)
+    setOpen((o) => !o)
+  }
+  const current = options.find((p) => p.id === value) ?? selected
   const shown = options.filter((p) => p.full_name.toLowerCase().includes(q.trim().toLowerCase()))
 
   useEffect(() => {
@@ -34,22 +39,23 @@ function PersonPicker({ label, value, options, disabled, onPick }: {
   return (
     <div className="dd-picker" ref={box}>
       <button type="button" className={`dd-picker-btn${current ? '' : ' is-empty'}`} aria-label={`${label}: ${current?.full_name ?? 'Not assigned'}`}
-        aria-expanded={open} aria-haspopup="listbox" disabled={disabled} onClick={() => setOpen((o) => !o)}>
+        aria-expanded={open} aria-haspopup="listbox" disabled={disabled} onClick={toggle}>
         <span>{current?.full_name ?? (value ? 'Unknown person' : `Assign ${label.toLowerCase()}`)}</span><CaretDown size={14} />
       </button>
       {open && (
-        <div className="dd-picker-pop" role="dialog" aria-label={`Choose ${label.toLowerCase()}`}>
+        <div className={`dd-picker-pop${up ? ' is-up' : ''}`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`}>
           <label className="dd-picker-search"><MagnifyingGlass size={16} />
-            <input autoFocus placeholder="Search Department Heads…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <input autoFocus placeholder="Search Faculty and Heads…" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
           <ul role="listbox" aria-label={label}>
+            {value && !options.some((p) => p.id === value) && <li className="dd-picker-none">Current assignment is not an active Faculty member.</li>}
             {shown.map((p) => (
               <li key={p.id}><button type="button" role="option" aria-selected={p.id === value} onClick={() => choose(p.id)}>
                 <span className="dd-initials">{p.full_name.split(/\s+/).map((s) => s[0]).slice(0, 2).join('').toUpperCase()}</span>
                 <span className="flex-1">{p.full_name}</span>{p.id === value && <Check size={16} />}
               </button></li>
             ))}
-            {!shown.length && <li className="dd-picker-none">{options.length ? 'No matching people' : 'No one has the Department Head role yet'}</li>}
+            {!shown.length && <li className="dd-picker-none">{options.length ? 'No matching people' : 'No active Faculty are available'}</li>}
           </ul>
           {value && <button type="button" className="dd-picker-clear" onClick={() => choose(null)}><X size={14} /> Remove {label.toLowerCase()}</button>}
         </div>
@@ -130,8 +136,11 @@ export default function Departments() {
   const w = useWrite('departments', ['departments'])
   const [name, setName] = useState('')
   const [search, setSearch] = useState('')
-  // Only active Department Heads can approve, so only they can be head or deputy.
-  const heads: Person[] = people.data?.filter((p) => p.active && p.roles.includes('dept_head')) ?? []
+  // Active faculty are eligible; the database grants Head of Department access on assignment.
+  const eligibleFaculty: Person[] = (people.data ?? [])
+    .filter((p) => p.active && p.roles.includes('faculty'))
+    .map(({ id, full_name, department_id, roles }) => ({ id, full_name, department_id, roles }))
+  const heads = eligibleFaculty
 
   const add = (e: FormEvent) => {
     e.preventDefault()
@@ -139,16 +148,23 @@ export default function Departments() {
   }
   const pick = (d: Department, key: 'head_id' | 'deputy_id', v: string | null) => {
     const patch: Partial<Department> = { [key]: v }
+    if (key === 'head_id' && !v) patch.deputy_id = null
     if (key === 'head_id' && v && v === d.deputy_id) patch.deputy_id = null // one person can't be both
     w.update.mutate({ id: d.id, patch })
   }
 
   const all = depts.data ?? []
+  const eligibleIds = new Set(eligibleFaculty.map((p) => p.id))
+  const hasEligibleHead = (d: Department) => !!d.head_id && eligibleIds.has(d.head_id)
+  const statusOf = (d: Department): Status => {
+    if (!hasEligibleHead(d)) return d.head_id ? 'invalid' : 'none'
+    return d.deputy_id && d.deputy_id !== d.head_id && eligibleIds.has(d.deputy_id) ? 'ok' : 'partial'
+  }
   const rows = useMemo(() => [...all]
     .filter((d) => d.name.toLowerCase().includes(search.trim().toLowerCase()))
-    .sort((a, b) => RANK[statusOf(a)] - RANK[statusOf(b)] || a.name.localeCompare(b.name)), [all, search])
-  const ready = all.filter((d) => d.head_id).length
-  const noHead = all.length - ready
+    .sort((a, b) => RANK[statusOf(a)] - RANK[statusOf(b)] || a.name.localeCompare(b.name)), [all, search, eligibleFaculty])
+  const ready = all.filter(hasEligibleHead).length
+  const noHead = all.filter((d) => !hasEligibleHead(d)).length
 
   return (
     <div className="workspace-page staff-workspace dd-page space-y-4">
@@ -162,7 +178,7 @@ export default function Departments() {
       {noHead > 0 && (
         <div className="dd-alert" role="status">
           <WarningCircle size={22} weight="fill" />
-          <div><strong>{noHead === 1 ? '1 department has' : `${noHead} departments have`} no head.</strong>
+          <div><strong>{noHead === 1 ? '1 department has' : `${noHead} departments have`} no department head.</strong>
             <span> Room requests for {noHead === 1 ? 'its' : 'their'} rooms can’t be approved until a head is assigned.</span></div>
         </div>
       )}
@@ -192,7 +208,10 @@ export default function Departments() {
             <span>Status</span>
           </div>
           {rows.map((d) => {
-            const s = statusOf(d)
+            const headOptions = heads
+            const headIsEligible = headOptions.some((p) => p.id === d.head_id)
+            const deputyIsEligible = headOptions.some((p) => p.id === d.deputy_id) && d.deputy_id !== d.head_id
+            const s: Status = !headIsEligible ? (d.head_id ? 'invalid' : 'none') : !deputyIsEligible ? 'partial' : 'ok'
             return (
               <div key={d.id} className={`dd-row dd-row--${s}`}>
                 <div className="dd-name"><span className={`dd-dot dd-dot--${s}`} aria-hidden />
@@ -203,9 +222,9 @@ export default function Departments() {
                     </details></div>
                 </div>
                 <div><span className="dd-mlabel">Head</span>
-                  <PersonPicker label="Head" value={d.head_id} options={heads} disabled={w.update.isPending} onPick={(v) => pick(d, 'head_id', v)} /></div>
+                  <PersonPicker label="Head" value={d.head_id} selected={people.data?.find((p) => p.id === d.head_id)} options={heads} disabled={w.update.isPending} onPick={(v) => pick(d, 'head_id', v)} /></div>
                 <div><span className="dd-mlabel">Deputy</span>
-                  <PersonPicker label="Deputy" value={d.deputy_id} options={heads.filter((p) => p.id !== d.head_id)} disabled={w.update.isPending || !d.head_id} onPick={(v) => pick(d, 'deputy_id', v)} /></div>
+                  <PersonPicker label="Deputy" value={d.deputy_id} selected={people.data?.find((p) => p.id === d.deputy_id)} options={heads.filter((p) => p.id !== d.head_id)} disabled={w.update.isPending || !headIsEligible} onPick={(v) => pick(d, 'deputy_id', v)} /></div>
                 <div><span className={`dd-badge dd-badge--${s}`}>{STATUS_LABEL[s]}</span></div>
               </div>
             )

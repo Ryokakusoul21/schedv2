@@ -95,6 +95,7 @@ export default function Bookings() {
                   <div className="truncate font-semibold">{b.rooms?.name ?? 'Room'}</div>
                   <div className="truncate text-sm text-ink-soft">{b.title}</div>
                   <div className="text-sm text-ink-soft">{fmtRange(b.time_range)}</div>
+                  {b.kind === 'class' && <div className="mt-1 inline-flex rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">Class schedule</div>}
                   {b.series_id && <div className="mt-1 inline-flex items-center gap-1 text-xs text-ink-soft"><ArrowsClockwise size={14} />Repeating</div>}
                 </div>
                 <span className={cx('rounded-full px-2.5 py-1 text-xs font-semibold capitalize', tone[b.status])}>{b.status}</span>

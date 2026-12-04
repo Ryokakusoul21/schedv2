@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { CheckCircle, FilePdf, Robot, Trash, WarningCircle } from '@phosphor-icons/react'
 import { useAuth } from '../lib/auth'
 import { FunctionError } from '../lib/functions'
-import { useCalendar, useRoomList } from '../hooks/useStaffData'
+import { useCalendar, useRoomList, useScheduleFaculty } from '../hooks/useStaffData'
 import { useCancelImport, useConfirmImport, useParseScheduleFile, useSaveReview, useStageImport, type ImportResult, type RowAnalysis } from '../hooks/useSchedule'
 import type { PreviewRow } from '../../supabase/functions/_shared/schedule.ts'
 import { ImportReview, type ReviewResult } from './ImportReview'
@@ -18,6 +18,7 @@ import { FileDrop } from './FileDrop'
 import { detectFile, KIND_LABEL } from '../lib/fileKind'
 import { FormError, inputCls } from './form'
 import { fmtDay } from '../lib/format'
+import { matchFaculty } from '../lib/importMatch'
 
 // Schedules come only from a PDF or a photo (Excel, CSV and manual entry removed 2026-11-27).
 type Kind = 'pdf' | 'photo'
@@ -29,6 +30,7 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
   const { profile } = useAuth()
   const cal = useCalendar()
   const roomsQ = useRoomList()
+  const facultyQ = useScheduleFaculty(profile?.department_id)
   const parse = useParseScheduleFile()
   const stage = useStageImport()
   const confirm = useConfirmImport()
@@ -55,6 +57,12 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
   const [dirty, setDirty] = useState(true)
   const [readError, setReadError] = useState<string | null>(null)
   const [result, setResult] = useState<ImportResult | null>(null)
+
+  const linkedRows = useMemo(() => rows.map((r) => {
+    if (r.faculty_id !== undefined) return r
+    const match = matchFaculty(r.instructor, facultyQ.data ?? [])
+    return { ...r, faculty_id: match.facultyId, faculty_match: match.status }
+  }), [rows, facultyQ.data])
 
   const roomLabel = (id: string) => { const r = roomsQ.data?.find((x) => x.id === id); return r ? `${r.name}${r.owner_department_id && r.owner_department_id !== profile?.department_id ? ' — needs approval' : ''}` : '' }
 
@@ -84,7 +92,7 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
 
   const edit = (key: string, patch: Partial<PreviewRow>) => { setRows((x) => x.map((r) => (r.key === key ? { ...r, ...patch } : r))); setDirty(true) }
 
-  const check = () => stage.mutate({ importId, kind, semester: sem, rows }, { onSuccess: (s) => {
+  const check = () => stage.mutate({ importId, kind, semester: sem, rows: linkedRows }, { onSuccess: (s) => {
     setImportId(s.id); setAnalysis(s.analysis); setDirty(false)
     // The review (what was read, every flag and the head's answers) is stored once, with the first staged import.
     if (review && !importId) saveReview.mutate({ importId: s.id, extracted: review.extracted, fileName: pdf?.file.name ?? 'schedule.pdf', issues: review.issues, answers: review.answers, rules: review.rules })
@@ -212,6 +220,20 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
                 <option value="">{r.room_text ? `Choose a room (“${r.room_text}”)` : 'Choose a room…'}</option>
                 {roomsQ.data?.filter((x) => x.active).map((x) => <option key={x.id} value={x.id}>{roomLabel(x.id)}</option>)}
               </select>
+              <div className="rounded-xl bg-surface-muted p-3 text-sm">
+                <div className="font-semibold">Faculty synchronization</div>
+                <div className="mt-1 text-ink-soft">Schedule name: {r.instructor || 'No instructor name detected'}</div>
+                <div className="mt-1">
+                  {linkedRows[i].faculty_id
+                    ? <span>Matched to {facultyQ.data?.find((p) => p.id === linkedRows[i].faculty_id)?.full_name ?? 'Faculty account'} · review before confirming</span>
+                    : linkedRows[i].faculty_match === 'ambiguous' ? 'More than one account matches; this class will remain unassigned.'
+                      : linkedRows[i].faculty_match === 'unmatched' ? 'No exact account match; this class will remain unassigned.'
+                        : linkedRows[i].faculty_match === 'missing' ? 'No instructor name was detected; this class will remain unassigned.'
+                          : linkedRows[i].faculty_match === 'matched' ? 'Head of Department chose to leave this class unassigned.'
+                          : 'No Faculty account match; this class will remain unassigned.'}
+                </div>
+                {linkedRows[i].faculty_id && <button type="button" className="mt-2 font-semibold text-primary" onClick={() => edit(r.key, { faculty_id: null, faculty_match: 'matched' })}>Keep this class unassigned</button>}
+              </div>
               {errs.map((e) => <p key={e} role="alert" className="flex items-start gap-1.5 text-sm text-danger"><WarningCircle size={18} className="mt-0.5 shrink-0" />{e}</p>)}
               {!a && hints.map((h) => <p key={h} className="flex items-start gap-1.5 text-sm text-warning"><WarningCircle size={18} className="mt-0.5 shrink-0" />{h}</p>)}
               {a && !bad && (
@@ -237,14 +259,15 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
       )}
       {dirty && analysis && <p className="text-sm text-ink-soft">You changed something. Check the schedule again before confirming.</p>}
 
-      <FormError error={stage.error ?? confirm.error ?? saveReview.error} />
+      <FormError error={stage.error ?? confirm.error ?? saveReview.error ?? facultyQ.error} />
+      {facultyQ.isLoading && <p role="status" className="text-sm text-ink-soft">Loading Faculty accounts…</p>}
       {review && importId && !dirty && !saveReview.isSuccess && (
         <p role="status" className="flex items-center gap-2 text-sm text-ink-soft">
           {saveReview.isError ? <>Saving your review failed. <button onClick={saveAgain} className="font-semibold text-primary">Try again</button></> : 'Saving your review…'}
         </p>
       )}
       <div className="space-y-2">
-        <Button variant={canConfirm ? 'outline' : 'solid'} className="w-full" disabled={stage.isPending || !rows.length || !sem} onClick={check}>{stage.isPending ? 'Checking…' : 'Check schedule'}</Button>
+        <Button variant={canConfirm ? 'outline' : 'solid'} className="w-full" disabled={stage.isPending || !rows.length || !sem || facultyQ.isLoading || facultyQ.isError || linkedRows.some((r) => r.faculty_match === undefined)} onClick={check}>{stage.isPending ? 'Checking…' : 'Check schedule'}</Button>
         <Button className="w-full" disabled={!canConfirm || confirm.isPending} onClick={finish}>{confirm.isPending ? 'Creating reservations…' : 'Confirm and create reservations'}</Button>
         <Button variant="ghost" className="w-full" onClick={startOver}>Start over</Button>
       </div>

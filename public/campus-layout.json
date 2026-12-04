@@ -1,0 +1,22 @@
+{
+  "note": "Granby Main in meters, aligned to the axes. x right, z down; the front line of the row (Building B, stage, court, Building C, Building D) is z = 0 and its doors face the main walkway to the south. Building A sits south of the walkway with its door facing north. B, stage, court and C touch, as in the satellite image. Sizes come from measured area and perimeter; positions are estimates. rot = degrees clockwise on the map; a door faces local +z.",
+  "scale": 0.39,
+  "walkZ": 4.4,
+  "walkW": 3.5,
+  "walk": { "x0": -3, "x1": 80 },
+  "buildings": {
+    "Building A": { "x": 7.3, "z": 21.3, "w": 13.2, "d": 25.0, "rot": 180, "door": true,
+      "look": { "wall": "#ece6d8", "band": "#c0392b" } },
+    "Building B": { "x": 2.5, "z": -5.75, "w": 5.0, "d": 11.5, "rot": 0, "door": true,
+      "look": { "wall": "#5b9bd5", "band": "#1d3f8f" } },
+    "Building C": { "x": 37.5, "z": -8.55, "w": 12.2, "d": 17.1, "rot": 0, "door": true,
+      "look": { "wall": "#a8cdf0", "band": "#1d3f8f", "escape": true } },
+    "Building D": { "x": 69.45, "z": -11.0, "w": 15.7, "d": 22.0, "rot": 0, "door": true,
+      "look": { "wall": "#a8cdf0", "band": "#1d3f8f" } }
+  },
+  "venue": {
+    "x": 18.2, "z": -8.25, "rot": 0,
+    "court": { "l": 20.2, "d": 16.5 },
+    "stage": { "l": 6.2, "w": 14.15 }
+  }
+}

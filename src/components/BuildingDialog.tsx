@@ -21,11 +21,18 @@ export function BuildingDialog({ building, onClose, onSaved }: { building?: Buil
   const [status, setStatus] = useState<string>(building?.status ?? 'operational')
   const [opens, setOpens] = useState(hhmm(building?.opens_at ?? '07:00'))
   const [closes, setCloses] = useState(hhmm(building?.closes_at ?? '19:00'))
+  const [width, setWidth] = useState(building?.width_m == null ? '' : String(building.width_m))
+  const [length, setLength] = useState(building?.length_m == null ? '' : String(building.length_m))
+  const [dimensionUnit, setDimensionUnit] = useState<'m' | 'ft'>('m')
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const fixedCampus = buildingCampus({ code, name, campus: null })
   const badHours = closes <= opens
+  const unitToMeters = dimensionUnit === 'ft' ? .3048 : 1
+  const widthM = width.trim() ? Number(width) * unitToMeters : null
+  const lengthM = length.trim() ? Number(length) * unitToMeters : null
+  const badDimensions = (widthM === null) !== (lengthM === null) || (widthM !== null && (!Number.isFinite(widthM) || widthM < 1 || widthM > 1000)) || (lengthM !== null && (!Number.isFinite(lengthM) || lengthM < 1 || lengthM > 1000))
   const current = useBuildingPhotoUrls([building?.photo_path ?? null]).data?.get(building?.photo_path ?? '')
   const [preview, setPreview] = useState<string | null>(null)
   const pick = useRef<HTMLInputElement>(null)
@@ -37,10 +44,10 @@ export function BuildingDialog({ building, onClose, onSaved }: { building?: Buil
 
   const save = async (e: FormEvent) => {
     e.preventDefault()
-    if (badHours) return
+    if (badHours || badDimensions) return
     setBusy(true); setErr(null)
     try {
-      const row: Record<string, unknown> = { campus: fixedCampus || campus || null, name: name.trim(), location: location.trim(), purpose, status, opens_at: opens, closes_at: closes }
+      const row: Record<string, unknown> = { campus: fixedCampus || campus || null, name: name.trim(), location: location.trim(), purpose, status, opens_at: opens, closes_at: closes, width_m: widthM, length_m: lengthM }
       if (code.trim()) row.code = code.trim().toUpperCase()   // left blank on a new building = made from the name
       let id = building?.id
       if (id) { const { error } = await supabase.from('buildings').update(row).eq('id', id); if (error) throw error }
@@ -90,6 +97,16 @@ export function BuildingDialog({ building, onClose, onSaved }: { building?: Buil
             </div>
           </fieldset>
           <fieldset className="bdlg-group">
+            <legend>Building dimensions</legend>
+            <Field label="Unit"><select value={dimensionUnit} onChange={event => { const next = event.target.value as 'm' | 'ft'; if (next !== dimensionUnit) { const factor = dimensionUnit === 'm' ? 1 / .3048 : .3048; setWidth(value => value ? String(Math.round(Number(value) * factor * 100) / 100) : ''); setLength(value => value ? String(Math.round(Number(value) * factor * 100) / 100) : ''); setDimensionUnit(next) } }} className={inputCls}><option value="m">Meters</option><option value="ft">Feet</option></select></Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={`Width (${dimensionUnit})`}><input type="number" min="1" max="1000" step="0.1" value={width} onChange={e => setWidth(e.target.value)} className={inputCls} placeholder="Optional" /></Field>
+              <Field label={`Length (${dimensionUnit})`}><input type="number" min="1" max="1000" step="0.1" value={length} onChange={e => setLength(e.target.value)} className={inputCls} placeholder="Optional" /></Field>
+            </div>
+            <p className="text-xs text-ink-soft">Used to scale published floor plans and the 3D building footprint. Enter both dimensions.</p>
+            {badDimensions && <p role="alert" className="text-sm text-danger">Enter both dimensions between 1 and 1,000 meters.</p>}
+          </fieldset>
+          <fieldset className="bdlg-group">
             <legend>Opening hours</legend>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Opens"><input required type="time" value={opens} onChange={(e) => setOpens(e.target.value)} className={inputCls} /></Field>
@@ -102,7 +119,7 @@ export function BuildingDialog({ building, onClose, onSaved }: { building?: Buil
 
         <div className="bdlg-foot">
           <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button type="submit" disabled={busy || badHours || !name.trim()}>{busy ? 'Saving…' : building ? 'Save changes' : 'Add building'}</Button>
+          <Button type="submit" disabled={busy || badHours || badDimensions || !name.trim()}>{busy ? 'Saving…' : building ? 'Save changes' : 'Add building'}</Button>
         </div>
       </form>
     </Dialog>

@@ -68,6 +68,9 @@
 .dh-btn.is-secondary:hover { background: var(--dh-subtle); border-color: var(--border); }
 .dh-link { display: inline-flex; align-items: center; gap: 4px; font-size: .8125rem; font-weight: 600; color: var(--dh-primary); white-space: nowrap; }
 .dh-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dh-next-class-link { display:flex; flex-direction:column; gap:5px; color:var(--dh-ink); }
+.dh-next-class-link strong { font-size:1.05rem; }
+.dh-next-class-link span { color:var(--dh-muted); font-size:.875rem; }
 
 /* Stats: one divided strip rather than four floating cards */
 .dh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--dh-line); border-radius: 8px; overflow: hidden; }

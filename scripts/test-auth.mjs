@@ -181,17 +181,17 @@ const createDeps = (over = {}) => {
     deleteAuthUser: async (id) => { calls.push(['delete', id]) }, tempPassword: () => 'Tmp-Fixed-77!zK', ...over } }
 }
 const create = (body, over) => { const x = createDeps(over); return C.handleCreateUser(body, x.d).then((r) => ({ r, calls: x.calls })) }
-const good = { email: '  Jane.Cruz@School.edu ', full_name: ' Jane Cruz ', department_id: UUID2, roles: ['faculty', 'faculty', 'dept_head'] }
+const good = { email: '  Jane.Cruz@School.edu ', full_name: ' Jane Cruz ', department_id: UUID2, roles: ['faculty', 'faculty'] }
 
 await test('create user: makes a login with a random password, a profile that must set its own, and returns no password', async () => {
   const { r, calls } = await create(good)
   assert.equal(r.status, 200); assert.deepEqual(r.body, { id: UUID }) // no password is ever returned
   assert.deepEqual(calls[0], ['auth', 'jane.cruz@school.edu', 'Tmp-Fixed-77!zK'])
-  assert.deepEqual(calls[1][1], { id: UUID, full_name: 'Jane Cruz', email: 'jane.cruz@school.edu', department_id: UUID2, roles: ['faculty', 'dept_head'], must_change_password: true })
+  assert.deepEqual(calls[1][1], { id: UUID, full_name: 'Jane Cruz', email: 'jane.cruz@school.edu', department_id: UUID2, roles: ['faculty'], must_change_password: true })
 })
 await test('create user: non-admins, bad emails, short names and unknown roles are refused before any account is made', async () => {
   assert.equal((await create(good, { callerIsAdmin: async () => false })).r.status, 403)
-  for (const bad of [{ ...good, email: 'nope' }, { ...good, full_name: 'J' }, { ...good, roles: ['superuser'] }, { ...good, roles: 'faculty' }, { ...good, department_id: 'x' }, null, {}]) {
+  for (const bad of [{ ...good, email: 'nope' }, { ...good, full_name: 'J' }, { ...good, roles: ['superuser'] }, { ...good, roles: 'faculty' }, { ...good, roles: ['dept_head'] }, { ...good, department_id: 'x' }, null, {}]) {
     const { r, calls } = await create(bad); assert.equal(r.status, 400, JSON.stringify(bad)); assert.deepEqual(calls, [])
   }
 })

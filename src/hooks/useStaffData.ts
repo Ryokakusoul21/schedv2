@@ -43,17 +43,19 @@ export type Designation = 'unassigned' | 'shared' | 'department'
 export interface Building {
   campus?: string | null
   id: string; code: string; name: string; location: string; purpose: BuildingPurpose; status: BuildingStatus
-  opens_at: string; closes_at: string; photo_path: string | null; active: boolean   // times arrive as "HH:MM:SS"
+  opens_at: string; closes_at: string; photo_path: string | null; active: boolean
+  width_m: number | null; length_m: number | null // times arrive as "HH:MM:SS"
 }
 export interface Floor { id: string; building_id: string; level: number; name: string }
 interface FloorPlanGeometry { x: number; y: number; w: number; h: number; rotation: 0 | 90 }
 export type FloorPlanItem =
   | ({ id: string; kind: 'room'; room_id: string } & FloorPlanGeometry)
   | ({ id: string; kind: 'feature'; feature: 'corridor' | 'stairs' | 'entrance' | 'elevator' | 'restroom'; direction?: 'up' | 'down'; room_id?: never } & FloorPlanGeometry)
+  | ({ id: string; kind: 'feature'; feature: 'storage' | 'office'; label: string; room_id?: never } & FloorPlanGeometry)
   | ({ id: string; kind: 'wall' } & FloorPlanGeometry)
   | { id: string; kind: 'opening'; opening: 'door' | 'window'; room_id: string; side: 'north' | 'east' | 'south' | 'west'; offset: number; span: number; swing: 'left' | 'right' }
   | ({ id: string; kind: 'furniture'; furniture: 'desk' | 'chair' | 'computer' | 'teacher_table' | 'whiteboard' | 'aircon' | 'server_rack'; room_id: string } & FloorPlanGeometry)
-export interface FloorPlanRecord { floor_id: string; layout: FloorPlanItem[]; published_at?: string; updated_at?: string }
+export interface FloorPlanRecord { floor_id: string; layout: FloorPlanItem[]; source_image_path?: string | null; scale_x_m_per_unit?: number | null; scale_y_m_per_unit?: number | null; published_at?: string; updated_at?: string }
 export interface Department { id: string; name: string; head_id: string | null; deputy_id: string | null; programs?: string[] }
 export interface Room {
   id: string; code: string; short_code: string; name: string; building_id: string; floor_id: string; floor: number; capacity: number
@@ -71,16 +73,16 @@ export const useRoomList = table<Room>('rooms', 'rooms', 'name')
 export const useFloors = table<Floor>('floors', 'floors', 'level')
 export const usePublishedFloorPlans = (enabled = true) => useQuery({
   queryKey: ['floor-plans'], enabled,
-  queryFn: async () => ok(await supabase.from('floor_plan_layouts').select('floor_id,layout,published_at')) as FloorPlanRecord[],
+  queryFn: async () => ok(await supabase.from('floor_plan_layouts').select('floor_id,layout,source_image_path,scale_x_m_per_unit,scale_y_m_per_unit,published_at')) as FloorPlanRecord[],
 })
 export const useFloorPlanDrafts = (enabled = true) => useQuery({
   queryKey: ['floor-plan-drafts'], enabled,
-  queryFn: async () => ok(await supabase.from('floor_plan_drafts').select('floor_id,layout,updated_at')) as FloorPlanRecord[],
+  queryFn: async () => ok(await supabase.from('floor_plan_drafts').select('floor_id,layout,source_image_path,scale_x_m_per_unit,scale_y_m_per_unit,updated_at')) as FloorPlanRecord[],
 })
 export function useSaveFloorPlanDraft() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async ({ floorId, layout }: { floorId: string; layout: FloorPlanItem[] }) => rpc<void>('save_floor_plan_draft', { p_floor: floorId, p_layout: layout }),
+    mutationFn: async ({ floorId, layout, sourceImagePath, scaleX, scaleY }: { floorId: string; layout: FloorPlanItem[]; sourceImagePath: string | null; scaleX: number | null; scaleY: number | null }) => rpc<void>('save_floor_plan_draft', { p_floor: floorId, p_layout: layout, p_source_image_path: sourceImagePath, p_scale_x_m_per_unit: scaleX, p_scale_y_m_per_unit: scaleY }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ['floor-plan-drafts'] }),
   })
 }
@@ -104,6 +106,10 @@ export const useBusyBlocks = (room: string | null, from: string, to: string) => 
 })
 /** People the current user may see (the database decides which rows). Never includes email. */
 export const usePeople = () => useQuery({ queryKey: ['people'], queryFn: async () => ok(await supabase.from('profiles').select('id,full_name,department_id,roles,active').order('full_name')) as Profile[] })
+export const useScheduleFaculty = (departmentId: string | null | undefined) => useQuery({
+  queryKey: ['schedule-faculty', departmentId], enabled: !!departmentId,
+  queryFn: async () => ok(await supabase.from('profiles').select('id,full_name').eq('department_id', departmentId!).eq('active', true).contains('roles', ['faculty']).order('full_name')) as { id: string; full_name: string }[],
+})
 /** Super Administrator only: every account including email (the database refuses anyone else). */
 export const useAdminUsers = () => useQuery({ queryKey: ['admin-users'], queryFn: () => rpc<AdminUser[]>('admin_users') })
 export const useCalendar = table<CalendarEntry>('calendar', 'academic_calendar', 'start_date')
@@ -111,7 +117,13 @@ export const useCalendar = table<CalendarEntry>('calendar', 'academic_calendar',
 /** Insert / update / delete on a table; all writes are authorised by Row Level Security, not by the UI. */
 export function useWrite(name: string, keys: string[]) {
   const qc = useQueryClient()
-  const done = () => { keys.forEach((k) => qc.invalidateQueries({ queryKey: [k] })); qc.invalidateQueries({ queryKey: ['registrar-dash'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] }) }
+  const done = () => {
+    keys.forEach((k) => qc.invalidateQueries({ queryKey: [k] }))
+    qc.invalidateQueries({ queryKey: ['registrar-dash'] }); qc.invalidateQueries({ queryKey: ['admin-dash'] })
+    if (name === 'departments') {
+      qc.invalidateQueries({ queryKey: ['people'] }); qc.invalidateQueries({ queryKey: ['admin-users'] }); qc.invalidateQueries({ queryKey: ['profile'] })
+    }
+  }
   return {
     insert: useMutation({ mutationFn: async (row: Record<string, unknown>) => ok(await supabase.from(name).insert(row)), onSuccess: done }),
     update: useMutation({ mutationFn: async (a: { id: string; patch: Record<string, unknown> }) => ok(await supabase.from(name).update(a.patch).eq('id', a.id)), onSuccess: done }),
@@ -143,6 +155,24 @@ export function useDeptClasses(departmentId: string | null | undefined) {
     queryKey: ['classes', departmentId], enabled: !!departmentId,
     queryFn: async () => ok(await supabase.from('bookings').select('id,title,time_range,status,rooms(name)')
       .eq('department_id', departmentId!).eq('kind', 'class').in('status', ['confirmed', 'pending']).overlaps('time_range', `[${new Date().toISOString()},)`).order('time_range').limit(200)) as unknown as ClassRow[],
+  })
+}
+
+export interface ScheduleClassRow { id: string; title: string; time_range: string; status: 'confirmed'; rooms: { name: string; code: string } }
+const manilaStart = (day: string) => new Date(`${day}T00:00:00+08:00`).toISOString()
+export function useScheduleClasses(from: string, to: string, departmentId: string | null, facultyId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: ['schedule-classes', from, to, departmentId, facultyId],
+    enabled: enabled && from <= to && (!!departmentId !== !!facultyId),
+    staleTime: 30_000,
+    queryFn: async () => {
+      let query = supabase.from('bookings').select('id,title,time_range,status,rooms!inner(name,code)')
+        .eq('kind', 'class').eq('status', 'confirmed')
+        .overlaps('time_range', `[${manilaStart(from)},${manilaStart(new Date(Date.parse(`${to}T00:00:00Z`) + 864e5).toISOString().slice(0, 10))})`)
+        .order('time_range').limit(5000)
+      query = departmentId ? query.eq('department_id', departmentId) : query.eq('instructor_id', facultyId!)
+      return ok(await query) as unknown as ScheduleClassRow[]
+    },
   })
 }
 
@@ -235,17 +265,30 @@ export interface Analytics {
   flags: number; waitlist: number
   demand_by_department: { department: string; requests: number }[] | null
 }
+export interface DepartmentOperationsAnalytics {
+  department: string
+  faculty_count: number
+  active_count: number
+  inactive_count: number
+  faculty: { id: string; name: string; active: boolean; bookings: number; classes: number; booked_hours: number }[]
+  rooms: { id: string; code: string; name: string; class_hours: number; other_hours: number; bookings: number }[]
+  schedule: { confirmed_classes: number; by_day: { day: number; classes: number }[] }
+}
 export interface AccountAnalytics {
   active: number; inactive: number; awaiting_role: number; temporary_password: number; multi_role: number; departments_without_head: number
   by_role: { admin: number; registrar: number; dept_head: number; faculty: number }
   email_delivery: { success: number; pending: number; declined: number; total: number; success_rate: number | null; by_department: { department: string; success: number; pending: number; declined: number; total: number; success_rate: number | null }[] }
   monthly: { month: string; new_accounts: number; role_changes: number }[]
 }
-export const useAnalytics = (from: string, to: string, scope: AnalyticsScope, department: string | null) => useQuery({
-  queryKey: ['analytics', from, to, scope, department], staleTime: 60_000,
+export const useAnalytics = (from: string, to: string, scope: AnalyticsScope, department: string | null, enabled = true) => useQuery({
+  queryKey: ['analytics', from, to, scope, department], enabled, staleTime: 60_000,
   queryFn: () => rpc<Analytics>('analytics', { p_from: from, p_to: to, p_scope: scope, p_department: department }),
 })
 export const useAccountAnalytics = (enabled: boolean) => useQuery({ queryKey: ['account-analytics'], enabled, staleTime: 60_000, queryFn: () => rpc<AccountAnalytics>('account_analytics') })
+export const useDepartmentOperationsAnalytics = (from: string, to: string, enabled: boolean) => useQuery({
+  queryKey: ['department-operations-analytics', from, to], enabled, staleTime: 60_000,
+  queryFn: () => rpc<DepartmentOperationsAnalytics>('department_operations_analytics', { p_from: from, p_to: to }),
+})
 
 // ---------- registrar: department class schedules (migration 0011; class subjects, rooms, times only) ----------
 export interface DeptSchedule { id: string; name: string; programs?: string[]; head: string | null; rooms: number; last_import: string | null; classes_week: number; classes_upcoming: number; by_day: number[]; hours_by_day?: number[]; utilization_pct?: number | null }

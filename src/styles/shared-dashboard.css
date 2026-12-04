@@ -375,6 +375,7 @@ a.campus-tile:hover .campus-tile-arrow,a.campus-tile:focus-visible .campus-tile-
 .dd-picker-btn:disabled { opacity: .55; cursor: not-allowed; }
 .dd-picker-btn.is-empty { border-style: dashed; color: var(--primary); font-weight: 500; }
 .dd-picker-pop { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: max(100%, 260px); padding: 6px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 30px rgba(15, 23, 42, .14); }
+.dd-picker-pop.is-up { top: auto; bottom: calc(100% + 4px); }
 .dd-picker-search { display: flex; align-items: center; gap: 8px; padding: 0 8px; min-height: 36px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
 .dd-picker-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font-size: .875rem; }
 .dd-picker-pop ul { max-height: 240px; overflow-y: auto; padding-top: 4px; }

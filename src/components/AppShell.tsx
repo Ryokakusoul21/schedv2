@@ -60,7 +60,7 @@ export function navFor(view: View): NavItem[] {
     case 'admin':
       return [home, item('/users', 'Users', <Users {...sz} />), analytics]
     default:
-      return [home, book, item('/scan', 'Scan QR', <QrCode {...sz} />), item('/bookings', 'My Bookings', <CalendarCheck {...sz} />)]
+      return [home, item('/schedule', 'Schedule', <CalendarDots {...sz} />), book, item('/scan', 'Scan QR', <QrCode {...sz} />), item('/bookings', 'My Bookings', <CalendarCheck {...sz} />)]
   }
 }
 
@@ -151,7 +151,7 @@ export function AppShell() {
     cx('workspace-nav-link press flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium', isActive ? 'bg-primary/10 text-primary' : 'text-ink-soft hover:bg-surface-muted')
 
   return (
-    <div className={cx(`workspace-shell workspace-shell--${view} min-h-full lg:grid`, collapsed ? 'lg:grid-cols-[88px_1fr] is-rail' : 'lg:grid-cols-[304px_1fr]')}>
+    <div className={cx(`workspace-shell workspace-shell--${view} min-h-screen lg:grid`, collapsed ? 'lg:grid-cols-[88px_1fr] is-rail' : 'lg:grid-cols-[304px_1fr]')}>
       {/* Account actions live in the top-bar profile menu; the sidebar is navigation only (decision 2026-11-22). */}
       <aside className="shell-sidebar sticky top-0 hidden h-screen flex-col lg:flex" data-collapsed={collapsed || undefined}>
         <Link to="/" className="shell-sidebar-brand" aria-label="Home" title={collapsed ? INSTITUTION : undefined}>

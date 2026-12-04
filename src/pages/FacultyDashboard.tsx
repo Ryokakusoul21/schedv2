@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { MagnifyingGlass, QrCode, CalendarBlank, Clock, CheckCircle, Camera } from '@phosphor-icons/react'
-import { useBookingLocation, useFacultyDash, useLatestFlaggedPhoto, useRoomsNow } from '../hooks/useData'
+import { useBookingLocation, useFacultyDash, useLatestFlaggedPhoto, useNextClass, useRoomsNow } from '../hooks/useData'
 import { ErrorState, Skeleton, StatusDot } from '../components/ui'
 import { DashboardFrame, DashboardTile } from '../components/DashboardFrame'
 import { fmtDate, fmtTime, parseRange } from '../lib/format'
@@ -9,6 +9,7 @@ const photoLabel = { clean: 'Clean', needs_attention: 'Needs attention', unclear
 
 export default function FacultyDashboard() {
   const dash = useFacultyDash()
+  const classes = useNextClass('faculty')
   const rooms = useRoomsNow()
   const d = dash.data
   const next = d?.next_booking
@@ -48,6 +49,18 @@ export default function FacultyDashboard() {
           <Link to="/book" className="bg-primary text-white hover:bg-primary-hover"><MagnifyingGlass size={18} />Find a room</Link>
           <Link to="/scan" className="border border-line bg-surface text-primary hover:bg-surface-muted"><QrCode size={18} />Scan QR</Link>
         </div>
+      </section>
+
+      <section aria-label="Next class" className="flex flex-col gap-3">
+        {classes.isLoading ? <Skeleton className="h-28" /> : classes.isError ? (
+          <ErrorState message={classes.error.message} onRetry={() => classes.refetch()} />
+        ) : classes.data ? (() => {
+          const slot = parseRange(classes.data.time_range)
+          return <div className="next-slot">
+            <p className="mb-3 text-sm font-medium text-ink-soft">{classes.data.starts_today ? "Today's next class" : 'Next scheduled class'} · {fmtDate(slot.start)}</p>
+            <Link to="/schedule"><strong>{classes.data.title}</strong><span className="slot-time">{fmtTime(slot.start)} – {fmtTime(slot.end)}</span><span className="schedule-caption">{classes.data.room_name}</span></Link>
+          </div>
+        })() : <p className="text-ink-soft">No upcoming assigned classes. <Link className="text-primary" to="/schedule">Open Schedule</Link></p>}
       </section>
 
       <div className="campus-room-list">

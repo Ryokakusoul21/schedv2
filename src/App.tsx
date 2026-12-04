@@ -117,7 +117,7 @@ export default function App() {
           <Route path="account" element={<Account />} />
           <Route path="account/password" element={<ChangePassword />} />
           <Route path="approvals" element={<Needs any={['dept_head']}><Approvals /></Needs>} />
-          <Route path="schedule" element={<Needs any={['dept_head']}><Schedule /></Needs>} />
+          <Route path="schedule" element={<Needs any={['dept_head', 'faculty']}><Schedule /></Needs>} />
           <Route path="buildings" element={<Needs any={['registrar']}><Buildings /></Needs>} />
           <Route path="buildings/:id" element={<Needs any={["registrar"]}><BuildingDetail /></Needs>} />
           <Route path="rooms" element={<Navigate to="/buildings" replace />} />

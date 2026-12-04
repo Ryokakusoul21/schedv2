@@ -160,6 +160,10 @@ function BoxSymbol({ item, selected, editable, onSelect, onStartDrag }: {
       <path d={`M ${item.x + item.w * .15} ${item.y + item.h * .25} A ${item.w * .35} ${item.h * .55} 0 0 1 ${cx} ${item.y + item.h * .85} M ${cx} ${item.y + item.h * .85} A ${item.w * .35} ${item.h * .55} 0 0 0 ${item.x + item.w * .85} ${item.y + item.h * .25}`} />
       <text x={cx} y={item.y + item.h} textAnchor="middle">ENTRY</text>
     </g>}
+    {item.kind === 'feature' && (item.feature === 'storage' || item.feature === 'office') && <g>
+      <rect x={item.x} y={item.y} width={item.w} height={item.h} rx="3" />
+      <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central">{item.label}</text>
+    </g>}
     {item.kind === 'feature' && (item.feature === 'elevator' || item.feature === 'restroom') && <g>
       <rect x={item.x + 3} y={item.y + 3} width={item.w - 6} height={item.h - 6} rx="2" />
       {item.feature === 'elevator' ? <><line x1={cx} x2={cx} y1={item.y + 5} y2={item.y + item.h - 5} /><path d={`M ${cx - 12} ${cy} l 4 -5 m -4 5 l 4 5 m 12 -5 l 4 -5 m -4 5 l 4 5`} /></>
@@ -204,8 +208,12 @@ function openingGeometry(item: Extract<FloorPlanItem, { kind: 'opening' }>, room
 }
 
 export interface FloorPlanSceneProps {
-  items: FloorPlanItem[]; rooms: Room[]; entries?: DirectoryRoom[]; selectedId?: string; editable?: boolean
+  items: FloorPlanItem[]; rooms: Room[]; entries?: DirectoryRoom[]; selectedId?: string; editable?: boolean; backgroundImage?: string
+  reviewRegions?: { x: number; y: number; w: number; h: number; label: string; confidence: string; roomId?: string; spaceType?: 'storage' | 'office' }[]
+  selectedReviewIndex?: number; onSelectReviewRegion?: (index: number) => void
   svgRef?: Ref<SVGSVGElement>; onChooseRoom?: (roomId: string) => void; onSelectItem?: (item: FloorPlanItem) => void
+  onRemoveReviewRegion?: (index: number) => void
+  zoom?: number
   onStartDrag?: (event: PointerEvent<SVGGElement>, item: FloorPlanItem, mode: 'move' | 'resize') => void
   onCanvasClick?: () => void
   onPointerMove?: (event: PointerEvent<SVGSVGElement>) => void
@@ -214,7 +222,7 @@ export interface FloorPlanSceneProps {
   onCanvasKeyDown?: (event: KeyboardEvent<SVGSVGElement>) => void
 }
 
-export function FloorPlanScene({ items, rooms, entries = [], selectedId, editable = false, svgRef, onChooseRoom, onSelectItem, onStartDrag, onCanvasClick, onPointerMove, onPointerUp, onPointerCancel, onCanvasKeyDown }: FloorPlanSceneProps) {
+export function FloorPlanScene({ items, rooms, entries = [], selectedId, editable = false, backgroundImage, reviewRegions = [], selectedReviewIndex = -1, onSelectReviewRegion, onRemoveReviewRegion, zoom = 1, svgRef, onChooseRoom, onSelectItem, onStartDrag, onCanvasClick, onPointerMove, onPointerUp, onPointerCancel, onCanvasKeyDown }: FloorPlanSceneProps) {
   const roomsById = new Map(rooms.map(room => [room.id, room]))
   const entriesById = new Map(entries.map(entry => [entry.room.id, entry]))
   const shapes = roomShape(items)
@@ -245,14 +253,20 @@ export function FloorPlanScene({ items, rooms, entries = [], selectedId, editabl
   const corridors = items.filter(item => item.kind === 'feature' && item.feature === 'corridor')
   const structures = items.filter(item => item.kind === 'feature' && item.feature !== 'corridor')
   const furniture = items.filter(item => item.kind === 'furniture')
-  return <svg ref={svgRef} className={classNames('floor-plan-svg', editable && 'is-editable')} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Floor plan" tabIndex={editable ? 0 : undefined} onPointerDownCapture={event => { if ((event.target as Element).closest('.fp-room, .fp-symbol, .fp-opening')) event.currentTarget.focus() }} onKeyDown={onCanvasKeyDown} onClick={clickCanvas} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
+  return <svg ref={svgRef} className={classNames('floor-plan-svg', editable && 'is-editable')} style={{ transform: `scale(${zoom})` }} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Floor plan" tabIndex={editable ? 0 : undefined} onPointerDownCapture={event => { if ((event.target as Element).closest('.fp-room, .fp-symbol, .fp-opening')) event.currentTarget.focus() }} onKeyDown={onCanvasKeyDown} onClick={clickCanvas} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}>
     <defs>
       <pattern id="fp-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#DDE4EA" strokeWidth=".8" /></pattern>
       <marker id="fp-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53677B" /></marker>
       <filter id="fp-shadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#243449" floodOpacity=".12" /></filter>
     </defs>
     <rect data-floor-background x="0" y="0" width={W} height={H} fill="#FBFCFD" />
+    {backgroundImage && <image data-floor-background href={backgroundImage} x="0" y="0" width={W} height={H} preserveAspectRatio="none" opacity=".35" />}
     <rect data-floor-background x="0" y="0" width={W} height={H} fill="url(#fp-grid)" />
+    {editable && reviewRegions.map((region, index) => <g key={`detected-${index}`} className={classNames('fp-detected-region', region.roomId || region.spaceType ? 'is-matched' : 'is-unmatched', selectedReviewIndex === index && 'is-selected')} aria-label={`Detected area ${index + 1}${region.label ? `: ${region.label}` : ''}`} role="button" tabIndex={0} aria-pressed={selectedReviewIndex === index} onClick={() => onSelectReviewRegion?.(index)} onKeyDown={(event: KeyboardEvent<SVGGElement>) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelectReviewRegion?.(index) } }}>
+      <rect x={region.x} y={region.y} width={region.w} height={region.h} />
+      {region.label && <text x={region.x + 8} y={region.y + 20}>{region.label}</text>}
+      {selectedReviewIndex === index && <g className="fp-detected-remove" role="button" tabIndex={0} aria-label={`Remove detected area ${index + 1}`} onClick={event => { event.stopPropagation(); onRemoveReviewRegion?.(index) }} onKeyDown={(event: KeyboardEvent<SVGGElement>) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onRemoveReviewRegion?.(index) } }}><circle cx={region.x + region.w - 9} cy={region.y + 9} r="11" /><path d={`M ${region.x + region.w - 13} ${region.y + 5} l 8 8 m 0 -8 l -8 8`} /></g>}
+    </g>)}
     {corridors.map(drawItem)}
     {items.filter(item => item.kind === 'room').map(drawItem)}
     {edges.map((edge, i) => <line key={`${edge.axis}-${edge.line}-${edge.from}-${i}`} className="fp-wall" x1={edge.axis === 'x' ? edge.from : edge.line} y1={edge.axis === 'x' ? edge.line : edge.from} x2={edge.axis === 'x' ? edge.to : edge.line} y2={edge.axis === 'x' ? edge.line : edge.to} />)}

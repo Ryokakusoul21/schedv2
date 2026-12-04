@@ -207,6 +207,37 @@ await check('role change is audited', async () => {
   const r = (await db.query(`select actor_id, detail from audit_log where action = 'role_changed' order by id desc limit 1`)).rows[0]
   if (r.actor_id !== ids.admin || r.detail.to[0] !== 'faculty') throw new Error(JSON.stringify(r))
 })
+await check('Registrar department head assignment grants Head of Department access', async () => {
+  await db.query('update departments set head_id=$1 where id=$2', [ids.fac, ed])
+  const roles = (await db.query('select roles from profiles where id=$1', [ids.fac])).rows[0].roles
+  if (!roles.includes('dept_head')) throw new Error(JSON.stringify(roles))
+})
+await check('Registrar deputy assignment grants Head of Department access', async () => {
+  await db.query('update departments set deputy_id=$1 where id=$2', [ids.other, ed])
+  const roles = (await db.query('select roles from profiles where id=$1', [ids.other])).rows[0].roles
+  if (!roles.includes('dept_head')) throw new Error(JSON.stringify(roles))
+})
+await check('removing one assignment preserves access while another department still assigns the person', async () => {
+  await db.query('update departments set head_id=$1 where id=$2', [ids.fac, cs])
+  await db.query('update departments set head_id=null where id=$1', [ed])
+  const roles = (await db.query('select roles from profiles where id=$1', [ids.fac])).rows[0].roles
+  if (!roles.includes('dept_head')) throw new Error(JSON.stringify(roles))
+})
+await check('removing the final head or deputy assignment removes Head of Department access', async () => {
+  await db.query('update departments set head_id=null, deputy_id=null where id=$1', [cs])
+  await db.query('update departments set deputy_id=null where id=$1', [ed])
+  const rows = (await db.query('select id,roles from profiles where id=any($1::uuid[])', [[ids.fac, ids.other]])).rows
+  if (rows.some(r => r.roles.includes('dept_head'))) throw new Error(JSON.stringify(rows))
+  await db.query('update departments set head_id=$1 where id=$2', [ids.head, cs])
+})
+await check('admin cannot manually grant or remove the derived Head of Department role', async () => {
+  await db.query(`update profiles set roles='{faculty,dept_head}' where id=$1`, [ids.none])
+  let roles = (await db.query('select roles from profiles where id=$1', [ids.none])).rows[0].roles
+  if (roles.includes('dept_head')) throw new Error(`unassigned account retained role: ${roles}`)
+  await db.query(`update profiles set roles='{faculty}' where id=$1`, [ids.head])
+  roles = (await db.query('select roles from profiles where id=$1', [ids.head])).rows[0].roles
+  if (!roles.includes('dept_head')) throw new Error(`assigned head lost role: ${roles}`)
+})
 await check('deactivation is audited', async () => {
   await db.query(`update profiles set active = false where id = $1`, [ids.none])
   const r = (await db.query(`select 1 from audit_log where action = 'user_deactivated'`)).rows; if (!r.length) throw new Error('missing')
@@ -434,8 +465,12 @@ await check('only a dept head can stage a schedule import', () => imp([row('X', 
 await as(ids.head)
 let impA
 await check('analysis: occurrences skip exam weeks', async () => {
-  impA = await imp([row('CS101', 1, '09:00', '10:00', sc1)])
+  impA = await imp([{ ...row('CS101', 1, '09:00', '10:00', sc1), instructor: 'Fay Faculty', faculty_id: ids.fac }])
   const a = impA.analysis[0]; if (a.errors.length || a.occurrences !== 2 || a.calendar_skipped !== 2 || a.needs_approval) throw new Error(JSON.stringify(a))
+})
+await check('analysis: a Faculty assignment from another department is rejected', async () => {
+  const j = await imp([{ ...row('Wrong dept', 1, '09:00', '10:00', sc1), instructor: 'Otto Other', faculty_id: ids.other }])
+  if (!/Faculty account/.test(j.analysis[0].errors.join(' '))) throw new Error(JSON.stringify(j.analysis[0]))
 })
 await check('analysis: row errors are reported per row (subject, times, room, overlap, unknown room)', async () => {
   const j = await imp([row('', 1, '09:00', '10:00', sc1), row('A', 1, '11:00', '10:00', sc1), row('B', 1, '12:00', '13:00', crypto.randomUUID()),
@@ -448,8 +483,8 @@ await check('analysis: room owned by a department with no head is an error', asy
 await check('analysis: other department room is flagged Needs approval', async () => { const j = await imp([row('Ed', 1, '13:00', '14:00', sc3)]); if (!j.analysis[0].needs_approval || j.analysis[0].errors.length) throw new Error(JSON.stringify(j.analysis[0])) })
 await check('confirm creates class reservations through book_room (source=schedule, skips exam weeks)', async () => {
   const r = await confirm(impA.id); if (r.created !== 2 || r.pending_approval !== 0 || r.calendar_skipped !== 2) throw new Error(JSON.stringify(r))
-  const b = (await db.query(`select count(*) n, bool_and(kind='class') k, bool_and(source='schedule') s, bool_and(status='confirmed') c, bool_and(department_id=$2) d from bookings where room_id=$1`, [sc1, cs])).rows[0]
-  if (Number(b.n) !== 2 || !b.k || !b.s || !b.c || !b.d) throw new Error(JSON.stringify(b))
+  const b = (await db.query(`select count(*) n, bool_and(kind='class') k, bool_and(source='schedule') s, bool_and(status='confirmed') c, bool_and(department_id=$2) d, bool_and(instructor_id=$3) f from bookings where room_id=$1`, [sc1, cs, ids.fac])).rows[0]
+  if (Number(b.n) !== 2 || !b.k || !b.s || !b.c || !b.d || !b.f) throw new Error(JSON.stringify(b))
   const dates = (await db.query(`select (lower(time_range) at time zone 'Asia/Manila')::date::text d from bookings where room_id=$1 order by 1`, [sc1])).rows.map((x) => x.d)
   if (dates.join() !== '2030-01-07,2030-01-28') throw new Error(dates.join())
 })
@@ -585,10 +620,10 @@ const fnRows = async () => (await db.query(`select p.proname, p.oid::regprocedur
   from pg_proc p where p.pronamespace = 'public'::regnamespace and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')`)).rows
 // Every function a signed-in user may call. Adding a function means deciding here, on purpose, whether browsers may run it.
 const USER_FACING = ['assistant_find_rooms','book_suggestion','my_next_booking','regenerate_venue_qr', 'venue_day', 'reserve_venue', 'cancel_venue_booking', 'admin_dashboard', 'book_recurring', 'book_room', 'can_book_now', 'can_review_room', 'cancel_booking', 'cancel_schedule_import', 'check_in',
-  'confirm_schedule_import', 'contest_photo', 'create_schedule_import', 'decide_booking', 'faculty_dashboard', 'find_rooms', 'has_role', 'head_dashboard', 'join_waitlist',
+  'confirm_schedule_import', 'contest_photo', 'create_schedule_import', 'decide_booking', 'faculty_dashboard', 'find_rooms', 'has_role', 'head_dashboard', 'my_next_class', 'join_waitlist',
   'leave_waitlist', 'photo_eligibility', 'publish_floor_plan', 'registrar_dashboard', 'review_photo', 'revoke_provisional', 'revoke_room_qr', 'room_qr_link', 'room_scan', 'room_status_now', 'save_floor_plan_draft',
   'save_push_subscription', 'set_email_notifications', 'set_avatar', 'set_full_name', 'unread_notifications', 'update_schedule_import',
-  'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_schedules', 'department_timetable', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias'].sort()
+  'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_operations_analytics', 'department_schedules', 'department_timetable', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias'].sort()
 const asRole = async (role, uid, sql) => { await as(uid ?? ''); await db.exec(`set role ${role}`); try { return await db.query(sql) } finally { await db.exec('reset role') } }
 
 await check('avatar path and normalized name change only on the signed-in profile', async () => {
@@ -746,17 +781,23 @@ await check('bookings: an admin sees no bookings at all (admins only manage acco
 await check('class schedules: a Dept. Head sees their department’s classes; a faculty member sees none', async () => {
   const h = await asRole('authenticated', ids.head, `select count(*) n from bookings where kind = 'class' and department_id = '${cs}'`)
   const f = await asRole('authenticated', ids.fac, `select count(*) n from bookings where kind = 'class'`)
-  if (Number(h.rows[0].n) < 1 || Number(f.rows[0].n) !== 0) throw new Error(`head=${h.rows[0].n} faculty=${f.rows[0].n}`)
+  if (Number(h.rows[0].n) < 1 || Number(f.rows[0].n) !== 2) throw new Error(`head=${h.rows[0].n} faculty=${f.rows[0].n}`)
 })
-await check('profiles: a faculty member can read only their own row', async () => { const n = await namesFor(ids.fac); if (n.join() !== 'Fay Faculty') throw new Error(n.join()) })
+await check('assigned Faculty can see their imported classes, while another Faculty cannot', async () => {
+  const own = await asRole('authenticated', ids.fac, `select id from bookings where room_id='${sc1}' and kind='class' and instructor_id='${ids.fac}'`)
+  if (own.rows.length !== 2) throw new Error(`assigned Faculty sees ${own.rows.length} classes`)
+  const other = await asRole('authenticated', ids.other, `select id from bookings where room_id='${sc1}' and kind='class' and instructor_id='${ids.fac}'`)
+  if (other.rows.length) throw new Error('unassigned Faculty can see classes')
+})
+await check('profiles: Faculty can read their own name, but not the schedule importer name', async () => { const n = await namesFor(ids.fac); if (n.join() !== 'Fay Faculty') throw new Error(n.join()) })
 await check('profiles: a Dept. Head sees the people behind bookings they handle, and nobody else', async () => {
   const n = await namesFor(ids.head)
   for (const want of ['Hal Head', 'Otto Other', 'Fay Faculty']) if (!n.includes(want)) throw new Error('missing ' + want)
   for (const no of ['Ada Admin', 'Eve Edhead', 'Rhea Registrar']) if (n.includes(no)) throw new Error('can see ' + no)
 })
-await check('profiles: the registrar sees Dept. Heads (to assign them) but not unrelated staff', async () => {
+await check('profiles: the registrar sees active Faculty candidates and Department Heads, but not unrelated staff', async () => {
   const n = await namesFor(ids.reg)
-  for (const want of ['Hal Head', 'Eve Edhead', 'Rhea Registrar']) if (!n.includes(want)) throw new Error('missing ' + want)
+  for (const want of ['Hal Head', 'Eve Edhead', 'Fay Faculty', 'Rhea Registrar']) if (!n.includes(want)) throw new Error('missing ' + want)
   if (n.includes('Ada Admin')) throw new Error('registrar can see the admin account')
 })
 await check('profiles: email addresses cannot be read by any signed-in user (even their own row)', async () => {
@@ -988,6 +1029,41 @@ await check('room timetable: the registrar gets busy blocks only (no names or ti
   let range = false; try { await asRole('authenticated', ids.reg, `select * from room_busy_blocks('${r}', now(), now() + interval '90 days')`) } catch (e) { range = /invalid range/.test(e.message) }
   if (!range) throw new Error('an oversize range was accepted')
 })
+await check('floor plans: building dimensions and calibrated scales are range-checked and saved by the Registrar', async () => {
+  const floorId = (await db.query('select floor_id from rooms where id=$1', [csRoom])).rows[0].floor_id
+  await as(ids.reg)
+  await db.query('update buildings set width_m=24.5,length_m=42 where id=$1', [bld])
+  const dimensions = (await db.query('select width_m,length_m from buildings where id=$1', [bld])).rows[0]
+  if (Number(dimensions.width_m) !== 24.5 || Number(dimensions.length_m) !== 42) throw new Error(JSON.stringify(dimensions))
+  let pairRejected = false
+  try { await db.query('update buildings set length_m=null where id=$1', [bld]) } catch (error) { pairRejected = /buildings_dimensions_pair/.test(error.message) }
+  if (!pairRejected) throw new Error('allowed only one building dimension')
+  await db.query('select save_floor_plan_draft($1,\'[]\'::jsonb,null,.0245,.07)', [floorId])
+  const scale = (await db.query('select scale_x_m_per_unit,scale_y_m_per_unit from floor_plan_drafts where floor_id=$1', [floorId])).rows[0]
+  if (Number(scale.scale_x_m_per_unit) !== .0245 || Number(scale.scale_y_m_per_unit) !== .07) throw new Error(JSON.stringify(scale))
+  let badScaleRejected = false
+  try { await db.query('select save_floor_plan_draft($1,\'[]\'::jsonb,null,0,.07)', [floorId]) } catch (error) { badScaleRejected = /Plan scale/.test(error.message) }
+  if (!badScaleRejected) throw new Error('accepted invalid floor-plan scale')
+  let facultyDenied = false
+  try { await asRole('authenticated', ids.fac, `select save_floor_plan_draft('${floorId}','[]'::jsonb,null,.0245,.07)`) } catch (error) { facultyDenied = /registrar only/.test(error.message) }
+  if (!facultyDenied) throw new Error('Faculty saved a floor-plan scale')
+})
+await check('floor plans: storage rooms and offices save as named non-bookable features', async () => {
+  const floorId = (await db.query('select floor_id from rooms where id=$1', [csRoom])).rows[0].floor_id
+  await as(ids.reg)
+  const before = Number((await db.query('select count(*) n from rooms')).rows[0].n)
+  const layout = [
+    { id: 'fp-storage-test', kind: 'feature', feature: 'storage', label: 'Storage room', x: 20, y: 20, w: 120, h: 80, rotation: 0 },
+    { id: 'fp-office-test', kind: 'feature', feature: 'office', label: 'Registrar office', x: 160, y: 20, w: 120, h: 80, rotation: 0 },
+  ]
+  await db.query('select save_floor_plan_draft($1,$2::jsonb,null,null,null)', [floorId, JSON.stringify(layout)])
+  const saved = (await db.query('select layout from floor_plan_drafts where floor_id=$1', [floorId])).rows[0].layout
+  if (saved.length !== 2 || saved[0].feature !== 'storage' || saved[1].label !== 'Registrar office') throw new Error(JSON.stringify(saved))
+  if (Number((await db.query('select count(*) n from rooms')).rows[0].n) !== before) throw new Error('Non-bookable spaces created catalog rooms')
+  let unnamedRejected = false
+  try { await db.query(`select save_floor_plan_draft($1,'[{"id":"fp-empty-space","kind":"feature","feature":"office","label":"","x":20,"y":20,"w":120,"h":80,"rotation":0}]'::jsonb,null,null,null)`, [floorId]) } catch (error) { unnamedRejected = /need a name/.test(error.message) }
+  if (!unnamedRejected) throw new Error('Accepted an unnamed office')
+})
 await check('internal helpers (_building_code, _floor_name) cannot be called by browsers', async () => {
   for (const sql of [`select _building_code('x', null)`, `select _floor_name(2)`]) {
     let denied = false; try { await asRole('authenticated', ids.fac, sql) } catch (e) { denied = /permission denied/.test(e.message) }
@@ -1034,6 +1110,48 @@ await check("analytics(): department scope is the head's own rooms only; others 
     let denied = false; try { await asRole('authenticated', uid, `select analytics(current_date - 30, current_date, 'department')`) } catch (e) { denied = /forbidden/.test(e.message) }
     if (!denied) throw new Error('non-head got department analytics')
   }
+})
+await check('department_operations_analytics(): Head sees only own department Faculty and class activity', async () => {
+  const before = (await asRole('authenticated', ids.head, `select department_operations_analytics(current_date - 7, current_date) a`)).rows[0].a
+  await db.query(`insert into bookings(room_id,user_id,department_id,instructor_id,title,source,status,kind,time_range) values
+    ($5,$2,$3,$4,'Test class','schedule','completed','class',tstzrange(now() - interval '2 days', now() - interval '2 days' + interval '1 hour','[)')),
+    ($1,$6,$7,$8,'Other department class','schedule','completed','class',tstzrange(now() - interval '2 days', now() - interval '2 days' + interval '1 hour','[)')),
+    ($5,$4,$3,null,'Faculty booking','form','completed','adhoc',tstzrange(now() - interval '2 days', now() - interval '2 days' + interval '2 hours','[)'))`,
+    [shared, ids.head, cs, ids.fac, csRoom, ids.head, ed, ids.other])
+  const data = (await asRole('authenticated', ids.head, `select department_operations_analytics(current_date - 7, current_date) a`)).rows[0].a
+  const fay = data.faculty.find(x => x.id === ids.fac), beforeFay = before.faculty.find(x => x.id === ids.fac)
+  const room = data.rooms.find(x => x.id === csRoom), beforeRoom = before.rooms.find(x => x.id === csRoom)
+  if (data.department !== 'CS' || data.faculty_count < 2 || data.active_count < 2) throw new Error(JSON.stringify(data))
+  if (!fay || fay.name !== 'Fay Faculty' || fay.bookings !== beforeFay.bookings + 1 || fay.classes !== beforeFay.classes + 1 || fay.booked_hours !== beforeFay.booked_hours + 3) throw new Error(JSON.stringify(fay))
+  if (!room || !beforeRoom || room.class_hours !== beforeRoom.class_hours + 1 || room.other_hours !== beforeRoom.other_hours + 2 || room.bookings !== beforeRoom.bookings + 2) throw new Error(JSON.stringify(room))
+  const dayChanges = data.schedule.by_day.map((x, i) => x.classes - before.schedule.by_day[i].classes)
+  if (JSON.stringify(data).includes('Otto Other') || data.schedule.confirmed_classes !== before.schedule.confirmed_classes + 1 || data.schedule.by_day.length !== 7 || dayChanges.reduce((a, n) => a + n, 0) !== 1 || dayChanges.filter(n => n !== 0).length !== 1) throw new Error(JSON.stringify(data))
+  for (const uid of [ids.fac, ids.reg, ids.admin]) {
+    let denied = false; try { await asRole('authenticated', uid, `select department_operations_analytics(current_date - 7, current_date)`) } catch (e) { denied = /forbidden/.test(e.message) }
+    if (!denied) throw new Error(`${uid} accessed department Faculty analytics`)
+  }
+  let anonymousDenied = false
+  try { await asRole('anon', null, `select department_operations_analytics(current_date - 7, current_date)`) } catch (e) { anonymousDenied = /permission denied/.test(e.message) }
+  if (!anonymousDenied) throw new Error('anonymous visitor accessed department Faculty analytics')
+})
+await check('my_next_class(): Head and Faculty receive only their role-scoped confirmed class', async () => {
+  const timetableRoom = await roomX('NEXT-CLASS-1', { owner: cs })
+  const classId = (await db.query(`insert into bookings(room_id,user_id,department_id,instructor_id,title,source,status,kind,time_range) values
+    ($1,$2,$3,$4,'Upcoming assigned class','schedule','confirmed','class',tstzrange(now() + interval '2 days', now() + interval '2 days' + interval '1 hour','[)')) returning id`,
+    [timetableRoom, ids.head, cs, ids.fac])).rows[0].id
+  const head = (await asRole('authenticated', ids.head, `select my_next_class('department') j`)).rows[0].j
+  const faculty = (await asRole('authenticated', ids.fac, `select my_next_class('faculty') j`)).rows[0].j
+  const other = (await asRole('authenticated', ids.other, `select my_next_class('faculty') j`)).rows[0].j
+  if (head?.title !== 'Upcoming assigned class' || faculty?.title !== 'Upcoming assigned class' || head.starts_today || faculty.room_name !== 'NEXT-CLASS-1' || other?.title === 'Upcoming assigned class') throw new Error(JSON.stringify({ head, faculty, other }))
+  const dashboard = (await asRole('authenticated', ids.fac, `select faculty_dashboard() j`)).rows[0].j
+  if (dashboard.next_booking?.id === classId) throw new Error('personal booking card still duplicates the separate class card')
+  for (const [uid, scope] of [[ids.fac, 'department'], [ids.reg, 'faculty'], [ids.admin, 'faculty']]) {
+    let denied = false; try { await asRole('authenticated', uid, `select my_next_class('${scope}')`) } catch (e) { denied = /forbidden/.test(e.message) }
+    if (!denied) throw new Error(`${uid} accessed ${scope} next class`)
+  }
+  let anonymousDenied = false
+  try { await asRole('anon', null, `select my_next_class('faculty')`) } catch (e) { anonymousDenied = /permission denied/.test(e.message) }
+  if (!anonymousDenied) throw new Error('anonymous visitor accessed next class')
 })
 await check('analytics(): invalid ranges and scopes are rejected', async () => {
   for (const sql of [`select analytics(current_date, current_date - 1)`, `select analytics(current_date - 400, current_date)`, `select analytics(current_date - 1, current_date, 'everything')`]) {

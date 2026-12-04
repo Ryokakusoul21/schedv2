@@ -30,7 +30,7 @@ export interface ImportResult {
 
 /** The only fields the database receives for each class. */
 export const toRpcRows = (rows: PreviewRow[]) =>
-  rows.map((r) => ({ subject: r.subject, day: r.day, start: r.start, end: r.end, room_id: r.room_id, section: r.section }))
+  rows.map((r) => ({ subject: r.subject, day: r.day, start: r.start, end: r.end, room_id: r.room_id, section: r.section, faculty_id: r.faculty_id ?? null }))
 
 /** Photo or scanned PDF -> DRAFT rows via the AI, which refuses files that are not class schedules. Nothing is saved by this call. */
 export const useParseScheduleFile = () =>

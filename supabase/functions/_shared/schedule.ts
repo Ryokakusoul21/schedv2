@@ -11,6 +11,9 @@ export interface PreviewRow {
   room_id: string | null
   room_text: string
   section: string
+  instructor?: string | null
+  faculty_id?: string | null
+  faculty_match?: 'matched' | 'ambiguous' | 'unmatched' | 'missing'
   confidence: 'high' | 'medium' | 'low'
   problems: string[]          // hints from reading the file; the database re-validates everything
 }
@@ -146,6 +149,7 @@ const HEADERS: Record<string, string[]> = {
   end: ['end', 'endtime', 'to', 'until', 'timeend', 'timeout'],
   time: ['time', 'schedule', 'hours'],
   room: ['room', 'venue', 'location', 'classroom', 'rm'],
+  instructor: ['instructor', 'faculty', 'lecturer', 'teacher', 'instructorname', 'facultyname'],
   section: ['section', 'sec', 'block'],
 }
 const headerKey = (h: string) => {
@@ -153,7 +157,7 @@ const headerKey = (h: string) => {
   return Object.keys(HEADERS).find((f) => HEADERS[f].includes(k))
 }
 
-export const CSV_TEMPLATE = 'subject,day,start,end,room,section\nCS 101 - Intro to Computing,MWF,09:00,10:00,Room 204,A\nCS 102 - Programming 1,TTh,13:00,14:30,CS Lab 1,B\n'
+export const CSV_TEMPLATE = 'subject,day,start,end,room,section,instructor\nCS 101 - Intro to Computing,MWF,09:00,10:00,Room 204,A,Jane Cruz\nCS 102 - Programming 1,TTh,13:00,14:30,CS Lab 1,B,Jane Cruz\n'
 
 /** Turn a table of cells (CSV or spreadsheet) into preview rows. A header row is optional; "MWF"-style days expand to one row each. */
 export function rowsFromTable(table: string[][], rooms: RoomRef[]): { rows: PreviewRow[]; skipped: number } {
@@ -162,7 +166,7 @@ export function rowsFromTable(table: string[][], rooms: RoomRef[]): { rows: Prev
   const recognised = table[0].map(headerKey)
   const hasHeader = recognised.filter(Boolean).length >= 2
   if (hasHeader) recognised.forEach((f, i) => { if (f && !(f in map)) map[f] = i })
-  else ['subject', 'day', 'start', 'end', 'room', 'section'].forEach((f, i) => { map[f] = i })
+  else ['subject', 'day', 'start', 'end', 'room', 'section', 'instructor'].forEach((f, i) => { map[f] = i })
   const body = hasHeader ? table.slice(1) : table
   const get = (r: string[], f: string) => (f in map ? (r[map[f]] ?? '').trim() : '')
 
@@ -190,9 +194,9 @@ export function rowsFromTable(table: string[][], rooms: RoomRef[]): { rows: Prev
     const days = dayText ? parseDays(dayText) : null
     if (!days) {
       problems.push(dayText ? `Could not read the day "${dayText}"` : 'Day is missing')
-      rows.push({ subject, day: null, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), confidence: 'high', problems })
+      rows.push({ subject, day: null, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems })
     } else {
-      for (const d of days) rows.push({ subject, day: d, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), confidence: 'high', problems: [...problems] })
+      for (const d of days) rows.push({ subject, day: d, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems: [...problems] })
     }
   }
   return { rows, skipped }

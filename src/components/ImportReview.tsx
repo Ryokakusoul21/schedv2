@@ -29,7 +29,7 @@ type Override = Partial<Pick<MatchedClass, (typeof EDITABLE)[number]>>
 type Tab = 'problems' | 'preview'
 
 const toRows = (cs: MatchedClass[]): PreviewRow[] => cs.filter((c) => c.kind === 'class').flatMap((c) => c.days.map((day) => ({
-  subject: (c.subjectTitle ?? c.subjectText).slice(0, 120), day, start: c.start, end: c.end, room_id: c.roomId, room_text: c.roomText ?? '', section: c.section, confidence: 'high' as const, problems: [],
+  subject: (c.subjectTitle ?? c.subjectText).slice(0, 120), day, start: c.start, end: c.end, room_id: c.roomId, room_text: c.roomText ?? '', section: c.section, instructor: c.instructor ?? c.instructorText, confidence: 'high' as const, problems: [],
 })))
 
 /** Side-by-side review of a digital PDF: original page, imported page and the list of problems to answer. Nothing is saved here. */

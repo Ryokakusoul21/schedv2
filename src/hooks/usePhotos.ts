@@ -91,11 +91,11 @@ export function useReviewPhoto() {
 }
 
 /** Short-lived link to a stored image the database policy lets this user read. */
-export const useSignedUrl = (bucket: 'room-photos' | 'room-reference', path: string | null | undefined) =>
+export const useSignedUrl = (bucket: 'room-photos' | 'room-reference' | 'floor-plans', path: string | null | undefined) =>
   useQuery({
-    queryKey: ['signed', bucket, path], enabled: !!path, staleTime: 4 * 60_000,
+    queryKey: ['signed', bucket, path], enabled: !!path, staleTime: 50 * 60_000,
     queryFn: async () => {
-      const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path!, 300)
+      const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path!, 3600)
       if (error) throw error
       return data.signedUrl
     },

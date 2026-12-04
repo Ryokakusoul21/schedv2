@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
-import type { Booking, FacultyDash, RoomNow } from '../lib/types'
+import type { Booking, FacultyDash, NextClass, RoomNow } from '../lib/types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args)
@@ -10,6 +10,7 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 }
 
 export const useFacultyDash = () => useQuery({ queryKey: ['faculty-dash'], queryFn: () => rpc<FacultyDash>('faculty_dashboard'), refetchInterval: 60_000 })
+export const useNextClass = (scope: 'department' | 'faculty', enabled = true) => useQuery({ queryKey: ['next-class', scope], enabled, queryFn: () => rpc<NextClass | null>('my_next_class', { p_scope: scope }), refetchInterval: 60_000 })
 export const useRoomsNow = (enabled = true) => useQuery({ queryKey: ['rooms-now'], enabled, queryFn: () => rpc<RoomNow[]>('room_status_now'), refetchInterval: 30_000 })
 
 export function useBookingLocation(bookingId?: string) {
@@ -47,7 +48,7 @@ export function useMyBookings(olderBookingId?: string | null) {
       // "Mine" is filtered explicitly. The database already hides other people's bookings, but a Head of Department may legitimately see
       // bookings in their own rooms, and those must not appear under My Bookings.
       const mine = () => supabase.from('bookings')
-        .select('id,room_id,title,status,kind,series_id,checked_in_at,time_range,needs_approval,rooms(name)').eq('user_id', uid!)
+        .select('id,room_id,title,status,kind,series_id,checked_in_at,time_range,needs_approval,rooms(name)').or(`and(user_id.eq.${uid},kind.neq.class),instructor_id.eq.${uid}`)
       const { data, error } = await mine().order('time_range', { ascending: false }).limit(100)
       if (error) throw error
       const bookings = data as unknown as Booking[]

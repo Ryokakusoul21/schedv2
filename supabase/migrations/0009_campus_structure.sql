@@ -301,7 +301,7 @@ declare
     'qr_token', 'rank_rooms', 'walk_in', 'record_photo', 'ai_check_and_log', 'schedule_analyze',
     'send_reminders', 'send_photo_reminders', 'release_no_shows', 'escalate_overdue',
     'photo_recipients', '_head_dept', '_safe_time', '_safe_int', '_safe_uuid', 'lock_down_functions',
-    '_building_code', '_floor_name'
+    '_building_code', '_floor_name', 'import_norm', 'revoke_user_sessions'
   ];
   has_anon boolean := exists (select 1 from pg_roles where rolname = 'anon');
   has_auth boolean := exists (select 1 from pg_roles where rolname = 'authenticated');

@@ -10,4 +10,5 @@ export interface FacultyDash {
   bookings_count: number; awaiting_approval: number; checkin_rate: number | null
   last_photo: 'clean' | 'needs_attention' | 'unclear' | null; unread_notifications: number
 }
+export interface NextClass { id: string; title: string; room_name: string; time_range: string; starts_today: boolean }
 export interface Booking { id: string; room_id: string; title: string; status: string; kind: string; series_id: string | null; checked_in_at: string | null; time_range: string; needs_approval: boolean; rooms?: { name: string } }

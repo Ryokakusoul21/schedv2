@@ -27,7 +27,7 @@ function DeptCard({ d, onOpen }: { d: DeptSchedule; onOpen: () => void }) {
   const tip = d.hours_by_day?.slice(0, 6).map((h, i) => `${DAYS[i]} ${hrs(h)}`).join(' · ')
   return <button type="button" className="ds-card" onClick={onOpen} aria-label={`Open ${d.name} timetable`}>
     <span className="ds-card-name">{d.name}</span>
-    {!d.head && <Pill tone="danger">No head</Pill>}
+    {!d.head && <Pill tone="danger">No head department</Pill>}
     <span className="ds-card-status"><span className={cx('dh-dot', imported ? 'is-success' : 'is-warning')} aria-hidden="true" />
       {imported ? `Imported ${new Date(d.last_import!).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: TZ })}` : 'Not imported'}</span>
     {(!!d.classes_week || !!d.rooms) && <span className="ds-card-figures">

@@ -2,7 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useRoomsNow } from '../hooks/useData'
 import { useVenues } from '../hooks/useVenues'
-import { useBuildings, useFloors, useRoomList } from '../hooks/useStaffData'
+import { useBuildings, useFloors, usePublishedFloorPlans, useRoomList } from '../hooks/useStaffData'
+import { useQuery } from '@tanstack/react-query'
+import { supabase } from '../lib/supabase'
 import { buildingStatusLabel, typeLabel } from '../lib/campus'
 import { fmtTime, manilaDate, manilaTime } from '../lib/format'
 import { BookConfirm } from '../components/BookConfirm'
@@ -42,7 +44,22 @@ export default function Campus3D() {
     size(); addEventListener('resize', size)
     return () => removeEventListener('resize', size)
   }, [])
-  const buildings = useBuildings(), floors = useFloors(), rooms = useRoomList(), now = useRoomsNow(), venues = useVenues()
+  const buildings = useBuildings(), floors = useFloors(), rooms = useRoomList(), now = useRoomsNow(), venues = useVenues(), plans = usePublishedFloorPlans()
+  const signedAssets = useQuery({
+    queryKey: ['campus-3d-assets', rooms.data?.map(r => r.reference_photo_path).filter(Boolean).sort().join('|'), plans.data?.map(p => p.source_image_path).filter(Boolean).sort().join('|')],
+    enabled: !!rooms.data && !!plans.data,
+    queryFn: async () => {
+      const photoPaths = [...new Set((rooms.data ?? []).map(r => r.reference_photo_path).filter((p): p is string => !!p))]
+      const planPaths = [...new Set((plans.data ?? []).map(p => p.source_image_path).filter((p): p is string => !!p))]
+      const [photos, images] = await Promise.all([
+        photoPaths.length ? supabase.storage.from('room-reference').createSignedUrls(photoPaths, 3600) : Promise.resolve({ data: [], error: null }),
+        planPaths.length ? supabase.storage.from('floor-plans').createSignedUrls(planPaths, 3600) : Promise.resolve({ data: [], error: null }),
+      ])
+      if (photos.error) throw photos.error
+      if (images.error) throw images.error
+      return { photos: new Map((photos.data ?? []).filter(x => x.path && x.signedUrl).map(x => [x.path!, x.signedUrl!])), images: new Map((images.data ?? []).filter(x => x.path && x.signedUrl).map(x => [x.path!, x.signedUrl!])) }
+    },
+  })
 
   const campuses = useMemo(() => {
     if (!buildings.data || !floors.data || !rooms.data) return null
@@ -50,24 +67,28 @@ export default function Campus3D() {
     const byCampus = new Map<string, { buildings: unknown[]; venues: unknown[] }>()
     const slot = (k: string) => { if (!byCampus.has(k)) byCampus.set(k, { buildings: [], venues: [] }); return byCampus.get(k)! }
     for (const b of buildings.data.filter(x => x.active)) {
-      const fl = floors.data.filter(f => f.building_id === b.id).map(f => ({
+      const fl = floors.data.filter(f => f.building_id === b.id).map(f => {
+        const plan = plans.data?.find(p => p.floor_id === f.id)
+        return ({
         id: f.id, name: f.name,
+        layout: plan?.layout ?? [], sourceImageUrl: plan?.source_image_path ? signedAssets.data?.images.get(plan.source_image_path) ?? '' : '',
+        scaleX: plan?.scale_x_m_per_unit ?? null, scaleY: plan?.scale_y_m_per_unit ?? null,
         rooms: rooms.data.filter(r => r.floor_id === f.id && r.active).map(r => {
           const l = live.get(r.id)
           const s: Scene = b.status === 'closed' || r.status === 'unavailable' || l?.status === 'unavailable' ? 'closed'
             : r.status === 'maintenance' || r.under_maintenance ? 'maint'
             : l?.status === 'occupied' ? 'busy' : 'ok'
-          return [r.code, typeLabel(r.room_type), s, r.name, r.capacity, l?.free_until ? fmtTime(new Date(l.free_until)) : '', r.id, l?.status === 'needs_approval']
+          return [r.code, typeLabel(r.room_type), s, r.name, r.capacity, l?.free_until ? fmtTime(new Date(l.free_until)) : '', r.id, l?.status === 'needs_approval', r.reference_photo_path ? signedAssets.data?.photos.get(r.reference_photo_path) ?? '' : '']
         }),
-      }))
+      })})
       const key = b.campus?.trim() || 'Main campus'
-      const item = { id: b.id, n: b.name, f: fl, hours: `${hours(b.opens_at)} to ${hours(b.closes_at)}`, bstatus: b.status === 'operational' ? '' : buildingStatusLabel(b.status) }
+      const item = { id: b.id, n: b.name, f: fl, widthM: b.width_m ?? (Math.max(0, ...fl.map(f => (f.scaleX ?? 0) * 1000)) || null), lengthM: b.length_m ?? (Math.max(0, ...fl.map(f => (f.scaleY ?? 0) * 600)) || null), hours: `${hours(b.opens_at)} to ${hours(b.closes_at)}`, bstatus: b.status === 'operational' ? '' : buildingStatusLabel(b.status) }
       slot(key).buildings.push(item)
     }
     for (const v of venues.data ?? []) slot(v.campus.trim() || 'Main campus').venues.push({ id: v.id, kind: v.kind, name: `${v.campus} ${v.kind}`, status: v.status, s: v.status === 'Operational' ? 'ok' : v.status === 'Under maintenance' ? 'maint' : 'closed', capacity: v.capacity, dimensions: v.dimensions })
     const main = (n: string) => /granby main/i.test(n) ? 0 : 1   // Granby Main always opens first
     return [...byCampus].map(([name, c]) => ({ name, ...c })).sort((a, b) => main(a.name) - main(b.name) || a.name.localeCompare(b.name))
-  }, [buildings.data, floors.data, rooms.data, now.data, venues.data])
+  }, [buildings.data, floors.data, rooms.data, now.data, venues.data, plans.data, signedAssets.data])
 
   useEffect(() => {
     const h = (e: MessageEvent) => {

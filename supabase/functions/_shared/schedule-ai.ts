@@ -13,6 +13,7 @@ export const ParsedSchedule = z.object({
     end_time: z.string(),
     room: z.string(),
     section: z.string().nullable(),
+    instructor: z.string().nullable().optional(),
     confidence: z.enum(['high', 'medium', 'low']),
   })),
   issues: z.array(z.string()),  // anything unreadable or ambiguous, in plain English
@@ -23,7 +24,7 @@ export const SCHEDULE_SYSTEM = `You read a school class schedule from a document
 
 First decide whether the document is a class schedule (a timetable of classes with days and times). If it is not, set is_schedule to false, return no rows and say in issues what it shows instead. Otherwise set is_schedule to true.
 
-For every class meeting you can see, return: subject (course code and/or title as printed), days exactly as printed (e.g. "MWF", "TTh", "Mon/Wed"), start_time and end_time as printed, room as printed, section if shown, and a confidence ("high" only when every field is clearly legible; "low" if you had to guess any part).
+For every class meeting you can see, return: subject (course code and/or title as printed), days exactly as printed (e.g. "MWF", "TTh", "Mon/Wed"), start_time and end_time as printed, room as printed, section if shown, instructor or faculty name if shown (otherwise null), and a confidence ("high" only when every field is clearly legible; "low" if you had to guess any part).
 - Do not invent or "fix" values. If a field is unreadable, return it as an empty string and set confidence "low".
 - If a class meets on different days at different times, return one row per distinct time.
 - Put anything that could not be read, was cut off, or looked ambiguous into "issues" as short plain-English notes.
@@ -46,7 +47,7 @@ export function rowsFromParsed(p: ParsedSchedule, rooms: RoomRef[]): { rows: Pre
     if (!roomId) problems.push(m.status === 'ambiguous' ? `"${roomText}" matches several rooms - choose one` : roomText ? `Room "${roomText}" was not found - choose one` : 'Room is missing')
     if (r.confidence === 'low') problems.push('The AI was not sure about this row - check it carefully')
     const days = parseDays(cleanText(r.days, 30))
-    const base = { subject, start, end, room_id: roomId, room_text: roomText, section: cleanText(r.section, 20), confidence: r.confidence }
+    const base = { subject, start, end, room_id: roomId, room_text: roomText, section: cleanText(r.section, 20), instructor: cleanText(r.instructor ?? '', 100) || null, confidence: r.confidence }
     if (!days) rows.push({ ...base, day: null, problems: [...problems, `Could not read the day "${cleanText(r.days, 30)}"`] })
     else for (const day of days) rows.push({ ...base, day, problems: [...problems] })
   }
