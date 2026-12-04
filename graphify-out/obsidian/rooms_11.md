@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/import-accuracy.mjs"
+source_file: "scripts/test-timetable-browser.mjs"
 type: "code"
-community: "Community 55"
-location: "L13"
+community: "Community 82"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_82
 ---
 
 # rooms
 
 ## Connections
-- [[import-accuracy.mjs]] - `contains` [EXTRACTED]
+- [[test-timetable-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_82

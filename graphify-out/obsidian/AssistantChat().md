@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 128"
+community: "Community 29"
 location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_128
+  - community/Community_29
 ---
 
 # AssistantChat()
@@ -22,14 +22,14 @@ tags:
 - [[SchedulingCopilot.tsx]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[askAssistant()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[extrasFor()]] - `contains` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
 - [[retime()]] - `contains` [EXTRACTED]
-- [[say()]] - `contains` [EXTRACTED]
+- [[say()_1]] - `contains` [EXTRACTED]
 - [[search()]] - `contains` [EXTRACTED]
-- [[send()]] - `contains` [EXTRACTED]
+- [[send()_1]] - `contains` [EXTRACTED]
 - [[useFindRooms()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_128
+#graphify/code #graphify/EXTRACTED #community/Community_29

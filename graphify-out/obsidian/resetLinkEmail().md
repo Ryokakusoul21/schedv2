@@ -1,22 +1,22 @@
 ---
 source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
-community: "Community 4"
+community: "Community 31"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_31
 ---
 
 # resetLinkEmail()
 
 ## Connections
-- [[dot-send()_2]] - `calls` [EXTRACTED]
+- [[dot-send()]] - `calls` [EXTRACTED]
 - [[baseUrl()]] - `calls` [EXTRACTED]
-- [[esc()]] - `calls` [EXTRACTED]
+- [[esc()_1]] - `calls` [EXTRACTED]
 - [[passwordLinks.ts]] - `imports` [EXTRACTED]
 - [[templates.ts]] - `contains` [EXTRACTED]
 - [[test-auth.mjs]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_31

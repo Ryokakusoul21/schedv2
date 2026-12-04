@@ -1,12 +1,12 @@
 ---
 source_file: "vite.config.ts"
 type: "code"
-community: "Community 80"
+community: "Community 129"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_80
+  - community/Community_129
 ---
 
 # vite.config.ts
@@ -16,4 +16,4 @@ tags:
 - [[vite]] - `imports_from` [EXTRACTED]
 - [[vite-plugin-pwa]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_80
+#graphify/code #graphify/EXTRACTED #community/Community_129

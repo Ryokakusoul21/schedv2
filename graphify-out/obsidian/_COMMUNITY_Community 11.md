@@ -1,41 +1,55 @@
 ---
 type: community
-members: 29
+members: 43
 ---
 
 # Community 11
 
-**Members:** 29 nodes
+**Members:** 43 nodes
 
 ## Members
-- [[dot-apply()]] - code - src/lib/importCommand.ts
-- [[2026-11-27 · Schedule import accuracy Stage 12 (learning loop)]] - document - docs/activity-log.md
-- [[ReviewChat()]] - code - src/components/ReviewChat.tsx
+- [[ImportReview()]] - code - src/components/ImportReview.tsx
+- [[NewRule]] - code - src/lib/importLearning.ts
+- [[SavedAlias]] - code - src/lib/importLearning.ts
+- [[SavedRule]] - code - src/lib/importLearning.ts
+- [[aliases]] - code - scripts/test-import-learning.mjs
+- [[aliasesFromRules()]] - code - src/lib/importLearning.ts
 - [[answerOne()]] - code - src/components/ImportReview.tsx
-- [[applyAnswer()]] - code - src/lib/importReviewState.ts
-- [[caps_1]] - code - scripts/test-import-review.mjs
-- [[caps50]] - code - scripts/test-import-review.mjs
-- [[card()]] - code - src/components/ReviewChat.tsx
-- [[check()_2]] - code - scripts/test-import-review.mjs
-- [[eq()_1]] - code - scripts/test-import-review.mjs
-- [[find()]] - code - scripts/test-import-review.mjs
-- [[heading()]] - code - src/components/ReviewChat.tsx
-- [[idOf()]] - code - src/components/ReviewChat.tsx
+- [[answers]] - code - scripts/test-import-learning.mjs
+- [[auto]] - code - scripts/test-import-learning.mjs
+- [[autoAnswers()]] - code - src/lib/importLearning.ts
+- [[cancelPlan()]] - code - src/components/ImportReview.tsx
+- [[check()_2]] - code - scripts/test-import-learning.mjs
+- [[codeOf()]] - code - src/lib/importLearning.ts
+- [[confirmPlan()]] - code - src/components/ImportReview.tsx
+- [[day()]] - code - src/lib/importLearning.ts
+- [[eq()_1]] - code - scripts/test-import-learning.mjs
+- [[finish()]] - code - src/components/ImportReview.tsx
+- [[first]] - code - scripts/test-import-learning.mjs
+- [[go()]] - code - src/components/ImportReview.tsx
+- [[importLearning.ts]] - code - src/lib/importLearning.ts
+- [[isMatchIssue()]] - code - src/lib/importLearning.ts
 - [[issueKey()]] - code - src/lib/importReviewState.ts
-- [[legendCode()]] - code - src/lib/importReviewState.ts
-- [[m_1]] - code - scripts/test-import-review.mjs
-- [[pageOf()]] - code - src/components/ReviewChat.tsx
-- [[pages_1]] - code - scripts/test-import-review.mjs
-- [[place()]] - code - src/components/ReviewChat.tsx
-- [[refs_1]] - code - scripts/test-import-review.mjs
+- [[learnedNotes()]] - code - src/lib/importLearning.ts
+- [[newRules]] - code - scripts/test-import-learning.mjs
+- [[open2]] - code - scripts/test-import-learning.mjs
+- [[pages_1]] - code - scripts/test-import-learning.mjs
+- [[pick()]] - code - src/components/ImportReview.tsx
+- [[printReport()]] - code - src/components/ImportReview.tsx
+- [[refs_1]] - code - scripts/test-import-learning.mjs
 - [[reviewIssues()]] - code - src/lib/importReviewState.ts
-- [[rows_1]] - code - scripts/test-import-review.mjs
-- [[sameKey()]] - code - src/lib/importReviewState.ts
-- [[sectionName()]] - code - src/components/ReviewChat.tsx
-- [[start]] - code - scripts/test-import-review.mjs
-- [[start50]] - code - scripts/test-import-review.mjs
-- [[task_1]] - code - scripts/test-import-review.mjs
-- [[test-import-review.mjs]] - code - scripts/test-import-review.mjs
+- [[rooms_1]] - code - scripts/test-import-learning.mjs
+- [[rows_1]] - code - scripts/test-import-learning.mjs
+- [[rulesFromAnswers()]] - code - src/lib/importLearning.ts
+- [[savedRules]] - code - scripts/test-import-learning.mjs
+- [[say()]] - code - src/components/ImportReview.tsx
+- [[second]] - code - scripts/test-import-learning.mjs
+- [[send()]] - code - src/components/ImportReview.tsx
+- [[show()]] - code - src/components/ImportReview.tsx
+- [[step()]] - code - src/components/ImportReview.tsx
+- [[task_1]] - code - scripts/test-import-learning.mjs
+- [[test-import-learning.mjs]] - code - scripts/test-import-learning.mjs
+- [[toRows()]] - code - src/components/ImportReview.tsx
 - [[undo()]] - code - src/components/ImportReview.tsx
 
 ## Live Query (requires Dataview plugin)
@@ -46,23 +60,26 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 14 edges to [[_COMMUNITY_Community 36]]
-- 12 edges to [[_COMMUNITY_Community 7]]
-- 6 edges to [[_COMMUNITY_Community 1]]
-- 5 edges to [[_COMMUNITY_Community 31]]
-- 5 edges to [[_COMMUNITY_Community 12]]
-- 4 edges to [[_COMMUNITY_Community 5]]
-- 3 edges to [[_COMMUNITY_Community 22]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 24]]
+- 27 edges to [[_COMMUNITY_Community 36]]
+- 10 edges to [[_COMMUNITY_Community 22]]
+- 10 edges to [[_COMMUNITY_Community 80]]
+- 8 edges to [[_COMMUNITY_Community 56]]
+- 6 edges to [[_COMMUNITY_Community 12]]
+- 3 edges to [[_COMMUNITY_Community 58]]
+- 3 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 28]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 1]]
+- 1 edge to [[_COMMUNITY_Community 5]]
+- 1 edge to [[_COMMUNITY_Community 76]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 95]]
 - 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 56]]
-- 1 edge to [[_COMMUNITY_Community 46]]
 
 ## Top bridge nodes
-- [[issueKey()]] - degree 20, connects to 6 communities
-- [[reviewIssues()]] - degree 10, connects to 6 communities
-- [[test-import-review.mjs]] - degree 23, connects to 5 communities
-- [[sameKey()]] - degree 8, connects to 5 communities
-- [[ReviewChat()]] - degree 13, connects to 4 communities
+- [[ImportReview()]] - degree 40, connects to 12 communities
+- [[test-import-learning.mjs]] - degree 34, connects to 5 communities
+- [[issueKey()]] - degree 20, connects to 4 communities
+- [[reviewIssues()]] - degree 10, connects to 4 communities
+- [[importLearning.ts]] - degree 23, connects to 3 communities

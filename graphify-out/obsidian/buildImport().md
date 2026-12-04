@@ -2,7 +2,7 @@
 source_file: "src/lib/importMatch.ts"
 type: "code"
 community: "Community 22"
-location: "L115"
+location: "L137"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[flag()]] - `contains` [EXTRACTED]
 - [[import-accuracy.mjs]] - `imports` [EXTRACTED]
 - [[import-report-harness.tsx]] - `imports` [EXTRACTED]

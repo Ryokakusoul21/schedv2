@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
-community: "Community 34"
+community: "Community 64"
 location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_64
 ---
 
 # _floor_name()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_64

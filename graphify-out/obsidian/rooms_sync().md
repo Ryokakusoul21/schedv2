@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
-community: "Community 34"
+community: "Community 64"
 location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_34
+  - community/Community_64
 ---
 
 # rooms_sync()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
-- [[f]] - `writes_to` [EXTRACTED]
-- [[floors_4]] - `writes_to` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[f_1]] - `writes_to` [EXTRACTED]
+- [[floors_2]] - `writes_to` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_34
+#graphify/code #graphify/EXTRACTED #community/Community_64

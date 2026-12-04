@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 86"
-location: "L72"
+community: "Community 33"
+location: "L100"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_33
 ---
 
 # usePublishedFloorPlans()
@@ -16,7 +16,9 @@ tags:
 - [[Book.tsx]] - `imports` [EXTRACTED]
 - [[BuildingDetail()]] - `calls` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
-- [[ok()_3]] - `calls` [EXTRACTED]
+- [[Campus3D()]] - `calls` [EXTRACTED]
+- [[Campus3D.tsx]] - `imports` [EXTRACTED]
+- [[ok()]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_33

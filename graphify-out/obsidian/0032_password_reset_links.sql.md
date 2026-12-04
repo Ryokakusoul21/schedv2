@@ -11,7 +11,7 @@ tags:
 # 0032_password_reset_links.sql
 
 ## Connections
-- [[lock_down_functions()_3]] - `contains` [EXTRACTED]
+- [[lock_down_functions()_2]] - `contains` [EXTRACTED]
 - [[password_reset_tokens]] - `contains` [EXTRACTED]
 - [[password_reset_tokens_profile]] - `contains` [EXTRACTED]
 - [[revoke_user_sessions()]] - `contains` [EXTRACTED]

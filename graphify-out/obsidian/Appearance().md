@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 13"
 location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_13
 ---
 
 # Appearance()
@@ -18,4 +18,4 @@ tags:
 - [[usePalette()]] - `calls` [EXTRACTED]
 - [[useTheme()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_13

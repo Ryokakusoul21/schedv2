@@ -1,19 +1,19 @@
 ---
 source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 60"
+community: "Community 13"
 location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # media()
 
 ## Connections
-- [[apply()_1]] - `calls` [EXTRACTED]
+- [[apply()]] - `calls` [EXTRACTED]
 - [[theme.ts]] - `contains` [EXTRACTED]
 - [[useTheme()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

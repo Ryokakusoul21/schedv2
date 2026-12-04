@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/Notifications.tsx"
+source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 95"
-location: "L19"
+community: "Community 38"
+location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_38
 ---
 
 # refresh()
 
 ## Connections
-- [[NotificationSettings()]] - `contains` [EXTRACTED]
-- [[getPushState()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_38

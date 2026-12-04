@@ -1,19 +1,19 @@
 ---
 source_file: "src/lib/importReviewState.ts"
 type: "code"
-community: "Community 11"
+community: "Community 80"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_80
 ---
 
 # applyAnswer()
 
 ## Connections
 - [[dot-apply()]] - `calls` [EXTRACTED]
-- [[2026-11-27 · Schedule import accuracy Stage 12 (learning loop)]] - `references` [INFERRED]
+- [[2026-11-27 Ã‚Â· Schedule import accuracy Stage 12 (learning loop)]] - `references` [INFERRED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[answerOne()]] - `calls` [EXTRACTED]
 - [[applyAnswerToAll()]] - `calls` [EXTRACTED]
@@ -26,4 +26,4 @@ tags:
 - [[test-import-review.mjs]] - `imports` [EXTRACTED]
 - [[undo()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_80

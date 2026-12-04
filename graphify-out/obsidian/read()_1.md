@@ -1,18 +1,18 @@
 ---
-source_file: "src/lib/theme.ts"
+source_file: "src/lib/view.tsx"
 type: "code"
-community: "Community 60"
-location: "L8"
+community: "Community 13"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # read()
 
 ## Connections
-- [[theme.ts]] - `contains` [EXTRACTED]
-- [[useTheme()]] - `indirect_call` [INFERRED]
+- [[ViewProvider()]] - `indirect_call` [INFERRED]
+- [[view.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

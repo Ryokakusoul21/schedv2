@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BookConfirm.tsx"
 type: "code"
-community: "Community 31"
+community: "Community 33"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_33
 ---
 
 # BookConfirm()
@@ -23,12 +23,14 @@ tags:
 - [[Card()_1]] - `calls` [EXTRACTED]
 - [[Field()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
+- [[RoomScan()]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `imports` [EXTRACTED]
 - [[addDays()_3]] - `calls` [EXTRACTED]
 - [[fmtDay()]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[fmtTime()]] - `calls` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
-- [[submit()_1]] - `contains` [EXTRACTED]
+- [[submit()_3]] - `contains` [EXTRACTED]
 - [[useBook()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_33

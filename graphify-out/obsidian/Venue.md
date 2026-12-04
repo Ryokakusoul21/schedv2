@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useVenues.ts"
 type: "code"
-community: "Community 38"
+community: "Community 58"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_58
 ---
 
 # Venue
@@ -18,4 +18,4 @@ tags:
 - [[VenueQr.tsx]] - `imports` [EXTRACTED]
 - [[useVenues.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_58

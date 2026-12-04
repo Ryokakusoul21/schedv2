@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/image.ts"
 type: "code"
-community: "Community 58"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_24
 ---
 
 # image.ts
@@ -24,4 +24,4 @@ tags:
 - [[downloadText()]] - `contains` [EXTRACTED]
 - [[toJpeg()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_24

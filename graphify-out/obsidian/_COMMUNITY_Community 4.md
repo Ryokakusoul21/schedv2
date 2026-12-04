@@ -1,50 +1,38 @@
 ---
 type: community
-members: 37
+members: 25
 ---
 
 # Community 4
 
-**Members:** 37 nodes
+**Members:** 25 nodes
 
 ## Members
-- [[dot-send()_2]] - code - api/_lib/passwordLinks.ts
-- [[Email]] - code - supabase/functions/_shared/templates.ts
-- [[Env]] - code - supabase/functions/_shared/templates.ts
-- [[INSTITUTION]] - code - supabase/functions/_shared/templates.ts
-- [[POST()]] - code - api/complete-password-reset.ts
-- [[POST()_1]] - code - api/deliver-notification-emails.ts
-- [[POST()_2]] - code - api/request-password-reset.ts
-- [[POST()_3]] - code - api/send-password-notice.ts
-- [[POST()_4]] - code - api/send-temp-password.ts
-- [[SENDER_NAME]] - code - supabase/functions/_shared/templates.ts
-- [[Service]] - code - api/_lib/passwordLinks.ts
-- [[appUrl()]] - code - supabase/functions/_shared/templates.ts
-- [[baseUrl()]] - code - supabase/functions/_shared/templates.ts
-- [[complete-password-reset.ts]] - code - api/complete-password-reset.ts
-- [[deliver-notification-emails.ts]] - code - api/deliver-notification-emails.ts
-- [[esc()]] - code - supabase/functions/_shared/templates.ts
-- [[gmail.ts]] - code - api/_lib/gmail.ts
-- [[gmailMailer()]] - code - api/_lib/gmail.ts
-- [[handleRequestReset()]] - code - supabase/functions/_shared/passwordReset.ts
-- [[json()]] - code - api/_lib/passwordLinks.ts
-- [[json()_1]] - code - api/send-password-notice.ts
-- [[linkOf()]] - code - supabase/functions/_shared/templates.ts
-- [[lookup()_1]] - code - api/complete-password-reset.ts
-- [[lookupToken()]] - code - api/_lib/passwordLinks.ts
-- [[mailFailureReason()]] - code - api/_lib/gmail.ts
-- [[notificationEmail()]] - code - supabase/functions/_shared/templates.ts
-- [[passwordChangedEmail()]] - code - supabase/functions/_shared/templates.ts
-- [[passwordLinks.ts]] - code - api/_lib/passwordLinks.ts
-- [[pathFor()]] - code - api/deliver-notification-emails.ts
-- [[request-password-reset.ts]] - code - api/request-password-reset.ts
-- [[resetLinkEmail()]] - code - supabase/functions/_shared/templates.ts
-- [[send-password-notice.ts]] - code - api/send-password-notice.ts
-- [[send-temp-password.ts]] - code - api/send-temp-password.ts
-- [[serviceClient()]] - code - api/_lib/passwordLinks.ts
-- [[supabaseConfig()]] - code - api/_lib/passwordLinks.ts
-- [[tempPasswordEmail()]] - code - supabase/functions/_shared/templates.ts
-- [[templates.ts]] - code - supabase/functions/_shared/templates.ts
+- [[BookArgs]] - code - src/hooks/useBooking.ts
+- [[ConfirmChoice]] - code - src/pages/RoomScan.tsx
+- [[FindArgs]] - code - src/hooks/useBooking.ts
+- [[FindResult]] - code - src/hooks/useBooking.ts
+- [[FoundRoom]] - code - src/hooks/useBooking.ts
+- [[Props_1]] - code - src/components/RoomResults.tsx
+- [[RecommendationWindow]] - code - src/pages/RoomScan.tsx
+- [[RoomMeta]] - code - src/pages/RoomScan.tsx
+- [[RoomScan()]] - code - src/pages/RoomScan.tsx
+- [[RoomScan.tsx]] - code - src/pages/RoomScan.tsx
+- [[Scan]] - code - src/pages/RoomScan.tsx
+- [[SeriesResult]] - code - src/hooks/useBooking.ts
+- [[Slot_1]] - code - src/components/RoomTimeline.tsx
+- [[WaitRow]] - code - src/hooks/useBooking.ts
+- [[duration()]] - code - src/pages/RoomScan.tsx
+- [[getPosition()]] - code - src/pages/RoomScan.tsx
+- [[inspectBusy()]] - code - src/pages/RoomScan.tsx
+- [[label]] - code - src/pages/RoomScan.tsx
+- [[pickLater()]] - code - src/pages/RoomScan.tsx
+- [[rpc()_1]] - code - src/hooks/useBooking.ts
+- [[toIso()_1]] - code - src/pages/RoomScan.tsx
+- [[useBooking.ts]] - code - src/hooks/useBooking.ts
+- [[useCancelBooking()]] - code - src/hooks/useBooking.ts
+- [[useLeaveWaitlist()]] - code - src/hooks/useBooking.ts
+- [[walkInStart()]] - code - src/pages/RoomScan.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -54,15 +42,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 12 edges to [[_COMMUNITY_Community 3]]
-- 6 edges to [[_COMMUNITY_Community 74]]
-- 5 edges to [[_COMMUNITY_Community 43]]
-- 4 edges to [[_COMMUNITY_Community 92]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 20 edges to [[_COMMUNITY_Community 33]]
+- 14 edges to [[_COMMUNITY_Community 60]]
+- 11 edges to [[_COMMUNITY_Community 2]]
+- 8 edges to [[_COMMUNITY_Community 48]]
+- 6 edges to [[_COMMUNITY_Community 24]]
+- 4 edges to [[_COMMUNITY_Community 29]]
+- 4 edges to [[_COMMUNITY_Community 13]]
+- 3 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 76]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 128]]
 
 ## Top bridge nodes
-- [[passwordLinks.ts]] - degree 18, connects to 3 communities
-- [[send-temp-password.ts]] - degree 13, connects to 2 communities
-- [[request-password-reset.ts]] - degree 9, connects to 2 communities
-- [[templates.ts]] - degree 19, connects to 1 community
-- [[complete-password-reset.ts]] - degree 12, connects to 1 community
+- [[RoomScan.tsx]] - degree 43, connects to 11 communities
+- [[RoomScan()]] - degree 21, connects to 7 communities
+- [[useBooking.ts]] - degree 23, connects to 5 communities
+- [[FoundRoom]] - degree 8, connects to 3 communities
+- [[rpc()_1]] - degree 6, connects to 2 communities

@@ -12,12 +12,12 @@ members: 22
 - [[cases_2]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
 - [[check-gemini-model.mjs]] - code - scripts/check-gemini-model.mjs
 - [[checkGeminiModel()]] - code - scripts/check-gemini-model.mjs
-- [[client_2]] - code - scripts/test-nlp-blind-time.mjs
+- [[client_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[config_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[context]] - code - scripts/test-nlp-blind-time.mjs
 - [[envPath]] - code - scripts/load-local-ai-env.mjs
 - [[evaluated_1]] - code - scripts/test-nlp-blind-time.mjs
-- [[examples]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
+- [[examples_1]] - code - scripts/data/nlp-blind-time-eval-v1.mjs
 - [[failures]] - code - scripts/test-nlp-blind-time.mjs
 - [[languages_1]] - code - scripts/test-nlp-blind-time.mjs
 - [[load-local-ai-env.mjs]] - code - scripts/load-local-ai-env.mjs
@@ -39,7 +39,8 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 13]]
+- 5 edges to [[_COMMUNITY_Community 42]]
+- 3 edges to [[_COMMUNITY_Community 90]]
 - 2 edges to [[_COMMUNITY_Community 23]]
 - 2 edges to [[_COMMUNITY_Community 52]]
 - 2 edges to [[_COMMUNITY_Community 14]]
@@ -48,7 +49,7 @@ SORT file.name ASC
 - 1 edge to [[_COMMUNITY_Community 17]]
 
 ## Top bridge nodes
-- [[test-nlp-blind-time.mjs]] - degree 23, connects to 4 communities
+- [[test-nlp-blind-time.mjs]] - degree 23, connects to 5 communities
 - [[load-local-ai-env.mjs]] - degree 10, connects to 4 communities
 - [[loadLocalAiEnv()]] - degree 8, connects to 3 communities
 - [[check-gemini-model.mjs]] - degree 6, connects to 1 community

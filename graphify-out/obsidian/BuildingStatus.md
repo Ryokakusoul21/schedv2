@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 90"
-location: "L40"
+community: "Community 59"
+location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_59
 ---
 
 # BuildingStatus
@@ -15,4 +15,4 @@ tags:
 - [[campus.ts]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_59

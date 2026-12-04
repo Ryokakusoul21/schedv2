@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L84"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # useReviewPhoto()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[PhotoReview.tsx]] - `imports` [EXTRACTED]
 - [[ReviewCard()]] - `calls` [EXTRACTED]
-- [[rpc()_1]] - `calls` [EXTRACTED]
+- [[rpc()_3]] - `calls` [EXTRACTED]
 - [[usePhotos.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

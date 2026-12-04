@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 60"
 location: "L69"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_60
 ---
 
 # ErrorState()
@@ -54,4 +54,4 @@ tags:
 - [[WeekGrid()]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_60

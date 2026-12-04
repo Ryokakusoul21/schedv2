@@ -1,31 +1,31 @@
 ---
 source_file: "supabase/functions/analytics-summary/index.ts"
 type: "code"
-community: "Community 13"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_42
 ---
 
 # analytics-summary/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[ai.ts]] - `imports_from` [EXTRACTED]
 - [[aiConfig()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
-- [[cors]] - `contains` [EXTRACTED]
+- [[cors_5]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
-- [[day_1]] - `contains` [EXTRACTED]
-- [[env()]] - `contains` [EXTRACTED]
+- [[day_3]] - `contains` [EXTRACTED]
+- [[env()_7]] - `contains` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[input]] - `contains` [EXTRACTED]
 - [[makeClient()]] - `imports` [EXTRACTED]
-- [[reply_2]] - `contains` [EXTRACTED]
+- [[reply_8]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
-- [[zod_6]] - `imports_from` [EXTRACTED]
+- [[zod_7]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_42

@@ -1,32 +1,35 @@
 ---
 type: community
-members: 19
+members: 22
 ---
 
 # Community 29
 
-**Members:** 19 nodes
+**Members:** 22 nodes
 
 ## Members
-- [[0012_term_class_counts.sql]] - code - supabase/migrations/0012_term_class_counts.sql
-- [[0014_department_programs.sql]] - code - supabase/migrations/0014_department_programs.sql
-- [[0019_remove_holidays.sql]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[0022_import_approval.sql]] - code - supabase/migrations/0022_import_approval.sql
-- [[academic_calendar]] - code - supabase/migrations/0001_core.sql
-- [[book_recurring()]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[confirm_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
-- [[confirm_schedule_import()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[department_schedules()]] - code - supabase/migrations/0014_department_programs.sql
-- [[imp]] - code
-- [[n_other]] - code
-- [[n_other, n_adhoc]] - code
-- [[ovl]] - code
-- [[schedule_analyze()]] - code - supabase/migrations/0005_ai_features.sql
-- [[schedule_analyze()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[schedule_import_answered]] - code - supabase/migrations/0022_import_approval.sql
-- [[schedule_imports]] - code - supabase/migrations/0001_core.sql
-- [[sem]] - code
-- [[term_class_counts()]] - code - supabase/migrations/0012_term_class_counts.sql
+- [[dot-constructor()]] - code - src/lib/functions.ts
+- [[AssistantChat()]] - code - src/components/AssistantChat.tsx
+- [[AssistantChat.tsx]] - code - src/components/AssistantChat.tsx
+- [[AssistantReply]] - code - src/hooks/useAssistant.ts
+- [[BookingExtras]] - code - src/components/RoomTimeline.tsx
+- [[EXAMPLES]] - code - src/components/AssistantChat.tsx
+- [[Focus]] - code - src/components/RoomTimeline.tsx
+- [[FunctionError]] - code - src/lib/functions.ts
+- [[Msg]] - code - src/components/AssistantChat.tsx
+- [[Props]] - code - src/components/AssistantChat.tsx
+- [[ResolvedQuery_1]] - code - src/hooks/useAssistant.ts
+- [[Turn]] - code - src/hooks/useAssistant.ts
+- [[askAssistant()]] - code - src/hooks/useAssistant.ts
+- [[callFunction()]] - code - src/lib/functions.ts
+- [[extrasFor()]] - code - src/components/AssistantChat.tsx
+- [[functions.ts]] - code - src/lib/functions.ts
+- [[retime()]] - code - src/components/AssistantChat.tsx
+- [[say()_1]] - code - src/components/AssistantChat.tsx
+- [[search()]] - code - src/components/AssistantChat.tsx
+- [[send()_1]] - code - src/components/AssistantChat.tsx
+- [[toWindow()]] - code - src/components/AssistantChat.tsx
+- [[useAssistant.ts]] - code - src/hooks/useAssistant.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -36,18 +39,29 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 18 edges to [[_COMMUNITY_Community 34]]
-- 9 edges to [[_COMMUNITY_Community 8]]
-- 5 edges to [[_COMMUNITY_Community 73]]
-- 4 edges to [[_COMMUNITY_Community 15]]
-- 3 edges to [[_COMMUNITY_Community 68]]
-- 2 edges to [[_COMMUNITY_Community 16]]
-- 1 edge to [[_COMMUNITY_Community 26]]
-- 1 edge to [[_COMMUNITY_Community 64]]
+- 14 edges to [[_COMMUNITY_Community 33]]
+- 7 edges to [[_COMMUNITY_Community 48]]
+- 7 edges to [[_COMMUNITY_Community 60]]
+- 7 edges to [[_COMMUNITY_Community 24]]
+- 4 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 2]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 135]]
+- 3 edges to [[_COMMUNITY_Community 25]]
+- 3 edges to [[_COMMUNITY_Community 76]]
+- 3 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 23]]
+- 2 edges to [[_COMMUNITY_Community 36]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 63]]
+- 2 edges to [[_COMMUNITY_Community 7]]
+- 2 edges to [[_COMMUNITY_Community 59]]
+- 1 edge to [[_COMMUNITY_Community 95]]
 
 ## Top bridge nodes
-- [[schedule_imports]] - degree 17, connects to 6 communities
-- [[schedule_analyze()]] - degree 13, connects to 4 communities
-- [[academic_calendar]] - degree 9, connects to 4 communities
-- [[confirm_schedule_import()]] - degree 11, connects to 3 communities
-- [[department_schedules()]] - degree 6, connects to 3 communities
+- [[AssistantChat.tsx]] - degree 37, connects to 10 communities
+- [[callFunction()]] - degree 16, connects to 9 communities
+- [[functions.ts]] - degree 16, connects to 9 communities
+- [[AssistantChat()]] - degree 19, connects to 6 communities
+- [[FunctionError]] - degree 7, connects to 3 communities

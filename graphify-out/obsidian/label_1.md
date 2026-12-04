@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/RoomScan.tsx"
+source_file: "src/pages/PhotoReview.tsx"
 type: "code"
-community: "Community 53"
-location: "L20"
+community: "Community 60"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_60
 ---
 
 # label
 
 ## Connections
-- [[RoomScan.tsx]] - `contains` [EXTRACTED]
+- [[PhotoReview.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_60

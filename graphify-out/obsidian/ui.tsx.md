@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 31"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_58
 ---
 
 # ui.tsx
@@ -44,12 +44,14 @@ tags:
 - [[FloorPlanScene.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[Hero.tsx]] - `imports_from` [EXTRACTED]
+- [[ImportClassList.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[ResetLinkCard.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `imports_from` [EXTRACTED]
@@ -61,6 +63,7 @@ tags:
 - [[RoomScan.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomTimelineViews.tsx]] - `imports_from` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports_from` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `imports_from` [EXTRACTED]
 - [[Scan.tsx]] - `imports_from` [EXTRACTED]
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
@@ -80,9 +83,9 @@ tags:
 - [[VenueReservations.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueScan.tsx]] - `imports_from` [EXTRACTED]
 - [[charts.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `contains` [EXTRACTED]
+- [[cx()_1]] - `contains` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_58

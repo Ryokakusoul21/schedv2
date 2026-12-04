@@ -2,7 +2,7 @@
 source_file: "src/hooks/useSchedule.ts"
 type: "code"
 community: "Community 7"
-location: "L105"
+location: "L108"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[SavedAnswers()]] - `calls` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_2]] - `calls` [EXTRACTED]
+- [[rpc()_4]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_7

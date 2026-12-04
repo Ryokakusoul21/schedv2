@@ -11,7 +11,7 @@ tags:
 # 0027_building_booking_hours.sql
 
 ## Connections
-- [[book_room()_5]] - `contains` [EXTRACTED]
+- [[book_room()_4]] - `contains` [EXTRACTED]
 - [[find_rooms()_2]] - `contains` [EXTRACTED]
 - [[rank_rooms()_2]] - `contains` [EXTRACTED]
 

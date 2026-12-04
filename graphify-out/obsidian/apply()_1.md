@@ -1,19 +1,17 @@
 ---
-source_file: "src/lib/theme.ts"
+source_file: "src/lib/auth.tsx"
 type: "code"
-community: "Community 60"
-location: "L9"
+community: "Community 21"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_21
 ---
 
 # apply()
 
 ## Connections
-- [[media()]] - `calls` [EXTRACTED]
-- [[theme.ts]] - `contains` [EXTRACTED]
-- [[useTheme()]] - `calls` [EXTRACTED]
+- [[AuthProvider()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_21

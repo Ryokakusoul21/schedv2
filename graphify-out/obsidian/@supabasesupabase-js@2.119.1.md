@@ -12,7 +12,7 @@ tags:
 # @supabase/supabase-js@^2.119.1
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `declares` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `declares` [EXTRACTED]
 - [[dependencies]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_61

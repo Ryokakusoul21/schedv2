@@ -1,16 +1,17 @@
 ---
-source_file: ""
+source_file: "supabase/functions/registrar-operations-copilot/index.ts"
 type: "code"
-community: "Community 85"
+community: "Community 42"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_85
+  - community/Community_42
 ---
 
-# draft
+# Draft
 
 ## Connections
-- [[publish_floor_plan()]] - `writes_to` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_85
+#graphify/code #graphify/EXTRACTED #community/Community_42

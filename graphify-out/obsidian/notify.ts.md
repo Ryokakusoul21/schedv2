@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/notify.ts"
 type: "code"
-community: "Community 60"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_24
 ---
 
 # notify.ts
@@ -22,4 +22,4 @@ tags:
 - [[noticeLink()]] - `contains` [EXTRACTED]
 - [[noticeTone()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_24

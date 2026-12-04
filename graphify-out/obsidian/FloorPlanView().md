@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 86"
-location: "L81"
+community: "Community 25"
+location: "L85"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_25
 ---
 
 # FloorPlanView()
@@ -19,5 +19,6 @@ tags:
 - [[canReserve()]] - `calls` [EXTRACTED]
 - [[roomKind()]] - `indirect_call` [INFERRED]
 - [[statusText()]] - `calls` [EXTRACTED]
+- [[useSignedUrl()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_25

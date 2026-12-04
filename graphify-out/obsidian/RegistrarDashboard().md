@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 38"
 location: "L71"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_38
 ---
 
 # RegistrarDashboard()
@@ -22,20 +22,20 @@ tags:
 - [[Pill()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[Stat()_1]] - `calls` [EXTRACTED]
+- [[Stat()]] - `calls` [EXTRACTED]
 - [[activityTotal()]] - `calls` [EXTRACTED]
 - [[buildingPct()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
-- [[errMsg()_1]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
+- [[errMsg()]] - `calls` [EXTRACTED]
 - [[facilityIssues()]] - `calls` [EXTRACTED]
 - [[leastUsedRooms()]] - `calls` [EXTRACTED]
 - [[occupancySummary()]] - `calls` [EXTRACTED]
-- [[refresh()]] - `contains` [EXTRACTED]
+- [[refresh()_1]] - `contains` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
-- [[useDepartments]] - `calls` [EXTRACTED]
+- [[useDepartments()]] - `calls` [EXTRACTED]
 - [[useRegistrarDash()]] - `calls` [EXTRACTED]
 - [[useRoomList]] - `calls` [EXTRACTED]
 - [[useRoomUtilization()]] - `calls` [EXTRACTED]
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_38

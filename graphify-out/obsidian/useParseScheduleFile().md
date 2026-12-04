@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useSchedule.ts"
 type: "code"
-community: "Community 7"
-location: "L36"
+community: "Community 95"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_95
 ---
 
 # useParseScheduleFile()
@@ -17,4 +17,4 @@ tags:
 - [[callFunction()]] - `calls` [EXTRACTED]
 - [[useSchedule.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_95

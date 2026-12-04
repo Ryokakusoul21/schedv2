@@ -19,10 +19,10 @@ tags:
 - [[dot-release()]] - `calls` [INFERRED]
 - [[dot-revokeSessions()]] - `calls` [INFERRED]
 - [[dot-setPassword()]] - `calls` [INFERRED]
-- [[POST()]] - `calls` [EXTRACTED]
+- [[POST()_3]] - `calls` [EXTRACTED]
 - [[complete-password-reset.ts]] - `imports` [EXTRACTED]
 - [[passwordReset.ts]] - `contains` [EXTRACTED]
-- [[reply()]] - `calls` [EXTRACTED]
+- [[reply()_1]] - `calls` [EXTRACTED]
 - [[validRow()]] - `calls` [EXTRACTED]
 - [[validateNewPassword()]] - `calls` [EXTRACTED]
 

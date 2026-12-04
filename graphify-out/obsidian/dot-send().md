@@ -1,17 +1,19 @@
 ---
-source_file: "supabase/functions/_shared/passwordReset.ts"
+source_file: "api/_lib/passwordLinks.ts"
 type: "code"
-community: "Community 3"
-location: "L34"
+community: "Community 44"
+location: "L40"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_3
+  - community/Community_44
 ---
 
 # .send()
 
 ## Connections
-- [[IssueDeps]] - `method` [EXTRACTED]
+- [[gmailMailer()]] - `calls` [EXTRACTED]
+- [[issueDeps()]] - `method` [EXTRACTED]
+- [[resetLinkEmail()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_3
+#graphify/code #graphify/EXTRACTED #community/Community_44

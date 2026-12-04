@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/Dialog.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 78"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # Dialog()
@@ -30,6 +30,8 @@ tags:
 - [[Campus3D.tsx]] - `imports` [EXTRACTED]
 - [[CreateUserForm()]] - `calls` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports` [EXTRACTED]
+- [[Departments()]] - `calls` [EXTRACTED]
+- [[Departments.tsx]] - `imports` [EXTRACTED]
 - [[Dialog.tsx]] - `contains` [EXTRACTED]
 - [[EntryDialog()]] - `calls` [EXTRACTED]
 - [[FloorDialog()]] - `calls` [EXTRACTED]
@@ -38,6 +40,7 @@ tags:
 - [[ImportRoomsDialog.tsx]] - `imports` [EXTRACTED]
 - [[MoreSheet()]] - `calls` [EXTRACTED]
 - [[PhotoMenu()]] - `calls` [EXTRACTED]
+- [[ProgramList()]] - `calls` [EXTRACTED]
 - [[RoomDialog()]] - `calls` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports` [EXTRACTED]
 - [[RoomQrDialog()]] - `calls` [EXTRACTED]
@@ -51,4 +54,4 @@ tags:
 - [[VenueQr.tsx]] - `imports` [EXTRACTED]
 - [[VenueQrDialog()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

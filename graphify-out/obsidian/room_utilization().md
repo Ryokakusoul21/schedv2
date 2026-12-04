@@ -1,20 +1,20 @@
 ---
 source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
-community: "Community 59"
+community: "Community 64"
 location: "L259"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_59
+  - community/Community_64
 ---
 
 # room_utilization()
 
 ## Connections
 - [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
-- [[pg_namespace]] - `reads_from` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
-- [[storage.buckets]] - `writes_to` [EXTRACTED]
+- [[pg_namespace_1]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
+- [[storage.buckets_1]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_59
+#graphify/code #graphify/EXTRACTED #community/Community_64

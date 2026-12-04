@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 13"
 location: "L87"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_13
 ---
 
 # AccountTab()
@@ -20,4 +20,4 @@ tags:
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useAuthUser()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_13

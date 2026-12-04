@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-diff.mjs"
 type: "code"
-community: "Community 56"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_28
 ---
 
 # test-import-diff.mjs
@@ -28,4 +28,4 @@ tags:
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[sheetSvg()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_28

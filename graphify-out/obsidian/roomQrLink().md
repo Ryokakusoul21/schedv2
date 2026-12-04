@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 90"
-location: "L123"
+community: "Community 53"
+location: "L161"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_53
 ---
 
 # roomQrLink()
@@ -16,7 +16,7 @@ tags:
 - [[load()]] - `calls` [EXTRACTED]
 - [[loadBuildingQrExport()]] - `calls` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports` [EXTRACTED]
-- [[rpc()_4]] - `calls` [EXTRACTED]
+- [[rpc()_2]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_53

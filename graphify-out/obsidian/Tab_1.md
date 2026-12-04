@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/Account.tsx"
+source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 83"
-location: "L16"
+community: "Community 36"
+location: "L29"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_36
 ---
 
 # Tab
 
 ## Connections
-- [[Account.tsx]] - `contains` [EXTRACTED]
+- [[ImportReview.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_36

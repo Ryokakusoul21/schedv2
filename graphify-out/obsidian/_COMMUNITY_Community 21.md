@@ -1,11 +1,11 @@
 ---
 type: community
-members: 41
+members: 56
 ---
 
 # Community 21
 
-**Members:** 41 nodes
+**Members:** 56 nodes
 
 ## Members
 - [[dot-getDerivedStateFromError()]] - code - src/components/ErrorBoundary.tsx
@@ -16,6 +16,7 @@ members: 41
 - [[App()]] - code - src/App.tsx
 - [[App.tsx]] - code - src/App.tsx
 - [[Approvals]] - code - src/App.tsx
+- [[AuthProvider()]] - code - src/lib/auth.tsx
 - [[Book]] - code - src/App.tsx
 - [[BookingAccess()]] - code - src/App.tsx
 - [[Bookings]] - code - src/App.tsx
@@ -23,7 +24,7 @@ members: 41
 - [[Buildings]] - code - src/App.tsx
 - [[Campus3D]] - code - src/App.tsx
 - [[ChangePassword]] - code - src/App.tsx
-- [[Departments]] - code - src/App.tsx
+- [[Departments_1]] - code - src/App.tsx
 - [[ErrorBoundary]] - code - src/components/ErrorBoundary.tsx
 - [[ErrorBoundary.tsx]] - code - src/components/ErrorBoundary.tsx
 - [[FacultyDashboard]] - code - src/App.tsx
@@ -41,14 +42,28 @@ members: 41
 - [[Scan_1]] - code - src/App.tsx
 - [[Schedule]] - code - src/App.tsx
 - [[SignIn]] - code - src/App.tsx
-- [[SignOutButton()]] - code - src/components/SignOutButton.tsx
-- [[SignOutButton.tsx]] - code - src/components/SignOutButton.tsx
 - [[Users]] - code - src/App.tsx
 - [[VenueBooking]] - code - src/App.tsx
 - [[VenueDetail]] - code - src/App.tsx
 - [[VenueScan]] - code - src/App.tsx
+- [[apply()_1]] - code - src/lib/auth.tsx
 - [[describeError()]] - code - src/components/ErrorBoundary.tsx
+- [[has()]] - code - src/lib/auth.tsx
 - [[httpErrors]] - code - src/components/ErrorBoundary.tsx
+- [[main.tsx]] - code - src/main.tsx
+- [[qc]] - code - src/main.tsx
+- [[src_styles_academic]] - concept
+- [[src_styles_account]] - concept
+- [[src_styles_analytics]] - concept
+- [[src_styles_book]] - concept
+- [[src_styles_buildings]] - concept
+- [[src_styles_dept_head]] - concept
+- [[src_styles_index]] - concept
+- [[src_styles_notifications]] - concept
+- [[src_styles_palettes]] - concept
+- [[src_styles_print]] - concept
+- [[src_styles_shared_dashboard]] - concept
+- [[src_styles_theme]] - concept
 
 ## Live Query (requires Dataview plugin)
 
@@ -58,31 +73,31 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 13 edges to [[_COMMUNITY_Community 45]]
-- 11 edges to [[_COMMUNITY_Community 83]]
-- 10 edges to [[_COMMUNITY_Community 31]]
-- 9 edges to [[_COMMUNITY_Community 121]]
-- 9 edges to [[_COMMUNITY_Community 53]]
-- 4 edges to [[_COMMUNITY_Community 130]]
-- 4 edges to [[_COMMUNITY_Community 49]]
-- 3 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 28]]
+- 19 edges to [[_COMMUNITY_Community 13]]
+- 15 edges to [[_COMMUNITY_Community 60]]
+- 14 edges to [[_COMMUNITY_Community 24]]
+- 11 edges to [[_COMMUNITY_Community 58]]
+- 4 edges to [[_COMMUNITY_Community 76]]
+- 3 edges to [[_COMMUNITY_Community 121]]
 - 2 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 18]]
+- 2 edges to [[_COMMUNITY_Community 127]]
+- 2 edges to [[_COMMUNITY_Community 19]]
 - 2 edges to [[_COMMUNITY_Community 20]]
+- 2 edges to [[_COMMUNITY_Community 48]]
 - 2 edges to [[_COMMUNITY_Community 78]]
-- 2 edges to [[_COMMUNITY_Community 86]]
-- 2 edges to [[_COMMUNITY_Community 37]]
-- 2 edges to [[_COMMUNITY_Community 58]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 4]]
+- 2 edges to [[_COMMUNITY_Community 52]]
 - 2 edges to [[_COMMUNITY_Community 96]]
-- 2 edges to [[_COMMUNITY_Community 27]]
-- 2 edges to [[_COMMUNITY_Community 42]]
-- 2 edges to [[_COMMUNITY_Community 66]]
-- 1 edge to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 49]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 18]]
 
 ## Top bridge nodes
-- [[App.tsx]] - degree 82, connects to 20 communities
+- [[App.tsx]] - degree 82, connects to 19 communities
 - [[App()]] - degree 35, connects to 4 communities
-- [[SignOutButton.tsx]] - degree 5, connects to 3 communities
-- [[Home()]] - degree 9, connects to 2 communities
-- [[SignOutButton()]] - degree 5, connects to 2 communities
+- [[main.tsx]] - degree 23, connects to 4 communities
+- [[Home()]] - degree 9, connects to 1 community
+- [[NoAccess()]] - degree 6, connects to 1 community

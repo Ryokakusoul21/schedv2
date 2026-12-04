@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-layout.mjs"
 type: "code"
-community: "Community 56"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_28
 ---
 
 # test-import-layout.mjs
@@ -27,4 +27,4 @@ tags:
 - [[sheetSvg()]] - `imports` [EXTRACTED]
 - [[yAt()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_28

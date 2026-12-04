@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/venues.ts"
 type: "code"
-community: "Community 18"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_58
 ---
 
 # campuses
@@ -17,4 +17,4 @@ tags:
 - [[VenueBooking.tsx]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_58

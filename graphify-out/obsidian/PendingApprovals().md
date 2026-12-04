@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 5"
 location: "L110"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_5
 ---
 
 # PendingApprovals()
@@ -20,12 +20,12 @@ tags:
 - [[Pill()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[act()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
-- [[errMsg()]] - `calls` [EXTRACTED]
-- [[fmtDate()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
+- [[errMsg()_1]] - `calls` [EXTRACTED]
+- [[fmtDate()_1]] - `calls` [EXTRACTED]
 - [[fmtTime()]] - `calls` [EXTRACTED]
 - [[relTime()]] - `calls` [EXTRACTED]
 - [[safeRange()]] - `calls` [EXTRACTED]
 - [[useDecide()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_5

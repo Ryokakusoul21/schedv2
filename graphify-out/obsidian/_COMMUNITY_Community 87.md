@@ -10,8 +10,8 @@ members: 7
 ## Members
 - [[errors_4]] - code - scripts/test-import-report-browser.mjs
 - [[first_1]] - code - scripts/test-import-report-browser.mjs
-- [[ok()_2]] - code - scripts/test-import-report-browser.mjs
-- [[rooms_15]] - code - scripts/test-import-report-browser.mjs
+- [[ok()_3]] - code - scripts/test-import-report-browser.mjs
+- [[rooms_12]] - code - scripts/test-import-report-browser.mjs
 - [[sizes]] - code - scripts/test-import-report-browser.mjs
 - [[task_5]] - code - scripts/test-import-report-browser.mjs
 - [[test-import-report-browser.mjs]] - code - scripts/test-import-report-browser.mjs
@@ -24,7 +24,7 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 1 edge to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 12]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes

@@ -28,9 +28,17 @@ const EDITABLE = ['roomId', 'subjectCode', 'subjectTitle', 'instructor'] as cons
 type Override = Partial<Pick<MatchedClass, (typeof EDITABLE)[number]>>
 type Tab = 'problems' | 'preview'
 
-const toRows = (cs: MatchedClass[]): PreviewRow[] => cs.filter((c) => c.kind === 'class').flatMap((c) => c.days.map((day) => ({
-  subject: (c.subjectTitle ?? c.subjectText).slice(0, 120), day, start: c.start, end: c.end, room_id: c.roomId, room_text: c.roomText ?? '', section: c.section, instructor: c.instructor ?? c.instructorText, confidence: 'high' as const, problems: [],
-})))
+const toRows = (cs: MatchedClass[], pages: ExtractedPage[]): PreviewRow[] => cs.flatMap((c) => {
+  const page = pages.find((p) => p.page === c.page)
+  const subject = page?.legend.find((row) => row.code === c.subjectCode)
+  return c.days.map((day) => ({
+    subject: (c.subjectTitle ?? c.subjectText).slice(0, 120), course_code: c.subjectCode ?? '', units: subject?.units ?? null,
+    day, start: c.start, end: c.end, room_id: c.roomId, room_text: c.roomText ?? '', section: c.section,
+    program: page?.program ?? '', year: page?.year ?? '', adviser: page?.adviser ?? '', student_count: page?.students ?? null,
+    ...(c.kind === 'practicum' && { no_room: true }),
+    instructor: c.instructor ?? c.instructorText, confidence: 'high' as const, problems: [],
+  }))
+})
 
 /** Side-by-side review of a digital PDF: original page, imported page and the list of problems to answer. Nothing is saved here. */
 export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { file: File; pages: ExtractedPage[]; rooms: Room[]; onContinue: (r: ReviewResult) => void; onCancel: () => void }) {
@@ -129,7 +137,7 @@ export function ImportReview({ file, pages, rooms, onContinue, onCancel }: { fil
   }
   const sectionsWith = new Set(order.map((i) => i.page))
   const finish = () => onContinue({
-    rows: toRows(classes), extracted: pages,
+    rows: toRows(classes, pages), extracted: pages,
     issues: state.all.map((i) => ({ page: i.page, cell_key: i.cell_key, field: i.field, severity: i.severity, code: i.code, message: i.message, extracted_value: i.extracted_value, imported_value: i.imported_value, suggestions: i.suggestions })),
     answers: [...answers.values()].map(({ cell_key, field, code, status, label, resolution, alias }) => ({ cell_key, field, code, status, label, resolution, alias })),
     rules: [...rules, ...rulesFromAnswers([...answers.values()], state.all, aliasesQ.data?.rules ?? [])],

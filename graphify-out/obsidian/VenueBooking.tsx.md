@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueBooking.tsx"
 type: "code"
-community: "Community 31"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_58
 ---
 
 # VenueBooking.tsx
@@ -35,4 +35,4 @@ tags:
 - [[venueChoices]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_58

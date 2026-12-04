@@ -16,6 +16,7 @@ import { Dialog } from './Dialog'
 import { ActionsMenu } from './ActionsMenu'
 import { NotificationPanel } from './NotificationPanel'
 import { SchedulingCopilot } from './SchedulingCopilot'
+import { RegistrarOperationsCopilot } from './RegistrarOperationsCopilot'
 
 const PROFILE_LINKS: [string, string, ReactNode][] = [
   ['account', 'My account', <UserCircle size={20} />], ['password', 'Password', <LockKey size={20} />], ['appearance', 'Appearance', <Palette size={20} />],
@@ -199,6 +200,7 @@ export function AppShell() {
         <main id="main-content" className="min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8"><Outlet /></main>
 
         {(view === 'faculty' || view === 'dept_head') && <SchedulingCopilot />}
+        {view === 'registrar' && <RegistrarOperationsCopilot />}
 
         <nav aria-label="Primary" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pt-1.5 lg:hidden">
           <ul className="mx-auto flex max-w-xl justify-around">

@@ -1,17 +1,18 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 96"
-location: "L136"
+community: "Community 60"
+location: "L70"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_60
 ---
 
 # add()
 
 ## Connections
 - [[Departments()]] - `contains` [EXTRACTED]
+- [[action()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_60

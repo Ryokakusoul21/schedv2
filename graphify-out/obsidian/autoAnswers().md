@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 36"
+community: "Community 11"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_11
 ---
 
 # autoAnswers()
@@ -15,9 +15,9 @@ tags:
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[codeOf()]] - `calls` [EXTRACTED]
-- [[day()_1]] - `calls` [EXTRACTED]
+- [[day()]] - `calls` [EXTRACTED]
 - [[importLearning.ts]] - `contains` [EXTRACTED]
 - [[issueKey()]] - `calls` [EXTRACTED]
 - [[test-import-learning.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_11

@@ -1,19 +1,19 @@
 ---
 source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 25"
+community: "Community 74"
 location: "L59"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_74
 ---
 
 # ruleRow()
 
 ## Connections
 - [[SavedAnswers()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
-- [[day()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
+- [[day()_2]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_74

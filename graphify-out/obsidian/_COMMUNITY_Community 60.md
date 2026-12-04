@@ -9,61 +9,61 @@ members: 56
 
 ## Members
 - [[2026-11-22 · Sidebar navigation only, collapsible]] - document - docs/DECISIONS.md
-- [[2026-11-24 AI Scheduling floating assistant]] - document - docs/DECISIONS.md
-- [[ATTENTION]] - code - src/lib/notify.ts
-- [[AccountActions()]] - code - src/components/AppShell.tsx
-- [[AppShell()]] - code - src/components/AppShell.tsx
-- [[AppShell.tsx]] - code - src/components/AppShell.tsx
-- [[ApprovalRow]] - code - src/hooks/useApprovals.ts
-- [[ApprovalsBadge()]] - code - src/components/AppShell.tsx
-- [[MoreSheet()]] - code - src/components/AppShell.tsx
-- [[NavItem]] - code - src/components/AppShell.tsx
-- [[NoticeTone]] - code - src/lib/notify.ts
-- [[NotificationPanel()]] - code - src/components/NotificationPanel.tsx
-- [[NotificationPanel.tsx]] - code - src/components/NotificationPanel.tsx
-- [[PALETTES]] - code - src/lib/theme.ts
-- [[PROFILE_LINKS]] - code - src/components/AppShell.tsx
-- [[Palette]] - code - src/lib/theme.ts
-- [[Payload]] - code - src/lib/notify.ts
-- [[ProfileLinks()]] - code - src/components/AppShell.tsx
-- [[ProfileMenuBody()]] - code - src/components/AppShell.tsx
-- [[REMINDER]] - code - src/lib/notify.ts
-- [[SchedulingCopilot()]] - code - src/components/SchedulingCopilot.tsx
-- [[SchedulingCopilot.tsx]] - code - src/components/SchedulingCopilot.tsx
-- [[TONE_3]] - code - src/components/NotificationPanel.tsx
-- [[ThemePref]] - code - src/lib/theme.ts
-- [[ThemeToggle()]] - code - src/components/AppShell.tsx
-- [[View]] - code - src/lib/view.tsx
-- [[ViewSwitcher()]] - code - src/components/AppShell.tsx
-- [[WorkspaceSearch()]] - code - src/components/AppShell.tsx
-- [[action()]] - code - src/lib/notify.ts
-- [[ago()]] - code - src/components/NotificationPanel.tsx
-- [[apply()_1]] - code - src/lib/theme.ts
-- [[choose()]] - code - src/lib/theme.ts
-- [[choose()_1]] - code - src/lib/theme.ts
-- [[dayKey()]] - code - src/components/NotificationPanel.tsx
-- [[done()_1]] - code - src/components/NotificationPanel.tsx
-- [[item()]] - code - src/components/AppShell.tsx
-- [[link()]] - code - src/components/AppShell.tsx
-- [[media()]] - code - src/lib/theme.ts
-- [[navFor()]] - code - src/components/AppShell.tsx
-- [[noticeLink()]] - code - src/lib/notify.ts
-- [[noticeTone()]] - code - src/lib/notify.ts
-- [[notify.ts]] - code - src/lib/notify.ts
-- [[read()_1]] - code - src/lib/theme.ts
-- [[readCollapsed()]] - code - src/components/AppShell.tsx
-- [[readOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[readPalette()]] - code - src/lib/theme.ts
-- [[saveOpen()]] - code - src/components/SchedulingCopilot.tsx
-- [[sz]] - code - src/components/AppShell.tsx
-- [[theme.ts]] - code - src/lib/theme.ts
-- [[toggle()_1]] - code - src/components/SchedulingCopilot.tsx
-- [[toggleCollapsed()]] - code - src/components/AppShell.tsx
+- [[AdminDashboard()]] - code - src/pages/AdminDashboard.tsx
+- [[Approvals()_1]] - code - src/pages/Approvals.tsx
+- [[Approvals.tsx]] - code - src/pages/Approvals.tsx
+- [[Bookings()]] - code - src/pages/Bookings.tsx
+- [[Bookings.tsx]] - code - src/pages/Bookings.tsx
+- [[Card()_1]] - code - src/components/ui.tsx
+- [[ConfirmButton()]] - code - src/components/form.tsx
+- [[Departments()]] - code - src/pages/Departments.tsx
+- [[EmptyState()]] - code - src/components/ui.tsx
+- [[ErrorState()]] - code - src/components/ui.tsx
+- [[FormError()]] - code - src/components/form.tsx
+- [[LIVE_1]] - code - src/pages/Bookings.tsx
+- [[MyPhoto]] - code - src/hooks/usePhotos.ts
+- [[Notifications()]] - code - src/pages/Notifications.tsx
+- [[PhotoReview()]] - code - src/pages/PhotoReview.tsx
+- [[PhotoReview.tsx]] - code - src/pages/PhotoReview.tsx
+- [[PhotoRow()]] - code - src/pages/Bookings.tsx
+- [[Picture()]] - code - src/pages/PhotoReview.tsx
+- [[Result]] - code - src/hooks/usePhotos.ts
+- [[ReviewCard()]] - code - src/pages/PhotoReview.tsx
+- [[ReviewRow]] - code - src/hooks/usePhotos.ts
+- [[RoomPhoto()]] - code - src/pages/RoomPhoto.tsx
+- [[RoomPhoto.tsx]] - code - src/pages/RoomPhoto.tsx
+- [[SectionTitle()]] - code - src/components/ui.tsx
+- [[Skeleton()]] - code - src/components/ui.tsx
+- [[StatCard()]] - code - src/components/ui.tsx
+- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
+- [[VenueReservations.tsx]] - code - src/components/VenueReservations.tsx
+- [[VenueScan()]] - code - src/pages/VenueScan.tsx
+- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
+- [[action()_1]] - code - src/pages/Departments.tsx
+- [[add()_2]] - code - src/pages/Departments.tsx
+- [[canvasToJpegBase64()]] - code - src/hooks/usePhotos.ts
+- [[capture()_1]] - code - src/pages/RoomPhoto.tsx
+- [[decide()]] - code - src/pages/PhotoReview.tsx
+- [[finalResult()]] - code - src/hooks/usePhotos.ts
+- [[instant()]] - code - src/lib/format.ts
+- [[label_1]] - code - src/pages/PhotoReview.tsx
+- [[parseRange()]] - code - src/lib/format.ts
+- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
+- [[rpc()_3]] - code - src/hooks/usePhotos.ts
+- [[send()_3]] - code - src/pages/RoomPhoto.tsx
+- [[tone_3]] - code - src/pages/Bookings.tsx
+- [[upcomingInSeries()]] - code - src/pages/Bookings.tsx
 - [[useApprovals()]] - code - src/hooks/useApprovals.ts
-- [[useApprovals.ts]] - code - src/hooks/useApprovals.ts
-- [[useMyBookings()]] - code - src/hooks/useData.ts
-- [[usePalette()]] - code - src/lib/theme.ts
-- [[useTheme()]] - code - src/lib/theme.ts
+- [[useContestPhoto()]] - code - src/hooks/usePhotos.ts
+- [[useDecide()]] - code - src/hooks/useData.ts
+- [[useMyPhotos()]] - code - src/hooks/usePhotos.ts
+- [[useMyWaitlist()]] - code - src/hooks/useBooking.ts
+- [[usePhotos.ts]] - code - src/hooks/usePhotos.ts
+- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
+- [[useReviewQueue()]] - code - src/hooks/usePhotos.ts
+- [[useRevokeProvisional()]] - code - src/hooks/useStaffData.ts
+- [[useSignedUrl()]] - code - src/hooks/usePhotos.ts
+- [[useSubmitPhoto()]] - code - src/hooks/usePhotos.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -73,27 +73,41 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 22 edges to [[_COMMUNITY_Community 83]]
-- 9 edges to [[_COMMUNITY_Community 31]]
-- 8 edges to [[_COMMUNITY_Community 121]]
-- 7 edges to [[_COMMUNITY_Community 38]]
-- 7 edges to [[_COMMUNITY_Community 53]]
-- 6 edges to [[_COMMUNITY_Community 10]]
-- 5 edges to [[_COMMUNITY_Community 27]]
-- 5 edges to [[_COMMUNITY_Community 45]]
-- 3 edges to [[_COMMUNITY_Community 28]]
-- 3 edges to [[_COMMUNITY_Community 18]]
-- 3 edges to [[_COMMUNITY_Community 21]]
-- 3 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 78]]
-- 2 edges to [[_COMMUNITY_Community 128]]
+- 58 edges to [[_COMMUNITY_Community 58]]
+- 40 edges to [[_COMMUNITY_Community 24]]
+- 32 edges to [[_COMMUNITY_Community 76]]
+- 26 edges to [[_COMMUNITY_Community 5]]
+- 20 edges to [[_COMMUNITY_Community 33]]
+- 17 edges to [[_COMMUNITY_Community 13]]
+- 15 edges to [[_COMMUNITY_Community 21]]
+- 14 edges to [[_COMMUNITY_Community 4]]
+- 14 edges to [[_COMMUNITY_Community 96]]
+- 13 edges to [[_COMMUNITY_Community 19]]
+- 13 edges to [[_COMMUNITY_Community 78]]
+- 11 edges to [[_COMMUNITY_Community 121]]
+- 10 edges to [[_COMMUNITY_Community 2]]
+- 9 edges to [[_COMMUNITY_Community 48]]
+- 7 edges to [[_COMMUNITY_Community 29]]
+- 7 edges to [[_COMMUNITY_Community 52]]
+- 5 edges to [[_COMMUNITY_Community 20]]
+- 4 edges to [[_COMMUNITY_Community 53]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 25]]
+- 3 edges to [[_COMMUNITY_Community 36]]
+- 3 edges to [[_COMMUNITY_Community 66]]
+- 3 edges to [[_COMMUNITY_Community 59]]
+- 2 edges to [[_COMMUNITY_Community 133]]
+- 2 edges to [[_COMMUNITY_Community 135]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 2 edges to [[_COMMUNITY_Community 74]]
+- 2 edges to [[_COMMUNITY_Community 95]]
+- 2 edges to [[_COMMUNITY_Community 56]]
 - 2 edges to [[_COMMUNITY_Community 0]]
-- 1 edge to [[_COMMUNITY_Community 44]]
+- 1 edge to [[_COMMUNITY_Community 11]]
 
 ## Top bridge nodes
-- [[AppShell.tsx]] - degree 44, connects to 11 communities
-- [[NotificationPanel.tsx]] - degree 25, connects to 10 communities
-- [[AppShell()]] - degree 23, connects to 6 communities
-- [[NotificationPanel()]] - degree 13, connects to 5 communities
-- [[useApprovals.ts]] - degree 8, connects to 5 communities
+- [[Skeleton()]] - degree 74, connects to 19 communities
+- [[Card()_1]] - degree 61, connects to 16 communities
+- [[ErrorState()]] - degree 41, connects to 11 communities
+- [[FormError()]] - degree 40, connects to 10 communities
+- [[Bookings.tsx]] - degree 37, connects to 9 communities

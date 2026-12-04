@@ -1,22 +1,17 @@
 ---
-source_file: "supabase/migrations/0009_campus_structure.sql"
+source_file: "scripts/test-ui.mjs"
 type: "code"
-community: "Community 85"
-location: "L58"
+community: "Community 92"
+location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_85
+  - community/Community_92
 ---
 
 # floors
 
 ## Connections
-- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
-- [[buildings_1]] - `references` [EXTRACTED]
-- [[floor_plan_drafts]] - `references` [EXTRACTED]
-- [[floor_plan_layouts]] - `references` [EXTRACTED]
-- [[rooms_sync()]] - `writes_to` [EXTRACTED]
-- [[save_floor_plan_draft()]] - `reads_from` [EXTRACTED]
+- [[test-ui.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_85
+#graphify/code #graphify/EXTRACTED #community/Community_92

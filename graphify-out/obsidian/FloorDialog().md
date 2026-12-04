@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorDialog.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 78"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # FloorDialog()
@@ -18,9 +18,9 @@ tags:
 - [[Dialog()]] - `calls` [EXTRACTED]
 - [[Field()]] - `calls` [EXTRACTED]
 - [[FloorDialog.tsx]] - `contains` [EXTRACTED]
-- [[floorName()_2]] - `calls` [EXTRACTED]
+- [[floorName()_1]] - `calls` [EXTRACTED]
 - [[nextLevel()]] - `calls` [EXTRACTED]
-- [[save()_4]] - `contains` [EXTRACTED]
+- [[save()_6]] - `contains` [EXTRACTED]
 - [[useRefreshCampus()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

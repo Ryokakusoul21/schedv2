@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
-location: "L217"
+community: "Community 5"
+location: "L230"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_5
 ---
 
 # EVENT
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_5

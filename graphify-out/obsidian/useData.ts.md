@@ -22,6 +22,7 @@ tags:
 - [[FacultyDash]] - `imports` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[NextClass]] - `imports` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[Notifications.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
@@ -38,6 +39,7 @@ tags:
 - [[useFacultyDash()]] - `contains` [EXTRACTED]
 - [[useLatestFlaggedPhoto()]] - `contains` [EXTRACTED]
 - [[useMyBookings()]] - `contains` [EXTRACTED]
+- [[useNextClass()]] - `contains` [EXTRACTED]
 - [[useNotifications()]] - `contains` [EXTRACTED]
 - [[useRoomsNow()]] - `contains` [EXTRACTED]
 

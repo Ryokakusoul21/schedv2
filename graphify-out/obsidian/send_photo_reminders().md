@@ -20,7 +20,7 @@ tags:
 - [[public]] - `reads_from` [EXTRACTED]
 - [[public.room_photos]] - `reads_from` [EXTRACTED]
 - [[room_photos]] - `reads_from` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 - [[storage.buckets]] - `writes_to` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

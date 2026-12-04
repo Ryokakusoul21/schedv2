@@ -1,41 +1,43 @@
 ---
 type: community
-members: 28
+members: 30
 ---
 
 # Community 8
 
-**Members:** 28 nodes
+**Members:** 30 nodes
 
 ## Members
-- [[0001_core.sql]] - code - supabase/migrations/0001_core.sql
-- [[0003_dashboards_admin.sql]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[0011_department_schedules.sql]] - code - supabase/migrations/0011_department_schedules.sql
-- [[bookings_2]] - code - supabase/migrations/0001_core.sql
-- [[bookings_room_idx]] - code - supabase/migrations/0001_core.sql
-- [[bookings_user_idx]] - code - supabase/migrations/0001_core.sql
-- [[check_in()]] - code - supabase/migrations/0001_core.sql
-- [[decide_booking()]] - code - supabase/migrations/0001_core.sql
-- [[decide_booking()_1]] - code - supabase/migrations/0004_find_waitlist_recurrence_notify.sql
-- [[department_schedules()_2]] - code - supabase/migrations/0011_department_schedules.sql
-- [[department_timetable()]] - code - supabase/migrations/0011_department_schedules.sql
-- [[escalate_overdue()]] - code - supabase/migrations/0001_core.sql
-- [[faculty_dashboard()]] - code - supabase/migrations/0001_core.sql
-- [[no_show_pct()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[notifications_1]] - code - supabase/migrations/0001_core.sql
-- [[notifications_outbox_idx]] - code - supabase/migrations/0004_find_waitlist_recurrence_notify.sql
-- [[notifications_user_idx]] - code - supabase/migrations/0001_core.sql
-- [[notify()]] - code - supabase/migrations/0001_core.sql
-- [[release_no_shows()_1]] - code - supabase/migrations/0001_core.sql
-- [[room_busy_blocks()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[room_status_now()]] - code - supabase/migrations/0001_core.sql
-- [[room_unavailable()_1]] - code - supabase/migrations/0009_campus_structure.sql
-- [[targets]] - code
-- [[unread_notifications()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[util_by_dow()_1]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[util_pct()_1]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[v_b]] - code
-- [[v_req]] - code
+- [[0012_term_class_counts.sql]] - code - supabase/migrations/0012_term_class_counts.sql
+- [[0019_remove_holidays.sql]] - code - supabase/migrations/0019_remove_holidays.sql
+- [[0048_schedule_partial_confirm.sql]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[academic_calendar]] - code - supabase/migrations/0001_core.sql
+- [[book_recurring()_2]] - code - supabase/migrations/0019_remove_holidays.sql
+- [[class_sessions]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[class_sessions_dept_idx]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[class_sessions_instructor_idx]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[confirm_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
+- [[confirm_schedule_import()_1]] - code - supabase/migrations/0019_remove_holidays.sql
+- [[confirm_schedule_import()_2]] - code - supabase/migrations/0036_schedule_faculty_links.sql
+- [[confirm_schedule_import()_3]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[held_id]] - code
+- [[imp]] - code
+- [[imp_1]] - code
+- [[n_other]] - code
+- [[n_other_1]] - code
+- [[n_other, n_adhoc]] - code
+- [[n_other, n_adhoc_1]] - code
+- [[ovl]] - code
+- [[ovl_1]] - code
+- [[schedule_analyze()]] - code - supabase/migrations/0005_ai_features.sql
+- [[schedule_analyze()_1]] - code - supabase/migrations/0019_remove_holidays.sql
+- [[schedule_analyze()_2]] - code - supabase/migrations/0036_schedule_faculty_links.sql
+- [[schedule_analyze()_3]] - code - supabase/migrations/0048_schedule_partial_confirm.sql
+- [[schedule_imports]] - code - supabase/migrations/0001_core.sql
+- [[sem]] - code
+- [[sem_1]] - code
+- [[term_class_counts()]] - code - supabase/migrations/0012_term_class_counts.sql
+- [[v_room_1]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -45,18 +47,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 36 edges to [[_COMMUNITY_Community 34]]
-- 12 edges to [[_COMMUNITY_Community 16]]
-- 9 edges to [[_COMMUNITY_Community 26]]
-- 9 edges to [[_COMMUNITY_Community 29]]
-- 8 edges to [[_COMMUNITY_Community 64]]
-- 6 edges to [[_COMMUNITY_Community 15]]
-- 4 edges to [[_COMMUNITY_Community 73]]
-- 2 edges to [[_COMMUNITY_Community 76]]
+- 24 edges to [[_COMMUNITY_Community 64]]
+- 19 edges to [[_COMMUNITY_Community 16]]
+- 5 edges to [[_COMMUNITY_Community 34]]
+- 4 edges to [[_COMMUNITY_Community 15]]
+- 3 edges to [[_COMMUNITY_Community 68]]
+- 3 edges to [[_COMMUNITY_Community 70]]
+- 3 edges to [[_COMMUNITY_Community 85]]
+- 3 edges to [[_COMMUNITY_Community 83]]
+- 1 edge to [[_COMMUNITY_Community 45]]
+- 1 edge to [[_COMMUNITY_Community 73]]
 
 ## Top bridge nodes
-- [[bookings_2]] - degree 63, connects to 8 communities
-- [[0001_core.sql]] - degree 25, connects to 5 communities
-- [[0003_dashboards_admin.sql]] - degree 9, connects to 3 communities
-- [[faculty_dashboard()]] - degree 7, connects to 3 communities
-- [[department_schedules()_2]] - degree 6, connects to 3 communities
+- [[schedule_imports]] - degree 26, connects to 7 communities
+- [[academic_calendar]] - degree 15, connects to 5 communities
+- [[schedule_analyze()]] - degree 13, connects to 4 communities
+- [[schedule_analyze()_2]] - degree 13, connects to 3 communities
+- [[confirm_schedule_import()]] - degree 11, connects to 3 communities

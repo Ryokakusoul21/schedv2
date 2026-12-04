@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-timetable-browser.mjs"
+source_file: "scripts/test-print-browser.mjs"
 type: "code"
-community: "Community 82"
-location: "L18"
+community: "Community 91"
+location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_82
+  - community/Community_91
 ---
 
 # rooms
 
 ## Connections
-- [[test-timetable-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-print-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_82
+#graphify/code #graphify/EXTRACTED #community/Community_91

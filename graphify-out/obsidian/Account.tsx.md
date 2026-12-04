@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_13
 ---
 
 # Account.tsx
@@ -34,7 +34,7 @@ tags:
 - [[ProfileCard()]] - `contains` [EXTRACTED]
 - [[Section()]] - `contains` [EXTRACTED]
 - [[TABS]] - `contains` [EXTRACTED]
-- [[Tab_1]] - `contains` [EXTRACTED]
+- [[Tab]] - `contains` [EXTRACTED]
 - [[ThemePref]] - `imports` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
@@ -53,4 +53,4 @@ tags:
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 - [[viewLabel]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_13

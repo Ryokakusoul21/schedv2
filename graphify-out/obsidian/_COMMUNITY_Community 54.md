@@ -9,9 +9,9 @@ members: 13
 
 ## Members
 - [[Note]] - code - supabase/functions/deliver-notifications/index.ts
-- [[cors_8]] - code - supabase/functions/walk-in/index.ts
+- [[cors_9]] - code - supabase/functions/walk-in/index.ts
 - [[deliver-notificationsindex.ts]] - code - supabase/functions/deliver-notifications/index.ts
-- [[env()_8]] - code - supabase/functions/deliver-notifications/index.ts
+- [[env()_11]] - code - supabase/functions/deliver-notifications/index.ts
 - [[json()_2]] - code - supabase/functions/walk-in/index.ts
 - [[metres()]] - code - supabase/functions/walk-in/index.ts
 - [[onCampus()]] - code - supabase/functions/walk-in/index.ts

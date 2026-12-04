@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 90"
-location: "L76"
+community: "Community 78"
+location: "L104"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_78
 ---
 
 # useFloorPlanDrafts()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[BuildingDetail()]] - `calls` [EXTRACTED]
 - [[BuildingDetail.tsx]] - `imports` [EXTRACTED]
-- [[ok()_3]] - `calls` [EXTRACTED]
+- [[ok()]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_78

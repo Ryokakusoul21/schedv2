@@ -1,20 +1,19 @@
 ---
-source_file: "src/lib/importCommand.ts"
+source_file: "src/lib/importMatch.ts"
 type: "code"
-community: "Community 36"
-location: "L17"
+community: "Community 22"
+location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_22
 ---
 
 # squash()
 
 ## Connections
-- [[findPages()]] - `calls` [EXTRACTED]
-- [[findRoom()]] - `calls` [EXTRACTED]
-- [[importCommand.ts]] - `contains` [EXTRACTED]
-- [[planCommand()]] - `calls` [EXTRACTED]
+- [[byTitle()]] - `calls` [EXTRACTED]
+- [[importMatch.ts]] - `contains` [EXTRACTED]
+- [[matchSubject()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_22

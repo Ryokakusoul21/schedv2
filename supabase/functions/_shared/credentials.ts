@@ -107,9 +107,9 @@ export async function handleSendTempPassword(body: unknown, d: TempDeps): Promis
   await d.markTemporary(target.id, new Date((d.now?.() ?? new Date()).getTime() + TEMP_PASSWORD_HOURS * 3_600_000))
   await d.revokeSessions(target.id).catch(() => undefined)
   try { await d.send({ email: target.email, name: target.full_name }, temp, TEMP_PASSWORD_HOURS) } catch (e) {
-    return { ...reply(200, { emailed: false, email_status: 'declined', reason: (e as { code?: string }).code ?? 'mail_failed' }), sent: false }
+    return { ...reply(200, { emailed: false, email_status: 'failed', reason: (e as { code?: string }).code ?? 'mail_failed' }), sent: false }
   }
-  return { ...reply(200, { emailed: true, email_status: 'pending', email: target.email }), sent: true }
+  return { ...reply(200, { emailed: true, email_status: 'sent', email: target.email }), sent: true }
 }
 
 // ---------------- admin: activate / deactivate (also blocks the login itself) ----------------

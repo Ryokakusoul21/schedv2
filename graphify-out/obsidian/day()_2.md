@@ -1,19 +1,19 @@
 ---
-source_file: "scripts/test-room-timeline-browser.mjs"
+source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 47"
-location: "L20"
+community: "Community 74"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_74
 ---
 
 # day()
 
 ## Connections
-- [[allRooms()]] - `calls` [EXTRACTED]
-- [[at()]] - `calls` [EXTRACTED]
-- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
+- [[SavedAnswers.tsx]] - `contains` [EXTRACTED]
+- [[aliasRow()]] - `calls` [EXTRACTED]
+- [[ruleRow()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_74

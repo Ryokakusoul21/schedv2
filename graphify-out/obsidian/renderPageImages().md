@@ -1,18 +1,18 @@
 ---
 source_file: "src/lib/pdfRead.ts"
 type: "code"
-community: "Community 7"
+community: "Community 56"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_56
 ---
 
 # renderPageImages()
 
 ## Connections
-- [[2026-11-27 · Schedule import accuracy Stage 8 (comparison report)]] - `references` [INFERRED]
+- [[2026-11-27 Ã‚Â· Schedule import accuracy Stage 8 (comparison report)]] - `references` [INFERRED]
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
@@ -23,4 +23,4 @@ tags:
 - [[printApproved()]] - `calls` [EXTRACTED]
 - [[printReport()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_56

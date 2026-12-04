@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/types.ts"
 type: "code"
-community: "Community 121"
+community: "Community 24"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_121
+  - community/Community_24
 ---
 
 # Profile
@@ -18,4 +18,4 @@ tags:
 - [[types.ts]] - `contains` [EXTRACTED]
 - [[useStaffData.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_121
+#graphify/code #graphify/EXTRACTED #community/Community_24

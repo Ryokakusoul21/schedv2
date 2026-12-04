@@ -12,16 +12,16 @@ tags:
 # admin-create-user/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
-- [[cors_4]] - `contains` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
+- [[cors_1]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[env()_4]] - `contains` [EXTRACTED]
+- [[env()_2]] - `contains` [EXTRACTED]
 - [[guard.ts]] - `imports_from` [EXTRACTED]
 - [[handleCreateUser()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[isActiveAdmin()]] - `imports` [EXTRACTED]
-- [[reply_6]] - `contains` [EXTRACTED]
+- [[reply_4]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

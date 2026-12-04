@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_36
 ---
 
 # ImportReview.tsx
@@ -38,7 +38,7 @@ tags:
 - [[Room]] - `imports` [EXTRACTED]
 - [[Rule]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
-- [[Tab]] - `contains` [EXTRACTED]
+- [[Tab_1]] - `contains` [EXTRACTED]
 - [[aliasesFromRules()]] - `imports` [EXTRACTED]
 - [[applyAnswer()]] - `imports` [EXTRACTED]
 - [[applyAnswerToAll()]] - `imports` [EXTRACTED]
@@ -47,7 +47,7 @@ tags:
 - [[buildImport()]] - `imports` [EXTRACTED]
 - [[buildReport()]] - `imports` [EXTRACTED]
 - [[cellMarks()]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[diffImport()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
@@ -82,4 +82,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[where()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_36

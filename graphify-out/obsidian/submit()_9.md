@@ -1,18 +1,17 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "src/components/RegistrarOperationsCopilot.tsx"
 type: "code"
-community: "Community 86"
-location: "L112"
+community: "Community 63"
+location: "L51"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_63
 ---
 
 # submit()
 
 ## Connections
-- [[Book()]] - `contains` [EXTRACTED]
-- [[run()_3]] - `calls` [EXTRACTED]
+- [[RegistrarOperationsCopilot()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_63

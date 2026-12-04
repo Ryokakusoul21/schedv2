@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-report-browser.mjs"
+source_file: "scripts/test-ui.mjs"
 type: "code"
-community: "Community 87"
-location: "L9"
+community: "Community 92"
+location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_87
+  - community/Community_92
 ---
 
 # rooms
 
 ## Connections
-- [[test-import-report-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-ui.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_87
+#graphify/code #graphify/EXTRACTED #community/Community_92

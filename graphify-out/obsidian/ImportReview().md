@@ -1,18 +1,18 @@
 ---
 source_file: "src/components/ImportReview.tsx"
 type: "code"
-community: "Community 7"
-location: "L36"
+community: "Community 11"
+location: "L43"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_11
 ---
 
 # ImportReview()
 
 ## Connections
-- [[2026-11-27 · Schedule import accuracy Stage 9 (review screen)]] - `references` [INFERRED]
+- [[2026-11-27 Ã‚Â· Schedule import accuracy Stage 9 (review screen)]] - `references` [INFERRED]
 - [[Button()]] - `calls` [EXTRACTED]
 - [[Card()_1]] - `calls` [EXTRACTED]
 - [[ImportReportPrint()]] - `calls` [EXTRACTED]
@@ -30,7 +30,7 @@ tags:
 - [[cancelPlan()]] - `contains` [EXTRACTED]
 - [[cellMarks()]] - `calls` [EXTRACTED]
 - [[confirmPlan()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[diffImport()]] - `calls` [EXTRACTED]
 - [[finish()]] - `contains` [EXTRACTED]
 - [[go()]] - `contains` [EXTRACTED]
@@ -42,8 +42,8 @@ tags:
 - [[printReport()]] - `contains` [EXTRACTED]
 - [[renderPageImages()]] - `calls` [EXTRACTED]
 - [[reviewIssues()]] - `calls` [EXTRACTED]
-- [[say()_1]] - `contains` [EXTRACTED]
-- [[send()_1]] - `contains` [EXTRACTED]
+- [[say()]] - `contains` [EXTRACTED]
+- [[send()]] - `contains` [EXTRACTED]
 - [[sheetSvg()]] - `calls` [EXTRACTED]
 - [[show()]] - `contains` [EXTRACTED]
 - [[step()]] - `contains` [EXTRACTED]
@@ -53,4 +53,4 @@ tags:
 - [[useLearning()]] - `calls` [EXTRACTED]
 - [[where()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_11

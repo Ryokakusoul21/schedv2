@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLayout.ts"
 type: "code"
-community: "Community 56"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_28
 ---
 
 # importLayout.ts
@@ -26,12 +26,12 @@ tags:
 - [[SheetBlock]] - `contains` [EXTRACTED]
 - [[badge()]] - `contains` [EXTRACTED]
 - [[badgeSvg()]] - `contains` [EXTRACTED]
-- [[clock()_2]] - `contains` [EXTRACTED]
-- [[esc()_1]] - `contains` [EXTRACTED]
+- [[clock()_3]] - `contains` [EXTRACTED]
+- [[esc()]] - `contains` [EXTRACTED]
 - [[import-report-harness.tsx]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[layoutSheet()]] - `contains` [EXTRACTED]
-- [[min()_1]] - `contains` [EXTRACTED]
+- [[min()]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
 - [[runs()]] - `contains` [EXTRACTED]
 - [[sheetSvg()]] - `contains` [EXTRACTED]
@@ -40,4 +40,4 @@ tags:
 - [[wrap()]] - `contains` [EXTRACTED]
 - [[yAt()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_28

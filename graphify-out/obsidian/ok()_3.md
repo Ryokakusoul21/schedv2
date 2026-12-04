@@ -1,26 +1,17 @@
 ---
-source_file: "src/hooks/useStaffData.ts"
+source_file: "scripts/test-import-report-browser.mjs"
 type: "code"
-community: "Community 90"
-location: "L12"
+community: "Community 87"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_87
 ---
 
 # ok()
 
 ## Connections
-- [[table()_1]] - `calls` [EXTRACTED]
-- [[useDeptClasses()]] - `calls` [EXTRACTED]
-- [[useDeptRoomBookings()]] - `calls` [EXTRACTED]
-- [[useFloorPlanDrafts()]] - `calls` [EXTRACTED]
-- [[usePeople()]] - `calls` [EXTRACTED]
-- [[useProvisional()]] - `calls` [EXTRACTED]
-- [[usePublishedFloorPlans()]] - `calls` [EXTRACTED]
-- [[useStaffData.ts]] - `contains` [EXTRACTED]
-- [[useUpdateProfile()]] - `calls` [EXTRACTED]
-- [[useWrite()]] - `calls` [EXTRACTED]
+- [[test-import-report-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_87

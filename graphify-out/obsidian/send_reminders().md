@@ -18,6 +18,6 @@ tags:
 - [[authenticated]] - `reads_from` [EXTRACTED]
 - [[bookings_2]] - `writes_to` [EXTRACTED]
 - [[public]] - `reads_from` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_15

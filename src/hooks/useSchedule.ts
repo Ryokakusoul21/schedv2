@@ -26,11 +26,14 @@ export interface ImportResult {
   displaced: number
   calendar_skipped: number
   skipped: { row: number; date: string; reason: string }[]
+  held: number
+  held_import: string | null
+  no_room: number
 }
 
 /** The only fields the database receives for each class. */
 export const toRpcRows = (rows: PreviewRow[]) =>
-  rows.map((r) => ({ subject: r.subject, day: r.day, start: r.start, end: r.end, room_id: r.room_id, section: r.section, faculty_id: r.faculty_id ?? null }))
+  rows.map((r) => ({ subject: r.subject, course_code: r.course_code ?? '', units: r.units ?? null, day: r.day, start: r.start, end: r.end, room_id: r.no_room ? null : r.room_id, room_text: r.room_text ?? '', no_room: r.no_room === true, section: r.section, program: r.program ?? '', year: r.year ?? '', adviser: r.adviser ?? '', student_count: r.student_count ?? null, instructor: r.instructor ?? null, faculty_id: r.faculty_id ?? null }))
 
 /** Photo or scanned PDF -> DRAFT rows via the AI, which refuses files that are not class schedules. Nothing is saved by this call. */
 export const useParseScheduleFile = () =>
@@ -111,3 +114,24 @@ export function useLearningActions() {
     toggle: useMutation({ mutationFn: (r: { id: string; text: string; rule: Record<string, unknown>; on: boolean }) => rpc('save_import_rule', { p_id: r.id, p_rule_text: r.text, p_rule: r.on ? r.rule : null }), ...done }),
   }
 }
+
+/** Classes held back by a confirm because they had errors: a draft the head can fix and reserve later. */
+export interface HeldImport { id: string; semester_id: string | null; parsed: PreviewRow[]; created_at: string }
+export const useHeldImports = (enabled: boolean) =>
+  useQuery({
+    queryKey: ['held-imports'], enabled,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('schedule_imports').select('id,semester_id,parsed,created_at')
+        .eq('status', 'preview').not('held_from', 'is', null).order('created_at', { ascending: false })
+      if (error) throw new Error(error.message)
+      return (data ?? []) as HeldImport[]
+    },
+  })
+
+export interface DepartmentScheduleImport { id: string; created_at: string; parsed: PreviewRow[] }
+export const useDepartmentScheduleImports = (semesterId: string | undefined, enabled: boolean) =>
+  useQuery({
+    queryKey: ['department-section-schedules', semesterId], enabled: enabled && !!semesterId,
+    queryFn: async () => rpc<DepartmentScheduleImport[]>('department_section_schedules', { p_semester: semesterId }),
+    staleTime: 30_000,
+  })

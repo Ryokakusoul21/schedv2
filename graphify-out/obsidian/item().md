@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AppShell.tsx"
 type: "code"
-community: "Community 60"
-location: "L48"
+community: "Community 13"
+location: "L49"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # item()
@@ -15,4 +15,4 @@ tags:
 - [[AppShell.tsx]] - `contains` [EXTRACTED]
 - [[navFor()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

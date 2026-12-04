@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ImportReportPrint.tsx"
 type: "code"
-community: "Community 7"
+community: "Community 28"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_28
 ---
 
 # ImportReportPrint.tsx
@@ -29,4 +29,4 @@ tags:
 - [[react]] - `imports_from` [EXTRACTED]
 - [[sheetSvg()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_28

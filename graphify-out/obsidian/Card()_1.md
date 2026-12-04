@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 60"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_60
 ---
 
 # Card()
@@ -71,7 +71,7 @@ tags:
 - [[VenueReservations.tsx]] - `imports` [EXTRACTED]
 - [[VenueScan()]] - `calls` [EXTRACTED]
 - [[VenueScan.tsx]] - `imports` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_60

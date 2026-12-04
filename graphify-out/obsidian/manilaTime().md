@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 128"
+community: "Community 33"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_128
+  - community/Community_33
 ---
 
 # manilaTime()
@@ -19,6 +19,8 @@ tags:
 - [[RoomResults()]] - `calls` [EXTRACTED]
 - [[RoomResults.tsx]] - `imports` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports` [EXTRACTED]
+- [[TimeAdjust()]] - `calls` [EXTRACTED]
 - [[busyFor()]] - `calls` [EXTRACTED]
 - [[currentMinute()]] - `calls` [EXTRACTED]
 - [[defaultWindow()]] - `calls` [EXTRACTED]
@@ -28,4 +30,4 @@ tags:
 - [[roomDay.ts]] - `imports` [EXTRACTED]
 - [[search()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_128
+#graphify/code #graphify/EXTRACTED #community/Community_33

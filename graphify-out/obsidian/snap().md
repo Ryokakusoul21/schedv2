@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 32"
-location: "L14"
+community: "Community 25"
+location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_25
 ---
 
 # snap()
@@ -15,4 +15,4 @@ tags:
 - [[FloorPlan.tsx]] - `contains` [EXTRACTED]
 - [[snapEdge()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_25

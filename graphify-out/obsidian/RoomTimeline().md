@@ -2,7 +2,7 @@
 source_file: "src/components/RoomTimeline.tsx"
 type: "code"
 community: "Community 2"
-location: "L26"
+location: "L27"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -17,6 +17,8 @@ tags:
 - [[Button()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
 - [[RoomCards()]] - `calls` [EXTRACTED]
+- [[RoomScan()]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `imports` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[TimelineDate()]] - `calls` [EXTRACTED]
@@ -24,7 +26,7 @@ tags:
 - [[addDays()_1]] - `calls` [EXTRACTED]
 - [[busyFor()]] - `calls` [EXTRACTED]
 - [[currentMinute()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[down()]] - `contains` [EXTRACTED]
 - [[fit()]] - `contains` [EXTRACTED]
 - [[isFree()]] - `contains` [EXTRACTED]

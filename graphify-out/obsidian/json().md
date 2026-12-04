@@ -1,23 +1,18 @@
 ---
-source_file: "api/_lib/passwordLinks.ts"
+source_file: "api/send-password-notice.ts"
 type: "code"
-community: "Community 4"
-location: "L6"
+community: "Community 31"
+location: "L5"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_31
 ---
 
 # json()
 
 ## Connections
-- [[POST()]] - `calls` [EXTRACTED]
 - [[POST()_2]] - `calls` [EXTRACTED]
-- [[POST()_4]] - `calls` [EXTRACTED]
-- [[complete-password-reset.ts]] - `imports` [EXTRACTED]
-- [[passwordLinks.ts]] - `contains` [EXTRACTED]
-- [[request-password-reset.ts]] - `imports` [EXTRACTED]
-- [[send-temp-password.ts]] - `imports` [EXTRACTED]
+- [[send-password-notice.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_31

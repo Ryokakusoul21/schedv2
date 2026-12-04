@@ -1,22 +1,18 @@
 ---
-source_file: "src/pages/HeadDashboard.tsx"
+source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 27"
-location: "L35"
+community: "Community 38"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_38
 ---
 
 # errMsg()
 
 ## Connections
-- [[HeadDashboard()]] - `calls` [EXTRACTED]
-- [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
-- [[PendingApprovals()]] - `calls` [EXTRACTED]
-- [[RecentActivity()]] - `calls` [EXTRACTED]
-- [[Utilization()]] - `calls` [EXTRACTED]
-- [[act()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard()]] - `calls` [EXTRACTED]
+- [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_38

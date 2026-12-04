@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useBooking.ts"
 type: "code"
-community: "Community 89"
+community: "Community 48"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_89
+  - community/Community_48
 ---
 
 # useFindRooms()
@@ -17,7 +17,9 @@ tags:
 - [[AssistantChat.tsx]] - `imports` [EXTRACTED]
 - [[Book()]] - `calls` [EXTRACTED]
 - [[Book.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_3]] - `calls` [EXTRACTED]
+- [[RoomScan()]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `imports` [EXTRACTED]
+- [[rpc()_1]] - `calls` [EXTRACTED]
 - [[useBooking.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_89
+#graphify/code #graphify/EXTRACTED #community/Community_48

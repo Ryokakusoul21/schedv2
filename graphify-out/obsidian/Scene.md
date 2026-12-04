@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Campus3D.tsx"
 type: "code"
-community: "Community 58"
-location: "L12"
+community: "Community 33"
+location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_33
 ---
 
 # Scene
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[Campus3D.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_33

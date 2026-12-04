@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useCampus.ts"
 type: "code"
-community: "Community 38"
+community: "Community 78"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # useRefreshCampus()
@@ -26,4 +26,4 @@ tags:
 - [[RoomQrDialog.tsx]] - `imports` [EXTRACTED]
 - [[useCampus.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

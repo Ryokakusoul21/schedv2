@@ -2,7 +2,7 @@
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
 community: "Community 20"
-location: "L112"
+location: "L144"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -16,11 +16,9 @@ tags:
 - [[Buildings.tsx]] - `imports` [EXTRACTED]
 - [[Calendar()]] - `calls` [EXTRACTED]
 - [[Calendar.tsx]] - `imports` [EXTRACTED]
-- [[Departments()]] - `calls` [EXTRACTED]
-- [[Departments.tsx]] - `imports` [EXTRACTED]
 - [[EntryDialog()]] - `calls` [EXTRACTED]
-- [[done()]] - `contains` [EXTRACTED]
-- [[ok()_3]] - `calls` [EXTRACTED]
+- [[done()_1]] - `contains` [EXTRACTED]
+- [[ok()]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_20

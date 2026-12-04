@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0002_qr_walkin.sql"
 type: "code"
-community: "Community 26"
+community: "Community 64"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_26
+  - community/Community_64
 ---
 
 # room_qr_link()
@@ -16,6 +16,6 @@ tags:
 - [[bookings_2]] - `reads_from` [EXTRACTED]
 - [[c]] - `writes_to` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_26
+#graphify/code #graphify/EXTRACTED #community/Community_64

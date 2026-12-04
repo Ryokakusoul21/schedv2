@@ -1,11 +1,11 @@
 ---
 type: community
-members: 17
+members: 15
 ---
 
 # Community 61
 
-**Members:** 17 nodes
+**Members:** 15 nodes
 
 ## Members
 - [[@fontsource-variableinter]] - concept - package.json
@@ -14,13 +14,11 @@ members: 17
 - [[@supabasesupabase-js@2.119.1]] - code - package.json
 - [[@tanstackreact-query@5.108.0]] - code - package.json
 - [[dependencies]] - code - package.json
-- [[imagescript@3.20.4]] - code - package.json
 - [[nodemailer]] - concept - package.json
 - [[nodemailer@6.9.16]] - code - package.json
+- [[pdfjs-dist@6.5.438]] - code - package.json
 - [[qr-scanner@1.4.2]] - code - package.json
-- [[qrcode]] - concept - package.json
 - [[qrcode@1.5.4]] - code - package.json
-- [[react-dom]] - concept - package.json
 - [[react-dom@18.3.1]] - code - package.json
 - [[react-router-dom@6.30.6]] - code - package.json
 - [[react@18.3.1]] - code - package.json
@@ -34,26 +32,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 91]]
-- 3 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 31]]
-- 1 edge to [[_COMMUNITY_Community 121]]
-- 1 edge to [[_COMMUNITY_Community 130]]
-- 1 edge to [[_COMMUNITY_Community 131]]
+- 3 edges to [[_COMMUNITY_Community 35]]
+- 2 edges to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 12]]
+- 1 edge to [[_COMMUNITY_Community 13]]
 - 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 28]]
-- 1 edge to [[_COMMUNITY_Community 37]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 18]]
+- 1 edge to [[_COMMUNITY_Community 24]]
+- 1 edge to [[_COMMUNITY_Community 31]]
+- 1 edge to [[_COMMUNITY_Community 42]]
+- 1 edge to [[_COMMUNITY_Community 52]]
 - 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 56]]
-- 1 edge to [[_COMMUNITY_Community 58]]
-- 1 edge to [[_COMMUNITY_Community 92]]
-- 1 edge to [[_COMMUNITY_Community 78]]
+- 1 edge to [[_COMMUNITY_Community 76]]
 
 ## Top bridge nodes
-- [[react-dom]] - degree 6, connects to 4 communities
-- [[qrcode]] - degree 5, connects to 4 communities
 - [[dependencies]] - degree 15, connects to 3 communities
 - [[nodemailer]] - degree 3, connects to 2 communities
-- [[imagescript@3.20.4]] - degree 2, connects to 1 community
+- [[pdfjs-dist@6.5.438]] - degree 2, connects to 1 community
+- [[@phosphor-iconsreact@2.1.10]] - degree 2, connects to 1 community
+- [[qr-scanner@1.4.2]] - degree 2, connects to 1 community

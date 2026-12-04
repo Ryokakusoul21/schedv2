@@ -1,8 +1,8 @@
 ---
-source_file: "src/pages/SignIn.tsx"
+source_file: "src/components/ForgotForm.tsx"
 type: "code"
 community: "Community 49"
-location: "L39"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,6 @@ tags:
 # submit()
 
 ## Connections
-- [[SignIn()]] - `contains` [EXTRACTED]
-- [[friendly()_1]] - `calls` [EXTRACTED]
+- [[ForgotForm()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_49

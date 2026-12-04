@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 31"
+community: "Community 58"
 location: "L26"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_58
 ---
 
 # react
@@ -43,6 +43,7 @@ tags:
 - [[ForgotForm.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[Hero.tsx]] - `imports_from` [EXTRACTED]
+- [[ImportClassList.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReportPrint.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
@@ -51,6 +52,7 @@ tags:
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[PrintSheet.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[ResetPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewTyping.tsx]] - `imports_from` [EXTRACTED]
@@ -83,4 +85,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_31
+#graphify/concept #graphify/EXTRACTED #community/Community_58

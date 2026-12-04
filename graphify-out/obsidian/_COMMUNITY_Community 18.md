@@ -1,48 +1,44 @@
 ---
 type: community
-members: 35
+members: 31
 ---
 
 # Community 18
 
-**Members:** 35 nodes
+**Members:** 31 nodes
 
 ## Members
-- [[ActionsMenu()]] - code - src/components/ActionsMenu.tsx
-- [[ActionsMenu.tsx]] - code - src/components/ActionsMenu.tsx
-- [[BUILDING_STATUSES]] - code - src/lib/campus.ts
-- [[Building]] - code - src/hooks/useStaffData.ts
-- [[BuildingDialog()]] - code - src/components/BuildingDialog.tsx
-- [[BuildingDialog.tsx]] - code - src/components/BuildingDialog.tsx
-- [[BuildingIdentity()]] - code - src/pages/Buildings.tsx
-- [[BuildingMetrics()]] - code - src/pages/Buildings.tsx
-- [[BuildingStatus()]] - code - src/pages/Buildings.tsx
-- [[Buildings()]] - code - src/pages/Buildings.tsx
-- [[Buildings.tsx]] - code - src/pages/Buildings.tsx
-- [[OperatingHours()]] - code - src/pages/Buildings.tsx
-- [[PURPOSES]] - code - src/lib/campus.ts
-- [[VenueIdentity()]] - code - src/pages/Buildings.tsx
-- [[actions()]] - code - src/pages/Buildings.tsx
-- [[buildingCampus()]] - code - src/lib/campus.ts
-- [[campuses]] - code - src/lib/venues.ts
-- [[clear()]] - code - src/pages/Buildings.tsx
-- [[compactVenue()]] - code - src/pages/Buildings.tsx
-- [[filterBuildings()]] - code - src/lib/campus.ts
-- [[fmtHours()]] - code - src/lib/campus.ts
-- [[openBuilding()]] - code - src/pages/Buildings.tsx
-- [[photo()]] - code - src/pages/Buildings.tsx
-- [[readView()]] - code - src/pages/Buildings.tsx
-- [[rowOpen()]] - code - src/pages/Buildings.tsx
-- [[s()_1]] - code - src/lib/campus.ts
-- [[setView()]] - code - src/pages/Buildings.tsx
-- [[sortBuildings()]] - code - src/lib/campus.ts
-- [[statsFor()]] - code - src/lib/campus.ts
-- [[summarize()]] - code - src/lib/campus.ts
-- [[take()]] - code - src/components/BuildingDialog.tsx
-- [[useBuildingPhotoUrls()]] - code - src/hooks/useCampus.ts
-- [[venueActions()]] - code - src/pages/Buildings.tsx
-- [[venueChoices]] - code - src/lib/venues.ts
-- [[venues.ts]] - code - src/lib/venues.ts
+- [[DAY_1]] - code - src/lib/importReport.ts
+- [[Diff]] - code - src/lib/importDiff.ts
+- [[FIELD]] - code - src/lib/importReport.ts
+- [[PrintColumn]] - code - src/components/PrintSheet.tsx
+- [[PrintRow]] - code - src/lib/printRows.ts
+- [[PrintSheet()]] - code - src/components/PrintSheet.tsx
+- [[PrintSheet.tsx]] - code - src/components/PrintSheet.tsx
+- [[ReportChange]] - code - src/lib/importReport.ts
+- [[ReportIssue]] - code - src/lib/importReport.ts
+- [[ReportItem]] - code - src/lib/importReport.ts
+- [[ReportSection]] - code - src/lib/importReport.ts
+- [[STATUS_1]] - code - src/lib/importReport.ts
+- [[before]] - code - scripts/test-import-report.mjs
+- [[before50]] - code - scripts/test-import-report.mjs
+- [[buildReport()]] - code - src/lib/importReport.ts
+- [[check()_6]] - code - scripts/test-import-report.mjs
+- [[clock()_2]] - code - src/lib/importReport.ts
+- [[diffs]] - code - scripts/test-import-report.mjs
+- [[eq()_4]] - code - scripts/test-import-report.mjs
+- [[fmtDate()]] - code - src/components/PrintSheet.tsx
+- [[importReport.ts]] - code - src/lib/importReport.ts
+- [[issues]] - code - scripts/test-import-report.mjs
+- [[m_2]] - code - scripts/test-import-report.mjs
+- [[pages_3]] - code - scripts/test-import-report.mjs
+- [[react-dom]] - concept - package.json
+- [[rooms_3]] - code - scripts/test-import-report.mjs
+- [[rooms50]] - code - scripts/test-import-report.mjs
+- [[rows_3]] - code - scripts/test-import-report.mjs
+- [[task_3]] - code - scripts/test-import-report.mjs
+- [[test-import-report.mjs]] - code - scripts/test-import-report.mjs
+- [[where()]] - code - src/lib/importReport.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -52,29 +48,27 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 23 edges to [[_COMMUNITY_Community 38]]
-- 19 edges to [[_COMMUNITY_Community 19]]
-- 19 edges to [[_COMMUNITY_Community 37]]
-- 15 edges to [[_COMMUNITY_Community 58]]
-- 15 edges to [[_COMMUNITY_Community 31]]
-- 9 edges to [[_COMMUNITY_Community 83]]
-- 9 edges to [[_COMMUNITY_Community 53]]
-- 5 edges to [[_COMMUNITY_Community 20]]
-- 4 edges to [[_COMMUNITY_Community 121]]
-- 3 edges to [[_COMMUNITY_Community 32]]
-- 3 edges to [[_COMMUNITY_Community 90]]
-- 3 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 78]]
-- 2 edges to [[_COMMUNITY_Community 42]]
-- 2 edges to [[_COMMUNITY_Community 10]]
-- 2 edges to [[_COMMUNITY_Community 66]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 129]]
+- 13 edges to [[_COMMUNITY_Community 56]]
+- 6 edges to [[_COMMUNITY_Community 36]]
+- 5 edges to [[_COMMUNITY_Community 12]]
+- 4 edges to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 28]]
+- 4 edges to [[_COMMUNITY_Community 1]]
+- 3 edges to [[_COMMUNITY_Community 37]]
+- 3 edges to [[_COMMUNITY_Community 11]]
+- 3 edges to [[_COMMUNITY_Community 78]]
+- 3 edges to [[_COMMUNITY_Community 19]]
+- 2 edges to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 131]]
+- 1 edge to [[_COMMUNITY_Community 67]]
+- 1 edge to [[_COMMUNITY_Community 58]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[Buildings.tsx]] - degree 67, connects to 14 communities
-- [[Buildings()]] - degree 45, connects to 10 communities
-- [[BuildingDialog.tsx]] - degree 29, connects to 8 communities
-- [[Building]] - degree 11, connects to 7 communities
-- [[ActionsMenu.tsx]] - degree 8, connects to 5 communities
+- [[importReport.ts]] - degree 25, connects to 6 communities
+- [[PrintSheet.tsx]] - degree 12, connects to 6 communities
+- [[test-import-report.mjs]] - degree 25, connects to 5 communities
+- [[PrintSheet()]] - degree 10, connects to 5 communities
+- [[react-dom]] - degree 7, connects to 5 communities

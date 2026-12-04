@@ -1,40 +1,38 @@
 ---
 type: community
-members: 27
+members: 25
 ---
 
 # Community 27
 
-**Members:** 27 nodes
+**Members:** 25 nodes
 
 ## Members
-- [[Attention()]] - code - src/pages/HeadDashboard.tsx
-- [[DOW_1]] - code - src/pages/HeadDashboard.tsx
-- [[DOW_LONG]] - code - src/pages/HeadDashboard.tsx
-- [[DeptActivity()]] - code - src/pages/HeadDashboard.tsx
-- [[EVENT]] - code - src/pages/HeadDashboard.tsx
-- [[HeadDashboard()]] - code - src/pages/HeadDashboard.tsx
-- [[HeadDashboard.tsx]] - code - src/pages/HeadDashboard.tsx
-- [[InlineError()]] - code - src/components/dash.tsx
-- [[Issue_1]] - code - src/pages/HeadDashboard.tsx
-- [[PendingApprovals()]] - code - src/pages/HeadDashboard.tsx
-- [[Pill()]] - code - src/components/dash.tsx
-- [[RecentActivity()]] - code - src/pages/HeadDashboard.tsx
-- [[Stat()]] - code - src/pages/HeadDashboard.tsx
-- [[Stats()]] - code - src/pages/HeadDashboard.tsx
-- [[Tone]] - code - src/components/dash.tsx
-- [[Utilization()]] - code - src/pages/HeadDashboard.tsx
-- [[WEEK_ORDER]] - code - src/pages/HeadDashboard.tsx
-- [[act()]] - code - src/pages/HeadDashboard.tsx
-- [[dash.tsx]] - code - src/components/dash.tsx
-- [[errMsg()]] - code - src/pages/HeadDashboard.tsx
-- [[fmtDate()]] - code - src/lib/format.ts
-- [[relTime()]] - code - src/pages/HeadDashboard.tsx
-- [[safeRange()]] - code - src/pages/HeadDashboard.tsx
-- [[useDeptRoomBookings()]] - code - src/hooks/useStaffData.ts
-- [[useHeadDash()]] - code - src/hooks/useStaffData.ts
-- [[useNotifications()]] - code - src/hooks/useData.ts
-- [[useProvisional()]] - code - src/hooks/useStaffData.ts
+- [[FloorPlanEditor()]] - code - src/components/FloorPlan.tsx
+- [[addFeature()]] - code - src/components/FloorPlan.tsx
+- [[addOpening()]] - code - src/components/FloorPlan.tsx
+- [[addRoom()]] - code - src/components/FloorPlan.tsx
+- [[addWall()]] - code - src/components/FloorPlan.tsx
+- [[adjustZoom()]] - code - src/components/FloorPlan.tsx
+- [[applyDetections()]] - code - src/components/FloorPlan.tsx
+- [[chooseItem()]] - code - src/components/FloorPlan.tsx
+- [[finishDrag()]] - code - src/components/FloorPlan.tsx
+- [[focusCanvas()]] - code - src/components/FloorPlan.tsx
+- [[handleEditorKey()]] - code - src/components/FloorPlan.tsx
+- [[importPlanImage()]] - code - src/components/FloorPlan.tsx
+- [[onSelectItem()]] - code - src/components/FloorPlan.tsx
+- [[onStartDrag()]] - code - src/components/FloorPlan.tsx
+- [[prepareLayout()]] - code - src/components/FloorPlan.tsx
+- [[publish()]] - code - src/components/FloorPlan.tsx
+- [[removeDetectedArea()]] - code - src/components/FloorPlan.tsx
+- [[removeSelected()]] - code - src/components/FloorPlan.tsx
+- [[roomSeed()]] - code - src/components/FloorPlan.tsx
+- [[save()_1]] - code - src/components/FloorPlan.tsx
+- [[updateDetectionMatch()]] - code - src/components/FloorPlan.tsx
+- [[updateDetectionSpaceLabel()]] - code - src/components/FloorPlan.tsx
+- [[updateOpening()]] - code - src/components/FloorPlan.tsx
+- [[updateSpaceLabel()]] - code - src/components/FloorPlan.tsx
+- [[updateStairDirection()]] - code - src/components/FloorPlan.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -44,23 +42,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 17 edges to [[_COMMUNITY_Community 10]]
-- 11 edges to [[_COMMUNITY_Community 121]]
-- 10 edges to [[_COMMUNITY_Community 71]]
-- 10 edges to [[_COMMUNITY_Community 53]]
-- 9 edges to [[_COMMUNITY_Community 45]]
-- 8 edges to [[_COMMUNITY_Community 90]]
-- 6 edges to [[_COMMUNITY_Community 42]]
-- 6 edges to [[_COMMUNITY_Community 31]]
-- 5 edges to [[_COMMUNITY_Community 20]]
-- 5 edges to [[_COMMUNITY_Community 60]]
-- 3 edges to [[_COMMUNITY_Community 83]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 0]]
+- 11 edges to [[_COMMUNITY_Community 134]]
+- 4 edges to [[_COMMUNITY_Community 25]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 1 edge to [[_COMMUNITY_Community 5]]
+- 1 edge to [[_COMMUNITY_Community 76]]
+- 1 edge to [[_COMMUNITY_Community 32]]
 
 ## Top bridge nodes
-- [[HeadDashboard.tsx]] - degree 48, connects to 10 communities
-- [[dash.tsx]] - degree 14, connects to 5 communities
-- [[HeadDashboard()]] - degree 18, connects to 4 communities
-- [[InlineError()]] - degree 16, connects to 4 communities
-- [[PendingApprovals()]] - degree 15, connects to 4 communities
+- [[FloorPlanEditor()]] - degree 37, connects to 6 communities
+- [[focusCanvas()]] - degree 7, connects to 1 community
+- [[handleEditorKey()]] - degree 4, connects to 1 community
+- [[removeSelected()]] - degree 3, connects to 1 community
+- [[applyDetections()]] - degree 2, connects to 1 community

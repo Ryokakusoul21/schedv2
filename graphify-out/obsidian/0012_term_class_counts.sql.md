@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0012_term_class_counts.sql"
 type: "code"
-community: "Community 29"
+community: "Community 8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_29
+  - community/Community_8
 ---
 
 # 0012_term_class_counts.sql
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[term_class_counts()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_29
+#graphify/code #graphify/EXTRACTED #community/Community_8

@@ -1,19 +1,17 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 38"
-location: "L209"
+community: "Community 78"
+location: "L112"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # floorName()
 
 ## Connections
-- [[FloorDialog()]] - `calls` [EXTRACTED]
-- [[FloorDialog.tsx]] - `imports` [EXTRACTED]
-- [[campus.ts]] - `contains` [EXTRACTED]
+- [[roomsCsv()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

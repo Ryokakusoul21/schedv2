@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_5
 ---
 
 # HeadDashboard.tsx
@@ -27,21 +27,22 @@ tags:
 - [[HeadDashboard()]] - `contains` [EXTRACTED]
 - [[InlineError()]] - `imports` [EXTRACTED]
 - [[Issue_1]] - `contains` [EXTRACTED]
+- [[NextClassCard()]] - `contains` [EXTRACTED]
 - [[Panel()]] - `imports` [EXTRACTED]
 - [[PendingApprovals()]] - `contains` [EXTRACTED]
 - [[Pill()]] - `imports` [EXTRACTED]
 - [[RecentActivity()]] - `contains` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[Stat()]] - `contains` [EXTRACTED]
+- [[Stat()_1]] - `contains` [EXTRACTED]
 - [[Stats()]] - `contains` [EXTRACTED]
 - [[Tone]] - `imports` [EXTRACTED]
 - [[Utilization()]] - `contains` [EXTRACTED]
 - [[WEEK_ORDER]] - `contains` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
-- [[errMsg()]] - `contains` [EXTRACTED]
-- [[fmtDate()]] - `imports` [EXTRACTED]
+- [[errMsg()_1]] - `contains` [EXTRACTED]
+- [[fmtDate()_1]] - `imports` [EXTRACTED]
 - [[fmtTime()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[parseRange()]] - `imports` [EXTRACTED]
@@ -57,8 +58,9 @@ tags:
 - [[useDecide()]] - `imports` [EXTRACTED]
 - [[useDeptRoomBookings()]] - `imports` [EXTRACTED]
 - [[useHeadDash()]] - `imports` [EXTRACTED]
+- [[useNextClass()]] - `imports` [EXTRACTED]
 - [[useNotifications()]] - `imports` [EXTRACTED]
 - [[useProvisional()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_5

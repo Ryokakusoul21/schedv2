@@ -1,18 +1,17 @@
 ---
-source_file: "api/_lib/passwordLinks.ts"
+source_file: "supabase/functions/_shared/passwordReset.ts"
 type: "code"
-community: "Community 74"
-location: "L26"
+community: "Community 75"
+location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_75
 ---
 
 # .recentCount()
 
 ## Connections
-- [[fail()]] - `calls` [EXTRACTED]
-- [[issueDeps()]] - `method` [EXTRACTED]
+- [[IssueDeps]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_75

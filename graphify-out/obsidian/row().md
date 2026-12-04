@@ -2,7 +2,7 @@
 source_file: "scripts/test-db.mjs"
 type: "code"
 community: "Community 9"
-location: "L428"
+location: "L459"
 tags:
   - graphify/code
   - graphify/EXTRACTED

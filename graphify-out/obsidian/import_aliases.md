@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[0020_import_review.sql]] - `contains` [EXTRACTED]
 - [[delete_import_alias()]] - `writes_to` [EXTRACTED]
-- [[departments_1]] - `references` [EXTRACTED]
+- [[departments]] - `references` [EXTRACTED]
 - [[profiles]] - `references` [EXTRACTED]
 - [[resolve_import_issue()]] - `writes_to` [EXTRACTED]
 - [[update_import_alias()]] - `writes_to` [EXTRACTED]

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importReviewState.ts"
 type: "code"
-community: "Community 7"
+community: "Community 36"
 location: "L84"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_36
 ---
 
 # applyAnswerToAll()
@@ -19,4 +19,4 @@ tags:
 - [[test-import-same.mjs]] - `imports` [EXTRACTED]
 - [[twinsOf()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_36

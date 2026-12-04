@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useData.ts"
 type: "code"
-community: "Community 27"
-location: "L64"
+community: "Community 24"
+location: "L65"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_24
 ---
 
 # useNotifications()
@@ -20,4 +20,4 @@ tags:
 - [[RecentActivity()]] - `calls` [EXTRACTED]
 - [[useData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_24

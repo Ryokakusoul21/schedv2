@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-learning.mjs"
 type: "code"
-community: "Community 5"
+community: "Community 11"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_5
+  - community/Community_11
 ---
 
 # test-import-learning.mjs
@@ -20,9 +20,9 @@ tags:
 - [[auto]] - `contains` [EXTRACTED]
 - [[autoAnswers()]] - `imports` [EXTRACTED]
 - [[buildImport()]] - `imports` [EXTRACTED]
-- [[check()_7]] - `contains` [EXTRACTED]
+- [[check()_2]] - `contains` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
-- [[eq()_5]] - `contains` [EXTRACTED]
+- [[eq()_1]] - `contains` [EXTRACTED]
 - [[first]] - `contains` [EXTRACTED]
 - [[importLearning.ts]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
@@ -32,19 +32,19 @@ tags:
 - [[learnedNotes()]] - `imports` [EXTRACTED]
 - [[newRules]] - `contains` [EXTRACTED]
 - [[open2]] - `contains` [EXTRACTED]
-- [[pages_2]] - `contains` [EXTRACTED]
+- [[pages_1]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
 - [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[refs_2]] - `contains` [EXTRACTED]
+- [[refs_1]] - `contains` [EXTRACTED]
 - [[reviewIssues()]] - `imports` [EXTRACTED]
-- [[rooms_9]] - `contains` [EXTRACTED]
-- [[rows_2]] - `contains` [EXTRACTED]
+- [[rooms_1]] - `contains` [EXTRACTED]
+- [[rows_1]] - `contains` [EXTRACTED]
 - [[rulesFromAnswers()]] - `imports` [EXTRACTED]
 - [[savedAliases]] - `contains` [EXTRACTED]
 - [[savedRules]] - `contains` [EXTRACTED]
 - [[second]] - `contains` [EXTRACTED]
-- [[task_2]] - `contains` [EXTRACTED]
+- [[task_1]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_5
+#graphify/code #graphify/EXTRACTED #community/Community_11

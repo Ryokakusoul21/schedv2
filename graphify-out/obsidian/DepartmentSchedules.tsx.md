@@ -1,19 +1,19 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 66"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_66
 ---
 
 # DepartmentSchedules.tsx
 
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
-- [[DAYS_3]] - `contains` [EXTRACTED]
+- [[DAYS_4]] - `contains` [EXTRACTED]
 - [[DepartmentSchedules()]] - `contains` [EXTRACTED]
 - [[DeptCard()]] - `contains` [EXTRACTED]
 - [[DeptSchedule]] - `imports` [EXTRACTED]
@@ -27,7 +27,7 @@ tags:
 - [[TimetableModal()]] - `contains` [EXTRACTED]
 - [[addDays()_4]] - `contains` [EXTRACTED]
 - [[band()]] - `contains` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
 - [[hrs()]] - `contains` [EXTRACTED]
 - [[localDay()]] - `contains` [EXTRACTED]
@@ -43,4 +43,4 @@ tags:
 - [[useDepartmentTimetable()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_66

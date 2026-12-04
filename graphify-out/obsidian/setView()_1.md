@@ -1,18 +1,17 @@
 ---
-source_file: "src/lib/view.tsx"
+source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 28"
-location: "L30"
+community: "Community 19"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_28
+  - community/Community_19
 ---
 
 # setView()
 
 ## Connections
-- [[ViewProvider()]] - `contains` [EXTRACTED]
-- [[write()]] - `calls` [EXTRACTED]
+- [[Buildings()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_28
+#graphify/code #graphify/EXTRACTED #community/Community_19

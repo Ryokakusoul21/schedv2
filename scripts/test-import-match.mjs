@@ -98,9 +98,12 @@ else {
     const missing = want.filter((x) => !got.includes(x)), extra = got.filter((x) => !want.includes(x))
     if (missing.length || extra.length) throw new Error(`missing ${missing.join(', ')} · extra ${extra.join(', ')}`)
   })
-  await check('real PDF: rows for the booking preview (practicum excluded, multi-day blocks expanded)', () => {
-    const n = E.pages.reduce((a, p) => a + p.classes.filter((c) => c.kind !== 'practicum').length, 0)
-    if (r.rows.length !== n) throw new Error(`${r.rows.length} rows, expected ${n}`)
+  await check('real PDF: rows for the booking preview (practicum kept as no room needed, multi-day blocks expanded)', () => {
+    const all = E.pages.flatMap((p) => p.classes)
+    const days = (list) => list.reduce((a, c) => a + (c.days ?? [c.day]).length, 0)
+    if (r.rows.length !== days(all)) throw new Error(`${r.rows.length} rows, expected ${days(all)}`)
+    if (r.rows.filter((x) => x.no_room).length !== days(all.filter((c) => c.kind === 'practicum'))) throw new Error('practicum rows must be marked no room needed')
+    if (r.rows.some((x) => x.no_room && x.room_id)) throw new Error('a no room class holds a room')
     if (r.rows.some((x) => x.day < 1 || x.day > 6 || !x.section)) throw new Error('bad day or section')
   })
 }

@@ -1,17 +1,21 @@
 ---
-source_file: "src/components/BookConfirm.tsx"
+source_file: "src/components/ImportClassList.tsx"
 type: "code"
-community: "Community 31"
-location: "L11"
+community: "Community 137"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_137
 ---
 
 # Props
 
 ## Connections
-- [[BookConfirm.tsx]] - `contains` [EXTRACTED]
+- [[dot-facultyName()_1]] - `method` [EXTRACTED]
+- [[dot-onEdit()_1]] - `method` [EXTRACTED]
+- [[dot-onRemove()_1]] - `method` [EXTRACTED]
+- [[dot-roomLabel()_1]] - `method` [EXTRACTED]
+- [[ImportClassList.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_137

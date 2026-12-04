@@ -2,7 +2,7 @@
 source_file: "src/lib/importMatch.ts"
 type: "code"
 community: "Community 22"
-location: "L33"
+location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[aliasesFromRules()]] - `calls` [EXTRACTED]
 - [[buildImport()]] - `calls` [EXTRACTED]
+- [[facultyNameKey()]] - `calls` [EXTRACTED]
 - [[importCommand.ts]] - `imports` [EXTRACTED]
 - [[importLearning.ts]] - `imports` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]

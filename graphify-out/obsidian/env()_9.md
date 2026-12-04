@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/account-email-webhook/index.ts"
+source_file: "supabase/functions/import-chat/index.ts"
 type: "code"
-community: "Community 92"
-location: "L4"
+community: "Community 42"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_42
 ---
 
 # env()
 
 ## Connections
-- [[account-email-webhookindex.ts]] - `contains` [EXTRACTED]
+- [[import-chatindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_42

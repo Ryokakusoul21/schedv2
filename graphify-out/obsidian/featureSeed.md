@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 32"
-location: "L113"
+community: "Community 25"
+location: "L118"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_25
 ---
 
 # featureSeed
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[FloorPlan.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_25

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 32"
-location: "L269"
+community: "Community 27"
+location: "L376"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_27
 ---
 
 # removeSelected()
@@ -16,4 +16,4 @@ tags:
 - [[handleEditorKey()]] - `calls` [EXTRACTED]
 - [[roomKind()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_27

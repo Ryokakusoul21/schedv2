@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 86"
+community: "Community 48"
 location: "L95"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_48
 ---
 
 # pickSlot()
@@ -16,4 +16,4 @@ tags:
 - [[clearSearch()]] - `calls` [EXTRACTED]
 - [[inspectRoom()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_48

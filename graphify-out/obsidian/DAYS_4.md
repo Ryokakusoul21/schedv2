@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-expected.mjs"
+source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 93"
-location: "L9"
+community: "Community 66"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_93
+  - community/Community_66
 ---
 
 # DAYS
 
 ## Connections
-- [[test-import-expected.mjs]] - `contains` [EXTRACTED]
+- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_93
+#graphify/code #graphify/EXTRACTED #community/Community_66

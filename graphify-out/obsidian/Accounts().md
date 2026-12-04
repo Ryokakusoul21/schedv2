@@ -2,7 +2,7 @@
 source_file: "src/pages/Analytics.tsx"
 type: "code"
 community: "Community 10"
-location: "L143"
+location: "L191"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -19,7 +19,7 @@ tags:
 - [[Kpi()]] - `calls` [EXTRACTED]
 - [[Panel()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[missingMigration()]] - `calls` [EXTRACTED]
 - [[useAccountAnalytics()]] - `calls` [EXTRACTED]
 

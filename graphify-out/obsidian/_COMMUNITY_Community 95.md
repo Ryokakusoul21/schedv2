@@ -1,22 +1,23 @@
 ---
 type: community
-members: 9
+members: 10
 ---
 
 # Community 95
 
-**Members:** 9 nodes
+**Members:** 10 nodes
 
 ## Members
-- [[KEY_1]] - code - src/lib/push.ts
-- [[PushState]] - code - src/lib/push.ts
-- [[enablePush()]] - code - src/lib/push.ts
-- [[getPushState()]] - code - src/lib/push.ts
-- [[push.ts]] - code - src/lib/push.ts
-- [[pushConfigured]] - code - src/lib/push.ts
-- [[pushSupported()]] - code - src/lib/push.ts
-- [[refresh()_1]] - code - src/pages/Notifications.tsx
-- [[toKey()]] - code - src/lib/push.ts
+- [[ScheduleImport()]] - code - src/components/ScheduleImport.tsx
+- [[check()_13]] - code - src/components/ScheduleImport.tsx
+- [[edit()_1]] - code - src/components/ScheduleImport.tsx
+- [[editSection()]] - code - src/components/ScheduleImport.tsx
+- [[finish()_1]] - code - src/components/ScheduleImport.tsx
+- [[roomLabel()]] - code - src/components/ScheduleImport.tsx
+- [[saveAgain()]] - code - src/components/ScheduleImport.tsx
+- [[startOver()]] - code - src/components/ScheduleImport.tsx
+- [[useCalendar]] - code - src/hooks/useStaffData.ts
+- [[useParseScheduleFile()]] - code - src/hooks/useSchedule.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,13 +27,23 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 83]]
-- 1 edge to [[_COMMUNITY_Community 38]]
+- 9 edges to [[_COMMUNITY_Community 56]]
+- 5 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 96]]
+- 2 edges to [[_COMMUNITY_Community 10]]
+- 2 edges to [[_COMMUNITY_Community 20]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 59]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 137]]
+- 1 edge to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 29]]
+- 1 edge to [[_COMMUNITY_Community 76]]
 - 1 edge to [[_COMMUNITY_Community 78]]
 
 ## Top bridge nodes
-- [[push.ts]] - degree 11, connects to 3 communities
-- [[enablePush()]] - degree 4, connects to 1 community
-- [[getPushState()]] - degree 4, connects to 1 community
-- [[PushState]] - degree 2, connects to 1 community
-- [[refresh()_1]] - degree 2, connects to 1 community
+- [[ScheduleImport()]] - degree 33, connects to 12 communities
+- [[useCalendar]] - degree 9, connects to 5 communities
+- [[useParseScheduleFile()]] - degree 4, connects to 3 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-report.mjs"
 type: "code"
-community: "Community 72"
+community: "Community 18"
 location: "L23"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_18
 ---
 
 # rooms50
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test-import-report.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_18

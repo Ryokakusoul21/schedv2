@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 58"
-location: "L70"
+community: "Community 33"
+location: "L98"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_58
+  - community/Community_33
 ---
 
 # useRoomList
@@ -26,8 +26,10 @@ tags:
 - [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
 - [[SavedAnswers()]] - `calls` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `imports` [EXTRACTED]
+- [[Schedule()]] - `calls` [EXTRACTED]
+- [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport()]] - `calls` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_58
+#graphify/code #graphify/EXTRACTED #community/Community_33

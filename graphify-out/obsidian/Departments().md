@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 96"
-location: "L127"
+community: "Community 60"
+location: "L56"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_60
 ---
 
 # Departments()
@@ -15,18 +15,17 @@ tags:
 - [[Button()]] - `calls` [EXTRACTED]
 - [[Card()_1]] - `calls` [EXTRACTED]
 - [[Departments.tsx]] - `contains` [EXTRACTED]
+- [[Dialog()]] - `calls` [EXTRACTED]
 - [[EmptyState()]] - `calls` [EXTRACTED]
 - [[ErrorState()]] - `calls` [EXTRACTED]
+- [[Field()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
-- [[PersonPicker()]] - `calls` [EXTRACTED]
-- [[ProgramEditor()]] - `calls` [EXTRACTED]
+- [[ProgramList()]] - `calls` [EXTRACTED]
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
+- [[action()_1]] - `contains` [EXTRACTED]
 - [[add()_2]] - `contains` [EXTRACTED]
-- [[pick()_3]] - `contains` [EXTRACTED]
-- [[statusOf()]] - `calls` [EXTRACTED]
-- [[useDepartments]] - `calls` [EXTRACTED]
-- [[usePeople()]] - `calls` [EXTRACTED]
-- [[useWrite()]] - `calls` [EXTRACTED]
+- [[useDepartmentManagement()]] - `calls` [EXTRACTED]
+- [[useManageDepartmentStructure()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_60

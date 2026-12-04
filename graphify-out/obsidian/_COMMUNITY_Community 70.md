@@ -1,20 +1,27 @@
 ---
 type: community
-members: 7
+members: 14
 ---
 
 # Community 70
 
-**Members:** 7 nodes
+**Members:** 14 nodes
 
 ## Members
-- [[COMMON]] - code - supabase/functions/_shared/password.ts
-- [[MAX_PASSWORD_BYTES]] - code - supabase/functions/_shared/password.ts
-- [[MIN_PASSWORD_LENGTH]] - code - supabase/functions/_shared/password.ts
-- [[generateTempPassword()]] - code - supabase/functions/_shared/password.ts
-- [[password.ts]] - code - supabase/functions/_shared/password.ts
-- [[pick()_1]] - code - supabase/functions/_shared/password.ts
-- [[secureRandomInt()]] - code - supabase/functions/_shared/password.ts
+- [[0045_department_program_management.sql]] - code - supabase/migrations/0045_department_program_management.sql
+- [[d_1]] - code
+- [[department_programs_active_name_uq]] - code - supabase/migrations/0045_department_program_management.sql
+- [[department_programs_sync]] - code - supabase/migrations/0045_department_program_management.sql
+- [[p]] - code
+- [[public.department_management_overview()]] - code - supabase/migrations/0045_department_program_management.sql
+- [[public.department_programs]] - code - supabase/migrations/0045_department_program_management.sql
+- [[public.department_schedules()]] - code - supabase/migrations/0045_department_program_management.sql
+- [[public.manage_department_structure()]] - code - supabase/migrations/0045_department_program_management.sql
+- [[public.sync_department_program_names()]] - code - supabase/migrations/0045_department_program_management.sql
+- [[v_accounts]] - code
+- [[v_bookings]] - code
+- [[v_imports]] - code
+- [[v_rooms_1]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,12 +31,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 3 edges to [[_COMMUNITY_Community 49]]
-- 3 edges to [[_COMMUNITY_Community 43]]
-- 2 edges to [[_COMMUNITY_Community 31]]
-- 1 edge to [[_COMMUNITY_Community 3]]
+- 10 edges to [[_COMMUNITY_Community 64]]
+- 8 edges to [[_COMMUNITY_Community 16]]
+- 3 edges to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 45]]
 
 ## Top bridge nodes
-- [[password.ts]] - degree 11, connects to 4 communities
-- [[MIN_PASSWORD_LENGTH]] - degree 3, connects to 2 communities
-- [[generateTempPassword()]] - degree 3, connects to 1 community
+- [[public.manage_department_structure()]] - degree 16, connects to 3 communities
+- [[public.department_management_overview()]] - degree 7, connects to 3 communities
+- [[public.department_schedules()]] - degree 6, connects to 3 communities
+- [[0045_department_program_management.sql]] - degree 8, connects to 1 community
+- [[public.department_programs]] - degree 7, connects to 1 community

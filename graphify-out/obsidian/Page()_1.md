@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-match.mjs"
+source_file: "src/components/Hero.tsx"
 type: "code"
-community: "Community 22"
-location: "L15"
+community: "Community 133"
+location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_133
 ---
 
-# page()
+# Page()
 
 ## Connections
-- [[test-import-match.mjs]] - `contains` [EXTRACTED]
+- [[Hero.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_133

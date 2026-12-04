@@ -2,7 +2,7 @@
 source_file: "src/lib/importMatch.ts"
 type: "code"
 community: "Community 22"
-location: "L37"
+location: "L41"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[buildImport()]] - `calls` [EXTRACTED]
-- [[cleanText()_1]] - `calls` [EXTRACTED]
+- [[cleanText()]] - `calls` [EXTRACTED]
 - [[importMatch.ts]] - `contains` [EXTRACTED]
 - [[test-import-match.mjs]] - `imports` [EXTRACTED]
 

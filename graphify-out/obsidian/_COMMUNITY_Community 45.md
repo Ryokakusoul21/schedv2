@@ -1,58 +1,26 @@
 ---
 type: community
-members: 45
+members: 13
 ---
 
 # Community 45
 
-**Members:** 45 nodes
+**Members:** 13 nodes
 
 ## Members
-- [[Approvals()_1]] - code - src/pages/Approvals.tsx
-- [[Approvals.tsx]] - code - src/pages/Approvals.tsx
-- [[Bookings()]] - code - src/pages/Bookings.tsx
-- [[Bookings.tsx]] - code - src/pages/Bookings.tsx
-- [[ConfirmButton()]] - code - src/components/form.tsx
-- [[EmptyState()]] - code - src/components/ui.tsx
-- [[LIVE_1]] - code - src/pages/Bookings.tsx
-- [[MyPhoto]] - code - src/hooks/usePhotos.ts
-- [[PhotoReview()]] - code - src/pages/PhotoReview.tsx
-- [[PhotoReview.tsx]] - code - src/pages/PhotoReview.tsx
-- [[PhotoRow()]] - code - src/pages/Bookings.tsx
-- [[Picture()]] - code - src/pages/PhotoReview.tsx
-- [[Result]] - code - src/hooks/usePhotos.ts
-- [[ReviewCard()]] - code - src/pages/PhotoReview.tsx
-- [[ReviewRow]] - code - src/hooks/usePhotos.ts
-- [[RoomPhoto()]] - code - src/pages/RoomPhoto.tsx
-- [[RoomPhoto.tsx]] - code - src/pages/RoomPhoto.tsx
-- [[Schedule()]] - code - src/pages/Schedule.tsx
-- [[Schedule.tsx]] - code - src/pages/Schedule.tsx
-- [[SectionTitle()]] - code - src/components/ui.tsx
-- [[VenueReservations()]] - code - src/components/VenueReservations.tsx
-- [[VenueReservations.tsx]] - code - src/components/VenueReservations.tsx
-- [[canvasToJpegBase64()]] - code - src/hooks/usePhotos.ts
-- [[capture()]] - code - src/pages/RoomPhoto.tsx
-- [[close()]] - code - src/pages/Schedule.tsx
-- [[decide()]] - code - src/pages/PhotoReview.tsx
-- [[finalResult()]] - code - src/hooks/usePhotos.ts
-- [[fmtRange()]] - code - src/lib/format.ts
-- [[format.ts]] - code - src/lib/format.ts
-- [[instant()]] - code - src/lib/format.ts
-- [[label]] - code - src/pages/PhotoReview.tsx
-- [[parseRange()]] - code - src/lib/format.ts
-- [[photoEligibility()]] - code - src/hooks/usePhotos.ts
-- [[rpc()_1]] - code - src/hooks/usePhotos.ts
-- [[send()_2]] - code - src/pages/RoomPhoto.tsx
-- [[test-format.mjs]] - code - scripts/test-format.mjs
-- [[tone_2]] - code - src/pages/Bookings.tsx
-- [[upcomingInSeries()]] - code - src/pages/Bookings.tsx
-- [[useContestPhoto()]] - code - src/hooks/usePhotos.ts
-- [[useMyPhotos()]] - code - src/hooks/usePhotos.ts
-- [[useMyWaitlist()]] - code - src/hooks/useBooking.ts
-- [[usePhotos.ts]] - code - src/hooks/usePhotos.ts
-- [[useReviewPhoto()]] - code - src/hooks/usePhotos.ts
-- [[useReviewQueue()]] - code - src/hooks/usePhotos.ts
-- [[useSubmitPhoto()]] - code - src/hooks/usePhotos.ts
+- [[0044_registrar_operations_copilot.sql]] - code - supabase/migrations/0044_registrar_operations_copilot.sql
+- [[0046_user_department_head_assignment.sql]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[departments_guard_head_assignment]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[departments_sync_head_roles_update_1]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[public.admin_save_user()]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[public.departments]] - code
+- [[public.guard_department_leadership_assignments()]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[public.sync_department_head_roles()]] - code - supabase/migrations/0046_user_department_head_assignment.sql
+- [[registrar_apply_copilot_change()]] - code - supabase/migrations/0044_registrar_operations_copilot.sql
+- [[v_new]] - code
+- [[v_old]] - code
+- [[v_other]] - code
+- [[v_profile]] - code
 
 ## Live Query (requires Dataview plugin)
 
@@ -62,37 +30,14 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 35 edges to [[_COMMUNITY_Community 31]]
-- 31 edges to [[_COMMUNITY_Community 53]]
-- 29 edges to [[_COMMUNITY_Community 83]]
-- 19 edges to [[_COMMUNITY_Community 66]]
-- 13 edges to [[_COMMUNITY_Community 21]]
-- 12 edges to [[_COMMUNITY_Community 121]]
-- 9 edges to [[_COMMUNITY_Community 27]]
-- 8 edges to [[_COMMUNITY_Community 38]]
-- 7 edges to [[_COMMUNITY_Community 44]]
-- 7 edges to [[_COMMUNITY_Community 10]]
-- 7 edges to [[_COMMUNITY_Community 7]]
-- 6 edges to [[_COMMUNITY_Community 89]]
-- 6 edges to [[_COMMUNITY_Community 90]]
-- 5 edges to [[_COMMUNITY_Community 60]]
-- 4 edges to [[_COMMUNITY_Community 96]]
-- 3 edges to [[_COMMUNITY_Community 86]]
-- 2 edges to [[_COMMUNITY_Community 128]]
-- 2 edges to [[_COMMUNITY_Community 130]]
-- 2 edges to [[_COMMUNITY_Community 133]]
-- 2 edges to [[_COMMUNITY_Community 18]]
-- 2 edges to [[_COMMUNITY_Community 25]]
-- 2 edges to [[_COMMUNITY_Community 37]]
-- 2 edges to [[_COMMUNITY_Community 2]]
-- 2 edges to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 129]]
-- 1 edge to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 58]]
+- 5 edges to [[_COMMUNITY_Community 16]]
+- 2 edges to [[_COMMUNITY_Community 64]]
+- 1 edge to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 70]]
 
 ## Top bridge nodes
-- [[format.ts]] - degree 29, connects to 12 communities
-- [[Schedule.tsx]] - degree 23, connects to 10 communities
-- [[Bookings.tsx]] - degree 37, connects to 9 communities
-- [[Approvals.tsx]] - degree 25, connects to 9 communities
-- [[EmptyState()]] - degree 24, connects to 8 communities
+- [[registrar_apply_copilot_change()]] - degree 6, connects to 2 communities
+- [[0046_user_department_head_assignment.sql]] - degree 6, connects to 1 community
+- [[public.admin_save_user()]] - degree 6, connects to 1 community
+- [[public.sync_department_head_roles()]] - degree 4, connects to 1 community
+- [[public.departments]] - degree 3, connects to 1 community

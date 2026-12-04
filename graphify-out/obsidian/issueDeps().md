@@ -1,23 +1,23 @@
 ---
 source_file: "api/_lib/passwordLinks.ts"
 type: "code"
-community: "Community 74"
+community: "Community 44"
 location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_44
 ---
 
 # issueDeps()
 
 ## Connections
-- [[dot-invalidateOld()_1]] - `method` [EXTRACTED]
-- [[dot-recentCount()_1]] - `method` [EXTRACTED]
-- [[dot-send()_2]] - `method` [EXTRACTED]
-- [[dot-store()_1]] - `method` [EXTRACTED]
-- [[POST()_2]] - `calls` [EXTRACTED]
+- [[dot-invalidateOld()]] - `method` [EXTRACTED]
+- [[dot-recentCount()]] - `method` [EXTRACTED]
+- [[dot-send()]] - `method` [EXTRACTED]
+- [[dot-store()]] - `method` [EXTRACTED]
+- [[POST()_4]] - `calls` [EXTRACTED]
 - [[passwordLinks.ts]] - `contains` [EXTRACTED]
 - [[request-password-reset.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_44

@@ -1,18 +1,21 @@
 ---
-source_file: "src/lib/importLayout.ts"
+source_file: "supabase/functions/_shared/templates.ts"
 type: "code"
-community: "Community 56"
-location: "L55"
+community: "Community 31"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_31
 ---
 
 # esc()
 
 ## Connections
-- [[importLayout.ts]] - `contains` [EXTRACTED]
-- [[sheetSvg()]] - `calls` [EXTRACTED]
+- [[notificationEmail()]] - `calls` [EXTRACTED]
+- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
+- [[resetLinkEmail()]] - `calls` [EXTRACTED]
+- [[tempPasswordEmail()]] - `calls` [EXTRACTED]
+- [[templates.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_31

@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 130"
+community: "Community 52"
 location: "L24"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_130
+  - community/Community_52
 ---
 
 # qr-scanner
@@ -17,4 +17,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[qr-scanner@1.4.2]] - `declares` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_130
+#graphify/concept #graphify/EXTRACTED #community/Community_52

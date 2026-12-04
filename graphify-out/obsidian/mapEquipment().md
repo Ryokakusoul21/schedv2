@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[buildQuery()]] - `calls` [EXTRACTED]
-- [[cleanText()]] - `calls` [EXTRACTED]
+- [[cleanText()_1]] - `calls` [EXTRACTED]
 - [[nlp.ts]] - `contains` [EXTRACTED]
 - [[norm()_1]] - `calls` [EXTRACTED]
 

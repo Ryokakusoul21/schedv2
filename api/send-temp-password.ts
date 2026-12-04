@@ -22,6 +22,17 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null) as { profile_id?: unknown } | null
   const profile = profiles.find((row: { id: string }) => row.id === body?.profile_id)
 
+  const canAttempt = callerOk && profile?.active === true && !!profile.email && profile.id !== auth.user.id
+  let deliveryId: string | null = null
+  if (canAttempt) {
+    const { data: delivery, error: logError } = await service.from('account_email_deliveries').insert({
+      profile_id: profile.id, department_id: profile.department_id, status: 'pending', provider: 'gmail',
+    }).select('id').single()
+    if (logError) console.error('[temp-password] pending delivery log failed', logError.code)
+    deliveryId = delivery?.id ?? null
+    await service.from('profiles').update({ email_status: 'pending' }).eq('id', profile.id)
+  }
+
   let reason = ''
   const out = await handleSendTempPassword(body, {
     caller: { id: auth.user.id },
@@ -37,13 +48,23 @@ export async function POST(request: Request) {
       }
     },
   }).catch((error: Error) => { console.error('[temp-password] failed', error.message); return null })
-  if (!out) return json(500, { error: 'server_error', reason: 'temp_password_failed' })
+  if (!out) {
+    if (canAttempt) await finishEmailAttempt(service, profile.id, deliveryId, 'failed')
+    return json(500, { error: 'server_error', reason: 'temp_password_failed' })
+  }
   if (out.status !== 200) return json(out.status, out.body)
 
-  const status = out.sent ? 'pending' : 'declined'
-  await asUser.from('profiles').update({ email_status: status }).eq('id', profile.id)
-  const { error: logError } = await service.from('account_email_deliveries').insert({ profile_id: profile.id, department_id: profile.department_id, status, provider: 'gmail', provider_email_id: null })
-  if (logError) console.error('[temp-password] delivery log failed', logError.code)
+  const status = out.sent ? 'sent' : 'failed'
+  if (canAttempt) await finishEmailAttempt(service, profile.id, deliveryId, status)
   await service.from('audit_log').insert({ actor_id: auth.user.id, action: 'temp_password_sent', entity: 'profile', entity_id: profile.id, detail: { emailed: out.sent === true } })
-  return json(200, out.body)
+  return json(200, { ...out.body, email_status: status })
+}
+
+async function finishEmailAttempt(service: NonNullable<ReturnType<typeof serviceClient>>, profileId: string, deliveryId: string | null, status: 'sent' | 'failed') {
+  await service.from('profiles').update({ email_status: status }).eq('id', profileId)
+  const query = deliveryId
+    ? service.from('account_email_deliveries').update({ status, updated_at: new Date().toISOString() }).eq('id', deliveryId)
+    : service.from('account_email_deliveries').insert({ profile_id: profileId, status, provider: 'gmail', provider_email_id: null })
+  const { error } = await query
+  if (error) console.error('[temp-password] delivery log update failed', error.code)
 }

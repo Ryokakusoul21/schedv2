@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/NotificationPanel.tsx"
+source_file: "src/pages/Bookings.tsx"
 type: "code"
 community: "Community 60"
-location: "L23"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
   - community/Community_60
 ---
 
-# TONE
+# tone
 
 ## Connections
-- [[NotificationPanel.tsx]] - `contains` [EXTRACTED]
+- [[Bookings.tsx]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_60

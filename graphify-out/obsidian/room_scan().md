@@ -13,15 +13,15 @@ tags:
 
 ## Connections
 - [[0002_qr_walkin.sql]] - `contains` [EXTRACTED]
-- [[b_1]] - `writes_to` [EXTRACTED]
+- [[b]] - `writes_to` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
-- [[buildings_1]] - `reads_from` [EXTRACTED]
+- [[buildings_2]] - `reads_from` [EXTRACTED]
 - [[cur]] - `writes_to` [EXTRACTED]
 - [[me]] - `writes_to` [EXTRACTED]
 - [[nxt]] - `writes_to` [EXTRACTED]
 - [[own]] - `writes_to` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
 - [[r]] - `writes_to` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_26

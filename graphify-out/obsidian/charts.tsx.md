@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/charts.tsx"
 type: "code"
-community: "Community 10"
+community: "Community 5"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_10
+  - community/Community_5
 ---
 
 # charts.tsx
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[BarList()]] - `contains` [EXTRACTED]
 - [[ColumnChart()]] - `contains` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_10
+#graphify/code #graphify/EXTRACTED #community/Community_5

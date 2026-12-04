@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AppShell.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # AppShell.tsx
@@ -31,6 +31,8 @@ tags:
 - [[PROFILE_LINKS]] - `contains` [EXTRACTED]
 - [[ProfileLinks()]] - `contains` [EXTRACTED]
 - [[ProfileMenuBody()]] - `contains` [EXTRACTED]
+- [[RegistrarOperationsCopilot()]] - `imports` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[SchedulingCopilot()]] - `imports` [EXTRACTED]
 - [[SchedulingCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[ThemeToggle()]] - `contains` [EXTRACTED]
@@ -38,7 +40,7 @@ tags:
 - [[ViewSwitcher()]] - `contains` [EXTRACTED]
 - [[WorkspaceSearch()]] - `contains` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[item()]] - `contains` [EXTRACTED]
 - [[navFor()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
@@ -57,4 +59,4 @@ tags:
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 - [[viewLabel]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

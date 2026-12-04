@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/schedule-ai.ts"
 type: "code"
-community: "Community 6"
-location: "L59"
+community: "Community 90"
+location: "L66"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_90
 ---
 
 # ScheduleKind
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[schedule-ai.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_90

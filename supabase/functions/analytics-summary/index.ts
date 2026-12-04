@@ -7,7 +7,7 @@ const env = (name: string) => Deno.env.get(name)
 const cors = corsFor(env('ALLOWED_ORIGIN'))
 const reply = responder(cors)
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
-const input = z.object({ from: day, to: day, scope: z.enum(['campus','department']), department: z.string().uuid().nullable() })
+const input = z.object({ from: day, to: day, scope: z.enum(['campus','department']), department: z.string().uuid().nullable(), building: z.string().uuid().nullable().optional() })
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return reply({ error: 'POST required' }, 405)
@@ -17,8 +17,8 @@ Deno.serve(async req => {
   const caller = createClient(url, env('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } })
   const { data: { user } } = await caller.auth.getUser()
   if (!user) return reply({ error: 'Sign in required' }, 401)
-  const { from, to, scope, department } = args.data
-  const { data: d, error } = await caller.rpc('analytics', { p_from: from, p_to: to, p_scope: scope, p_department: department })
+  const { from, to, scope, department, building } = args.data
+  const { data: d, error } = await caller.rpc('analytics', { p_from: from, p_to: to, p_scope: scope, p_department: department, p_building: building ?? null })
   if (error) return reply({ error: 'This analytics selection is unavailable.' }, 403)
   if (!d.bookings) return reply({ summary: 'No bookings in this period.' })
   const service = createClient(url, env('SUPABASE_SERVICE_ROLE_KEY')!)

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 86"
+community: "Community 48"
 location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_48
 ---
 
 # Book()
@@ -34,7 +34,7 @@ tags:
 - [[clearSearch()]] - `contains` [EXTRACTED]
 - [[closeDetails()]] - `contains` [EXTRACTED]
 - [[currentMinute()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[inspectRoom()]] - `contains` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
@@ -43,11 +43,11 @@ tags:
 - [[pickSlot()]] - `contains` [EXTRACTED]
 - [[roomAvailability()]] - `calls` [EXTRACTED]
 - [[roomDisplayName()]] - `calls` [EXTRACTED]
-- [[run()_3]] - `contains` [EXTRACTED]
+- [[run()]] - `contains` [EXTRACTED]
 - [[setBookingPending()]] - `contains` [EXTRACTED]
 - [[setSearchTime()]] - `contains` [EXTRACTED]
-- [[submit()_9]] - `contains` [EXTRACTED]
-- [[toIso()_1]] - `calls` [EXTRACTED]
+- [[submit()_4]] - `contains` [EXTRACTED]
+- [[toIso()_2]] - `calls` [EXTRACTED]
 - [[toMin()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
 - [[useEquipmentOptions()]] - `calls` [EXTRACTED]
@@ -60,4 +60,4 @@ tags:
 - [[useView()]] - `calls` [EXTRACTED]
 - [[validInstant()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_48

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 66"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_66
 ---
 
 # hrs()
@@ -15,4 +15,4 @@ tags:
 - [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
 - [[DeptCard()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_66

@@ -14,6 +14,9 @@ tags:
 ## Connections
 - [[RoomCards()]] - `calls` [EXTRACTED]
 - [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[RoomToday()]] - `calls` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports` [EXTRACTED]
+- [[TimeAdjust()]] - `calls` [EXTRACTED]
 - [[roomDay.ts]] - `contains` [EXTRACTED]
 - [[toMin()]] - `calls` [EXTRACTED]
 

@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-ui.mjs"
+source_file: "scripts/import-accuracy.mjs"
 type: "code"
-community: "Community 48"
-location: "L17"
+community: "Community 55"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_48
+  - community/Community_55
 ---
 
 # rooms
 
 ## Connections
-- [[test-ui.mjs]] - `contains` [EXTRACTED]
+- [[import-accuracy.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_48
+#graphify/code #graphify/EXTRACTED #community/Community_55

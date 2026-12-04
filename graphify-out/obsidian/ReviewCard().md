@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/PhotoReview.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # ReviewCard()
@@ -18,8 +18,8 @@ tags:
 - [[PhotoReview()]] - `calls` [EXTRACTED]
 - [[PhotoReview.tsx]] - `contains` [EXTRACTED]
 - [[Picture()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[decide()]] - `contains` [EXTRACTED]
 - [[useReviewPhoto()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

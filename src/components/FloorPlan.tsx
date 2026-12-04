@@ -200,7 +200,11 @@ export function FloorPlanEditor({ building, floor, rooms, draft, published, sour
     const assigned = new Set<string>()
     const additions: FloorPlanItem[] = []
     for (const region of reviewRegions) {
-      const geometry = { x: Math.round(region.x), y: Math.round(region.y), w: Math.max(20, Math.round(region.w)), h: Math.max(20, Math.round(region.h)), rotation: 0 as const }
+      const x = Number.isFinite(region.x) ? bound(Math.round(region.x), 0, W - 20) : 0
+      const y = Number.isFinite(region.y) ? bound(Math.round(region.y), 0, H - 20) : 0
+      const w = Number.isFinite(region.w) ? bound(Math.round(region.w), 20, W - x) : 20
+      const h = Number.isFinite(region.h) ? bound(Math.round(region.h), 20, H - y) : 20
+      const geometry = { x, y, w, h, rotation: 0 as const }
       if (region.roomId && !assigned.has(region.roomId)) {
         assigned.add(region.roomId)
         additions.push({ id: region.roomId, kind: 'room', room_id: region.roomId, ...geometry })
@@ -405,11 +409,12 @@ export function FloorPlanEditor({ building, floor, rooms, draft, published, sour
         ? { ...item, side: rotatedSide(item.side), offset: item.side === 'east' || item.side === 'west' ? 1 - item.offset : item.offset } : item))
     } else if (roomKind(selected)) {
       const centerX = selected.x + selected.w / 2, centerY = selected.y + selected.h / 2
+      const rotatedRoom = { ...selected, rotation: selected.rotation === 90 ? 0 as const : 90 as const }
       setItems(prev => prev.map(item => {
-        if (item.id === selected.id && roomKind(item)) return { ...item, rotation: item.rotation === 90 ? 0 : 90 }
+        if (item.id === selected.id && roomKind(item)) return rotatedRoom
         if (furnitureKind(item) && item.room_id === selected.room_id) {
           const cx = item.x + item.w / 2 - centerX, cy = item.y + item.h / 2 - centerY
-          return { ...item, x: centerX - cy - item.w / 2, y: centerY + cx - item.h / 2, rotation: item.rotation === 90 ? 0 : 90 }
+          return containFurniture({ ...item, x: centerX - cy - item.w / 2, y: centerY + cx - item.h / 2, rotation: item.rotation === 90 ? 0 : 90 }, rotatedRoom)
         }
         if (item.kind === 'opening' && item.room_id === selected.room_id) return { ...item, side: rotatedSide(item.side), offset: item.side === 'east' || item.side === 'west' ? 1 - item.offset : item.offset }
         return item

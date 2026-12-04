@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/walk-in/index.ts"
+source_file: "supabase/functions/registrar-operations-copilot/index.ts"
 type: "code"
-community: "Community 54"
-location: "L6"
+community: "Community 42"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_54
+  - community/Community_42
 ---
 
 # cors
 
 ## Connections
-- [[walk-inindex.ts]] - `contains` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_54
+#graphify/code #graphify/EXTRACTED #community/Community_42

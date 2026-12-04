@@ -1,21 +1,20 @@
 ---
-source_file: "supabase/functions/_shared/credentials.ts"
+source_file: "supabase/functions/_shared/passwordReset.ts"
 type: "code"
-community: "Community 43"
-location: "L9"
+community: "Community 44"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_43
+  - community/Community_44
 ---
 
 # reply()
 
 ## Connections
-- [[credentials.ts]] - `contains` [EXTRACTED]
-- [[handleChangePassword()]] - `calls` [EXTRACTED]
-- [[handleCreateUser()]] - `calls` [EXTRACTED]
-- [[handleSendTempPassword()]] - `calls` [EXTRACTED]
-- [[handleSetActive()]] - `calls` [EXTRACTED]
+- [[handleCheckToken()]] - `calls` [EXTRACTED]
+- [[handleCompleteReset()]] - `calls` [EXTRACTED]
+- [[handleRequestReset()]] - `calls` [EXTRACTED]
+- [[passwordReset.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_43
+#graphify/code #graphify/EXTRACTED #community/Community_44

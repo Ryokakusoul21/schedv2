@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-auth-dist.mjs"
+source_file: "supabase/functions/registrar-operations-copilot/index.ts"
 type: "code"
-community: "Community 67"
-location: "L8"
+community: "Community 42"
+location: "L19"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_67
+  - community/Community_42
 ---
 
 # allowed
 
 ## Connections
-- [[test-auth-dist.mjs]] - `contains` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_67
+#graphify/code #graphify/EXTRACTED #community/Community_42

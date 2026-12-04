@@ -1,12 +1,12 @@
 ---
 source_file: "api/deliver-notification-emails.ts"
 type: "code"
-community: "Community 4"
+community: "Community 31"
 location: "L18"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_31
 ---
 
 # POST()
@@ -18,4 +18,4 @@ tags:
 - [[notificationEmail()]] - `calls` [EXTRACTED]
 - [[pathFor()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_31

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L52"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # Bookings()
@@ -23,7 +23,7 @@ tags:
 - [[SectionTitle()]] - `calls` [EXTRACTED]
 - [[Skeleton()]] - `calls` [EXTRACTED]
 - [[VenueReservations()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
 - [[parseRange()]] - `calls` [EXTRACTED]
 - [[upcomingInSeries()]] - `contains` [EXTRACTED]
@@ -33,4 +33,4 @@ tags:
 - [[useMyPhotos()]] - `calls` [EXTRACTED]
 - [[useMyWaitlist()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

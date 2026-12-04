@@ -12,7 +12,7 @@ tags:
 # test-auth-dist.mjs
 
 ## Connections
-- [[allowed]] - `contains` [EXTRACTED]
+- [[allowed_1]] - `contains` [EXTRACTED]
 - [[assets]] - `contains` [EXTRACTED]
 - [[entry]] - `contains` [EXTRACTED]
 - [[ref_node_assert]] - `imports_from` [EXTRACTED]

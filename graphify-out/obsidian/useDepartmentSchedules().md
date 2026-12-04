@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 71"
-location: "L253"
+community: "Community 66"
+location: "L337"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_66
 ---
 
 # useDepartmentSchedules()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[DepartmentSchedules()]] - `calls` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports` [EXTRACTED]
-- [[rpc()_4]] - `calls` [EXTRACTED]
+- [[rpc()_2]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_66

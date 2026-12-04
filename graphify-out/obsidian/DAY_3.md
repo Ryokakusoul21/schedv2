@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importCommand.ts"
+source_file: "supabase/functions/analytics-summary/index.ts"
 type: "code"
-community: "Community 36"
-location: "L15"
+community: "Community 42"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_42
 ---
 
-# DAY
+# day
 
 ## Connections
-- [[importCommand.ts]] - `contains` [EXTRACTED]
+- [[analytics-summaryindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_42

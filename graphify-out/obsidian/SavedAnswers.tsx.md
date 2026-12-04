@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/SavedAnswers.tsx"
 type: "code"
-community: "Community 31"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_58
 ---
 
 # SavedAnswers.tsx
@@ -16,13 +16,13 @@ tags:
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Card()_1]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
-- [[KIND_LABEL]] - `contains` [EXTRACTED]
+- [[KIND_LABEL_1]] - `contains` [EXTRACTED]
 - [[SavedAlias]] - `imports` [EXTRACTED]
 - [[SavedAnswers()]] - `contains` [EXTRACTED]
 - [[SavedRule]] - `imports` [EXTRACTED]
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
-- [[day()]] - `contains` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
+- [[day()_2]] - `contains` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[importLearning.ts]] - `imports_from` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
@@ -34,4 +34,4 @@ tags:
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_58

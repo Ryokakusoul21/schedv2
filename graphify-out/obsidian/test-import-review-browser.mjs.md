@@ -14,11 +14,11 @@ tags:
 ## Connections
 - [[clash]] - `contains` [EXTRACTED]
 - [[count()]] - `contains` [EXTRACTED]
-- [[ok()_1]] - `contains` [EXTRACTED]
+- [[ok()_2]] - `contains` [EXTRACTED]
 - [[open()]] - `contains` [EXTRACTED]
 - [[overflow()]] - `contains` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms_13]] - `contains` [EXTRACTED]
+- [[rooms_10]] - `contains` [EXTRACTED]
 - [[visible()]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_79

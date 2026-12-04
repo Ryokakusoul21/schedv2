@@ -43,11 +43,12 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 13]]
+- 5 edges to [[_COMMUNITY_Community 42]]
 - 2 edges to [[_COMMUNITY_Community 23]]
 - 2 edges to [[_COMMUNITY_Community 41]]
 - 1 edge to [[_COMMUNITY_Community 17]]
+- 1 edge to [[_COMMUNITY_Community 90]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[test-nlp-accuracy.mjs]] - degree 34, connects to 5 communities
+- [[test-nlp-accuracy.mjs]] - degree 34, connects to 6 communities

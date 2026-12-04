@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 19"
 location: "L46"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_19
 ---
 
 # OperatingHours()
@@ -16,4 +16,4 @@ tags:
 - [[Buildings.tsx]] - `contains` [EXTRACTED]
 - [[fmtHours()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_19

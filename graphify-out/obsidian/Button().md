@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 76"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_76
 ---
 
 # Button()
@@ -65,7 +65,10 @@ tags:
 - [[PhotoReview.tsx]] - `imports` [EXTRACTED]
 - [[PhotoRow()]] - `calls` [EXTRACTED]
 - [[ProfileCard()]] - `calls` [EXTRACTED]
+- [[ProgramList()]] - `calls` [EXTRACTED]
 - [[QrPanel()]] - `calls` [EXTRACTED]
+- [[RegistrarOperationsCopilot()]] - `calls` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports` [EXTRACTED]
 - [[ResetLinkCard()]] - `calls` [EXTRACTED]
 - [[ResetLinkCard.tsx]] - `imports` [EXTRACTED]
 - [[ReviewCard()]] - `calls` [EXTRACTED]
@@ -105,8 +108,8 @@ tags:
 - [[VenueQr()]] - `calls` [EXTRACTED]
 - [[VenueQr.tsx]] - `imports` [EXTRACTED]
 - [[aliasRow()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[form.tsx]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_76

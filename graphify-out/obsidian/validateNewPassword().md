@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 49"
+community: "Community 127"
 location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_127
 ---
 
 # validateNewPassword()
@@ -19,7 +19,7 @@ tags:
 - [[handleCompleteReset()]] - `calls` [EXTRACTED]
 - [[password.ts]] - `contains` [EXTRACTED]
 - [[passwordReset.ts]] - `imports` [EXTRACTED]
-- [[submit()_3]] - `calls` [EXTRACTED]
-- [[submit()_4]] - `calls` [EXTRACTED]
+- [[submit()]] - `calls` [EXTRACTED]
+- [[submit()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_127

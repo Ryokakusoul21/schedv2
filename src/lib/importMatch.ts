@@ -36,6 +36,8 @@ export const importNorm = (s: string) =>
   s.toLowerCase().replace(/\b(mr|ms|mrs|dr|engr|prof)\.?\s+/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+/** Subjects that never use a room, such as on-the-job training and thesis. */
+export const needsNoRoom = (subject: string) => /(ojt|on[- ]the[- ]job|thesis|practicum|capstone|internship)/i.test(subject)
 export const sectionCode = (s: string | null) => (s ? cleanText(s).replace(/\s*-\s*/, '-').replace(/\s+/g, '') : '')
 
 const tokens = (s: string) => importNorm(s).split(' ').filter((t) => t && !STOP.has(t))
@@ -178,11 +180,10 @@ export function buildImport(pages: ExtractedPage[], rooms: RoomRef[], aliases: A
         instructor: subj.row ? instructorOf.get(subj.row.code) ?? null : null,
       }
       classes.push(mc)
-      if (practicum) continue
       const mine = issues.filter((i) => i.cell_key === c.cellKey || i.cell_key === `p${p.page}:legend:${subj.row?.code}`)
       for (const day of mc.days) rows.push({
-        subject: (mc.subjectTitle ?? text).slice(0, 120), day, start: c.start, end: c.end, room_id: roomId, room_text: rt ?? '', section,
-        confidence: mine.some((i) => i.severity === 'red') ? 'low' : mine.length ? 'medium' : 'high', problems: mine.map((i) => i.message),
+        subject: (mc.subjectTitle ?? mc.subjectText).slice(0, 120), day, start: c.start, end: c.end, room_id: roomId, room_text: rt ?? '', section,
+        ...(practicum && { no_room: true }), confidence: mine.some((i) => i.severity === 'red') ? 'low' : mine.length ? 'medium' : 'high', problems: mine.map((i) => i.message),
       })
     }
   }

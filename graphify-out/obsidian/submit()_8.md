@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueBooking.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 58"
 location: "L34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_58
 ---
 
 # submit()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[VenueBooking()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_58

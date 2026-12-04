@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/change-password/index.ts"
+source_file: "supabase/functions/analytics-summary/index.ts"
 type: "code"
-community: "Community 17"
-location: "L10"
+community: "Community 42"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_42
 ---
 
 # cors
 
 ## Connections
-- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
+- [[analytics-summaryindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_42

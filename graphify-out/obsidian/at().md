@@ -12,7 +12,7 @@ tags:
 # at()
 
 ## Connections
-- [[day()_2]] - `calls` [EXTRACTED]
+- [[day()_1]] - `calls` [EXTRACTED]
 - [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_47

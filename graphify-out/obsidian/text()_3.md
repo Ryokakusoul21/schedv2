@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/roomQrExport.ts"
+source_file: "src/lib/print.ts"
 type: "code"
-community: "Community 78"
-location: "L68"
+community: "Community 58"
+location: "L33"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_58
 ---
 
 # text()
 
 ## Connections
-- [[createRoomQrSheet()]] - `contains` [EXTRACTED]
+- [[printRoomQr()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_58

@@ -1,23 +1,17 @@
 ---
 type: community
-members: 10
+members: 4
 ---
 
 # Community 130
 
-**Members:** 10 nodes
+**Members:** 4 nodes
 
 ## Members
-- [[Scan()]] - code - src/pages/Scan.tsx
-- [[Scan.tsx]] - code - src/pages/Scan.tsx
-- [[VenueScan.tsx]] - code - src/pages/VenueScan.tsx
-- [[qr-scanner]] - code - qr-scanner
-- [[qr-scanner_1]] - concept - package.json
-- [[qr.ts]] - code - src/lib/qr.ts
-- [[routeFromQr()]] - code - src/lib/qr.ts
-- [[submit()]] - code - src/pages/Scan.tsx
-- [[venueToken]] - code - src/lib/qr.ts
-- [[venueTypedCode]] - code - src/lib/qr.ts
+- [[@supabasesupabase-js_7]] - code - supabase/functions/detect-floor-plan/deno.json
+- [[detect-floor-plandeno.json]] - code - supabase/functions/detect-floor-plan/deno.json
+- [[imports_7]] - code - supabase/functions/detect-floor-plan/deno.json
+- [[zod_6]] - code - supabase/functions/detect-floor-plan/deno.json
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,25 +19,3 @@ members: 10
 TABLE source_file, type FROM #community/Community_130
 SORT file.name ASC
 ```
-
-## Connections to other communities
-- 4 edges to [[_COMMUNITY_Community 21]]
-- 4 edges to [[_COMMUNITY_Community 31]]
-- 3 edges to [[_COMMUNITY_Community 66]]
-- 3 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 52]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 83]]
-- 2 edges to [[_COMMUNITY_Community 121]]
-- 1 edge to [[_COMMUNITY_Community 38]]
-- 1 edge to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-
-## Top bridge nodes
-- [[VenueScan.tsx]] - degree 14, connects to 8 communities
-- [[Scan.tsx]] - degree 15, connects to 6 communities
-- [[Scan()]] - degree 7, connects to 3 communities
-- [[qr-scanner_1]] - degree 4, connects to 2 communities
-- [[qr.ts]] - degree 6, connects to 1 community

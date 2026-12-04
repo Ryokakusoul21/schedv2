@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/qr.ts"
 type: "code"
-community: "Community 130"
+community: "Community 52"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_130
+  - community/Community_52
 ---
 
 # qr.ts
@@ -19,4 +19,4 @@ tags:
 - [[venueToken]] - `contains` [EXTRACTED]
 - [[venueTypedCode]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_130
+#graphify/code #graphify/EXTRACTED #community/Community_52

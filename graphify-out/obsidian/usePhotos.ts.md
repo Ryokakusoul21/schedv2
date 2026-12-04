@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/usePhotos.ts"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # usePhotos.ts
@@ -14,6 +14,7 @@ tags:
 ## Connections
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[Bookings.tsx]] - `imports_from` [EXTRACTED]
+- [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
 - [[MyPhoto]] - `contains` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[Result]] - `contains` [EXTRACTED]
@@ -26,7 +27,7 @@ tags:
 - [[finalResult()]] - `contains` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[photoEligibility()]] - `contains` [EXTRACTED]
-- [[rpc()_1]] - `contains` [EXTRACTED]
+- [[rpc()_3]] - `contains` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[useAuth()]] - `imports` [EXTRACTED]
@@ -37,4 +38,4 @@ tags:
 - [[useSignedUrl()]] - `contains` [EXTRACTED]
 - [[useSubmitPhoto()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

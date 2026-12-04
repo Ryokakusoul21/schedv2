@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 38"
 location: "L17"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_38
 ---
 
 # hourLong()
@@ -15,4 +15,4 @@ tags:
 - [[PeakHours()]] - `indirect_call` [INFERRED]
 - [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_38

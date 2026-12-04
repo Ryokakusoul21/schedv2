@@ -1,27 +1,17 @@
 ---
-source_file: "package.json"
-type: "concept"
-community: "Community 131"
-location: "L30"
+source_file: "supabase/functions/detect-floor-plan/deno.json"
+type: "code"
+community: "Community 130"
+location: "L4"
 tags:
-  - graphify/concept
+  - graphify/code
   - graphify/EXTRACTED
-  - community/Community_131
+  - community/Community_130
 ---
 
 # zod
 
 ## Connections
-- [[ai.ts]] - `imports_from` [EXTRACTED]
-- [[analytics-summaryindex.ts]] - `imports_from` [EXTRACTED]
-- [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[import-chat.ts]] - `imports_from` [EXTRACTED]
-- [[nlp.ts]] - `imports_from` [EXTRACTED]
-- [[package.json]] - `imports` [EXTRACTED]
-- [[passwordReset.ts]] - `imports_from` [EXTRACTED]
-- [[photo.ts]] - `imports_from` [EXTRACTED]
-- [[schedule-ai.ts]] - `imports_from` [EXTRACTED]
-- [[test-ai.mjs]] - `imports_from` [EXTRACTED]
-- [[zod@4.6.7]] - `declares` [EXTRACTED]
+- [[imports_7]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_131
+#graphify/code #graphify/EXTRACTED #community/Community_130

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 31"
+community: "Community 33"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_33
 ---
 
 # manilaDate()
@@ -22,8 +22,13 @@ tags:
 - [[DayTimetable()]] - `calls` [EXTRACTED]
 - [[RoomResults()]] - `calls` [EXTRACTED]
 - [[RoomResults.tsx]] - `imports` [EXTRACTED]
+- [[RoomScan()]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `imports` [EXTRACTED]
 - [[RoomTimeline()]] - `calls` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomToday()]] - `calls` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports` [EXTRACTED]
+- [[TimeAdjust()]] - `calls` [EXTRACTED]
 - [[VenueBooking()]] - `calls` [EXTRACTED]
 - [[VenueBooking.tsx]] - `imports` [EXTRACTED]
 - [[VenueDetail.tsx]] - `imports` [EXTRACTED]
@@ -36,4 +41,4 @@ tags:
 - [[roomDay.ts]] - `imports` [EXTRACTED]
 - [[search()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_33

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/NotificationPanel.tsx"
 type: "code"
-community: "Community 60"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_24
 ---
 
 # NotificationPanel.tsx
@@ -19,10 +19,10 @@ tags:
 - [[NotificationPanel()]] - `contains` [EXTRACTED]
 - [[Payload]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[TONE_3]] - `contains` [EXTRACTED]
+- [[TONE_2]] - `contains` [EXTRACTED]
 - [[ago()]] - `contains` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[dayKey()]] - `contains` [EXTRACTED]
 - [[noticeLink()]] - `imports` [EXTRACTED]
 - [[noticeTone()]] - `imports` [EXTRACTED]
@@ -38,4 +38,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useUnread()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_24

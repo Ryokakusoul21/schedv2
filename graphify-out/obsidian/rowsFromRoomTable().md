@@ -18,6 +18,6 @@ tags:
 - [[get()_1]] - `contains` [EXTRACTED]
 - [[headKey()]] - `indirect_call` [INFERRED]
 - [[norm()]] - `calls` [EXTRACTED]
-- [[onFile()]] - `calls` [EXTRACTED]
+- [[onFile()_1]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_19

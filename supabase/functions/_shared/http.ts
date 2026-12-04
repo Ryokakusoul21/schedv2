@@ -2,6 +2,7 @@
 export const corsFor = (origin: string | undefined) => ({
   'Access-Control-Allow-Origin': origin || '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 })
 
 export const responder = (cors: Record<string, string>) => (body: unknown, status = 200) =>

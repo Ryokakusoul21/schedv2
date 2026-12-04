@@ -1,19 +1,19 @@
 ---
-source_file: "src/lib/importMatch.ts"
+source_file: "supabase/functions/_shared/schedule.ts"
 type: "code"
-community: "Community 22"
-location: "L36"
+community: "Community 139"
+location: "L106"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_139
 ---
 
 # squash()
 
 ## Connections
-- [[byTitle()]] - `calls` [EXTRACTED]
-- [[importMatch.ts]] - `contains` [EXTRACTED]
-- [[matchSubject()]] - `calls` [EXTRACTED]
+- [[keys()]] - `calls` [EXTRACTED]
+- [[matchRoom()]] - `calls` [EXTRACTED]
+- [[schedule.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_139

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/avatar.ts"
 type: "code"
-community: "Community 83"
+community: "Community 13"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_13
 ---
 
 # useAvatarUrl()
@@ -17,4 +17,4 @@ tags:
 - [[avatar.ts]] - `contains` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_13

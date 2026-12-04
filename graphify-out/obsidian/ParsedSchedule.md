@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/schedule-ai.ts"
 type: "code"
-community: "Community 13"
+community: "Community 90"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_90
 ---
 
 # ParsedSchedule
@@ -16,4 +16,4 @@ tags:
 - [[schedule-ai.ts]] - `contains` [EXTRACTED]
 - [[test-live-schedule.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_90

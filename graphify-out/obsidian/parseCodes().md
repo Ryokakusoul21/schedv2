@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/schedule.ts"
 type: "code"
 community: "Community 6"
-location: "L29"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED

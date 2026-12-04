@@ -1,237 +1,125 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
-import { UsersThree, CaretDown, MagnifyingGlass, WarningCircle, Check, X, Plus } from '@phosphor-icons/react'
-import { useDepartments, usePeople, useWrite, type Department } from '../hooks/useStaffData'
+import { useMemo, useState, type FormEvent } from 'react'
+import { Archive, ArrowCounterClockwise, CaretDown, MagnifyingGlass, PencilSimple, Plus, UsersThree } from '@phosphor-icons/react'
+import { useDepartmentManagement, useManageDepartmentStructure, type ManagedDepartment, type ManagedProgram } from '../hooks/useStaffData'
 import { Button, Card, EmptyState, ErrorState, SectionTitle, Skeleton } from '../components/ui'
-import { FormError, inputCls } from '../components/form'
+import { Dialog } from '../components/Dialog'
+import { Field, FormError, inputCls } from '../components/form'
 
-type Person = { id: string; full_name: string; department_id: string | null; roles: string[] }
-type Status = 'none' | 'partial' | 'ok' | 'invalid'
-const STATUS_LABEL: Record<Status, string> = { none: 'No head department', partial: 'No deputy', ok: 'Fully set up', invalid: 'Reassign head' }
-const RANK: Record<Status, number> = { invalid: 0, none: 1, partial: 2, ok: 3 }
+type DialogState = { kind:'rename-department'; department:ManagedDepartment } | { kind:'archive-department'; department:ManagedDepartment } | null
 
-/** Searchable person picker. Active Faculty and current Department Heads are offered. */
-function PersonPicker({ label, value, options, selected, disabled, onPick }: {
-  label: string; value: string | null; options: Person[]; selected?: Person; disabled?: boolean; onPick: (id: string | null) => void
+function ProgramList({ department, departments, busy, onAction }: {
+  department:ManagedDepartment; departments:ManagedDepartment[]; busy:boolean; onAction:(a:{action:string;department?:string;program?:string;name?:string;target?:string},done?:()=>void)=>void
 }) {
-  const [open, setOpen] = useState(false)
-  const [q, setQ] = useState('')
-  const [up, setUp] = useState(false)
-  const box = useRef<HTMLDivElement>(null)
-  // Open upward when the popup would spill past the end of the page.
-  const toggle = () => {
-    if (!open && box.current) setUp(box.current.getBoundingClientRect().bottom + 340 > document.documentElement.scrollHeight - window.scrollY)
-    setOpen((o) => !o)
+  const [name,setName]=useState('')
+  const [editing,setEditing]=useState<string|null>(null)
+  const [draft,setDraft]=useState('')
+  const [targets,setTargets]=useState<Record<string,string>>({})
+  const [archiving,setArchiving]=useState<ManagedProgram|null>(null)
+  const programs=department.programs??[]
+  const saveName=(p:ManagedProgram)=>{
+    const value=draft.trim().replace(/\s+/g,' ')
+    setEditing(null)
+    if(value&&value!==p.name) onAction({action:'rename_program',department:department.id,program:p.id,name:value})
   }
-  const current = options.find((p) => p.id === value) ?? selected
-  const shown = options.filter((p) => p.full_name.toLowerCase().includes(q.trim().toLowerCase()))
-
-  useEffect(() => {
-    if (!open) return
-    const off = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    document.addEventListener('mousedown', off); document.addEventListener('keydown', esc)
-    return () => { document.removeEventListener('mousedown', off); document.removeEventListener('keydown', esc) }
-  }, [open])
-
-  const choose = (id: string | null) => { setOpen(false); setQ(''); if (id !== value) onPick(id) }
-
-  return (
-    <div className="dd-picker" ref={box}>
-      <button type="button" className={`dd-picker-btn${current ? '' : ' is-empty'}`} aria-label={`${label}: ${current?.full_name ?? 'Not assigned'}`}
-        aria-expanded={open} aria-haspopup="listbox" disabled={disabled} onClick={toggle}>
-        <span>{current?.full_name ?? (value ? 'Unknown person' : `Assign ${label.toLowerCase()}`)}</span><CaretDown size={14} />
-      </button>
-      {open && (
-        <div className={`dd-picker-pop${up ? ' is-up' : ''}`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`}>
-          <label className="dd-picker-search"><MagnifyingGlass size={16} />
-            <input autoFocus placeholder="Search Faculty and Heads…" value={q} onChange={(e) => setQ(e.target.value)} />
-          </label>
-          <ul role="listbox" aria-label={label}>
-            {value && !options.some((p) => p.id === value) && <li className="dd-picker-none">Current assignment is not an active Faculty member.</li>}
-            {shown.map((p) => (
-              <li key={p.id}><button type="button" role="option" aria-selected={p.id === value} onClick={() => choose(p.id)}>
-                <span className="dd-initials">{p.full_name.split(/\s+/).map((s) => s[0]).slice(0, 2).join('').toUpperCase()}</span>
-                <span className="flex-1">{p.full_name}</span>{p.id === value && <Check size={16} />}
-              </button></li>
-            ))}
-            {!shown.length && <li className="dd-picker-none">{options.length ? 'No matching people' : 'No active Faculty are available'}</li>}
-          </ul>
-          {value && <button type="button" className="dd-picker-clear" onClick={() => choose(null)}><X size={14} /> Remove {label.toLowerCase()}</button>}
+  const add=(event:FormEvent)=>{event.preventDefault();if(name.trim())onAction({action:'add_program',department:department.id,name:name.trim()},()=>setName(''))}
+  return <div className="space-y-3 border-t border-line px-4 py-4 sm:px-5">
+    {programs.length ? <ul className="space-y-2" aria-label={`${department.name} programs`}>
+      {programs.map(p=><li key={p.id} className="dd-prog">
+        <div className="dd-prog-name">{editing===p.id?<input autoFocus maxLength={80} className={inputCls} value={draft} onChange={e=>setDraft(e.target.value)} onBlur={()=>saveName(p)} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();if(e.key==='Escape')setEditing(null)}} aria-label={`Rename ${p.name}`} />:<><strong className={`dd-prog-title ${p.archived?'text-ink-soft line-through':''}`}>{p.name}</strong>{p.archived&&<span className="ml-2 rounded-full bg-surface-muted px-2 py-1 text-xs text-ink-soft">Archived</span>}</>}</div>
+        <div className="dd-prog-actions">
+          {!p.archived&&department.active&&<>
+            <Button variant="ghost" className="min-h-9 px-2 text-sm" disabled={busy} onClick={()=>{setEditing(p.id);setDraft(p.name)}}><PencilSimple size={15}/>Rename</Button>
+            <label className="sr-only" htmlFor={`move-${p.id}`}>Move {p.name} to another department</label>
+            <select id={`move-${p.id}`} className="dd-prog-move" value={targets[p.id]??''} onChange={e=>setTargets(x=>({...x,[p.id]:e.target.value}))} disabled={busy}>
+              <option value="">Move to…</option>{departments.filter(x=>x.active&&x.id!==department.id).map(x=><option key={x.id} value={x.id}>{x.name}</option>)}
+            </select>
+            {targets[p.id]&&<Button variant="outline" className="min-h-9 px-3 text-sm" disabled={busy} onClick={()=>onAction({action:'move_program',department:department.id,program:p.id,target:targets[p.id]},()=>setTargets(x=>({...x,[p.id]:''})))}>Move</Button>}
+            <Button variant="ghost" className="min-h-9 px-2 text-sm text-danger" disabled={busy} onClick={()=>setArchiving(p)}><Archive size={15}/>Archive</Button>
+          </>}
+          {p.archived&&department.active&&<Button variant="outline" className="min-h-9 px-3 text-sm" disabled={busy} onClick={()=>onAction({action:'restore_program',department:department.id,program:p.id})}><ArrowCounterClockwise size={15}/>Restore</Button>}
         </div>
-      )}
-    </div>
-  )
-}
-
-const MAX_PROGRAM = 80
-const clean = (s: string) => s.trim().replace(/\s+/g, ' ').slice(0, MAX_PROGRAM)
-
-// Inline program list: add (comma or newline separated), rename on double-click, remove with undo.
-function ProgramEditor({ dept, busy, onSave }: { dept: Department; busy: boolean; onSave: (next: string[]) => void }) {
-  const list = dept.programs ?? []
-  const [adding, setAdding] = useState(false)
-  const [draft, setDraft] = useState('')
-  const [editing, setEditing] = useState<number | null>(null)
-  const [undo, setUndo] = useState<{ name: string; at: number } | null>(null)
-  const [err, setErr] = useState('')
-  useEffect(() => { if (!undo) return; const t = setTimeout(() => setUndo(null), 5000); return () => clearTimeout(t) }, [undo])
-
-  const has = (n: string, skip = -1) => list.some((p, i) => i !== skip && p.toLowerCase() === n.toLowerCase())
-  const addMany = () => {
-    const names = [...new Set(draft.split(/[,\n]/).map(clean).filter(Boolean))].filter((n) => !has(n))
-    if (!names.length) { setErr(draft.trim() ? 'Already listed' : ''); return }
-    onSave([...list, ...names]); setDraft(''); setErr('')
-  }
-  const rename = (i: number, v: string) => {
-    const n = clean(v); setEditing(null)
-    if (!n || n === list[i]) return
-    if (has(n, i)) { setErr('Already listed'); return }
-    onSave(list.map((p, j) => (j === i ? n : p))); setErr('')
-  }
-  const remove = (i: number) => { setUndo({ name: list[i], at: i }); onSave(list.filter((_, j) => j !== i)) }
-  const restore = () => {
-    if (!undo || has(undo.name)) return setUndo(null)
-    const next = [...list]; next.splice(Math.min(undo.at, next.length), 0, undo.name); onSave(next); setUndo(null)
-  }
-
-  return (
-    <div className="dd-prog-edit">
-      <ul aria-label={`${dept.name} programs`}>
-        {list.map((p, i) => (
-          <li key={p}>
-            {editing === i ? (
-              <input autoFocus defaultValue={p} maxLength={MAX_PROGRAM} aria-label={`Rename ${p}`}
-                onBlur={(e) => rename(i, e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setEditing(null) }} />
-            ) : (
-              <>
-                <button type="button" className="dd-prog-name" title="Double-click to rename" onDoubleClick={() => setEditing(i)}>{p}</button>
-                <button type="button" aria-label={`Remove ${p}`} disabled={busy} onClick={() => remove(i)}><X size={12} /></button>
-              </>
-            )}
-          </li>
-        ))}
-        <li className="dd-prog-add">
-          {adding ? (
-            <input autoFocus value={draft} placeholder="Program name" aria-label="New program name" maxLength={400}
-              onChange={(e) => { setDraft(e.target.value); setErr('') }}
-              onPaste={(e) => { const t = e.clipboardData.getData('text'); if (t.includes('\n')) { e.preventDefault(); setDraft((d) => d + t.replace(/\n/g, ',')) } }}
-              onBlur={() => { if (!draft.trim()) setAdding(false) }}
-              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addMany() } if (e.key === 'Escape') { setDraft(''); setAdding(false) } }} />
-          ) : (
-            <button type="button" disabled={busy} onClick={() => setAdding(true)}><Plus size={12} /> Add program</button>
-          )}
-        </li>
-      </ul>
-      {err && <p className="dd-prog-err" role="alert">{err}</p>}
-      {undo && <p className="dd-prog-undo" role="status">Removed {undo.name} <button type="button" onClick={restore}>Undo</button></p>}
-    </div>
-  )
+      </li>)}
+    </ul>:<p className="text-sm text-ink-soft">No programs yet.</p>}
+    {department.active&&<form onSubmit={add} className="flex flex-col gap-2 sm:flex-row">
+      <label className="sr-only" htmlFor={`add-program-${department.id}`}>New program name</label><input id={`add-program-${department.id}`} className={`${inputCls} min-w-0 flex-1`} value={name} onChange={e=>setName(e.target.value)} placeholder="Program name" maxLength={80} />
+      <Button type="submit" variant="outline" disabled={busy||!name.trim()}><Plus size={15}/>Add program</Button>
+    </form>}
+    <p className="text-xs text-ink-soft">Archiving preserves the program record. Programs are not currently linked to individual schedules, bookings, or rooms.</p>
+    {archiving&&<Dialog title={`Archive ${archiving.name}?`} onClose={()=>setArchiving(null)}>
+      <div className="space-y-4 text-sm"><p>The program will be removed from active department lists and kept in the archive. Current schedules, bookings, and rooms are not linked to program records.</p>
+        <div className="flex justify-end gap-2"><Button variant="ghost" onClick={()=>setArchiving(null)}>Cancel</Button><Button variant="danger" disabled={busy} onClick={()=>onAction({action:'archive_program',department:department.id,program:archiving.id},()=>setArchiving(null))}>Archive program</Button></div>
+      </div>
+    </Dialog>}
+  </div>
 }
 
 export default function Departments() {
-  const depts = useDepartments()
-  const people = usePeople()
-  const w = useWrite('departments', ['departments'])
-  const [name, setName] = useState('')
-  const [search, setSearch] = useState('')
-  // Active faculty are eligible; the database grants Head of Department access on assignment.
-  const eligibleFaculty: Person[] = (people.data ?? [])
-    .filter((p) => p.active && p.roles.includes('faculty'))
-    .map(({ id, full_name, department_id, roles }) => ({ id, full_name, department_id, roles }))
-  const heads = eligibleFaculty
+  const q=useDepartmentManagement()
+  const manage=useManageDepartmentStructure()
+  const [name,setName]=useState('')
+  const [search,setSearch]=useState('')
+  const [showArchived,setShowArchived]=useState(false)
+  const [dialog,setDialog]=useState<DialogState>(null)
+  const [rename,setRename]=useState('')
+  const all=q.data?.departments??[]
+  const active=all.filter(d=>d.active)
+  const totalPrograms=active.reduce((n,d)=>n+d.programs.filter(p=>!p.archived).length,0)
+  const needsPrograms=active.filter(d=>!d.programs.some(p=>!p.archived)).length
+  const rows=useMemo(()=>all.filter(d=>showArchived?!d.active:d.active).filter(d=>d.name.toLowerCase().includes(search.trim().toLowerCase())),[all,showArchived,search])
+  const action=(a:{action:string;department?:string;program?:string;name?:string;target?:string}, done?:()=>void)=>manage.mutate(a,{onSuccess:done})
+  const add=(e:FormEvent)=>{e.preventDefault();if(name.trim())action({action:'add_department',name},()=>setName(''))}
+  const dep=dialog?.department
+  const blockers=dep?[['Accounts',dep.accounts],['Bookings',dep.bookings],['Schedule imports',dep.schedule_imports]] as const:[]
+  const mustReassign=!!dep&&(dep.rooms>0||dep.leadership_assignments>0)
 
-  const add = (e: FormEvent) => {
-    e.preventDefault()
-    if (name.trim()) w.insert.mutate({ name: name.trim() }, { onSuccess: () => setName('') })
-  }
-  const pick = (d: Department, key: 'head_id' | 'deputy_id', v: string | null) => {
-    const patch: Partial<Department> = { [key]: v }
-    if (key === 'head_id' && !v) patch.deputy_id = null
-    if (key === 'head_id' && v && v === d.deputy_id) patch.deputy_id = null // one person can't be both
-    w.update.mutate({ id: d.id, patch })
-  }
-
-  const all = depts.data ?? []
-  const eligibleIds = new Set(eligibleFaculty.map((p) => p.id))
-  const hasEligibleHead = (d: Department) => !!d.head_id && eligibleIds.has(d.head_id)
-  const statusOf = (d: Department): Status => {
-    if (!hasEligibleHead(d)) return d.head_id ? 'invalid' : 'none'
-    return d.deputy_id && d.deputy_id !== d.head_id && eligibleIds.has(d.deputy_id) ? 'ok' : 'partial'
-  }
-  const rows = useMemo(() => [...all]
-    .filter((d) => d.name.toLowerCase().includes(search.trim().toLowerCase()))
-    .sort((a, b) => RANK[statusOf(a)] - RANK[statusOf(b)] || a.name.localeCompare(b.name)), [all, search, eligibleFaculty])
-  const ready = all.filter(hasEligibleHead).length
-  const noHead = all.filter((d) => !hasEligibleHead(d)).length
-
-  return (
-    <div className="workspace-page staff-workspace dd-page space-y-4">
-      <div className="dd-head">
-        <div>
-          <SectionTitle>Departments</SectionTitle>
-          {!!all.length && <p className="dd-summary"><strong>{ready} of {all.length}</strong> departments can approve room requests</p>}
-        </div>
-      </div>
-
-      {noHead > 0 && (
-        <div className="dd-alert" role="status">
-          <WarningCircle size={22} weight="fill" />
-          <div><strong>{noHead === 1 ? '1 department has' : `${noHead} departments have`} no department head.</strong>
-            <span> Room requests for {noHead === 1 ? 'its' : 'their'} rooms can’t be approved until a head is assigned.</span></div>
-        </div>
-      )}
-
-      <div className="dd-toolbar">
-        <label className="dd-search"><MagnifyingGlass size={16} />
-          <input placeholder="Search departments…" aria-label="Search departments" value={search} onChange={(e) => setSearch(e.target.value)} />
-        </label>
-        <form onSubmit={add} className="dd-add">
-          <input aria-label="New department name" placeholder="New department name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} className={inputCls} />
-          <Button type="submit" disabled={w.insert.isPending || !name.trim()}>Add</Button>
-        </form>
-      </div>
-      <FormError error={w.insert.error ?? w.update.error} />
-
-      {depts.isLoading ? (
-        [0, 1, 2].map((i) => <Skeleton key={i} className="h-14" />)
-      ) : depts.isError ? (
-        <ErrorState message={(depts.error as Error).message} onRetry={() => depts.refetch()} />
-      ) : !all.length ? (
-        <Card><EmptyState icon={<UsersThree size={24} />} title="No departments yet" /></Card>
-      ) : (
-        <Card className="dd-table">
-          <div className="dd-row dd-row--head" aria-hidden>
-            <span>Department</span><span>Head</span>
-            <span title="Receives requests the head doesn’t answer in time.">Deputy <span className="dd-hint">ⓘ</span></span>
-            <span>Status</span>
-          </div>
-          {rows.map((d) => {
-            const headOptions = heads
-            const headIsEligible = headOptions.some((p) => p.id === d.head_id)
-            const deputyIsEligible = headOptions.some((p) => p.id === d.deputy_id) && d.deputy_id !== d.head_id
-            const s: Status = !headIsEligible ? (d.head_id ? 'invalid' : 'none') : !deputyIsEligible ? 'partial' : 'ok'
-            return (
-              <div key={d.id} className={`dd-row dd-row--${s}`}>
-                <div className="dd-name"><span className={`dd-dot dd-dot--${s}`} aria-hidden />
-                  <div className="min-w-0"><strong>{d.name}</strong>
-                    <details className="dd-programs"><summary className={d.programs?.length ? '' : 'dd-programs-empty'}>
-                      {d.programs?.length ? `${d.programs.length} ${d.programs.length === 1 ? 'program' : 'programs'}` : '+ Add programs'}</summary>
-                      <ProgramEditor dept={d} busy={w.update.isPending} onSave={(programs) => w.update.mutate({ id: d.id, patch: { programs } })} />
-                    </details></div>
-                </div>
-                <div><span className="dd-mlabel">Head</span>
-                  <PersonPicker label="Head" value={d.head_id} selected={people.data?.find((p) => p.id === d.head_id)} options={heads} disabled={w.update.isPending} onPick={(v) => pick(d, 'head_id', v)} /></div>
-                <div><span className="dd-mlabel">Deputy</span>
-                  <PersonPicker label="Deputy" value={d.deputy_id} selected={people.data?.find((p) => p.id === d.deputy_id)} options={heads.filter((p) => p.id !== d.head_id)} disabled={w.update.isPending || !headIsEligible} onPick={(v) => pick(d, 'deputy_id', v)} /></div>
-                <div><span className={`dd-badge dd-badge--${s}`}>{STATUS_LABEL[s]}</span></div>
-              </div>
-            )
-          })}
-          {!rows.length && <p className="dd-empty">No departments match “{search}”.</p>}
-        </Card>
-      )}
+  return <div className="workspace-page staff-workspace dd-page space-y-4">
+    <div className="dd-head"><div><SectionTitle>Departments</SectionTitle><p className="text-sm text-ink-soft">Manage departments and their programs.</p></div></div>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Department overview">
+      <Card className="p-4"><span className="text-sm text-ink-soft">Active departments</span><strong className="mt-1 block text-2xl">{active.length}</strong></Card>
+      <Card className="p-4"><span className="text-sm text-ink-soft">Active programs</span><strong className="mt-1 block text-2xl">{totalPrograms}</strong></Card>
+      <Card className="p-4"><span className="text-sm text-ink-soft">Departments without programs</span><strong className="mt-1 block text-2xl">{needsPrograms}</strong></Card>
     </div>
-  )
+    {manage.error&&<FormError error={manage.error} />}
+    <div className="dd-toolbar">
+      <label className="dd-search"><MagnifyingGlass size={16}/><input placeholder="Search departments…" aria-label="Search departments" value={search} onChange={e=>setSearch(e.target.value)}/></label>
+      <form onSubmit={add} className="dd-add"><label className="sr-only" htmlFor="new-department-name">New department name</label><input id="new-department-name" placeholder="New department name" value={name} maxLength={80} onChange={e=>setName(e.target.value)} className={inputCls}/><Button type="submit" disabled={manage.isPending||!name.trim()}><Plus size={15}/>Add department</Button></form>
+    </div>
+    <div className="flex justify-end"><button type="button" className="text-sm font-medium text-primary" aria-pressed={showArchived} onClick={()=>setShowArchived(x=>!x)}>{showArchived?'Show active departments':'Show archived departments'}</button></div>
+    {q.isLoading?<div className="space-y-2"><Skeleton className="h-20"/><Skeleton className="h-20"/></div>:q.isError?<ErrorState message={(q.error as Error).message} onRetry={()=>q.refetch()}/>:!rows.length?<Card><EmptyState icon={<UsersThree size={24}/>} title={search?'No departments match your search':showArchived?'No archived departments':'No departments yet'}/></Card>:
+      <div className="space-y-3">{rows.map(d=><Card key={d.id} className="relative overflow-visible">
+        <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:px-5">
+          <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h2 className={`font-semibold ${!d.active?'text-ink-soft':''}`}>{d.name}</h2>{!d.active&&<span className="rounded-full bg-surface-muted px-2 py-1 text-xs text-ink-soft">Archived</span>}</div>
+            <p className="mt-1 text-sm text-ink-soft">{d.programs.filter(p=>!p.archived).length} active {d.programs.filter(p=>!p.archived).length===1?'program':'programs'} · {d.rooms} linked {d.rooms===1?'room':'rooms'}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {d.active?<>
+              <Button variant="outline" className="min-h-10 px-3 text-sm" onClick={()=>{setRename(d.name);setDialog({kind:'rename-department',department:d})}}><PencilSimple size={15}/>Rename</Button>
+              <Button variant="ghost" className="min-h-10 px-3 text-sm text-danger" onClick={()=>setDialog({kind:'archive-department',department:d})}><Archive size={15}/>Archive</Button>
+            </>:<Button variant="outline" className="min-h-10 px-3 text-sm" disabled={manage.isPending} onClick={()=>action({action:'restore_department',department:d.id})}><ArrowCounterClockwise size={15}/>Restore</Button>}
+            <details className="group relative">
+              <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1 rounded-lg px-3 text-sm font-semibold text-primary hover:bg-surface-muted"><span>Programs</span><CaretDown size={15} className="transition-transform group-open:rotate-180"/></summary>
+              <div className="fixed inset-x-3 top-28 z-40 max-h-[70vh] overflow-auto rounded-xl border border-line bg-surface shadow-soft sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[min(42rem,calc(100vw-3rem))]">
+                <ProgramList department={d} departments={active} busy={manage.isPending} onAction={action}/>
+              </div>
+            </details>
+          </div>
+        </div>
+      </Card>)}</div>}
+
+    {dialog?.kind==='rename-department'&&dep&&<Dialog title="Rename department" onClose={()=>setDialog(null)}>
+      <form className="space-y-4" onSubmit={e=>{e.preventDefault();action({action:'rename_department',department:dep.id,name:rename},()=>setDialog(null))}}>
+        <Field label="Department name"><input className={inputCls} autoFocus maxLength={80} value={rename} onChange={e=>setRename(e.target.value)}/></Field>
+        <FormError error={manage.error}/><div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setDialog(null)}>Cancel</Button><Button type="submit" disabled={manage.isPending||!rename.trim()}>Save changes</Button></div>
+      </form>
+    </Dialog>}
+    {dialog?.kind==='archive-department'&&dep&&<Dialog title={`Archive ${dep.name}?`} onClose={()=>setDialog(null)}>
+      <div className="space-y-4 text-sm"><p>Archived departments leave active setup lists. The department and its program history are retained.</p>
+        <div className="rounded-lg bg-surface-muted p-3"><strong>Programs retained</strong><p className="mt-1 text-ink-soft">{dep.programs.length?dep.programs.map(p=>p.name+(p.archived?' (archived)':'')).join(' · '):'None'}</p></div>
+        <div className="rounded-lg bg-surface-muted p-3"><strong>Rooms attached: {dep.rooms}</strong>{dep.room_list.length>0&&<ul className="mt-1 space-y-1 text-ink-soft">{dep.room_list.map(r=><li key={r.id}>{r.code} · {r.name}{!r.active?' (inactive)':''}</li>)}</ul>}</div>
+        <dl className="grid grid-cols-2 gap-2 rounded-lg bg-surface-muted p-3">{blockers.map(([label,n])=><div key={label}><dt className="text-ink-soft">{label} retained</dt><dd className="font-semibold">{n}</dd></div>)}<div><dt className="text-ink-soft">Head assignment</dt><dd className="font-semibold">{dep.leadership_assignments}</dd></div></dl>
+        {mustReassign?<p className="text-danger">Reassign the attached rooms first. Ask the Super Administrator to remove the Head assignment from the user's Edit panel.</p>:<p className="text-ink-soft">Linked accounts, bookings, and schedule imports remain attached and are not deleted.</p>}
+        <FormError error={manage.error}/><div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={()=>setDialog(null)}>Cancel</Button><Button variant="danger" disabled={manage.isPending||mustReassign} onClick={()=>action({action:'archive_department',department:dep.id},()=>setDialog(null))}>Confirm archive</Button></div>
+      </div>
+    </Dialog>}
+  </div>
 }

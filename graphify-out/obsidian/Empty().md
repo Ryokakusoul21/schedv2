@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/dash.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 5"
 location: "L26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_5
 ---
 
 # Empty()
@@ -22,7 +22,7 @@ tags:
 - [[RegistrarDashboard()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports` [EXTRACTED]
 - [[TimetableModal()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[dash.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_5

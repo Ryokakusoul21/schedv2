@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/DepartmentSchedules.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 66"
 location: "L14"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_66
 ---
 
 # addDays()
@@ -16,4 +16,4 @@ tags:
 - [[TimetableModal()]] - `calls` [EXTRACTED]
 - [[mondayOf()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_66

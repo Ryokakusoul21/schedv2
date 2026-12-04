@@ -2,7 +2,7 @@
 source_file: "src/hooks/useSchedule.ts"
 type: "code"
 community: "Community 7"
-location: "L32"
+location: "L35"
 tags:
   - graphify/code
   - graphify/EXTRACTED

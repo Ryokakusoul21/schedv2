@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Departments.tsx"
 type: "code"
-community: "Community 96"
+community: "Community 58"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_96
+  - community/Community_58
 ---
 
 # Departments.tsx
@@ -16,30 +16,26 @@ tags:
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[Card()_1]] - `imports` [EXTRACTED]
-- [[Department]] - `imports` [EXTRACTED]
-- [[Departments]] - `imports_from` [EXTRACTED]
+- [[Departments_1]] - `imports_from` [EXTRACTED]
 - [[Departments()]] - `contains` [EXTRACTED]
+- [[Dialog()]] - `imports` [EXTRACTED]
+- [[Dialog.tsx]] - `imports_from` [EXTRACTED]
+- [[DialogState]] - `contains` [EXTRACTED]
 - [[EmptyState()]] - `imports` [EXTRACTED]
 - [[ErrorState()]] - `imports` [EXTRACTED]
+- [[Field()]] - `imports` [EXTRACTED]
 - [[FormError()]] - `imports` [EXTRACTED]
-- [[Person]] - `contains` [EXTRACTED]
-- [[PersonPicker()]] - `contains` [EXTRACTED]
-- [[ProgramEditor()]] - `contains` [EXTRACTED]
-- [[RANK_1]] - `contains` [EXTRACTED]
-- [[STATUS_LABEL]] - `contains` [EXTRACTED]
+- [[ManagedDepartment]] - `imports` [EXTRACTED]
+- [[ManagedProgram]] - `imports` [EXTRACTED]
+- [[ProgramList()]] - `contains` [EXTRACTED]
 - [[SectionTitle()]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[Status_1]] - `contains` [EXTRACTED]
-- [[clean()]] - `contains` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
-- [[react-router-dom]] - `imports_from` [EXTRACTED]
-- [[statusOf()]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
-- [[useDepartments]] - `imports` [EXTRACTED]
-- [[usePeople()]] - `imports` [EXTRACTED]
+- [[useDepartmentManagement()]] - `imports` [EXTRACTED]
+- [[useManageDepartmentStructure()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
-- [[useWrite()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_96
+#graphify/code #graphify/EXTRACTED #community/Community_58

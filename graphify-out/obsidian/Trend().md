@@ -2,7 +2,7 @@
 source_file: "src/pages/Analytics.tsx"
 type: "code"
 community: "Community 10"
-location: "L47"
+location: "L48"
 tags:
   - graphify/code
   - graphify/EXTRACTED

@@ -207,12 +207,12 @@ await check('role change is audited', async () => {
   const r = (await db.query(`select actor_id, detail from audit_log where action = 'role_changed' order by id desc limit 1`)).rows[0]
   if (r.actor_id !== ids.admin || r.detail.to[0] !== 'faculty') throw new Error(JSON.stringify(r))
 })
-await check('Registrar department head assignment grants Head of Department access', async () => {
+await check('Super Administrator department head assignment grants Head of Department access', async () => {
   await db.query('update departments set head_id=$1 where id=$2', [ids.fac, ed])
   const roles = (await db.query('select roles from profiles where id=$1', [ids.fac])).rows[0].roles
   if (!roles.includes('dept_head')) throw new Error(JSON.stringify(roles))
 })
-await check('Registrar deputy assignment grants Head of Department access', async () => {
+await check('Super Administrator deputy assignment grants Head of Department access', async () => {
   await db.query('update departments set deputy_id=$1 where id=$2', [ids.other, ed])
   const roles = (await db.query('select roles from profiles where id=$1', [ids.other])).rows[0].roles
   if (!roles.includes('dept_head')) throw new Error(JSON.stringify(roles))
@@ -622,9 +622,43 @@ const fnRows = async () => (await db.query(`select p.proname, p.oid::regprocedur
 const USER_FACING = ['assistant_find_rooms','book_suggestion','my_next_booking','regenerate_venue_qr', 'venue_day', 'reserve_venue', 'cancel_venue_booking', 'admin_dashboard', 'book_recurring', 'book_room', 'can_book_now', 'can_review_room', 'cancel_booking', 'cancel_schedule_import', 'check_in',
   'confirm_schedule_import', 'contest_photo', 'create_schedule_import', 'decide_booking', 'faculty_dashboard', 'find_rooms', 'has_role', 'head_dashboard', 'my_next_class', 'join_waitlist',
   'leave_waitlist', 'photo_eligibility', 'publish_floor_plan', 'registrar_dashboard', 'review_photo', 'revoke_provisional', 'revoke_room_qr', 'room_qr_link', 'room_scan', 'room_status_now', 'save_floor_plan_draft',
-  'save_push_subscription', 'set_email_notifications', 'set_avatar', 'set_full_name', 'unread_notifications', 'update_schedule_import',
-  'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_operations_analytics', 'department_schedules', 'department_timetable', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias'].sort()
+  'save_push_subscription', 'set_email_notifications', 'set_avatar', 'set_full_name', 'unread_notifications', 'update_schedule_import', 'department_section_schedules',
+  'admin_users', 'is_booking_approver', 'my_department', 'room_utilization', 'room_busy_blocks', 'room_day', 'analytics', 'account_analytics', 'department_operations_analytics', 'department_schedules', 'term_class_counts', 'save_import_review', 'resolve_import_issue', 'save_import_rule', 'update_import_alias', 'delete_import_alias', 'admin_save_user', 'registrar_apply_copilot_change', 'department_management_overview', 'manage_department_structure'].sort()
 const asRole = async (role, uid, sql) => { await as(uid ?? ''); await db.exec(`set role ${role}`); try { return await db.query(sql) } finally { await db.exec('reset role') } }
+
+// Partial confirm and rooms that are not needed (migration 0048).
+await check('partial confirm: valid rows are reserved, rows with errors become a draft the head can fix later', async () => {
+  await as(ids.head)
+  const j = await imp([row('Algorithms', 3, '10:30', '11:30', sc2), row('', 3, '13:00', '14:00', sc2)])
+  const r = await confirm(j.id)
+  if (r.created < 1 || r.held !== 1 || !r.held_import) throw new Error(JSON.stringify(r))
+  const d = (await db.query(`select status, held_from, jsonb_array_length(parsed) n from schedule_imports where id = $1`, [r.held_import])).rows[0]
+  if (d.status !== 'preview' || d.held_from !== j.id || d.n !== 1) throw new Error(JSON.stringify(d))
+  const b = (await db.query(`select count(*) n from bookings where title = 'Algorithms' and kind = 'class'`)).rows[0].n
+  if (Number(b) !== r.created) throw new Error('bookings ' + b)
+})
+await check('a class marked no room needed passes, books no room and is saved as a timetable entry for its Head and linked Faculty', async () => {
+  await as(ids.head)
+  const j = await imp([{ ...row('Thesis Writing', 2, '09:00', '10:00', null), no_room: true, faculty_id: ids.fac }])
+  const a = j.analysis[0]; if (a.errors.length || a.occurrences !== 2 || a.needs_approval) throw new Error(JSON.stringify(a))
+  const r = await confirm(j.id)
+  if (r.created !== 0 || r.no_room !== 2 || r.held !== 0) throw new Error(JSON.stringify(r))
+  if (Number((await db.query(`select count(*) n from bookings where title = 'Thesis Writing'`)).rows[0].n) !== 0) throw new Error('a booking was made')
+  const head = await asRole('authenticated', ids.head, `select count(*) n from class_sessions where title = 'Thesis Writing'`)
+  const fac = await asRole('authenticated', ids.fac, `select count(*) n from class_sessions where title = 'Thesis Writing'`)
+  const other = await asRole('authenticated', ids.reg, `select count(*) n from class_sessions`)
+  if (Number(head.rows[0].n) !== 2 || Number(fac.rows[0].n) !== 2 || Number(other.rows[0].n) !== 0) throw new Error([head, fac, other].map((x) => x.rows[0].n).join())
+})
+await check('a class without a room and without the no room mark is still an error', async () => {
+  await as(ids.head)
+  const j = await imp([row('Algebra', 2, '11:00', '12:00', null)]); if (!/Choose a room/.test(j.analysis[0].errors.join())) throw new Error(JSON.stringify(j.analysis))
+  await db.query('select cancel_schedule_import($1)', [j.id])
+})
+await check('class timetable entries cannot be written directly by anyone', async () => {
+  let bad = false
+  try { await asRole('authenticated', ids.head, `insert into class_sessions(department_id, title, time_range) select department_id, 'x', tstzrange(now(), now() + interval '1 hour') from profiles where id = '${ids.head}'`) } catch (e) { bad = /row-level security/.test(e.message) }
+  if (!bad) throw new Error('a direct insert was accepted')
+})
 
 await check('avatar path and normalized name change only on the signed-in profile', async () => {
   const path = `${ids.fac}/123.jpg`
@@ -1176,6 +1210,15 @@ await check('account_analytics(): admin only, counts only', async () => {
     let denied = false; try { await asRole('authenticated', uid, `select account_analytics()`) } catch (e) { denied = /forbidden/.test(e.message) }
     if (!denied) throw new Error('non-admin got account analytics')
   }
+})
+
+await check('account_analytics(): departments without a head ignores inactive departments', async () => {
+  const count = async () => (await asRole('authenticated', ids.admin, `select account_analytics() a`)).rows[0].a.departments_without_head
+  const before = await count()
+  const d = (await db.query(`insert into departments(name, active) values ('Closed Analytics Test', false) returning id`)).rows[0].id
+  const after = await count()
+  await db.query(`delete from departments where id=$1`, [d])
+  if (after !== before) throw new Error(`inactive department counted: ${before} -> ${after}`)
 })
 
 await check('department schedules: registrar sees class subjects, rooms and times only; ad-hoc hidden; others refused', async () => {

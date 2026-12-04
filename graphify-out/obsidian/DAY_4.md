@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/import-accuracy.mjs"
+source_file: "supabase/functions/registrar-operations-copilot/index.ts"
 type: "code"
-community: "Community 55"
-location: "L24"
+community: "Community 42"
+location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_55
+  - community/Community_42
 ---
 
-# DAY
+# day
 
 ## Connections
-- [[import-accuracy.mjs]] - `contains` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_55
+#graphify/code #graphify/EXTRACTED #community/Community_42

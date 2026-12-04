@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/credentials.ts"
 type: "code"
 community: "Community 43"
-location: "L80"
+location: "L81"
 tags:
   - graphify/code
   - graphify/EXTRACTED

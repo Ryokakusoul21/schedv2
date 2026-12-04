@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # parseRange()
@@ -14,9 +14,12 @@ tags:
 ## Connections
 - [[Bookings()]] - `calls` [EXTRACTED]
 - [[Bookings.tsx]] - `imports` [EXTRACTED]
+- [[ClassCard()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard()]] - `calls` [EXTRACTED]
 - [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
+- [[Schedule()]] - `calls` [EXTRACTED]
+- [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[VenueReservations()]] - `calls` [EXTRACTED]
 - [[VenueReservations.tsx]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `calls` [EXTRACTED]
@@ -25,5 +28,7 @@ tags:
 - [[safeRange()]] - `calls` [EXTRACTED]
 - [[test-format.mjs]] - `imports` [EXTRACTED]
 - [[upcomingInSeries()]] - `calls` [EXTRACTED]
+- [[useScheduleClasses()]] - `calls` [EXTRACTED]
+- [[useStaffData.ts]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

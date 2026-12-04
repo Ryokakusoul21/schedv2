@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-db.mjs"
+source_file: "scripts/test-import-expected.mjs"
 type: "code"
-community: "Community 9"
-location: "L56"
+community: "Community 93"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_9
+  - community/Community_93
 ---
 
 # check()
 
 ## Connections
-- [[test-db.mjs]] - `contains` [EXTRACTED]
+- [[test-import-expected.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_9
+#graphify/code #graphify/EXTRACTED #community/Community_93

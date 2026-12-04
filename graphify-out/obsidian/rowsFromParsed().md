@@ -2,7 +2,7 @@
 source_file: "supabase/functions/_shared/schedule-ai.ts"
 type: "code"
 community: "Community 6"
-location: "L35"
+location: "L42"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,7 +12,7 @@ tags:
 # rowsFromParsed()
 
 ## Connections
-- [[cleanText()]] - `calls` [EXTRACTED]
+- [[cleanText()_1]] - `calls` [EXTRACTED]
 - [[matchRoom()]] - `calls` [EXTRACTED]
 - [[normalizeTime()]] - `calls` [EXTRACTED]
 - [[parse-scheduleindex.ts]] - `imports` [EXTRACTED]

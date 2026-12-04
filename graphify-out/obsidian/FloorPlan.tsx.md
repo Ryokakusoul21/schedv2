@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 32"
+community: "Community 25"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_32
+  - community/Community_25
 ---
 
 # FloorPlan.tsx
@@ -18,6 +18,8 @@ tags:
 - [[BuildingDetail.tsx]] - `imports_from` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
 - [[CampusFloorPicker()]] - `contains` [EXTRACTED]
+- [[DetectedRoomLabel]] - `imports` [EXTRACTED]
+- [[DetectedRoomSuggestion]] - `imports` [EXTRACTED]
 - [[DirectoryRoom]] - `imports` [EXTRACTED]
 - [[DragState]] - `contains` [EXTRACTED]
 - [[Floor]] - `imports` [EXTRACTED]
@@ -31,16 +33,21 @@ tags:
 - [[bound()]] - `contains` [EXTRACTED]
 - [[boxKind()]] - `contains` [EXTRACTED]
 - [[buildingCampus()]] - `imports` [EXTRACTED]
+- [[callFunction()]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `imports_from` [EXTRACTED]
 - [[campusName()]] - `contains` [EXTRACTED]
 - [[canReserve()]] - `imports` [EXTRACTED]
 - [[containFurniture()]] - `contains` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
+- [[detectRoomsInImage()]] - `imports` [EXTRACTED]
 - [[featureSeed]] - `contains` [EXTRACTED]
+- [[floorPlanDetect.ts]] - `imports_from` [EXTRACTED]
+- [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[furnitureKind()]] - `contains` [EXTRACTED]
 - [[furnitureSizes]] - `contains` [EXTRACTED]
 - [[id()]] - `contains` [EXTRACTED]
 - [[localRoomSide()]] - `contains` [EXTRACTED]
+- [[matchFloorPlanLabels()]] - `imports` [EXTRACTED]
 - [[planBounds()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[roomKind()]] - `contains` [EXTRACTED]
@@ -49,7 +56,11 @@ tags:
 - [[rotatedSide()]] - `contains` [EXTRACTED]
 - [[snap()]] - `contains` [EXTRACTED]
 - [[statusText()]] - `contains` [EXTRACTED]
+- [[supabase]] - `imports` [EXTRACTED]
+- [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
+- [[usePhotos.ts]] - `imports_from` [EXTRACTED]
+- [[useSignedUrl()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_32
+#graphify/code #graphify/EXTRACTED #community/Community_25

@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-expected.mjs"
+source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 93"
-location: "L11"
+community: "Community 95"
+location: "L113"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_93
+  - community/Community_95
 ---
 
 # check()
 
 ## Connections
-- [[test-import-expected.mjs]] - `contains` [EXTRACTED]
+- [[ScheduleImport()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_93
+#graphify/code #graphify/EXTRACTED #community/Community_95

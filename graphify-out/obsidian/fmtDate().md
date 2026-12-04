@@ -1,27 +1,18 @@
 ---
-source_file: "src/lib/format.ts"
+source_file: "src/components/PrintSheet.tsx"
 type: "code"
-community: "Community 27"
-location: "L16"
+community: "Community 18"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_18
 ---
 
 # fmtDate()
 
 ## Connections
-- [[Approvals()_1]] - `calls` [EXTRACTED]
-- [[Approvals.tsx]] - `imports` [EXTRACTED]
-- [[Attention()]] - `calls` [EXTRACTED]
-- [[FacultyDashboard()]] - `calls` [EXTRACTED]
-- [[FacultyDashboard.tsx]] - `imports` [EXTRACTED]
-- [[HeadDashboard()]] - `calls` [EXTRACTED]
-- [[HeadDashboard.tsx]] - `imports` [EXTRACTED]
-- [[PendingApprovals()]] - `calls` [EXTRACTED]
-- [[Stats()]] - `calls` [EXTRACTED]
-- [[fmtRange()]] - `calls` [EXTRACTED]
-- [[format.ts]] - `contains` [EXTRACTED]
+- [[PrintSheet()]] - `calls` [EXTRACTED]
+- [[PrintSheet.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_18

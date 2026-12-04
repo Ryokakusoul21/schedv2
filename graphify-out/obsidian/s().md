@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/_shared/schedule-ai.ts"
+source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 13"
-location: "L63"
+community: "Community 19"
+location: "L73"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_19
 ---
 
 # s()
 
 ## Connections
-- [[sniffScheduleFile()]] - `contains` [EXTRACTED]
+- [[sortBuildings()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_19

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/FloorPlan.tsx"
 type: "code"
-community: "Community 86"
-location: "L40"
+community: "Community 48"
+location: "L44"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_48
 ---
 
 # CampusFloorPicker()
@@ -17,6 +17,6 @@ tags:
 - [[FloorPlan.tsx]] - `contains` [EXTRACTED]
 - [[campusName()]] - `indirect_call` [INFERRED]
 - [[canReserve()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_48

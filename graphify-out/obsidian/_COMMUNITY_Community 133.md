@@ -13,7 +13,7 @@ members: 7
 - [[Hero()]] - code - src/components/Hero.tsx
 - [[Hero.tsx]] - code - src/components/Hero.tsx
 - [[Illustration.tsx]] - code - src/components/Illustration.tsx
-- [[Page()]] - code - src/components/Hero.tsx
+- [[Page()_1]] - code - src/components/Hero.tsx
 - [[todayLong()]] - code - src/lib/format.ts
 
 ## Live Query (requires Dataview plugin)
@@ -24,9 +24,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 2 edges to [[_COMMUNITY_Community 53]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 31]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 58]]
 
 ## Top bridge nodes
 - [[Hero.tsx]] - degree 9, connects to 3 communities

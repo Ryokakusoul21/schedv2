@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/campus.ts"
 type: "code"
-community: "Community 37"
+community: "Community 78"
 location: "L84"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_78
 ---
 
 # filterRooms()
@@ -20,4 +20,4 @@ tags:
 - [[roomStatusLabel()]] - `calls` [EXTRACTED]
 - [[typeLabel()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_78

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Buildings.tsx"
 type: "code"
-community: "Community 18"
+community: "Community 19"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_18
+  - community/Community_19
 ---
 
 # Buildings.tsx
@@ -52,7 +52,7 @@ tags:
 - [[buildingStatusLabel()]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `imports_from` [EXTRACTED]
 - [[campuses]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[downloadText()]] - `imports` [EXTRACTED]
 - [[filterBuildings()]] - `imports` [EXTRACTED]
 - [[fmtHours()]] - `imports` [EXTRACTED]
@@ -80,4 +80,4 @@ tags:
 - [[useWrite()]] - `imports` [EXTRACTED]
 - [[venues.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_18
+#graphify/code #graphify/EXTRACTED #community/Community_19

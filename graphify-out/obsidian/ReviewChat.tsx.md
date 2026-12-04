@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ReviewChat.tsx"
 type: "code"
-community: "Community 31"
+community: "Community 36"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_36
 ---
 
 # ReviewChat.tsx
@@ -27,7 +27,7 @@ tags:
 - [[Question]] - `imports` [EXTRACTED]
 - [[ReviewChat()]] - `contains` [EXTRACTED]
 - [[Room]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[groupQuestion()]] - `imports` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
@@ -45,4 +45,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_31
+#graphify/code #graphify/EXTRACTED #community/Community_36

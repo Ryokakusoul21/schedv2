@@ -1,17 +1,21 @@
 ---
-source_file: "src/components/Hero.tsx"
+source_file: "src/components/SectionSchedulePrint.tsx"
 type: "code"
-community: "Community 133"
-location: "L26"
+community: "Community 131"
+location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_133
+  - community/Community_131
 ---
 
 # Page()
 
 ## Connections
-- [[Hero.tsx]] - `contains` [EXTRACTED]
+- [[SectionSchedulePrint()]] - `calls` [EXTRACTED]
+- [[SectionSchedulePrint.tsx]] - `contains` [EXTRACTED]
+- [[clockLabel()]] - `calls` [EXTRACTED]
+- [[fmtTime()]] - `calls` [EXTRACTED]
+- [[minute()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_133
+#graphify/code #graphify/EXTRACTED #community/Community_131

@@ -1,18 +1,18 @@
 ---
 source_file: "supabase/functions/import-chat/index.ts"
 type: "code"
-community: "Community 13"
+community: "Community 42"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_42
 ---
 
 # import-chat/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[AiUnavailable]] - `imports` [EXTRACTED]
 - [[ImportCommand]] - `imports` [EXTRACTED]
@@ -20,14 +20,14 @@ tags:
 - [[aiConfig()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
 - [[chatSystem()]] - `imports` [EXTRACTED]
-- [[cors_1]] - `contains` [EXTRACTED]
+- [[cors_7]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
-- [[env()_1]] - `contains` [EXTRACTED]
+- [[env()_9]] - `contains` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
 - [[import-chat.ts]] - `imports_from` [EXTRACTED]
 - [[makeClient()]] - `imports` [EXTRACTED]
 - [[readChatBody()]] - `imports` [EXTRACTED]
-- [[reply_3]] - `contains` [EXTRACTED]
+- [[reply_10]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_42

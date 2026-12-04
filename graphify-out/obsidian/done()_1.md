@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/NotificationPanel.tsx"
+source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 60"
-location: "L39"
+community: "Community 20"
+location: "L146"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_20
 ---
 
 # done()
 
 ## Connections
-- [[NotificationPanel()]] - `contains` [EXTRACTED]
+- [[useWrite()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_20

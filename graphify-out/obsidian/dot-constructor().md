@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/_shared/ai.ts"
+source_file: "src/lib/functions.ts"
 type: "code"
-community: "Community 13"
-location: "L14"
+community: "Community 29"
+location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_29
 ---
 
 # .constructor()
 
 ## Connections
-- [[AiUnavailable]] - `method` [EXTRACTED]
+- [[FunctionError]] - `method` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_29

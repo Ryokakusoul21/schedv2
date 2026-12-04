@@ -13,8 +13,8 @@ tags:
 
 ## Connections
 - [[0005_ai_features.sql]] - `contains` [EXTRACTED]
-- [[departments_1]] - `reads_from` [EXTRACTED]
+- [[departments]] - `reads_from` [EXTRACTED]
 - [[profiles]] - `reads_from` [EXTRACTED]
-- [[rooms_5]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_34

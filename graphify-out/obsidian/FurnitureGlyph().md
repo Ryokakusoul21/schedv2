@@ -2,7 +2,7 @@
 source_file: "src/components/FloorPlanScene.tsx"
 type: "code"
 community: "Community 32"
-location: "L177"
+location: "L181"
 tags:
   - graphify/code
   - graphify/EXTRACTED

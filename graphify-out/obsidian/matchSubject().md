@@ -2,7 +2,7 @@
 source_file: "src/lib/importMatch.ts"
 type: "code"
 community: "Community 22"
-location: "L72"
+location: "L76"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -18,6 +18,6 @@ tags:
 - [[importNorm()]] - `calls` [EXTRACTED]
 - [[jaroWinkler()]] - `calls` [EXTRACTED]
 - [[prefixScore()]] - `calls` [EXTRACTED]
-- [[squash()]] - `calls` [EXTRACTED]
+- [[squash()_1]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_22

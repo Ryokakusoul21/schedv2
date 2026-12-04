@@ -1,18 +1,18 @@
 ---
 source_file: "supabase/functions/_shared/schedule.ts"
 type: "code"
-community: "Community 6"
-location: "L105"
+community: "Community 139"
+location: "L115"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_139
 ---
 
 # keys()
 
 ## Connections
 - [[matchRoom()]] - `contains` [EXTRACTED]
-- [[squash()_2]] - `calls` [EXTRACTED]
+- [[squash()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_139

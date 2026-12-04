@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AssistantChat.tsx"
 type: "code"
-community: "Community 44"
+community: "Community 29"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_29
 ---
 
 # AssistantChat.tsx
@@ -20,7 +20,7 @@ tags:
 - [[BookConfirm.tsx]] - `imports_from` [EXTRACTED]
 - [[BookingExtras]] - `imports` [EXTRACTED]
 - [[Button()]] - `imports` [EXTRACTED]
-- [[EXAMPLES_1]] - `contains` [EXTRACTED]
+- [[EXAMPLES]] - `contains` [EXTRACTED]
 - [[FindResult]] - `imports` [EXTRACTED]
 - [[Focus]] - `imports` [EXTRACTED]
 - [[FoundRoom]] - `imports` [EXTRACTED]
@@ -35,7 +35,7 @@ tags:
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[Turn]] - `imports` [EXTRACTED]
 - [[askAssistant()]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[format.ts]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useFindRooms()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_29

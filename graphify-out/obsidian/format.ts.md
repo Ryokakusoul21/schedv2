@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/format.ts"
 type: "code"
-community: "Community 45"
+community: "Community 33"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_33
 ---
 
 # format.ts
@@ -25,12 +25,14 @@ tags:
 - [[RoomResults.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomScan.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `imports_from` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports_from` [EXTRACTED]
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
+- [[SectionSchedulePrint.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueBooking.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueDetail.tsx]] - `imports_from` [EXTRACTED]
 - [[VenueReservations.tsx]] - `imports_from` [EXTRACTED]
-- [[fmtDate()]] - `contains` [EXTRACTED]
+- [[fmtDate()_1]] - `contains` [EXTRACTED]
 - [[fmtDay()]] - `contains` [EXTRACTED]
 - [[fmtRange()]] - `contains` [EXTRACTED]
 - [[fmtTime()]] - `contains` [EXTRACTED]
@@ -41,5 +43,6 @@ tags:
 - [[roomDay.ts]] - `imports_from` [EXTRACTED]
 - [[test-format.mjs]] - `imports_from` [EXTRACTED]
 - [[todayLong()]] - `contains` [EXTRACTED]
+- [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_33

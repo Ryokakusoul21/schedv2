@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/functions.ts"
 type: "code"
-community: "Community 44"
+community: "Community 29"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_29
 ---
 
 # functions.ts
@@ -15,8 +15,10 @@ tags:
 - [[Analytics.tsx]] - `imports_from` [EXTRACTED]
 - [[AssistantChat.tsx]] - `imports_from` [EXTRACTED]
 - [[ChangePassword.tsx]] - `imports_from` [EXTRACTED]
+- [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
 - [[FunctionError]] - `contains` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[RoomPhoto.tsx]] - `imports_from` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[callFunction()]] - `contains` [EXTRACTED]
@@ -27,4 +29,4 @@ tags:
 - [[useSchedule.ts]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_29

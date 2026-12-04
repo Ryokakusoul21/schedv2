@@ -1,20 +1,24 @@
 ---
 type: community
-members: 7
+members: 11
 ---
 
 # Community 92
 
-**Members:** 7 nodes
+**Members:** 11 nodes
 
 ## Members
-- [[@supabasesupabase-js_7]] - concept - package.json
-- [[account-email-webhookindex.ts]] - code - supabase/functions/account-email-webhook/index.ts
-- [[decode64()]] - code - supabase/functions/account-email-webhook/index.ts
-- [[env()_9]] - code - supabase/functions/account-email-webhook/index.ts
-- [[env()_10]] - code - supabase/functions/purge-photos/index.ts
-- [[purge-photosindex.ts]] - code - supabase/functions/purge-photos/index.ts
-- [[verified()]] - code - supabase/functions/account-email-webhook/index.ts
+- [[B()_1]] - code - scripts/test-ui.mjs
+- [[D_2]] - code - scripts/test-ui.mjs
+- [[F()]] - code - scripts/test-ui.mjs
+- [[R()]] - code - scripts/test-ui.mjs
+- [[buildings_4]] - code - scripts/test-ui.mjs
+- [[ctx_6]] - code - scripts/test-ui.mjs
+- [[floors_4]] - code - scripts/test-ui.mjs
+- [[rooms_15]] - code - scripts/test-ui.mjs
+- [[table()_1]] - code - scripts/test-ui.mjs
+- [[test()_4]] - code - scripts/test-ui.mjs
+- [[test-ui.mjs]] - code - scripts/test-ui.mjs
 
 ## Live Query (requires Dataview plugin)
 
@@ -24,14 +28,9 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 17]]
-- 4 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 13]]
-- 1 edge to [[_COMMUNITY_Community 14]]
-- 1 edge to [[_COMMUNITY_Community 49]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 78]]
-- 1 edge to [[_COMMUNITY_Community 91]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[@supabasesupabase-js_7]] - degree 19, connects to 8 communities
+- [[test-ui.mjs]] - degree 13, connects to 3 communities

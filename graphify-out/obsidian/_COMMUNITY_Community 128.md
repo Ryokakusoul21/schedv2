@@ -1,21 +1,27 @@
 ---
 type: community
-members: 8
+members: 14
 ---
 
 # Community 128
 
-**Members:** 8 nodes
+**Members:** 14 nodes
 
 ## Members
-- [[AssistantChat()]] - code - src/components/AssistantChat.tsx
-- [[extrasFor()]] - code - src/components/AssistantChat.tsx
-- [[manilaTime()]] - code - src/lib/format.ts
-- [[retime()]] - code - src/components/AssistantChat.tsx
-- [[say()]] - code - src/components/AssistantChat.tsx
-- [[search()]] - code - src/components/AssistantChat.tsx
-- [[send()]] - code - src/components/AssistantChat.tsx
-- [[toWindow()]] - code - src/components/AssistantChat.tsx
+- [[Availability]] - code - src/components/RoomDirectory.tsx
+- [[AvailabilityLabel()]] - code - src/components/RoomDirectory.tsx
+- [[Busy]] - code - src/lib/roomDay.ts
+- [[DirectoryRoom]] - code - src/components/RoomDirectory.tsx
+- [[DirectoryRoomDetails()]] - code - src/components/RoomDirectory.tsx
+- [[Floor]] - code - src/hooks/useStaffData.ts
+- [[Reservation()]] - code - src/components/RoomDirectory.tsx
+- [[RoomDirectory.tsx]] - code - src/components/RoomDirectory.tsx
+- [[TimelineScope]] - code - src/components/RoomTimeline.tsx
+- [[floorName()]] - code - src/components/RoomDirectory.tsx
+- [[isRoomFree()]] - code - src/lib/roomDay.ts
+- [[overlaps()]] - code - src/lib/roomDay.ts
+- [[roomAvailability()]] - code - src/components/RoomDirectory.tsx
+- [[statusLabel]] - code - src/components/RoomDirectory.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -25,20 +31,24 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 5 edges to [[_COMMUNITY_Community 31]]
-- 5 edges to [[_COMMUNITY_Community 86]]
-- 4 edges to [[_COMMUNITY_Community 44]]
-- 4 edges to [[_COMMUNITY_Community 2]]
-- 3 edges to [[_COMMUNITY_Community 83]]
-- 2 edges to [[_COMMUNITY_Community 45]]
-- 2 edges to [[_COMMUNITY_Community 60]]
-- 2 edges to [[_COMMUNITY_Community 58]]
-- 1 edge to [[_COMMUNITY_Community 10]]
-- 1 edge to [[_COMMUNITY_Community 53]]
-- 1 edge to [[_COMMUNITY_Community 89]]
+- 20 edges to [[_COMMUNITY_Community 2]]
+- 10 edges to [[_COMMUNITY_Community 48]]
+- 4 edges to [[_COMMUNITY_Community 58]]
+- 3 edges to [[_COMMUNITY_Community 32]]
+- 3 edges to [[_COMMUNITY_Community 78]]
+- 3 edges to [[_COMMUNITY_Community 25]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 59]]
+- 2 edges to [[_COMMUNITY_Community 5]]
+- 2 edges to [[_COMMUNITY_Community 76]]
+- 1 edge to [[_COMMUNITY_Community 19]]
+- 1 edge to [[_COMMUNITY_Community 4]]
+- 1 edge to [[_COMMUNITY_Community 138]]
 
 ## Top bridge nodes
-- [[AssistantChat()]] - degree 19, connects to 9 communities
-- [[manilaTime()]] - degree 15, connects to 7 communities
-- [[search()]] - degree 5, connects to 1 community
-- [[toWindow()]] - degree 2, connects to 1 community
+- [[RoomDirectory.tsx]] - degree 33, connects to 11 communities
+- [[Floor]] - degree 8, connects to 6 communities
+- [[DirectoryRoom]] - degree 9, connects to 5 communities
+- [[DirectoryRoomDetails()]] - degree 12, connects to 3 communities
+- [[Busy]] - degree 8, connects to 3 communities

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/VenueDetail.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 58"
 location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_58
 ---
 
 # VenueDetail()
@@ -24,4 +24,4 @@ tags:
 - [[useVenues()]] - `calls` [EXTRACTED]
 - [[useView()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_58

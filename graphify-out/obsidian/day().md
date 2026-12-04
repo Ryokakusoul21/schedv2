@@ -1,19 +1,19 @@
 ---
-source_file: "src/components/SavedAnswers.tsx"
+source_file: "src/lib/importLearning.ts"
 type: "code"
-community: "Community 25"
-location: "L10"
+community: "Community 11"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_25
+  - community/Community_11
 ---
 
 # day()
 
 ## Connections
-- [[SavedAnswers.tsx]] - `contains` [EXTRACTED]
-- [[aliasRow()]] - `calls` [EXTRACTED]
-- [[ruleRow()]] - `calls` [EXTRACTED]
+- [[autoAnswers()]] - `calls` [EXTRACTED]
+- [[importLearning.ts]] - `contains` [EXTRACTED]
+- [[learnedNotes()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_25
+#graphify/code #graphify/EXTRACTED #community/Community_11

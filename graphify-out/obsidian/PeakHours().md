@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 38"
 location: "L38"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_38
 ---
 
 # PeakHours()
@@ -14,8 +14,8 @@ tags:
 ## Connections
 - [[RegistrarDashboard()]] - `calls` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[hourLabel()_1]] - `calls` [EXTRACTED]
 - [[hourLong()]] - `indirect_call` [INFERRED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_38

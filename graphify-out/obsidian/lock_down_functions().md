@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/apply-0006-0008.sql"
 type: "code"
-community: "Community 104"
+community: "Community 15"
 location: "L32"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_104
+  - community/Community_15
 ---
 
 # lock_down_functions()
@@ -17,4 +17,4 @@ tags:
 - [[pg_proc]] - `reads_from` [EXTRACTED]
 - [[pg_roles]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_104
+#graphify/code #graphify/EXTRACTED #community/Community_15

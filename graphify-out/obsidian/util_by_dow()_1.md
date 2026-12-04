@@ -1,18 +1,20 @@
 ---
-source_file: "supabase/migrations/0003_dashboards_admin.sql"
+source_file: "supabase/migrations/0009_campus_structure.sql"
 type: "code"
-community: "Community 8"
-location: "L47"
+community: "Community 64"
+location: "L239"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_64
 ---
 
 # util_by_dow()
 
 ## Connections
-- [[0003_dashboards_admin.sql]] - `contains` [EXTRACTED]
+- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `reads_from` [EXTRACTED]
+- [[buildings_2]] - `reads_from` [EXTRACTED]
+- [[rooms_9]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_64

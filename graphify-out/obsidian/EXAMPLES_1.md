@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/AssistantChat.tsx"
+source_file: "scripts/data/nlp-blind-time-eval-v1.mjs"
 type: "code"
-community: "Community 44"
-location: "L16"
+community: "Community 41"
+location: "L3"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_41
 ---
 
-# EXAMPLES
+# examples
 
 ## Connections
-- [[AssistantChat.tsx]] - `contains` [EXTRACTED]
+- [[nlp-blind-time-eval-v1.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_41

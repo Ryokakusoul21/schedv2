@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 60"
+community: "Community 13"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # theme.ts
@@ -17,12 +17,12 @@ tags:
 - [[PALETTES]] - `contains` [EXTRACTED]
 - [[Palette]] - `contains` [EXTRACTED]
 - [[ThemePref]] - `contains` [EXTRACTED]
-- [[apply()_1]] - `contains` [EXTRACTED]
+- [[apply()]] - `contains` [EXTRACTED]
 - [[media()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
-- [[read()_1]] - `contains` [EXTRACTED]
+- [[read()]] - `contains` [EXTRACTED]
 - [[readPalette()]] - `contains` [EXTRACTED]
 - [[usePalette()]] - `contains` [EXTRACTED]
 - [[useTheme()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

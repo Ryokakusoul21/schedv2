@@ -12,16 +12,16 @@ tags:
 # change-password/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[bearerOf()]] - `imports` [EXTRACTED]
-- [[cors_5]] - `contains` [EXTRACTED]
+- [[cors_2]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[credentials.ts]] - `imports_from` [EXTRACTED]
-- [[env()_5]] - `contains` [EXTRACTED]
+- [[env()_3]] - `contains` [EXTRACTED]
 - [[guard.ts]] - `imports_from` [EXTRACTED]
 - [[handleChangePassword()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
-- [[reply_7]] - `contains` [EXTRACTED]
+- [[reply_5]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

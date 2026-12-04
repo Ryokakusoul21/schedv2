@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/schedule.ts"
 type: "code"
-community: "Community 6"
+community: "Community 90"
 location: "L4"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_6
+  - community/Community_90
 ---
 
 # RoomRef
@@ -16,4 +16,4 @@ tags:
 - [[schedule-ai.ts]] - `imports` [EXTRACTED]
 - [[schedule.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_6
+#graphify/code #graphify/EXTRACTED #community/Community_90

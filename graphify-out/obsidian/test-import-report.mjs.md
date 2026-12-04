@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-report.mjs"
 type: "code"
-community: "Community 72"
+community: "Community 18"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_18
 ---
 
 # test-import-report.mjs
@@ -16,26 +16,26 @@ tags:
 - [[before50]] - `contains` [EXTRACTED]
 - [[buildImport()]] - `imports` [EXTRACTED]
 - [[buildReport()]] - `imports` [EXTRACTED]
-- [[check()_11]] - `contains` [EXTRACTED]
+- [[check()_6]] - `contains` [EXTRACTED]
 - [[checkImport()]] - `imports` [EXTRACTED]
 - [[collectPage()]] - `imports` [EXTRACTED]
 - [[diffImport()]] - `imports` [EXTRACTED]
 - [[diffs]] - `contains` [EXTRACTED]
-- [[eq()_7]] - `contains` [EXTRACTED]
+- [[eq()_4]] - `contains` [EXTRACTED]
 - [[importCheck.ts]] - `imports_from` [EXTRACTED]
 - [[importDiff.ts]] - `imports_from` [EXTRACTED]
 - [[importMatch.ts]] - `imports_from` [EXTRACTED]
 - [[importReport.ts]] - `imports_from` [EXTRACTED]
-- [[issues_1]] - `contains` [EXTRACTED]
-- [[m_3]] - `contains` [EXTRACTED]
-- [[pages_4]] - `contains` [EXTRACTED]
+- [[issues]] - `contains` [EXTRACTED]
+- [[m_2]] - `contains` [EXTRACTED]
+- [[pages_3]] - `contains` [EXTRACTED]
 - [[pdfGrid.ts]] - `imports_from` [EXTRACTED]
 - [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[readPage()]] - `imports` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms_12]] - `contains` [EXTRACTED]
+- [[rooms_3]] - `contains` [EXTRACTED]
 - [[rooms50]] - `contains` [EXTRACTED]
-- [[rows_4]] - `contains` [EXTRACTED]
-- [[task_4]] - `contains` [EXTRACTED]
+- [[rows_3]] - `contains` [EXTRACTED]
+- [[task_3]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_18

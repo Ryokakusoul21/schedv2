@@ -1,19 +1,19 @@
 ---
-source_file: "supabase/functions/_shared/nlp.ts"
+source_file: "src/components/RoomToday.tsx"
 type: "code"
-community: "Community 23"
-location: "L89"
+community: "Community 2"
+location: "L30"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_23
+  - community/Community_2
 ---
 
 # iso()
 
 ## Connections
-- [[buildQuery()]] - `calls` [EXTRACTED]
-- [[nlp.ts]] - `contains` [EXTRACTED]
-- [[resolveDate()]] - `calls` [EXTRACTED]
+- [[RoomToday.tsx]] - `contains` [EXTRACTED]
+- [[TimeAdjust()]] - `calls` [EXTRACTED]
+- [[toHhmm()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_23
+#graphify/code #graphify/EXTRACTED #community/Community_2

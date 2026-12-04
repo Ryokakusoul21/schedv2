@@ -14,10 +14,10 @@ tags:
 ## Connections
 - [[errors_4]] - `contains` [EXTRACTED]
 - [[first_1]] - `contains` [EXTRACTED]
-- [[ok()_2]] - `contains` [EXTRACTED]
+- [[ok()_3]] - `contains` [EXTRACTED]
 - [[pdfjs-dist]] - `imports_from` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
-- [[rooms_15]] - `contains` [EXTRACTED]
+- [[rooms_12]] - `contains` [EXTRACTED]
 - [[sizes]] - `contains` [EXTRACTED]
 - [[task_5]] - `contains` [EXTRACTED]
 

@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/RegistrarDashboard.tsx"
 type: "code"
-community: "Community 42"
+community: "Community 38"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_42
+  - community/Community_38
 ---
 
 # RegistrarDashboard.tsx
@@ -30,12 +30,12 @@ tags:
 - [[RegistrarDashboard()]] - `contains` [EXTRACTED]
 - [[Room]] - `imports` [EXTRACTED]
 - [[Skeleton()]] - `imports` [EXTRACTED]
-- [[Stat()_1]] - `contains` [EXTRACTED]
+- [[Stat()]] - `contains` [EXTRACTED]
 - [[Tone]] - `imports` [EXTRACTED]
 - [[activityTotal()]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[dash.tsx]] - `imports_from` [EXTRACTED]
-- [[errMsg()_1]] - `contains` [EXTRACTED]
+- [[errMsg()]] - `contains` [EXTRACTED]
 - [[facilityIssues()]] - `imports` [EXTRACTED]
 - [[hourLabel()_1]] - `contains` [EXTRACTED]
 - [[hourLong()]] - `contains` [EXTRACTED]
@@ -47,7 +47,7 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useBuildings]] - `imports` [EXTRACTED]
 - [[useData.ts]] - `imports_from` [EXTRACTED]
-- [[useDepartments]] - `imports` [EXTRACTED]
+- [[useDepartments()]] - `imports` [EXTRACTED]
 - [[useRegistrarDash()]] - `imports` [EXTRACTED]
 - [[useRoomList]] - `imports` [EXTRACTED]
 - [[useRoomUtilization()]] - `imports` [EXTRACTED]
@@ -55,4 +55,4 @@ tags:
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[validPercent()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_42
+#graphify/code #graphify/EXTRACTED #community/Community_38

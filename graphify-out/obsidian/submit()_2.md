@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/ForgotForm.tsx"
+source_file: "src/pages/Account.tsx"
 type: "code"
-community: "Community 49"
-location: "L11"
+community: "Community 13"
+location: "L68"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_13
 ---
 
 # submit()
 
 ## Connections
-- [[ForgotForm()]] - `contains` [EXTRACTED]
+- [[NameRow()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_13

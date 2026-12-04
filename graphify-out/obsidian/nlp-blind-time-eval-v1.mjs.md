@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[cases_2]] - `contains` [EXTRACTED]
-- [[examples]] - `contains` [EXTRACTED]
+- [[examples_1]] - `contains` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports_from` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_41

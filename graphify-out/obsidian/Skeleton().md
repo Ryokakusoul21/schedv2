@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ui.tsx"
 type: "code"
-community: "Community 53"
+community: "Community 60"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_53
+  - community/Community_60
 ---
 
 # Skeleton()
@@ -45,6 +45,7 @@ tags:
 - [[Hero()]] - `calls` [EXTRACTED]
 - [[Hero.tsx]] - `imports` [EXTRACTED]
 - [[Loading()]] - `calls` [EXTRACTED]
+- [[NextClassCard()]] - `calls` [EXTRACTED]
 - [[NotificationPanel()]] - `calls` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports` [EXTRACTED]
 - [[Notifications()]] - `calls` [EXTRACTED]
@@ -65,6 +66,8 @@ tags:
 - [[RoomTimeline()]] - `calls` [EXTRACTED]
 - [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
 - [[RoomTimelineViews.tsx]] - `imports` [EXTRACTED]
+- [[RoomToday()]] - `calls` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports` [EXTRACTED]
 - [[Schedule()]] - `calls` [EXTRACTED]
 - [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[Stats()]] - `calls` [EXTRACTED]
@@ -81,7 +84,7 @@ tags:
 - [[VenueScan()]] - `calls` [EXTRACTED]
 - [[VenueScan.tsx]] - `imports` [EXTRACTED]
 - [[WeekGrid()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[ui.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_53
+#graphify/code #graphify/EXTRACTED #community/Community_60

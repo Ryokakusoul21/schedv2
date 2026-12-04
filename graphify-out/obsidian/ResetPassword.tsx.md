@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/ResetPassword.tsx"
 type: "code"
-community: "Community 49"
+community: "Community 127"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_127
 ---
 
 # ResetPassword.tsx
@@ -23,11 +23,11 @@ tags:
 - [[authButton]] - `imports` [EXTRACTED]
 - [[authField]] - `imports` [EXTRACTED]
 - [[password.ts]] - `imports_from` [EXTRACTED]
-- [[post()_5]] - `contains` [EXTRACTED]
+- [[post()]] - `contains` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
 - [[validateNewPassword()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_127

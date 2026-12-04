@@ -1,12 +1,12 @@
 ---
-source_file: "supabase/functions/parse-schedule/deno.json"
+source_file: "supabase/functions/registrar-operations-copilot/deno.json"
 type: "code"
-community: "Community 98"
-location: "L3"
+community: "Community 89"
+location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_98
+  - community/Community_89
 ---
 
 # @supabase/supabase-js
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[imports_8]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_98
+#graphify/code #graphify/EXTRACTED #community/Community_89

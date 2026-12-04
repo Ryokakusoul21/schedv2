@@ -1,11 +1,11 @@
 ---
 type: community
-members: 32
+members: 31
 ---
 
 # Community 20
 
-**Members:** 32 nodes
+**Members:** 31 nodes
 
 ## Members
 - [[2026-11-22 · Academic calendar redesign with automatic terms]] - document - docs/DECISIONS.md
@@ -24,7 +24,7 @@ members: 32
 - [[cal]] - code - scripts/test-academic.mjs
 - [[currentYear()]] - code - src/lib/academic.ts
 - [[daysBetween()]] - code - src/lib/academic.ts
-- [[done()]] - code - src/hooks/useStaffData.ts
+- [[done()_1]] - code - src/hooks/useStaffData.ts
 - [[edit()]] - code - src/pages/Calendar.tsx
 - [[fmt()]] - code - src/pages/Calendar.tsx
 - [[levelLabel()]] - code - src/pages/Calendar.tsx
@@ -34,7 +34,6 @@ members: 32
 - [[test()]] - code - scripts/test-academic.mjs
 - [[test-academic.mjs]] - code - scripts/test-academic.mjs
 - [[todayKey()_1]] - code - src/pages/Calendar.tsx
-- [[useCalendar]] - code - src/hooks/useStaffData.ts
 - [[useTermClassCounts()]] - code - src/hooks/useStaffData.ts
 - [[useWrite()]] - code - src/hooks/useStaffData.ts
 - [[yearLabel()]] - code - src/lib/academic.ts
@@ -49,22 +48,22 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 38]]
-- 6 edges to [[_COMMUNITY_Community 83]]
-- 5 edges to [[_COMMUNITY_Community 18]]
-- 5 edges to [[_COMMUNITY_Community 90]]
-- 5 edges to [[_COMMUNITY_Community 27]]
-- 5 edges to [[_COMMUNITY_Community 31]]
-- 4 edges to [[_COMMUNITY_Community 7]]
-- 2 edges to [[_COMMUNITY_Community 96]]
-- 2 edges to [[_COMMUNITY_Community 53]]
+- 8 edges to [[_COMMUNITY_Community 58]]
+- 5 edges to [[_COMMUNITY_Community 19]]
+- 5 edges to [[_COMMUNITY_Community 5]]
+- 5 edges to [[_COMMUNITY_Community 60]]
+- 4 edges to [[_COMMUNITY_Community 59]]
+- 3 edges to [[_COMMUNITY_Community 78]]
+- 3 edges to [[_COMMUNITY_Community 76]]
+- 2 edges to [[_COMMUNITY_Community 95]]
 - 2 edges to [[_COMMUNITY_Community 21]]
+- 2 edges to [[_COMMUNITY_Community 56]]
 - 1 edge to [[_COMMUNITY_Community 0]]
 - 1 edge to [[_COMMUNITY_Community 67]]
 
 ## Top bridge nodes
-- [[Calendar.tsx]] - degree 38, connects to 8 communities
-- [[Calendar()]] - degree 20, connects to 5 communities
-- [[useWrite()]] - degree 10, connects to 3 communities
-- [[EntryDialog()]] - degree 9, connects to 2 communities
-- [[useCalendar]] - degree 5, connects to 2 communities
+- [[Calendar.tsx]] - degree 38, connects to 9 communities
+- [[Calendar()]] - degree 20, connects to 6 communities
+- [[EntryDialog()]] - degree 9, connects to 4 communities
+- [[useWrite()]] - degree 8, connects to 2 communities
+- [[academic.ts]] - degree 13, connects to 1 community

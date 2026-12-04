@@ -3,9 +3,10 @@ import { callFunction } from '../lib/functions'
 import { useMemo, useState, type ReactNode } from 'react'
 import { ArrowClockwise, ChartBar, Sparkle } from '@phosphor-icons/react'
 import { useView } from '../lib/view'
-import { useAccountAnalytics, useAnalytics, useCalendar, useDepartmentOperationsAnalytics, useDepartments, type Analytics as Data, type AnalyticsScope, type DepartmentOperationsAnalytics } from '../hooks/useStaffData'
+import { useAccountAnalytics, useAnalytics, useBuildings, useCalendar, useDepartmentOperationsAnalytics, useDepartments, type Analytics as Data, type AnalyticsScope, type DepartmentOperationsAnalytics } from '../hooks/useStaffData'
 import { Skeleton, cx } from '../components/ui'
 import { Empty, InlineError, Panel } from '../components/dash'
+import { useRegistrarCopilotContext } from '../components/RegistrarOperationsCopilot'
 
 /** Analytics per role (migration 0010); the server enforces scope, the page only chooses what to show. */
 
@@ -81,11 +82,15 @@ function Heatmap({ grid }: { grid: number[][] }) {
 
 function Overview({ d }: { d: Data }) {
   const noShowBase = d.no_show.released + d.no_show.checked_in
+  const noShowRate = d.bookings > 0 && noShowBase > 0 ? `${pct(d.no_show.released, noShowBase)}%` : '—'
+  const noShowDetail = d.bookings === 0
+    ? (noShowBase ? `${d.no_show.released} no-show release${d.no_show.released === 1 ? '' : 's'}; rate unavailable` : 'No bookings to measure')
+    : noShowBase ? `${d.no_show.released} of ${noShowBase} outcomes` : 'No completed outcomes'
   return <section className="an-kpis" aria-label="Summary">
     <Kpi label="Utilization Rate" value={d.utilization_pct == null ? '—' : `${d.utilization_pct}%`} sub={`${d.rooms} room${d.rooms === 1 ? '' : 's'}`} />
     <Kpi label="Bookings" value={d.bookings.toLocaleString()} sub={`${d.booked_hours} hours`} />
     <Kpi label="Approval requests" value={d.approvals.requests} sub={d.approvals.median_hours == null ? undefined : `Median ${d.approvals.median_hours} hours to decide`} />
-    <Kpi label="No-show rate" value={noShowBase ? `${pct(d.no_show.released, noShowBase)}%` : '—'} sub={d.no_show.walk_ins ? `${d.no_show.walk_ins} walk-ins` : undefined} />
+    <Kpi label="No-show rate" value={noShowRate} sub={noShowDetail} />
   </section>
 }
 
@@ -106,13 +111,42 @@ function Mix({ d }: { d: Data }) {
   </div>
 }
 
+function UsageTable({ rows, empty }: { rows: { name: string; detail?: string; rooms: number; booked_hours: number; available_hours: number; pct: number | null }[]; empty: string }) {
+  return rows.length ? <><div className="dh-table-wrap"><table className="dh-table"><thead><tr>
+    <th scope="col">Room group</th><th scope="col" className="text-right">Rooms</th><th scope="col" className="text-right">Booked hours</th><th scope="col" className="text-right">Available hours</th><th scope="col" className="text-right">Utilization</th>
+  </tr></thead><tbody>{rows.map((r) => <tr key={r.name}>
+    <th scope="row">{r.name}{r.detail && <small className="block font-normal text-ink-soft">{r.detail}</small>}</th>
+    <td className="text-right">{r.rooms}</td><td className="text-right">{r.booked_hours}</td><td className="text-right">{r.available_hours}</td><td className="text-right">{r.pct == null ? '—' : `${r.pct}%`}</td>
+  </tr>)}</tbody></table></div><p className="dh-note px-4 pb-3">Hours are based on elapsed dates and configured building open hours.</p></> : <p className="dh-note p-4">{empty}</p>
+}
+
+function RoomRankingTable({ rows, empty }: { rows: Data['by_room']; empty: string }) {
+  return rows.length ? <><div className="dh-table-wrap"><table className="dh-table"><thead><tr>
+    <th scope="col">Room</th><th scope="col">Building</th><th scope="col" className="text-right">Bookings</th><th scope="col" className="text-right">Booked hours</th><th scope="col" className="text-right">Available hours</th><th scope="col" className="text-right">Utilization</th>
+  </tr></thead><tbody>{rows.map((r) => <tr key={r.code}>
+    <th scope="row">{r.code} · {r.name}</th><td>{r.building}</td><td className="text-right">{r.bookings}</td><td className="text-right">{r.booked_hours}</td><td className="text-right">{r.available_hours}</td><td className="text-right">{r.pct == null ? '—' : `${r.pct}%`}</td>
+  </tr>)}</tbody></table></div><p className="dh-note px-4 pb-3">Hours are based on elapsed dates and configured building open hours.</p></> : <p className="dh-note p-4">{empty}</p>
+}
+
 function Rooms({ d, campus }: { d: Data; campus: boolean }) {
+  if (campus) {
+    const mostUsed = d.bookings > 0 ? d.by_room.slice(0, 5) : []
+    const leastUsed = d.bookings > 0 ? [...d.by_room].filter(r => r.pct != null).sort((a, b) => (a.pct! - b.pct!) || a.code.localeCompare(b.code)).slice(0, 5) : []
+    return <>
+      <div className="an-grid an-grid--2">
+        <Panel id="an-bld" title="Utilization by building"><UsageTable rows={d.by_building.map((r) => ({ name: r.name, rooms: r.rooms, booked_hours: r.booked_hours, available_hours: r.available_hours, pct: r.pct }))} empty="No active rooms match these filters." /></Panel>
+        <Panel id="an-dept-util" title="Utilization by department"><UsageTable rows={d.utilization_by_department.map((r) => ({ name: r.department, rooms: r.rooms, booked_hours: r.booked_hours, available_hours: r.available_hours, pct: r.pct }))} empty="No active rooms match these filters." /></Panel>
+      </div>
+      <div className="an-grid an-grid--2">
+        <Panel id="an-room" title="Most-used rooms"><RoomRankingTable rows={mostUsed} empty={d.rooms ? 'No completed bookings for this selection.' : 'No active rooms match these filters.'} /></Panel>
+        <Panel id="an-least" title="Least-used rooms"><RoomRankingTable rows={leastUsed} empty={d.rooms ? 'No completed bookings for this selection.' : 'No active rooms match these filters.'} /></Panel>
+      </div>
+    </>
+  }
   const rooms = d.by_room.map(r => ({ label: r.code, sub: campus ? r.building : r.name, value: r.pct }))
   const least = [...d.by_room].filter(r => r.pct != null).sort((a, b) => (a.pct! - b.pct!) || a.code.localeCompare(b.code)).slice(0, 5).map(r => ({ label: r.code, sub: campus ? r.building : r.name, value: r.pct }))
-  return <div className={cx('an-grid', campus ? 'an-grid--3' : 'an-grid--2')}>
-    {campus && <Panel id="an-bld" title="Utilization Rate by building"><Bars rows={d.by_building.map(b => ({ label: b.name, sub: `${b.rooms} rooms`, value: b.pct }))} max={100} /></Panel>}
+  return <div className="an-grid an-grid--2">
     <Panel id="an-room" title="Most-used rooms"><Bars rows={rooms.slice(0, 5)} max={100} /></Panel>
-    {!campus && <Panel id="an-room-util" title="Utilization Rate by room"><Bars rows={rooms} max={100} /></Panel>}
     <Panel id="an-least" title="Least-used rooms"><Bars rows={least} max={100} /></Panel>
   </div>
 }
@@ -140,9 +174,9 @@ function Approvals({ d, campus }: { d: Data; campus: boolean }) {
         <div><dt>Escalated to deputy</dt><dd>{a.escalated}</dd></div><div><dt>Median time to decide</dt><dd>{a.median_hours == null ? '—' : `${a.median_hours} hours`}</dd></div>
       </dl>
     </Panel>
-    {campus ? <Panel id="an-appr-dept" title="Approval turnaround by department" flush>{d.approvals_by_department?.length
-      ? <div className="dh-table-wrap"><table className="dh-table"><thead><tr><th scope="col">Department</th><th scope="col" className="text-right">Requests</th><th scope="col" className="text-right">Overdue</th><th scope="col" className="text-right">Median</th></tr></thead>
-        <tbody>{d.approvals_by_department.map(x => <tr key={x.department}><th scope="row">{x.department}</th><td className="text-right">{x.requests}</td><td className={cx('text-right', x.overdue > 0 && 'an-danger')}>{x.overdue}</td><td className="text-right">{x.median_hours == null ? '—' : `${x.median_hours} hours`}</td></tr>)}</tbody></table></div>
+    {campus ? <Panel id="an-appr-dept" title="Approval outcomes by department" flush>{d.approvals_by_department?.length
+      ? <div className="dh-table-wrap"><table className="dh-table"><thead><tr><th scope="col">Department</th><th scope="col" className="text-right">Requests</th><th scope="col" className="text-right">Pending</th><th scope="col" className="text-right">Approved</th><th scope="col" className="text-right">Declined</th><th scope="col" className="text-right">Overdue</th><th scope="col" className="text-right">Median time</th></tr></thead>
+        <tbody>{d.approvals_by_department.map(x => <tr key={x.department}><th scope="row">{x.department}</th><td className="text-right">{x.requests}</td><td className="text-right">{x.pending}</td><td className="text-right">{x.approved}</td><td className="text-right">{x.declined}</td><td className={cx('text-right', x.overdue > 0 && 'an-danger')}>{x.overdue}</td><td className="text-right">{x.median_hours == null ? '—' : `${x.median_hours} hours`}</td></tr>)}</tbody></table></div>
       : <p className="dh-note p-4">No approval requests in this period.</p>}</Panel>
       : <Panel id="an-ops" title="Room operations"><dl className="an-facts">
         <div><dt>Checked in</dt><dd>{d.no_show.checked_in}</dd></div><div><dt>Released as no-show</dt><dd>{d.no_show.released}</dd></div>
@@ -170,16 +204,16 @@ function Accounts() {
     </section>
     <div className="an-grid an-grid--2">
       <Panel id="an-account-email" title="Account email delivery">
-        <p className="mb-3 text-sm text-ink-soft">Success rate {a.email_delivery.success_rate == null ? '—' : `${a.email_delivery.success_rate}%`}</p>
+        <p className="mb-3 text-sm text-ink-soft">{a.email_delivery.delivered > 0 ? `Confirmed delivery rate ${a.email_delivery.success_rate}%` : a.email_delivery.total > 0 ? `Accepted by provider ${a.email_delivery.sent + a.email_delivery.delivered} of ${a.email_delivery.total}` : 'No emails sent yet'}</p>
         <dl className="an-facts">
-          <div><dt>Success</dt><dd>{a.email_delivery.success}</dd></div><div><dt>Pending</dt><dd>{a.email_delivery.pending}</dd></div>
-          <div><dt>Declined</dt><dd className={cx(a.email_delivery.declined > 0 && 'is-danger')}>{a.email_delivery.declined}</dd></div><div><dt>Total attempts</dt><dd>{a.email_delivery.total}</dd></div>
+          <div><dt>Delivered</dt><dd>{a.email_delivery.delivered}</dd></div><div><dt>Sent</dt><dd>{a.email_delivery.sent}</dd></div>
+          <div><dt>Pending</dt><dd>{a.email_delivery.pending}</dd></div><div><dt>Failed</dt><dd className={cx(a.email_delivery.failed > 0 && 'is-danger')}>{a.email_delivery.failed}</dd></div>
         </dl>
-        <p className="mt-3 text-xs text-ink-soft">Pending means accepted by the mail provider and awaiting delivery confirmation.</p>
+        <p className="mt-3 text-xs text-ink-soft">Sent means accepted by the provider. Delivered requires a provider confirmation.</p>
       </Panel>
       <Panel id="an-account-email-dept" title="Account email by department" flush>
-        {a.email_delivery.by_department.length ? <div className="dh-table-wrap"><table className="dh-table"><thead><tr><th scope="col">Department</th><th scope="col" className="text-right">Success</th><th scope="col" className="text-right">Pending</th><th scope="col" className="text-right">Declined</th><th scope="col" className="text-right">Rate</th></tr></thead>
-          <tbody>{a.email_delivery.by_department.map(x=><tr key={x.department}><th scope="row">{x.department}</th><td className="text-right">{x.success}</td><td className="text-right">{x.pending}</td><td className={cx('text-right',x.declined>0&&'an-danger')}>{x.declined}</td><td className="text-right">{x.success_rate==null?'—':`${x.success_rate}%`}</td></tr>)}</tbody></table></div>
+        {a.email_delivery.by_department.length ? <div className="dh-table-wrap"><table className="dh-table"><thead><tr><th scope="col">Department</th><th scope="col" className="text-right">Delivered</th><th scope="col" className="text-right">Sent</th><th scope="col" className="text-right">Pending</th><th scope="col" className="text-right">Failed</th><th scope="col" className="text-right">Rate</th></tr></thead>
+          <tbody>{a.email_delivery.by_department.map(x=><tr key={x.department}><th scope="row">{x.department}</th><td className="text-right">{x.delivered}</td><td className="text-right">{x.sent}</td><td className="text-right">{x.pending}</td><td className={cx('text-right',x.failed>0&&'an-danger')}>{x.failed}</td><td className="text-right">{x.success_rate==null?'—':`${x.success_rate}%`}</td></tr>)}</tbody></table></div>
           : <p className="dh-note p-4">No account email attempts yet.</p>}
       </Panel>
     </div>
@@ -199,9 +233,9 @@ function Accounts() {
 
 /* ------------------------------------------------------------------ page */
 
-function BookingInsights({ d, department }: { d: Data; department: string | null }) {
+function BookingInsights({ d, department, building }: { d: Data; department: string | null; building: string | null }) {
   const summary = useMutation({ mutationFn: () => callFunction<{ summary: string }>('analytics-summary',
-    { from: d.from, to: d.to, scope: d.scope, department }) })
+    { from: d.from, to: d.to, scope: d.scope, department, building }) })
   const history = d.trend.filter(row => row.date < today()).slice(-28)
   const demand = history.length >= 14 && history.some(row => row.hours > 0)
     ? Math.round(7 * history.reduce((sum, row) => sum + row.hours, 0) / history.length) : null
@@ -279,6 +313,7 @@ export default function Analytics() {
   const [preset, setPreset] = useState<number | 'custom'>(30)
   const [custom, setCustom] = useState({ from: addDays(today(), -29), to: today() })
   const [dept, setDept] = useState('')
+  const [building, setBuilding] = useState('')
   const [term, setTerm] = useState('')
   const range = useMemo(() => preset === 'custom' ? custom : { from: addDays(today(), -(preset - 1)), to: today() }, [preset, custom])
   const calendar = useCalendar(view === 'dept_head')
@@ -289,10 +324,12 @@ export default function Analytics() {
     to: range.to < selectedTerm.end_date ? range.to : selectedTerm.end_date,
   } : range
   const valid = effectiveRange.from <= effectiveRange.to
-  const q = useAnalytics(effectiveRange.from, effectiveRange.to, scope, campus && dept ? dept : null, valid)
+  const q = useAnalytics(effectiveRange.from, effectiveRange.to, scope, campus && dept ? dept : null, view === 'registrar' && building ? building : null, valid)
   const operations = useDepartmentOperationsAnalytics(effectiveRange.from, effectiveRange.to, view === 'dept_head' && valid)
   const depts = useDepartments()
+  const buildings = useBuildings(view === 'registrar')
   const d = valid ? q.data : undefined
+  useRegistrarCopilotContext(view === 'registrar' ? { analytics: d, period: effectiveRange, building: building || null, department: dept || null } : {})
 
   return <div className="an">
     <header className="an-head">
@@ -317,9 +354,14 @@ export default function Analytics() {
           <span aria-hidden="true">to</span>
           <input type="date" aria-label="To" value={custom.to} min={custom.from} onChange={e => setCustom(c => ({ ...c, to: e.target.value }))} />
         </span>}
-        {campus && view === 'registrar' && <select className="bd-select" aria-label="Department" value={dept} onChange={e => setDept(e.target.value)}>
-          <option value="">All departments</option>{depts.data?.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
-        </select>}
+        {view === 'registrar' && <>
+          <select className="bd-select" aria-label="Building" value={building} onChange={e => setBuilding(e.target.value)}>
+            <option value="">All buildings</option>{buildings.data?.filter(x => x.active).map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+          <select className="bd-select" aria-label="Department" value={dept} onChange={e => setDept(e.target.value)}>
+            <option value="">All departments</option>{depts.data?.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        </>}
       </div>
     </header>
 
@@ -330,8 +372,8 @@ export default function Analytics() {
       : q.isError ? <InlineError message={missingMigration(q.error) ? 'Database update needed: apply the analytics migrations.' : (q.error as Error).message} onRetry={() => q.refetch()} />
       : d && <>
         <Overview d={d} />
-        {d.bookings > 0 && <BookingInsights key={JSON.stringify([scope,effectiveRange.from,effectiveRange.to,dept])} d={d} department={campus && dept ? dept : null} />}
-        {d.bookings === 0 && <div className="dh-panel p-4"><Empty icon={<ChartBar size={18} />} title="No bookings in this period">Choose a longer period, or check back after rooms are used.</Empty></div>}
+        {d.bookings > 0 && <BookingInsights key={JSON.stringify([scope,effectiveRange.from,effectiveRange.to,dept,building])} d={d} department={campus && dept ? dept : null} building={view === 'registrar' && building ? building : null} />}
+        {d.bookings === 0 && <div className="dh-panel p-4"><Empty icon={<ChartBar size={18} />} title="No bookings in this period">Room capacity and approval summaries are still shown below.</Empty></div>}
         {view === 'dept_head' && <>
           <h2 className="an-section">Faculty</h2>
           {operations.isLoading ? <Skeleton className="h-48" /> : operations.isError
@@ -346,15 +388,13 @@ export default function Analytics() {
           <h2 className="an-section">Requests</h2>
           <Approvals d={d} campus={false} />
         </>}
-        {d.bookings > 0 && <>
-          {view !== 'dept_head' && <>
-            <Activity d={d} />
-            {view !== 'admin' && <Rooms d={d} campus={campus} />}
-            <Mix d={d} />
-            {view !== 'admin' && <Approvals d={d} campus={campus} />}
-          </>}
-          {campus && view === 'registrar' && d.waitlist > 0 && <p className="dh-note">{d.waitlist} waitlist request{d.waitlist === 1 ? '' : 's'} in this period: demand the free rooms didn't meet.</p>}
+        {view === 'registrar' && <>
+          {d.bookings > 0 && <><h2 className="an-section">Demand patterns</h2><Activity d={d} /><Mix d={d} /></>}
+          <h2 className="an-section">Room and building use</h2><Rooms d={d} campus />
+          <h2 className="an-section">Approval operations</h2><Approvals d={d} campus />
+          {d.waitlist > 0 && <p className="dh-note">{d.waitlist} waitlist request{d.waitlist === 1 ? '' : 's'} in this period: demand the free rooms didn't meet.</p>}
         </>}
+        {view === 'admin' && d.bookings > 0 && <><Activity d={d} /><Mix d={d} /></>}
       </>}
   </div>
 }

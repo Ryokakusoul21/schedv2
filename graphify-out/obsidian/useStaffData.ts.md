@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 90"
+community: "Community 59"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_59
 ---
 
 # useStaffData.ts
@@ -15,6 +15,7 @@ tags:
 - [[@tanstackreact-query]] - `imports_from` [EXTRACTED]
 - [[AcademicLevel]] - `contains` [EXTRACTED]
 - [[AccountAnalytics]] - `contains` [EXTRACTED]
+- [[AccountEmailStatus]] - `imports` [EXTRACTED]
 - [[AdminDash]] - `contains` [EXTRACTED]
 - [[AdminDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[AdminUser]] - `imports` [EXTRACTED]
@@ -36,6 +37,7 @@ tags:
 - [[Campus3D.tsx]] - `imports_from` [EXTRACTED]
 - [[ClassRow]] - `contains` [EXTRACTED]
 - [[Department]] - `contains` [EXTRACTED]
+- [[DepartmentOperationsAnalytics]] - `contains` [EXTRACTED]
 - [[DepartmentSchedules.tsx]] - `imports_from` [EXTRACTED]
 - [[Departments.tsx]] - `imports_from` [EXTRACTED]
 - [[DeptBookingRow]] - `contains` [EXTRACTED]
@@ -53,11 +55,14 @@ tags:
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
+- [[ManagedDepartment]] - `contains` [EXTRACTED]
+- [[ManagedProgram]] - `contains` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
 - [[Profile]] - `imports` [EXTRACTED]
 - [[ProvisionalRow]] - `contains` [EXTRACTED]
 - [[RegistrarDash]] - `contains` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
 - [[Room]] - `contains` [EXTRACTED]
 - [[RoomDialog.tsx]] - `imports_from` [EXTRACTED]
@@ -67,24 +72,28 @@ tags:
 - [[RoomStatusValue]] - `contains` [EXTRACTED]
 - [[SavedAnswers.tsx]] - `imports_from` [EXTRACTED]
 - [[Schedule.tsx]] - `imports_from` [EXTRACTED]
+- [[ScheduleClassRow]] - `contains` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[TimetableDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[callFunction()]] - `imports` [EXTRACTED]
 - [[campus.ts]] - `imports_from` [EXTRACTED]
+- [[format.ts]] - `imports_from` [EXTRACTED]
 - [[functions.ts]] - `imports_from` [EXTRACTED]
 - [[import-review-harness.tsx]] - `imports_from` [EXTRACTED]
-- [[ok()_3]] - `contains` [EXTRACTED]
+- [[manilaStart()]] - `contains` [EXTRACTED]
+- [[ok()]] - `contains` [EXTRACTED]
 - [[overview.ts]] - `imports_from` [EXTRACTED]
+- [[parseRange()]] - `imports` [EXTRACTED]
 - [[refreshPeople()]] - `contains` [EXTRACTED]
 - [[revokeRoomQr()]] - `contains` [EXTRACTED]
 - [[roomQrExport.ts]] - `imports_from` [EXTRACTED]
 - [[roomQrLink()]] - `contains` [EXTRACTED]
-- [[rpc()_4]] - `contains` [EXTRACTED]
+- [[rpc()_2]] - `contains` [EXTRACTED]
 - [[sendTempPassword()]] - `contains` [EXTRACTED]
 - [[supabase]] - `imports` [EXTRACTED]
 - [[supabase.ts]] - `imports_from` [EXTRACTED]
-- [[table()_1]] - `contains` [EXTRACTED]
+- [[table()]] - `contains` [EXTRACTED]
 - [[types.ts]] - `imports_from` [EXTRACTED]
 - [[useAccountAnalytics()]] - `contains` [EXTRACTED]
 - [[useAdminDash()]] - `contains` [EXTRACTED]
@@ -94,14 +103,17 @@ tags:
 - [[useBusyBlocks()]] - `contains` [EXTRACTED]
 - [[useCalendar]] - `contains` [EXTRACTED]
 - [[useCreateUser()]] - `contains` [EXTRACTED]
+- [[useDepartmentManagement()]] - `contains` [EXTRACTED]
+- [[useDepartmentOperationsAnalytics()]] - `contains` [EXTRACTED]
 - [[useDepartmentSchedules()]] - `contains` [EXTRACTED]
 - [[useDepartmentTimetable()]] - `contains` [EXTRACTED]
-- [[useDepartments]] - `contains` [EXTRACTED]
+- [[useDepartments()]] - `contains` [EXTRACTED]
 - [[useDeptClasses()]] - `contains` [EXTRACTED]
 - [[useDeptRoomBookings()]] - `contains` [EXTRACTED]
 - [[useFloorPlanDrafts()]] - `contains` [EXTRACTED]
 - [[useFloors]] - `contains` [EXTRACTED]
 - [[useHeadDash()]] - `contains` [EXTRACTED]
+- [[useManageDepartmentStructure()]] - `contains` [EXTRACTED]
 - [[usePeople()]] - `contains` [EXTRACTED]
 - [[useProvisional()]] - `contains` [EXTRACTED]
 - [[usePublishFloorPlan()]] - `contains` [EXTRACTED]
@@ -112,10 +124,12 @@ tags:
 - [[useRoomList]] - `contains` [EXTRACTED]
 - [[useRoomUtilization()]] - `contains` [EXTRACTED]
 - [[useSaveFloorPlanDraft()]] - `contains` [EXTRACTED]
+- [[useScheduleClasses()]] - `contains` [EXTRACTED]
+- [[useScheduleFaculty()]] - `contains` [EXTRACTED]
 - [[useSetActive()]] - `contains` [EXTRACTED]
 - [[useTermClassCounts()]] - `contains` [EXTRACTED]
 - [[useUnread()]] - `contains` [EXTRACTED]
 - [[useUpdateProfile()]] - `contains` [EXTRACTED]
 - [[useWrite()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_59

@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomResults.tsx"
 type: "code"
-community: "Community 44"
+community: "Community 4"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_44
+  - community/Community_4
 ---
 
 # Props
@@ -16,4 +16,4 @@ tags:
 - [[FoundRoom]] - `references` [EXTRACTED]
 - [[RoomResults.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_44
+#graphify/code #graphify/EXTRACTED #community/Community_4

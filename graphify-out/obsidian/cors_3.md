@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/submit-photo/index.ts"
+source_file: "supabase/functions/nlp-booking/index.ts"
 type: "code"
-community: "Community 14"
-location: "L19"
+community: "Community 17"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_17
 ---
 
 # cors
 
 ## Connections
-- [[submit-photoindex.ts]] - `contains` [EXTRACTED]
+- [[nlp-bookingindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_17

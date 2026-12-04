@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/password.ts"
 type: "code"
-community: "Community 70"
+community: "Community 127"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_70
+  - community/Community_127
 ---
 
 # password.ts
@@ -24,4 +24,4 @@ tags:
 - [[test-auth.mjs]] - `imports_from` [EXTRACTED]
 - [[validateNewPassword()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_70
+#graphify/code #graphify/EXTRACTED #community/Community_127

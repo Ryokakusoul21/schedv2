@@ -1,20 +1,20 @@
 ---
-source_file: "supabase/migrations/0009_campus_structure.sql"
+source_file: "supabase/migrations/0032_password_reset_links.sql"
 type: "code"
-community: "Community 104"
-location: "L294"
+community: "Community 15"
+location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_104
+  - community/Community_15
 ---
 
 # lock_down_functions()
 
 ## Connections
-- [[0009_campus_structure.sql]] - `contains` [EXTRACTED]
+- [[0032_password_reset_links.sql]] - `contains` [EXTRACTED]
 - [[pg_depend]] - `reads_from` [EXTRACTED]
 - [[pg_proc]] - `reads_from` [EXTRACTED]
 - [[pg_roles]] - `reads_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_104
+#graphify/code #graphify/EXTRACTED #community/Community_15

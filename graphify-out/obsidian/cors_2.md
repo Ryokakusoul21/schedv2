@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/parse-schedule/index.ts"
+source_file: "supabase/functions/change-password/index.ts"
 type: "code"
-community: "Community 13"
+community: "Community 17"
 location: "L10"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_17
 ---
 
 # cors
 
 ## Connections
-- [[parse-scheduleindex.ts]] - `contains` [EXTRACTED]
+- [[change-passwordindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_17

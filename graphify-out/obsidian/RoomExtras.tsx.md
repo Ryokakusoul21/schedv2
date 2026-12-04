@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/RoomExtras.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_24
 ---
 
 # RoomExtras.tsx
@@ -37,4 +37,4 @@ tags:
 - [[useSignedUrl()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_24

@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "code"
-community: "Community 91"
+community: "Community 35"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_91
+  - community/Community_35
 ---
 
 # package.json
@@ -15,7 +15,7 @@ tags:
 - [[@electric-sqlpglite]] - `imports` [EXTRACTED]
 - [[@fontsource-variableinter]] - `imports` [EXTRACTED]
 - [[@phosphor-iconsreact]] - `imports` [EXTRACTED]
-- [[@supabasesupabase-js_7]] - `imports` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports` [EXTRACTED]
 - [[@tanstackreact-query]] - `imports` [EXTRACTED]
 - [[@typesqrcode]] - `imports` [EXTRACTED]
 - [[@typesreact]] - `imports` [EXTRACTED]
@@ -45,6 +45,6 @@ tags:
 - [[vite]] - `imports` [EXTRACTED]
 - [[vite-plugin-pwa]] - `imports` [EXTRACTED]
 - [[write-excel-file]] - `imports` [EXTRACTED]
-- [[zod_6]] - `imports` [EXTRACTED]
+- [[zod_7]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_91
+#graphify/code #graphify/EXTRACTED #community/Community_35

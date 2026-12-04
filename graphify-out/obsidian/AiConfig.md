@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/ai.ts"
 type: "code"
-community: "Community 13"
+community: "Community 42"
 location: "L102"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_13
+  - community/Community_42
 ---
 
 # AiConfig
@@ -14,13 +14,15 @@ tags:
 ## Connections
 - [[ai.ts]] - `contains` [EXTRACTED]
 - [[analytics-summaryindex.ts]] - `imports` [EXTRACTED]
+- [[detect-floor-planindex.ts]] - `imports` [EXTRACTED]
 - [[import-chatindex.ts]] - `imports` [EXTRACTED]
 - [[nlp-bookingindex.ts]] - `imports` [EXTRACTED]
 - [[parse-scheduleindex.ts]] - `imports` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `imports` [EXTRACTED]
 - [[submit-photoindex.ts]] - `imports` [EXTRACTED]
 - [[test-live-cleanliness.mjs]] - `imports` [EXTRACTED]
 - [[test-live-schedule.mjs]] - `imports` [EXTRACTED]
 - [[test-nlp-accuracy.mjs]] - `imports` [EXTRACTED]
 - [[test-nlp-blind-time.mjs]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_13
+#graphify/code #graphify/EXTRACTED #community/Community_42

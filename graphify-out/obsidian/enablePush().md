@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/push.ts"
 type: "code"
-community: "Community 95"
+community: "Community 24"
 location: "L27"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_95
+  - community/Community_24
 ---
 
 # enablePush()
@@ -17,4 +17,4 @@ tags:
 - [[push.ts]] - `contains` [EXTRACTED]
 - [[toKey()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_95
+#graphify/code #graphify/EXTRACTED #community/Community_24

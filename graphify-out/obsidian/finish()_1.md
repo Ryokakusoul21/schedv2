@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 7"
-location: "L115"
+community: "Community 95"
+location: "L143"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_95
 ---
 
 # finish()
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[ScheduleImport()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_95

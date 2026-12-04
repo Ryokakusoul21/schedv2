@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-room-timeline-browser.mjs"
+source_file: "scripts/test-timetable-browser.mjs"
 type: "code"
-community: "Community 47"
-location: "L16"
+community: "Community 82"
+location: "L24"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_47
+  - community/Community_82
 ---
 
 # floors
 
 ## Connections
-- [[test-room-timeline-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-timetable-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_47
+#graphify/code #graphify/EXTRACTED #community/Community_82

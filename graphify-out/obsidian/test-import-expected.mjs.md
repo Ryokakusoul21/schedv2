@@ -12,9 +12,9 @@ tags:
 # test-import-expected.mjs
 
 ## Connections
-- [[DAYS_4]] - `contains` [EXTRACTED]
+- [[DAYS_5]] - `contains` [EXTRACTED]
 - [[E_2]] - `contains` [EXTRACTED]
-- [[check()_13]] - `contains` [EXTRACTED]
+- [[check()_12]] - `contains` [EXTRACTED]
 - [[mins()]] - `contains` [EXTRACTED]
 - [[ref_node_fs]] - `imports_from` [EXTRACTED]
 - [[rooms_16]] - `contains` [EXTRACTED]

@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/migrations/0005_ai_features.sql"
 type: "code"
-community: "Community 73"
+community: "Community 34"
 location: "L409"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_34
 ---
 
 # review_photo()
@@ -16,4 +16,4 @@ tags:
 - [[ph]] - `writes_to` [EXTRACTED]
 - [[room_photos]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_34

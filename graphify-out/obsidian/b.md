@@ -1,17 +1,21 @@
 ---
-source_file: "scripts/test-print-browser.mjs"
+source_file: ""
 type: "code"
-community: "Community 127"
-location: "L11"
+community: "Community 26"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_127
+  - community/Community_26
 ---
 
-# B
+# b
 
 ## Connections
-- [[test-print-browser.mjs]] - `contains` [EXTRACTED]
+- [[cancel_booking()]] - `writes_to` [EXTRACTED]
+- [[photo_eligibility()]] - `writes_to` [EXTRACTED]
+- [[record_photo()]] - `writes_to` [EXTRACTED]
+- [[revoke_provisional()]] - `writes_to` [EXTRACTED]
+- [[room_scan()]] - `writes_to` [EXTRACTED]
+- [[room_scan()_1]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_127
+#graphify/code #graphify/EXTRACTED #community/Community_26

@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importDiff.ts"
 type: "code"
-community: "Community 72"
+community: "Community 56"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_72
+  - community/Community_56
 ---
 
 # personWords()
@@ -15,4 +15,4 @@ tags:
 - [[diffImport()]] - `calls` [EXTRACTED]
 - [[importDiff.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_72
+#graphify/code #graphify/EXTRACTED #community/Community_56

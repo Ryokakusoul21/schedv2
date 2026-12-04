@@ -13,7 +13,7 @@ tags:
 
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[AuthCard()]] - `imports` [EXTRACTED]
 - [[AuthCard.tsx]] - `imports_from` [EXTRACTED]

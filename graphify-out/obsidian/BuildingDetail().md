@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/BuildingDetail.tsx"
 type: "code"
-community: "Community 37"
+community: "Community 78"
 location: "L25"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_78
 ---
 
 # BuildingDetail()
@@ -29,7 +29,7 @@ tags:
 - [[StatusDot()]] - `calls` [EXTRACTED]
 - [[TimetableDialog()]] - `calls` [EXTRACTED]
 - [[buildingStatusLabel()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[deleteFloor()]] - `contains` [EXTRACTED]
 - [[designationLabel()]] - `calls` [EXTRACTED]
 - [[downloadText()]] - `calls` [EXTRACTED]
@@ -43,12 +43,12 @@ tags:
 - [[roomRows()]] - `calls` [EXTRACTED]
 - [[roomStatusLabel()]] - `calls` [EXTRACTED]
 - [[roomsCsv()]] - `calls` [EXTRACTED]
-- [[setActive()]] - `contains` [EXTRACTED]
-- [[toggle()]] - `contains` [EXTRACTED]
+- [[setActive()_1]] - `contains` [EXTRACTED]
+- [[toggle()_2]] - `contains` [EXTRACTED]
 - [[typeLabel()]] - `calls` [EXTRACTED]
 - [[useBuildingPhotoUrls()]] - `calls` [EXTRACTED]
 - [[useBuildings]] - `calls` [EXTRACTED]
-- [[useDepartments]] - `calls` [EXTRACTED]
+- [[useDepartments()]] - `calls` [EXTRACTED]
 - [[useFloorPlanDrafts()]] - `calls` [EXTRACTED]
 - [[useFloors]] - `calls` [EXTRACTED]
 - [[usePublishFloorPlan()]] - `calls` [EXTRACTED]
@@ -59,4 +59,4 @@ tags:
 - [[useRoomsNow()]] - `calls` [EXTRACTED]
 - [[useSaveFloorPlanDraft()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_78

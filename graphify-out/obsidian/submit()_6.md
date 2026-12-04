@@ -1,17 +1,18 @@
 ---
-source_file: "src/pages/Users.tsx"
+source_file: "src/pages/SignIn.tsx"
 type: "code"
-community: "Community 66"
-location: "L97"
+community: "Community 49"
+location: "L39"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_49
 ---
 
 # submit()
 
 ## Connections
-- [[CreateUserForm()]] - `contains` [EXTRACTED]
+- [[SignIn()]] - `contains` [EXTRACTED]
+- [[friendly()_1]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_49

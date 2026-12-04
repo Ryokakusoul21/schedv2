@@ -1,18 +1,19 @@
 ---
 source_file: "src/pages/Users.tsx"
 type: "code"
-community: "Community 66"
+community: "Community 76"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_66
+  - community/Community_76
 ---
 
 # Users.tsx
 
 ## Connections
 - [[@phosphor-iconsreact]] - `imports_from` [EXTRACTED]
+- [[ADMIN_ROLES]] - `contains` [EXTRACTED]
 - [[AdminUser]] - `imports` [EXTRACTED]
 - [[App.tsx]] - `dynamic_import` [EXTRACTED]
 - [[BulkImport()]] - `contains` [EXTRACTED]
@@ -40,12 +41,13 @@ tags:
 - [[Users()]] - `contains` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
 - [[cellsToTable()]] - `imports` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[detectFile()]] - `imports` [EXTRACTED]
 - [[downloadText()]] - `imports` [EXTRACTED]
 - [[fileKind.ts]] - `imports_from` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
 - [[image.ts]] - `imports_from` [EXTRACTED]
+- [[initials()_1]] - `contains` [EXTRACTED]
 - [[inputCls]] - `imports` [EXTRACTED]
 - [[parseCsv()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
@@ -58,10 +60,10 @@ tags:
 - [[useAdminUsers()]] - `imports` [EXTRACTED]
 - [[useAuth()]] - `imports` [EXTRACTED]
 - [[useCreateUser()]] - `imports` [EXTRACTED]
-- [[useDepartments]] - `imports` [EXTRACTED]
+- [[useDepartments()]] - `imports` [EXTRACTED]
 - [[useResetPassword()]] - `imports` [EXTRACTED]
 - [[useSetActive()]] - `imports` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 - [[useUpdateProfile()]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_66
+#graphify/code #graphify/EXTRACTED #community/Community_76

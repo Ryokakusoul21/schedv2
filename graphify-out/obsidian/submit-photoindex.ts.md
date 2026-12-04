@@ -12,7 +12,7 @@ tags:
 # submit-photo/index.ts
 
 ## Connections
-- [[@supabasesupabase-js_7]] - `imports_from` [EXTRACTED]
+- [[@supabasesupabase-js_8]] - `imports_from` [EXTRACTED]
 - [[AiConfig]] - `imports` [EXTRACTED]
 - [[AiUnavailable]] - `imports` [EXTRACTED]
 - [[MAX_PHOTO_BYTES]] - `imports` [EXTRACTED]
@@ -25,10 +25,10 @@ tags:
 - [[anonymizeJpeg()]] - `imports` [EXTRACTED]
 - [[askStructured()]] - `imports` [EXTRACTED]
 - [[blur.ts]] - `imports_from` [EXTRACTED]
-- [[cors_3]] - `contains` [EXTRACTED]
+- [[cors]] - `contains` [EXTRACTED]
 - [[corsFor()]] - `imports` [EXTRACTED]
 - [[decodeBase64()]] - `imports` [EXTRACTED]
-- [[env()_3]] - `contains` [EXTRACTED]
+- [[env()]] - `contains` [EXTRACTED]
 - [[finalizeAssessment()]] - `imports` [EXTRACTED]
 - [[friendly()]] - `imports` [EXTRACTED]
 - [[http.ts]] - `imports_from` [EXTRACTED]
@@ -36,7 +36,7 @@ tags:
 - [[makeClient()]] - `imports` [EXTRACTED]
 - [[photo.ts]] - `imports_from` [EXTRACTED]
 - [[photoSizeOk()]] - `imports` [EXTRACTED]
-- [[reply_5]] - `contains` [EXTRACTED]
+- [[reply_3]] - `contains` [EXTRACTED]
 - [[responder()]] - `imports` [EXTRACTED]
 - [[retentionDays()]] - `imports` [EXTRACTED]
 - [[schedule-ai.ts]] - `imports_from` [EXTRACTED]

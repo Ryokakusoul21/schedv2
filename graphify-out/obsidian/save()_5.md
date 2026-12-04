@@ -1,18 +1,19 @@
 ---
-source_file: "src/components/RoomDialog.tsx"
+source_file: "src/components/BuildingDialog.tsx"
 type: "code"
-community: "Community 38"
-location: "L34"
+community: "Community 78"
+location: "L45"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # save()
 
 ## Connections
-- [[RoomDialog()]] - `contains` [EXTRACTED]
+- [[BuildingDialog()]] - `contains` [EXTRACTED]
 - [[campusError()]] - `calls` [EXTRACTED]
+- [[toJpeg()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

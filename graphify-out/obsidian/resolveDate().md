@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[addDays()_2]] - `calls` [EXTRACTED]
 - [[buildQuery()]] - `calls` [EXTRACTED]
-- [[iso()]] - `calls` [EXTRACTED]
+- [[iso()_1]] - `calls` [EXTRACTED]
 - [[isoDow()]] - `calls` [EXTRACTED]
 - [[manilaToday()]] - `calls` [EXTRACTED]
 - [[nlp.ts]] - `contains` [EXTRACTED]

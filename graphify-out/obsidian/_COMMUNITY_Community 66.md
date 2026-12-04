@@ -1,33 +1,29 @@
 ---
 type: community
-members: 20
+members: 16
 ---
 
 # Community 66
 
-**Members:** 20 nodes
+**Members:** 16 nodes
 
 ## Members
-- [[BulkImport()]] - code - src/pages/Users.tsx
-- [[Card()_1]] - code - src/components/ui.tsx
-- [[CreateUserForm()]] - code - src/pages/Users.tsx
-- [[ImportRow]] - code - src/pages/Users.tsx
-- [[ROLES_1]] - code - src/pages/Users.tsx
-- [[ResetLinkCard()]] - code - src/components/ResetLinkCard.tsx
-- [[ResetLinkCard.tsx]] - code - src/components/ResetLinkCard.tsx
-- [[RolePicker()]] - code - src/pages/Users.tsx
-- [[Sent]] - code - src/pages/Users.tsx
-- [[StatCard()]] - code - src/components/ui.tsx
-- [[UserEditor()]] - code - src/pages/Users.tsx
-- [[Users()]] - code - src/pages/Users.tsx
-- [[Users.tsx]] - code - src/pages/Users.tsx
-- [[dName()]] - code - src/pages/Users.tsx
-- [[roleText()]] - code - src/pages/Users.tsx
-- [[run()_2]] - code - src/pages/Users.tsx
-- [[save()_7]] - code - src/pages/Users.tsx
-- [[setAdding()]] - code - src/pages/Users.tsx
-- [[submit()_6]] - code - src/pages/Users.tsx
-- [[useSetActive()]] - code - src/hooks/useStaffData.ts
+- [[DAYS_4]] - code - src/components/DepartmentSchedules.tsx
+- [[DepartmentSchedules()]] - code - src/components/DepartmentSchedules.tsx
+- [[DepartmentSchedules.tsx]] - code - src/components/DepartmentSchedules.tsx
+- [[DeptCard()]] - code - src/components/DepartmentSchedules.tsx
+- [[TimetableModal()]] - code - src/components/DepartmentSchedules.tsx
+- [[addDays()_4]] - code - src/components/DepartmentSchedules.tsx
+- [[band()]] - code - src/components/DepartmentSchedules.tsx
+- [[hrs()]] - code - src/components/DepartmentSchedules.tsx
+- [[localDay()]] - code - src/components/DepartmentSchedules.tsx
+- [[longDay()]] - code - src/components/DepartmentSchedules.tsx
+- [[missing()]] - code - src/components/DepartmentSchedules.tsx
+- [[mondayOf()_1]] - code - src/components/DepartmentSchedules.tsx
+- [[time()]] - code - src/components/DepartmentSchedules.tsx
+- [[todayKey()_2]] - code - src/components/DepartmentSchedules.tsx
+- [[useDepartmentSchedules()]] - code - src/hooks/useStaffData.ts
+- [[useDepartmentTimetable()]] - code - src/hooks/useStaffData.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -37,31 +33,18 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 19 edges to [[_COMMUNITY_Community 45]]
-- 17 edges to [[_COMMUNITY_Community 83]]
-- 16 edges to [[_COMMUNITY_Community 31]]
-- 14 edges to [[_COMMUNITY_Community 58]]
-- 12 edges to [[_COMMUNITY_Community 53]]
-- 12 edges to [[_COMMUNITY_Community 90]]
-- 6 edges to [[_COMMUNITY_Community 38]]
-- 5 edges to [[_COMMUNITY_Community 121]]
-- 4 edges to [[_COMMUNITY_Community 10]]
-- 4 edges to [[_COMMUNITY_Community 7]]
-- 3 edges to [[_COMMUNITY_Community 130]]
-- 3 edges to [[_COMMUNITY_Community 86]]
-- 2 edges to [[_COMMUNITY_Community 18]]
-- 2 edges to [[_COMMUNITY_Community 37]]
-- 2 edges to [[_COMMUNITY_Community 96]]
-- 2 edges to [[_COMMUNITY_Community 21]]
-- 1 edge to [[_COMMUNITY_Community 11]]
-- 1 edge to [[_COMMUNITY_Community 25]]
-- 1 edge to [[_COMMUNITY_Community 44]]
-- 1 edge to [[_COMMUNITY_Community 52]]
-- 1 edge to [[_COMMUNITY_Community 6]]
+- 12 edges to [[_COMMUNITY_Community 5]]
+- 4 edges to [[_COMMUNITY_Community 59]]
+- 4 edges to [[_COMMUNITY_Community 58]]
+- 3 edges to [[_COMMUNITY_Community 38]]
+- 3 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 53]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 1 edge to [[_COMMUNITY_Community 13]]
 
 ## Top bridge nodes
-- [[Card()_1]] - degree 61, connects to 14 communities
-- [[Users.tsx]] - degree 51, connects to 12 communities
-- [[Users()]] - degree 18, connects to 6 communities
-- [[UserEditor()]] - degree 12, connects to 5 communities
-- [[CreateUserForm()]] - degree 10, connects to 4 communities
+- [[DepartmentSchedules.tsx]] - degree 30, connects to 7 communities
+- [[TimetableModal()]] - degree 15, connects to 3 communities
+- [[DepartmentSchedules()]] - degree 13, connects to 3 communities
+- [[useDepartmentSchedules()]] - degree 4, connects to 2 communities
+- [[useDepartmentTimetable()]] - degree 4, connects to 2 communities

@@ -2,7 +2,7 @@
 source_file: "src/components/FloorPlanScene.tsx"
 type: "code"
 community: "Community 32"
-location: "L224"
+location: "L232"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -16,7 +16,7 @@ tags:
 - [[DoorWindow()]] - `calls` [EXTRACTED]
 - [[FloorPlanScene()]] - `contains` [EXTRACTED]
 - [[RoomSymbol()]] - `calls` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[openingGeometry()]] - `calls` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_32

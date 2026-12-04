@@ -1,17 +1,17 @@
 ---
-source_file: "src/pages/RoomPhoto.tsx"
+source_file: "src/components/AvatarEditor.tsx"
 type: "code"
-community: "Community 45"
-location: "L39"
+community: "Community 13"
+location: "L36"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_13
 ---
 
 # capture()
 
 ## Connections
-- [[RoomPhoto()]] - `contains` [EXTRACTED]
+- [[CameraDialog()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_13

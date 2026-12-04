@@ -16,7 +16,7 @@ tags:
 - [[FurnitureGlyph()]] - `calls` [EXTRACTED]
 - [[boxBounds()]] - `calls` [EXTRACTED]
 - [[click()]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[cx()_1]] - `calls` [EXTRACTED]
 - [[drawItem()]] - `calls` [EXTRACTED]
 - [[pointerDown()]] - `contains` [EXTRACTED]
 

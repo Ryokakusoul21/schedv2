@@ -441,3 +441,15 @@ a.campus-tile:hover .campus-tile-arrow,a.campus-tile:focus-visible .campus-tile-
 .ds-util-fill.is-low { background: color-mix(in srgb, var(--text-secondary) 45%, transparent); }
 .ds-util strong { color: var(--text-primary); }
 @media (prefers-reduced-motion: reduce) { .ds-util-fill { transition: none; } }
+
+/* Program rows in the Departments panel: name on the left, actions on the right, stacked on phones. */
+.dd-prog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.dd-prog-name { flex: 1 1 12rem; min-width: 0; }
+.dd-prog-title { display: block; overflow-wrap: anywhere; }
+.dd-prog-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.dd-prog-move { width: 11rem; max-width: 100%; min-height: 36px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-primary); font-size: .875rem; }
+@media (max-width: 639px) {
+  .dd-prog { flex-direction: column; align-items: stretch; }
+  .dd-prog-actions { justify-content: flex-start; }
+  .dd-prog-move { flex: 1 1 100%; width: 100%; }
+}

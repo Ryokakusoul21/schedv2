@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/theme.ts"
 type: "code"
-community: "Community 60"
+community: "Community 13"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_60
+  - community/Community_13
 ---
 
 # useTheme()
@@ -16,10 +16,10 @@ tags:
 - [[AppShell.tsx]] - `imports` [EXTRACTED]
 - [[Appearance()]] - `calls` [EXTRACTED]
 - [[ThemeToggle()]] - `calls` [EXTRACTED]
-- [[apply()_1]] - `calls` [EXTRACTED]
+- [[apply()]] - `calls` [EXTRACTED]
 - [[choose()_1]] - `contains` [EXTRACTED]
 - [[media()]] - `calls` [EXTRACTED]
-- [[read()_1]] - `indirect_call` [INFERRED]
+- [[read()]] - `indirect_call` [INFERRED]
 - [[theme.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_60
+#graphify/code #graphify/EXTRACTED #community/Community_13

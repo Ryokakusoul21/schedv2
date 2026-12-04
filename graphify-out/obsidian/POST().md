@@ -1,24 +1,18 @@
 ---
-source_file: "api/complete-password-reset.ts"
+source_file: "src/pages/ResetPassword.tsx"
 type: "code"
-community: "Community 4"
-location: "L7"
+community: "Community 127"
+location: "L8"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_4
+  - community/Community_127
 ---
 
-# POST()
+# post()
 
 ## Connections
-- [[complete-password-reset.ts]] - `contains` [EXTRACTED]
-- [[gmailMailer()]] - `calls` [EXTRACTED]
-- [[handleCheckToken()]] - `calls` [EXTRACTED]
-- [[handleCompleteReset()]] - `calls` [EXTRACTED]
-- [[json()]] - `calls` [EXTRACTED]
-- [[lookup()_1]] - `contains` [EXTRACTED]
-- [[passwordChangedEmail()]] - `calls` [EXTRACTED]
-- [[serviceClient()]] - `calls` [EXTRACTED]
+- [[ResetPassword()]] - `calls` [EXTRACTED]
+- [[ResetPassword.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_4
+#graphify/code #graphify/EXTRACTED #community/Community_127

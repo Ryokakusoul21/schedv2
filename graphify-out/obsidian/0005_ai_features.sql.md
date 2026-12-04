@@ -1,11 +1,11 @@
 ---
 source_file: "supabase/migrations/0005_ai_features.sql"
 type: "code"
-community: "Community 73"
+community: "Community 34"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_73
+  - community/Community_34
 ---
 
 # 0005_ai_features.sql
@@ -18,7 +18,7 @@ tags:
 - [[ai_check_and_log()]] - `contains` [EXTRACTED]
 - [[ai_usage]] - `contains` [EXTRACTED]
 - [[ai_usage_user_idx]] - `contains` [EXTRACTED]
-- [[book_recurring()_2]] - `contains` [EXTRACTED]
+- [[book_recurring()]] - `contains` [EXTRACTED]
 - [[can_review_room()]] - `contains` [EXTRACTED]
 - [[cancel_schedule_import()]] - `contains` [EXTRACTED]
 - [[confirm_schedule_import()]] - `contains` [EXTRACTED]
@@ -35,4 +35,4 @@ tags:
 - [[send_photo_reminders()]] - `contains` [EXTRACTED]
 - [[update_schedule_import()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_73
+#graphify/code #graphify/EXTRACTED #community/Community_34

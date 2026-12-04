@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-live-cleanliness.mjs"
+source_file: "scripts/test-nlp-blind-time.mjs"
 type: "code"
-community: "Community 14"
-location: "L8"
+community: "Community 41"
+location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_14
+  - community/Community_41
 ---
 
 # client
 
 ## Connections
-- [[test-live-cleanliness.mjs]] - `contains` [EXTRACTED]
+- [[test-nlp-blind-time.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_14
+#graphify/code #graphify/EXTRACTED #community/Community_41

@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-import-review.mjs"
 type: "code"
-community: "Community 11"
+community: "Community 12"
 location: "L16"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_11
+  - community/Community_12
 ---
 
 # caps
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test-import-review.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_11
+#graphify/code #graphify/EXTRACTED #community/Community_12

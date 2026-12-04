@@ -12,11 +12,13 @@ tags:
 # types.ts
 
 ## Connections
+- [[AccountEmailStatus]] - `contains` [EXTRACTED]
 - [[AdminUser]] - `contains` [EXTRACTED]
 - [[App.tsx]] - `imports_from` [EXTRACTED]
 - [[Book.tsx]] - `imports_from` [EXTRACTED]
 - [[Booking]] - `contains` [EXTRACTED]
 - [[FacultyDash]] - `contains` [EXTRACTED]
+- [[NextClass]] - `contains` [EXTRACTED]
 - [[Profile]] - `contains` [EXTRACTED]
 - [[Role]] - `contains` [EXTRACTED]
 - [[RoomNow]] - `contains` [EXTRACTED]

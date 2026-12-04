@@ -1,20 +1,18 @@
 ---
-source_file: "src/pages/Book.tsx"
+source_file: "src/pages/RoomScan.tsx"
 type: "code"
-community: "Community 86"
-location: "L22"
+community: "Community 4"
+location: "L36"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_4
 ---
 
 # toIso()
 
 ## Connections
-- [[Book()]] - `calls` [EXTRACTED]
-- [[Book.tsx]] - `contains` [EXTRACTED]
-- [[pickFreeRoom()]] - `calls` [EXTRACTED]
-- [[run()_3]] - `calls` [EXTRACTED]
+- [[RoomScan.tsx]] - `contains` [EXTRACTED]
+- [[pickLater()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_4

@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/nlp-booking/index.ts"
+source_file: "supabase/functions/detect-floor-plan/index.ts"
 type: "code"
-community: "Community 17"
-location: "L11"
+community: "Community 42"
+location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_17
+  - community/Community_42
 ---
 
 # cors
 
 ## Connections
-- [[nlp-bookingindex.ts]] - `contains` [EXTRACTED]
+- [[detect-floor-planindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_17
+#graphify/code #graphify/EXTRACTED #community/Community_42

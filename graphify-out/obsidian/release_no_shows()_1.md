@@ -1,19 +1,18 @@
 ---
-source_file: "supabase/migrations/0001_core.sql"
+source_file: "supabase/migrations/0004_find_waitlist_recurrence_notify.sql"
 type: "code"
-community: "Community 8"
-location: "L288"
+community: "Community 73"
+location: "L133"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_8
+  - community/Community_73
 ---
 
 # release_no_shows()
 
 ## Connections
-- [[0001_core.sql]] - `contains` [EXTRACTED]
+- [[0004_find_waitlist_recurrence_notify.sql]] - `contains` [EXTRACTED]
 - [[bookings_2]] - `writes_to` [EXTRACTED]
-- [[waitlist]] - `writes_to` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_8
+#graphify/code #graphify/EXTRACTED #community/Community_73

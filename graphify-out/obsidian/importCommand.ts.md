@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importCommand.ts"
 type: "code"
-community: "Community 36"
+community: "Community 80"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_80
 ---
 
 # importCommand.ts
@@ -15,9 +15,9 @@ tags:
 - [[Answer]] - `imports` [EXTRACTED]
 - [[AnyIssue]] - `imports` [EXTRACTED]
 - [[Applied]] - `contains` [EXTRACTED]
-- [[Ctx]] - `contains` [EXTRACTED]
-- [[DAY_3]] - `contains` [EXTRACTED]
-- [[DAY_NUM_1]] - `contains` [EXTRACTED]
+- [[Ctx_1]] - `contains` [EXTRACTED]
+- [[DAY_7]] - `contains` [EXTRACTED]
+- [[DAY_NUM_2]] - `contains` [EXTRACTED]
 - [[ExtractedPage]] - `imports` [EXTRACTED]
 - [[ImportCommand]] - `imports` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
@@ -29,7 +29,7 @@ tags:
 - [[Rule]] - `contains` [EXTRACTED]
 - [[applyAnswer()]] - `imports` [EXTRACTED]
 - [[cap()]] - `contains` [EXTRACTED]
-- [[clock()_1]] - `contains` [EXTRACTED]
+- [[clock()_4]] - `contains` [EXTRACTED]
 - [[findPages()]] - `contains` [EXTRACTED]
 - [[findRoom()]] - `contains` [EXTRACTED]
 - [[import-chat.ts]] - `imports_from` [EXTRACTED]
@@ -43,8 +43,8 @@ tags:
 - [[planCommand()]] - `contains` [EXTRACTED]
 - [[roomIssues()]] - `contains` [EXTRACTED]
 - [[secCode()]] - `contains` [EXTRACTED]
-- [[squash()_1]] - `contains` [EXTRACTED]
+- [[squash()_3]] - `contains` [EXTRACTED]
 - [[test-import-command.mjs]] - `imports_from` [EXTRACTED]
 - [[words()]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_80

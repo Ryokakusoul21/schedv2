@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { DownloadSimple, FileArrowUp, MagnifyingGlass, PencilSimple, Plus, Users as UsersIcon, X } from '@phosphor-icons/react'
 import { useAdminUsers, useCreateUser, useDepartments, useResetPassword, useSetActive, useUpdateProfile } from '../hooks/useStaffData'
@@ -18,7 +18,7 @@ const ROLES: { v: Role; label: string }[] = [
 const ADMIN_ROLES = ROLES.filter((r) => r.v !== 'dept_head')
 const initials = (name: string) => name.split(/[s,]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || '?'
 const roleText = (r: Role[]) => (r.length ? r.map((x) => ROLES.find((y) => y.v === x)?.label ?? x).join(', ') : 'No role yet')
-type Sent = { name: string; emailedTo?: string; emailStatus?: 'success' | 'pending' | 'declined'; emailReason?: string }
+type Sent = { name: string; emailedTo?: string; emailStatus?: 'pending' | 'sent' | 'delivered' | 'failed'; emailReason?: string }
 type ImportRow = { line: number; name: string; email: string; department: string; roles: Role[]; error?: string }
 
 function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) => void }) {
@@ -31,12 +31,6 @@ function RolePicker({ value, onChange }: { value: Role[]; onChange: (r: Role[]) 
           {r.label}
         </label>
       ))}
-      <div className="col-span-2 border-t border-line pt-2 text-sm">
-        <label className="flex min-h-8 items-center gap-2">
-          <input type="checkbox" className="h-5 w-5" checked={value.includes('dept_head')} disabled readOnly />
-          Head of Department <span className="text-ink-soft">(assigned by Registrar)</span>
-        </label>
-      </div>
     </fieldset>
   )
 }
@@ -46,32 +40,47 @@ function UserEditor({ p, isSelf, onClose, onSent }: { p: AdminUser; isSelf: bool
   const up = useUpdateProfile()
   const setActiveFn = useSetActive()
   const reset = useResetPassword()
-  const [roles, setRoles] = useState<Role[]>(p.roles)
+  const [roles, setRoles] = useState<Role[]>(p.roles.filter((role) => role !== 'dept_head'))
   const [dept, setDept] = useState(p.department_id ?? '')
+  const [isHead, setIsHead] = useState(false)
   const [active, setActive] = useState(p.active)
   const [err, setErr] = useState<unknown>(null)
   const busy = up.isPending || setActiveFn.isPending
 
+  const taken = !!dept && depts.data?.some((d) => d.id === dept && d.head_id && d.head_id !== p.id)
+  const canHead = p.active && active && roles.includes('faculty') && !!dept && !taken
+
+  useEffect(() => {
+    const headed = depts.data?.find((department) => department.head_id === p.id)?.id
+    setIsHead(!!headed)
+    if (headed) setDept(headed)
+  }, [depts.data, p.id])
+
   const save = async () => {
     setErr(null)
     try {
-      // Deactivating also blocks the login itself, so it goes through the server function, before the other changes.
+      if (!active && isHead) throw new Error('Remove the Head of Department assignment before deactivating this account.')
+      await up.mutateAsync({ id: p.id, roles, department_id: dept || null, head_department_id: isHead && dept ? dept : null })
       if (active !== p.active) await setActiveFn.mutateAsync({ id: p.id, active })
-      await up.mutateAsync({ id: p.id, patch: { roles, department_id: dept || null } })
       onClose()
     } catch (e) { setErr(e) }
   }
 
   return (
     <div className="space-y-3 border-t border-line bg-surface-muted/50 p-4">
-      <RolePicker value={roles} onChange={setRoles} />
+      <RolePicker value={roles} onChange={(next) => { setRoles(next); if (!next.includes('faculty')) setIsHead(false) }} />
+      <label className="flex min-h-11 items-center gap-2 text-sm">
+        <input type="checkbox" className="h-5 w-5" checked={isHead} disabled={!canHead && !isHead} onChange={(e) => setIsHead(e.target.checked)} />
+        Head of Department
+        <span className="text-ink-soft">{taken ? '(this department already has a head)' : !dept ? '(choose a department)' : !roles.includes('faculty') ? '(requires Faculty)' : '(one per department)'}</span>
+      </label>
       <Field label="Department">
-        <select value={dept} onChange={(e) => setDept(e.target.value)} className={inputCls}>
+        <select value={dept} onChange={(e) => { setDept(e.target.value); setIsHead(false) }} className={inputCls}>
           <option value="">None</option>{depts.data?.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
         </select>
       </Field>
       <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
-        <input type="checkbox" className="h-5 w-5" checked={active} disabled={isSelf} onChange={(e) => setActive(e.target.checked)} />
+        <input type="checkbox" className="h-5 w-5" checked={active} disabled={isSelf} onChange={(e) => { setActive(e.target.checked); if (!e.target.checked) setIsHead(false) }} />
         Account active{isSelf && <span className="font-normal text-ink-soft"> (you can’t deactivate yourself)</span>}
       </label>
       {!active && <p className="text-xs text-ink-soft">Deactivating also stops this person from signing in.</p>}
@@ -140,7 +149,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
   const [rows, setRows] = useState<ImportRow[] | null>(null)
   const [running, setRunning] = useState(false)
   const [progress, setProgress] = useState('')
-  const [results, setResults] = useState<{ row: ImportRow; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] | null>(null)
+  const [results, setResults] = useState<{ row: ImportRow; emailStatus: 'pending' | 'sent' | 'delivered' | 'failed'; error?: string }[] | null>(null)
   const [error, setError] = useState('')
   const template = '\uFEFFLast name,Given name,Middle initial,Email,Department,Roles\r\nCruz,Jane,M.,jane.cruz@gsct.edu.ph,College of Informatics and Computing Sciences,Faculty\r\n'
   const readFile = async (file: File) => {
@@ -166,7 +175,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
         const tokens = rawRoles ? rawRoles.split(/[;,|]/).map(x => x.trim()).filter(Boolean) : []
         const parsedRoles = tokens.map(x => ROLES.find(a => a.label.toLowerCase() === x.toLowerCase() || a.v === x.toLowerCase())?.v)
         const roles = rawRoles ? parsedRoles.filter((x): x is Role => !!x) : ['faculty' as Role]
-        const issues = [splitName && !last ? 'Enter a last name.' : '', splitName && !given ? 'Enter a given name.' : '', !splitName && name.length < 2 ? 'Enter a name.' : '', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email.' : '', !departments.some(d => d.name.toLowerCase() === department.toLowerCase()) ? 'Department must match a listed department.' : '', rawRoles && parsedRoles.includes('dept_head') ? 'Head of Department is assigned by the Registrar in Departments.' : '', rawRoles && (roles.length === 0 || parsedRoles.some(x => !x)) ? 'Roles must match the template.' : ''].filter(Boolean)
+        const issues = [splitName && !last ? 'Enter a last name.' : '', splitName && !given ? 'Enter a given name.' : '', !splitName && name.length < 2 ? 'Enter a name.' : '', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email.' : '', !departments.some(d => d.name.toLowerCase() === department.toLowerCase()) ? 'Department must match a listed department.' : '', rawRoles && parsedRoles.includes('dept_head') ? 'Add accounts without a Head of Department assignment; assign one from the user Edit panel.' : '', rawRoles && (roles.length === 0 || parsedRoles.some(x => !x)) ? 'Roles must match the template.' : ''].filter(Boolean)
         return { line: i + 2, name, email, department, roles, error: issues.join(' ') || undefined }
       }).filter(r => r.name || r.email || r.department)
       const seen = new Set<string>()
@@ -176,21 +185,21 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
   }
   const run = async () => {
     if (!rows) return
-    setRunning(true); const output: { row: ImportRow; emailStatus: 'success' | 'pending' | 'declined'; error?: string }[] = []
+    setRunning(true); const output: { row: ImportRow; emailStatus: 'pending' | 'sent' | 'delivered' | 'failed'; error?: string }[] = []
     const ready = rows.filter(r => !r.error)
     for (let i = 0; i < ready.length; i++) {
       const row = ready[i]; setProgress(`Creating ${i + 1} of ${ready.length}`)
       try {
         const result = await create.mutateAsync({ email: row.email, full_name: row.name, department_id: departments.find(d => d.name.toLowerCase() === row.department.toLowerCase())!.id, roles: row.roles })
         output.push({ row, emailStatus: result.email_status })
-      } catch (e) { output.push({ row, emailStatus: 'declined', error: (e as Error).message }) }
+      } catch (e) { output.push({ row, emailStatus: 'failed', error: (e as Error).message }) }
     }
     setResults(output); setRunning(false); onCreated()
   }
   return <Card className="space-y-3 p-4">
     <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">Bulk import accounts by department</h3><Button variant="ghost" className="min-h-10 px-3" onClick={onClose}>Close</Button></div>
     {!results && <>
-      <p className="text-sm text-ink-soft">Each row belongs to one department. Required: Last name, Given name, Email, Department. Middle initial and roles are optional. Set Head of Department in Departments. CSV and .xlsx, up to 500 accounts.</p>
+      <p className="text-sm text-ink-soft">Each row belongs to one department. Required: Last name, Given name, Email, Department. Middle initial and roles are optional. Assign a Head of Department from the user Edit panel after import. CSV and .xlsx, up to 500 accounts.</p>
       <Button variant="outline" className="min-h-10" onClick={() => downloadText('staff-accounts-template.csv', template)}><DownloadSimple size={18} />Download template</Button>
       <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-line text-sm font-semibold"><FileArrowUp size={20} />Choose CSV or Excel file<input className="sr-only" type="file" accept=".csv,.xlsx,.xls" onChange={e => { const f=e.target.files?.[0]; if (f) void readFile(f) }} /></label>
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
@@ -201,7 +210,7 @@ function BulkImport({ departments, onClose, onCreated }: { departments: { id: st
       </>}
     </>}
     {results && <>
-      <p className="text-sm font-semibold">{results.filter(r=>!r.error).length} accounts created · {results.filter(r=>r.emailStatus==='success').length} delivered · {results.filter(r=>r.emailStatus==='pending').length} pending · {results.filter(r=>r.emailStatus==='declined').length} declined</p>
+      <p className="text-sm font-semibold">{results.filter(r=>!r.error).length} accounts created · {results.filter(r=>r.emailStatus==='sent' || r.emailStatus==='delivered').length} emails sent · {results.filter(r=>r.emailStatus==='pending').length} pending · {results.filter(r=>r.emailStatus==='failed').length} failed</p>
       <div className="max-h-56 overflow-auto rounded-xl border border-line">{[...new Set(results.map(r=>r.row.department))].map(dept=><section key={dept}><h4 className="bg-surface-muted px-3 py-2 text-sm font-semibold">{dept}</h4>{results.filter(r=>r.row.department===dept).map((r,i)=><p key={r.row.email+i} className="px-3 py-2 text-sm">{r.row.name} · {r.error || r.emailStatus}{r.error && <span className="text-danger"> · {r.error}</span>}</p>)}</section>)}</div>
       <p className="text-xs text-ink-soft">Each person was emailed a temporary password that expires in 24 hours.</p>
       <Button className="w-full" onClick={onClose}>Done</Button>
@@ -238,7 +247,7 @@ export default function Users() {
         && (!emailFilter || emailStatus === emailFilter)
         && (!s || p.full_name.toLowerCase().includes(s) || (p.email ?? '').toLowerCase().includes(s))
     })
-    const direction = sort === 'oldest' ? -1 : 1
+    const direction = sort === 'oldest' ? 1 : -1
     return filtered.sort((a, b) => {
       if (sort === 'name-asc') return a.full_name.localeCompare(b.full_name)
       if (sort === 'name-desc') return b.full_name.localeCompare(a.full_name)
@@ -263,7 +272,7 @@ export default function Users() {
           <option value="">All access statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="not-set-up">Not set up yet</option><option value="awaiting">Awaiting role</option><option value="needs-role">Needs role</option>
         </select>
         <select aria-label="Filter by email delivery" className={inputCls} value={emailFilter} onChange={e => setEmailFilter(e.target.value)}>
-          <option value="">All email statuses</option><option value="success">Success</option><option value="pending">Pending</option><option value="declined">Declined</option><option value="none">No email yet</option>
+          <option value="">All email statuses</option><option value="pending">Pending</option><option value="sent">Sent</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="none">No email yet</option>
         </select>
         <select aria-label="Sort users" className={inputCls} value={sort} onChange={e => setSort(e.target.value)}>
           <option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="department">Department A–Z</option>
@@ -280,14 +289,14 @@ export default function Users() {
         <Card className="divide-y divide-line overflow-hidden">
           <div className="user-directory-columns" aria-hidden="true"><span>Staff member</span><span>Department and roles</span><span>Email and access</span><span /></div>
           {rows.map((p) => {
-            const emailTone = p.email_status === 'success' ? 'is-success' : p.email_status === 'declined' ? 'is-danger' : p.email_status ? 'is-warning' : 'is-muted'
+            const emailTone = p.email_status === 'delivered' || p.email_status === 'sent' ? 'is-success' : p.email_status === 'failed' ? 'is-danger' : p.email_status ? 'is-warning' : 'is-muted'
             const accessTone = !p.active ? 'is-muted' : !p.roles.length ? 'is-warning' : p.must_change_password ? 'is-muted' : 'is-success'
             return (
             <div key={p.id}>
               <button className="user-directory-row" aria-label={`Edit ${p.full_name}`} aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? null : p.id)}>
                 <span className="u-person"><i className={cx('u-avatar', !p.active && 'is-off')} aria-hidden="true">{initials(p.full_name)}</i><span className="min-w-0"><strong className={cx(!p.active && 'text-ink-soft')}>{p.full_name}</strong><small>{p.email ?? 'Email unavailable'}</small></span></span>
                 <span className="min-w-0"><span>{dName(p.department_id) ?? 'No department'}</span><span className="u-chips">{p.roles.length ? p.roles.map(role => <em key={role}>{ROLES.find(x => x.v === role)?.label ?? role}</em>) : <em className="is-empty">No role yet</em>}</span></span>
-                <span className="u-status"><b className={cx('u-badge', emailTone)}>{p.email_status ? p.email_status === 'success' ? 'Email delivered' : p.email_status === 'declined' ? 'Email declined' : 'Email pending' : 'No email yet'}</b><b className={cx('u-badge', accessTone)}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Not set up yet' : 'Active'}</b></span>
+                <span className="u-status"><b className={cx('u-badge', emailTone)}>{p.email_status ? `Email ${p.email_status[0].toUpperCase()}${p.email_status.slice(1)}` : 'No email yet'}</b><b className={cx('u-badge', accessTone)}>{!p.active ? 'Inactive' : !p.roles.length ? 'Needs role' : p.must_change_password ? 'Not set up yet' : 'Active'}</b></span>
                 <span className="u-edit" title={open === p.id ? 'Close' : 'Edit'}>{open === p.id ? <X size={16} /> : <PencilSimple size={16} />}</span>
               </button>
               {open === p.id && <UserEditor key={p.id} p={p} isSelf={p.id === profile?.id} onClose={() => setOpen(null)} onSent={setSent} />}

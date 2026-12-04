@@ -1,12 +1,12 @@
 ---
 source_file: "scripts/test-ai-scheduling-browser.mjs"
 type: "code"
-community: "Community 63"
+community: "Community 72"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_63
+  - community/Community_72
 ---
 
 # errors
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[test-ai-scheduling-browser.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_63
+#graphify/code #graphify/EXTRACTED #community/Community_72

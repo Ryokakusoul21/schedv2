@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/BuildingQrExportDialog.tsx"
 type: "code"
-community: "Community 78"
+community: "Community 53"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_78
+  - community/Community_53
 ---
 
 # BuildingQrExportDialog.tsx
@@ -31,4 +31,4 @@ tags:
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useStaffData.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_78
+#graphify/code #graphify/EXTRACTED #community/Community_53

@@ -1,12 +1,12 @@
 ---
 source_file: "supabase/functions/_shared/import-chat.ts"
 type: "code"
-community: "Community 131"
+community: "Community 80"
 location: "L22"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_131
+  - community/Community_80
 ---
 
 # MAX_CHAT_TEXT
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[import-chat.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_131
+#graphify/code #graphify/EXTRACTED #community/Community_80

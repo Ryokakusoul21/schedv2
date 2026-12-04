@@ -1,19 +1,18 @@
 ---
-source_file: "src/components/VenueEditor.tsx"
+source_file: "src/components/FloorDialog.tsx"
 type: "code"
-community: "Community 38"
-location: "L44"
+community: "Community 78"
+location: "L20"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_78
 ---
 
 # save()
 
 ## Connections
-- [[VenueEditor()]] - `contains` [EXTRACTED]
-- [[file()]] - `indirect_call` [INFERRED]
-- [[photoData()]] - `calls` [EXTRACTED]
+- [[FloorDialog()]] - `contains` [EXTRACTED]
+- [[campusError()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_78

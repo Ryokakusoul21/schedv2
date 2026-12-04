@@ -1,23 +1,29 @@
 ---
-source_file: "src/lib/importMatch.ts"
+source_file: "supabase/functions/_shared/ai.ts"
 type: "code"
-community: "Community 22"
-location: "L29"
+community: "Community 23"
+location: "L173"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_22
+  - community/Community_23
 ---
 
 # cleanText()
 
 ## Connections
-- [[buildImport()]] - `calls` [EXTRACTED]
-- [[diffImport()]] - `calls` [EXTRACTED]
-- [[importDiff.ts]] - `imports` [EXTRACTED]
-- [[importMatch.ts]] - `contains` [EXTRACTED]
-- [[people()]] - `calls` [EXTRACTED]
-- [[sectionCode()]] - `calls` [EXTRACTED]
-- [[test-import-match.mjs]] - `imports` [EXTRACTED]
+- [[ai.ts]] - `contains` [EXTRACTED]
+- [[buildQuery()]] - `calls` [EXTRACTED]
+- [[detect-floor-planindex.ts]] - `imports` [EXTRACTED]
+- [[finalizeAssessment()]] - `calls` [EXTRACTED]
+- [[import-chat.ts]] - `imports` [EXTRACTED]
+- [[mapEquipment()]] - `calls` [EXTRACTED]
+- [[nlp.ts]] - `imports` [EXTRACTED]
+- [[photo.ts]] - `imports` [EXTRACTED]
+- [[readChatBody()]] - `calls` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `imports` [EXTRACTED]
+- [[rowsFromParsed()]] - `calls` [EXTRACTED]
+- [[schedule-ai.ts]] - `imports` [EXTRACTED]
+- [[strs()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_22
+#graphify/code #graphify/EXTRACTED #community/Community_23

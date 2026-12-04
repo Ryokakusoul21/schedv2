@@ -1,12 +1,12 @@
 ---
 source_file: "package.json"
 type: "concept"
-community: "Community 31"
+community: "Community 58"
 location: "L18"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Community_31
+  - community/Community_58
 ---
 
 # @phosphor-icons/react
@@ -40,6 +40,7 @@ tags:
 - [[FloorPlan.tsx]] - `imports_from` [EXTRACTED]
 - [[ForgotForm.tsx]] - `imports_from` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[ImportClassList.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports_from` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
 - [[NotificationPanel.tsx]] - `imports_from` [EXTRACTED]
@@ -47,6 +48,7 @@ tags:
 - [[OverviewHeader.tsx]] - `imports_from` [EXTRACTED]
 - [[PhotoReview.tsx]] - `imports_from` [EXTRACTED]
 - [[RegistrarDashboard.tsx]] - `imports_from` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `imports_from` [EXTRACTED]
 - [[ResetLinkCard.tsx]] - `imports_from` [EXTRACTED]
 - [[ResetPassword.tsx]] - `imports_from` [EXTRACTED]
 - [[ReviewChat.tsx]] - `imports_from` [EXTRACTED]
@@ -72,4 +74,4 @@ tags:
 - [[package.json]] - `imports` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Community_31
+#graphify/concept #graphify/EXTRACTED #community/Community_58

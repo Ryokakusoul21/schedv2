@@ -1,4 +1,4 @@
-// Resend delivery events update aggregate-only account email outcomes.
+// Verified Resend events advance aggregate-only account email outcomes.
 import { createClient } from '@supabase/supabase-js'
 
 const env = (k: string) => Deno.env.get(k)
@@ -24,15 +24,15 @@ Deno.serve(async req => {
     if (!(await verified(req, raw, secret))) return Response.json({ error: 'invalid signature' }, { status: 401 })
     const event = JSON.parse(raw) as { type?: string; data?: { email_id?: string } }
     const emailId = event.data?.email_id
-    const status = event.type === 'email.delivered' ? 'success'
-      : ['email.bounced', 'email.failed', 'email.complained', 'email.suppressed'].includes(event.type ?? '') ? 'declined'
-      : event.type === 'email.sent' ? 'pending' : null
+    const status = event.type === 'email.delivered' ? 'delivered'
+      : ['email.bounced', 'email.failed', 'email.complained', 'email.suppressed'].includes(event.type ?? '') ? 'failed'
+      : event.type === 'email.sent' ? 'sent' : null
     if (!emailId || !status) return Response.json({ ok: true, ignored: true })
     const db = createClient(env('SUPABASE_URL')!, env('SUPABASE_SERVICE_ROLE_KEY')!)
     const { data: delivery } = await db.from('account_email_deliveries').select('id,profile_id,status').eq('provider_email_id', emailId).maybeSingle()
     if (!delivery) return Response.json({ ok: true, ignored: true })
-    // A later nonterminal "sent" event must not undo a terminal result.
-    if (delivery.status !== 'success' && delivery.status !== 'declined' || status !== 'pending') {
+    // A later nonterminal event must not undo a terminal result.
+    if (!['delivered', 'failed'].includes(delivery.status)) {
       await db.from('account_email_deliveries').update({ status, updated_at: new Date().toISOString() }).eq('id', delivery.id)
       await db.from('profiles').update({ email_status: status }).eq('id', delivery.profile_id)
     }

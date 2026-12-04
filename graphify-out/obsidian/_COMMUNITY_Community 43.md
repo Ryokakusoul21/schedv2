@@ -1,44 +1,41 @@
 ---
 type: community
-members: 31
+members: 28
 ---
 
 # Community 43
 
-**Members:** 31 nodes
+**Members:** 28 nodes
 
 ## Members
-- [[dot-callerIsAdmin()_2]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-callerIsAdmin()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-callerIsAdmin()_1]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-clearMustChange()_1]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-createAuthUser()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-deleteAuthUser()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-insertProfile()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-logEvent()_1]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-rateOk()_1]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-setBanned()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-setPassword()_1]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-tempExpired()]] - code - supabase/functions/_shared/credentials.ts
 - [[dot-updateActiveAsCaller()]] - code - supabase/functions/_shared/credentials.ts
+- [[dot-verifyPassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[ActiveBody]] - code - supabase/functions/_shared/credentials.ts
 - [[ActiveDeps]] - code - supabase/functions/_shared/credentials.ts
 - [[ChangeBody]] - code - supabase/functions/_shared/credentials.ts
+- [[ChangeDeps]] - code - supabase/functions/_shared/credentials.ts
 - [[CreateBody]] - code - supabase/functions/_shared/credentials.ts
+- [[CreateDeps]] - code - supabase/functions/_shared/credentials.ts
 - [[FORBIDDEN_ADMIN]] - code - supabase/functions/_shared/credentials.ts
-- [[NOW_2]] - code - scripts/test-auth.mjs
 - [[ROLES]] - code - supabase/functions/_shared/credentials.ts
 - [[Reply_1]] - code - supabase/functions/_shared/credentials.ts
 - [[TEMP_PASSWORD_HOURS]] - code - supabase/functions/_shared/credentials.ts
 - [[TempBody]] - code - supabase/functions/_shared/credentials.ts
-- [[activeDeps()]] - code - scripts/test-auth.mjs
-- [[change()]] - code - scripts/test-auth.mjs
-- [[changeDeps()]] - code - scripts/test-auth.mjs
-- [[create()_2]] - code - scripts/test-auth.mjs
-- [[createDeps()]] - code - scripts/test-auth.mjs
 - [[credentials.ts]] - code - supabase/functions/_shared/credentials.ts
-- [[good]] - code - scripts/test-auth.mjs
-- [[handleChangePassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[handleCreateUser()]] - code - supabase/functions/_shared/credentials.ts
-- [[handleSendTempPassword()]] - code - supabase/functions/_shared/credentials.ts
 - [[handleSetActive()]] - code - supabase/functions/_shared/credentials.ts
-- [[linkDeps()]] - code - scripts/test-auth.mjs
-- [[reply()_1]] - code - supabase/functions/_shared/credentials.ts
-- [[sendTemp()]] - code - scripts/test-auth.mjs
-- [[setActive()_1]] - code - scripts/test-auth.mjs
-- [[tempDeps()]] - code - scripts/test-auth.mjs
-- [[test()_2]] - code - scripts/test-auth.mjs
-- [[test-auth.mjs]] - code - scripts/test-auth.mjs
+- [[reply()]] - code - supabase/functions/_shared/credentials.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -48,19 +45,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 6 edges to [[_COMMUNITY_Community 17]]
-- 5 edges to [[_COMMUNITY_Community 4]]
-- 3 edges to [[_COMMUNITY_Community 70]]
-- 2 edges to [[_COMMUNITY_Community 33]]
-- 2 edges to [[_COMMUNITY_Community 49]]
-- 1 edge to [[_COMMUNITY_Community 134]]
-- 1 edge to [[_COMMUNITY_Community 131]]
-- 1 edge to [[_COMMUNITY_Community 3]]
-- 1 edge to [[_COMMUNITY_Community 67]]
+- 5 edges to [[_COMMUNITY_Community 71]]
+- 5 edges to [[_COMMUNITY_Community 17]]
+- 4 edges to [[_COMMUNITY_Community 44]]
+- 3 edges to [[_COMMUNITY_Community 127]]
+- 1 edge to [[_COMMUNITY_Community 86]]
+- 1 edge to [[_COMMUNITY_Community 42]]
 
 ## Top bridge nodes
-- [[credentials.ts]] - degree 26, connects to 7 communities
-- [[test-auth.mjs]] - degree 18, connects to 4 communities
-- [[handleChangePassword()]] - degree 5, connects to 2 communities
-- [[handleSetActive()]] - degree 7, connects to 1 community
-- [[handleSendTempPassword()]] - degree 6, connects to 1 community
+- [[credentials.ts]] - degree 26, connects to 6 communities
+- [[handleSetActive()]] - degree 7, connects to 2 communities
+- [[handleCreateUser()]] - degree 5, connects to 2 communities
+- [[reply()]] - degree 5, connects to 2 communities
+- [[dot-callerIsAdmin()]] - degree 4, connects to 1 community

@@ -1,17 +1,17 @@
 ---
-source_file: "src/components/DepartmentSchedules.tsx"
+source_file: "src/components/ImportClassList.tsx"
 type: "code"
-community: "Community 71"
+community: "Community 137"
 location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_71
+  - community/Community_137
 ---
 
 # DAYS
 
 ## Connections
-- [[DepartmentSchedules.tsx]] - `contains` [EXTRACTED]
+- [[ImportClassList.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_71
+#graphify/code #graphify/EXTRACTED #community/Community_137

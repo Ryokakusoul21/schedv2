@@ -1,50 +1,35 @@
 ---
 type: community
-members: 37
+members: 22
 ---
 
 # Community 34
 
-**Members:** 37 nodes
+**Members:** 22 nodes
 
 ## Members
-- [[0009_campus_structure.sql]] - code - supabase/migrations/0009_campus_structure.sql
-- [[0015_department_schedule_utilization.sql]] - code - supabase/migrations/0015_department_schedule_utilization.sql
-- [[0016_room_day.sql]] - code - supabase/migrations/0016_room_day.sql
+- [[0005_ai_features.sql]] - code - supabase/migrations/0005_ai_features.sql
 - [[0027_building_booking_hours.sql]] - code - supabase/migrations/0027_building_booking_hours.sql
-- [[_building_code()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[_floor_name()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[analytics()_1]] - code - supabase/migrations/0010_analytics.sql
-- [[approval_requests]] - code - supabase/migrations/0001_core.sql
-- [[book_room()]] - code - supabase/apply-0006-0008.sql
-- [[book_room()_1]] - code - supabase/migrations/0001_core.sql
-- [[book_room()_2]] - code - supabase/migrations/0008_credentials.sql
-- [[book_room()_3]] - code - supabase/migrations/0009_campus_structure.sql
-- [[book_room()_4]] - code - supabase/migrations/0024_registrar_facilities.sql
-- [[book_room()_5]] - code - supabase/migrations/0027_building_booking_hours.sql
-- [[buildings_1]] - code - supabase/migrations/0001_core.sql
-- [[buildings_defaults()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[buildings_defaults_t]] - code - supabase/migrations/0009_campus_structure.sql
+- [[_safe_int()]] - code - supabase/migrations/0005_ai_features.sql
+- [[_safe_time()]] - code - supabase/migrations/0005_ai_features.sql
+- [[_safe_uuid()]] - code - supabase/migrations/0005_ai_features.sql
+- [[ai_usage]] - code - supabase/migrations/0005_ai_features.sql
+- [[ai_usage_user_idx]] - code - supabase/migrations/0005_ai_features.sql
+- [[book_recurring()]] - code - supabase/migrations/0005_ai_features.sql
 - [[can_review_room()]] - code - supabase/migrations/0005_ai_features.sql
-- [[department_schedules()_1]] - code - supabase/migrations/0015_department_schedule_utilization.sql
-- [[departments_1]] - code - supabase/migrations/0001_core.sql
-- [[f]] - code
+- [[cancel_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
+- [[contest_photo()]] - code - supabase/migrations/0005_ai_features.sql
+- [[create_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
+- [[find_rooms()]] - code - supabase/migrations/0004_find_waitlist_recurrence_notify.sql
+- [[find_rooms()_1]] - code - supabase/migrations/0005_ai_features.sql
+- [[find_rooms()_2]] - code - supabase/migrations/0027_building_booking_hours.sql
+- [[new_id]] - code
+- [[ph]] - code
 - [[photo_recipients()]] - code - supabase/migrations/0005_ai_features.sql
-- [[rank_rooms()_2]] - code - supabase/migrations/0027_building_booking_hours.sql
-- [[registrar_dashboard()]] - code - supabase/migrations/0003_dashboards_admin.sql
-- [[room_day()]] - code - supabase/migrations/0016_room_day.sql
-- [[room_day()_1]] - code - supabase/migrations/0019_remove_holidays.sql
-- [[room_unavailable_t]] - code - supabase/migrations/0009_campus_structure.sql
-- [[rooms_5]] - code - supabase/migrations/0001_core.sql
-- [[rooms_sync()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[rooms_sync_t]] - code - supabase/migrations/0009_campus_structure.sql
-- [[util_by_dow()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[util_pct()]] - code - supabase/migrations/0009_campus_structure.sql
-- [[v_dept]] - code
-- [[v_me]] - code
-- [[v_room]] - code
-- [[v_rooms]] - code
-- [[v_row]] - code
+- [[res]] - code
+- [[review_photo()]] - code - supabase/migrations/0005_ai_features.sql
+- [[room_photos_booking_uq]] - code - supabase/migrations/0005_ai_features.sql
+- [[update_schedule_import()]] - code - supabase/migrations/0005_ai_features.sql
 
 ## Live Query (requires Dataview plugin)
 
@@ -54,22 +39,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 36 edges to [[_COMMUNITY_Community 8]]
-- 22 edges to [[_COMMUNITY_Community 16]]
-- 18 edges to [[_COMMUNITY_Community 26]]
-- 18 edges to [[_COMMUNITY_Community 29]]
-- 10 edges to [[_COMMUNITY_Community 15]]
-- 7 edges to [[_COMMUNITY_Community 73]]
-- 5 edges to [[_COMMUNITY_Community 85]]
-- 5 edges to [[_COMMUNITY_Community 64]]
-- 4 edges to [[_COMMUNITY_Community 76]]
-- 2 edges to [[_COMMUNITY_Community 68]]
-- 2 edges to [[_COMMUNITY_Community 59]]
-- 1 edge to [[_COMMUNITY_Community 104]]
+- 7 edges to [[_COMMUNITY_Community 64]]
+- 6 edges to [[_COMMUNITY_Community 15]]
+- 5 edges to [[_COMMUNITY_Community 16]]
+- 5 edges to [[_COMMUNITY_Community 8]]
+- 1 edge to [[_COMMUNITY_Community 26]]
+- 1 edge to [[_COMMUNITY_Community 73]]
 
 ## Top bridge nodes
-- [[rooms_5]] - degree 58, connects to 9 communities
-- [[departments_1]] - degree 28, connects to 5 communities
-- [[approval_requests]] - degree 22, connects to 5 communities
-- [[buildings_1]] - degree 21, connects to 5 communities
-- [[0009_campus_structure.sql]] - degree 15, connects to 4 communities
+- [[0005_ai_features.sql]] - degree 23, connects to 4 communities
+- [[ai_usage]] - degree 4, connects to 2 communities
+- [[photo_recipients()]] - degree 4, connects to 2 communities
+- [[can_review_room()]] - degree 3, connects to 2 communities
+- [[0027_building_booking_hours.sql]] - degree 3, connects to 2 communities

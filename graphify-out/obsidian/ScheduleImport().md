@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/ScheduleImport.tsx"
 type: "code"
-community: "Community 7"
-location: "L28"
+community: "Community 95"
+location: "L37"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_95
 ---
 
 # ScheduleImport()
@@ -16,20 +16,25 @@ tags:
 - [[Card()_1]] - `calls` [EXTRACTED]
 - [[FileDrop()]] - `calls` [EXTRACTED]
 - [[FormError()]] - `calls` [EXTRACTED]
+- [[ImportClassList()]] - `calls` [EXTRACTED]
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[Schedule()]] - `calls` [EXTRACTED]
 - [[Schedule.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `contains` [EXTRACTED]
 - [[begin()]] - `contains` [EXTRACTED]
-- [[check()_10]] - `contains` [EXTRACTED]
-- [[cx()]] - `calls` [EXTRACTED]
+- [[check()_13]] - `contains` [EXTRACTED]
+- [[detailsFromRows()]] - `calls` [EXTRACTED]
 - [[edit()_1]] - `contains` [EXTRACTED]
+- [[editSection()]] - `contains` [EXTRACTED]
 - [[finish()_1]] - `contains` [EXTRACTED]
 - [[fmtDay()]] - `calls` [EXTRACTED]
-- [[onFile()_1]] - `contains` [EXTRACTED]
+- [[fromDraft()]] - `calls` [EXTRACTED]
+- [[matchFaculty()]] - `calls` [EXTRACTED]
+- [[onFile()]] - `contains` [EXTRACTED]
 - [[printApproved()]] - `contains` [EXTRACTED]
 - [[roomLabel()]] - `contains` [EXTRACTED]
 - [[saveAgain()]] - `contains` [EXTRACTED]
+- [[sectionKey()]] - `calls` [EXTRACTED]
 - [[startOver()]] - `contains` [EXTRACTED]
 - [[useAuth()]] - `calls` [EXTRACTED]
 - [[useCalendar]] - `calls` [EXTRACTED]
@@ -38,6 +43,7 @@ tags:
 - [[useParseScheduleFile()]] - `calls` [EXTRACTED]
 - [[useRoomList]] - `calls` [EXTRACTED]
 - [[useSaveReview()]] - `calls` [EXTRACTED]
+- [[useScheduleFaculty()]] - `calls` [EXTRACTED]
 - [[useStageImport()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_95

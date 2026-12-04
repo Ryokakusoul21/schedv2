@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/auth.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 13"
 location: "L9"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_13
 ---
 
 # useAuth()
@@ -57,4 +57,4 @@ tags:
 - [[usePhotos.ts]] - `imports` [EXTRACTED]
 - [[view.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_13

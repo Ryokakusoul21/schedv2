@@ -20,6 +20,7 @@ tags:
 - [[PrintRoom]] - `contains` [EXTRACTED]
 - [[PrintRow]] - `contains` [EXTRACTED]
 - [[PrintSheet.tsx]] - `imports_from` [EXTRACTED]
+- [[Schedule.tsx]] - `imports_from` [EXTRACTED]
 - [[buildingRows()]] - `contains` [EXTRACTED]
 - [[byCode()]] - `contains` [EXTRACTED]
 - [[floorGroups()]] - `contains` [EXTRACTED]

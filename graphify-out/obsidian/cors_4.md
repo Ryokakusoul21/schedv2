@@ -1,5 +1,5 @@
 ---
-source_file: "supabase/functions/admin-create-user/index.ts"
+source_file: "supabase/functions/set-user-active/index.ts"
 type: "code"
 community: "Community 17"
 location: "L10"
@@ -12,6 +12,6 @@ tags:
 # cors
 
 ## Connections
-- [[admin-create-userindex.ts]] - `contains` [EXTRACTED]
+- [[set-user-activeindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

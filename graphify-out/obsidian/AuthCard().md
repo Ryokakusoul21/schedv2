@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/AuthCard.tsx"
 type: "code"
-community: "Community 49"
+community: "Community 127"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_49
+  - community/Community_127
 ---
 
 # AuthCard()
@@ -18,4 +18,4 @@ tags:
 - [[SignIn()]] - `calls` [EXTRACTED]
 - [[SignIn.tsx]] - `imports` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_49
+#graphify/code #graphify/EXTRACTED #community/Community_127

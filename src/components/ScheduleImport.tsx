@@ -1,11 +1,12 @@
 import { LEVELS } from '../lib/academic'
 import { useMemo, useState, type ReactNode } from 'react'
-import { CheckCircle, FilePdf, Robot, Trash, WarningCircle } from '@phosphor-icons/react'
+import { CheckCircle, FilePdf, Robot } from '@phosphor-icons/react'
 import { useAuth } from '../lib/auth'
 import { FunctionError } from '../lib/functions'
 import { useCalendar, useRoomList, useScheduleFaculty } from '../hooks/useStaffData'
-import { useCancelImport, useConfirmImport, useParseScheduleFile, useSaveReview, useStageImport, type ImportResult, type RowAnalysis } from '../hooks/useSchedule'
+import { useCancelImport, useConfirmImport, useParseScheduleFile, useSaveReview, useStageImport, type HeldImport, type ImportResult, type RowAnalysis } from '../hooks/useSchedule'
 import type { PreviewRow } from '../../supabase/functions/_shared/schedule.ts'
+import { ImportClassList } from './ImportClassList'
 import { ImportReview, type ReviewResult } from './ImportReview'
 import { looksScanned, readSchedulePdf, renderPageImages } from '../lib/pdfRead'
 import { cellMarks, diffImport } from '../lib/importDiff'
@@ -13,20 +14,27 @@ import { layoutSheet } from '../lib/importLayout'
 import { buildReport } from '../lib/importReport'
 import { ImportReportPrint } from './ImportReportPrint'
 import type { ExtractedPage } from '../lib/pdfGrid'
-import { Button, Card, cx } from './ui'
+import { Button, Card } from './ui'
 import { FileDrop } from './FileDrop'
 import { detectFile, KIND_LABEL } from '../lib/fileKind'
 import { FormError, inputCls } from './form'
 import { fmtDay } from '../lib/format'
-import { matchFaculty } from '../lib/importMatch'
+import { matchFaculty, needsNoRoom } from '../lib/importMatch'
 
 // Schedules come only from a PDF or a photo (Excel, CSV and manual entry removed 2026-11-27).
 type Kind = 'pdf' | 'photo'
 type Row = PreviewRow & { key: string }
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-const keyed = (rows: PreviewRow[]): Row[] => rows.map((r) => ({ ...r, key: crypto.randomUUID() }))
+type SectionDetails = Pick<PreviewRow, 'program' | 'year' | 'adviser' | 'student_count'>
+const sectionKey = (row: PreviewRow) => `${row.program?.trim() ?? ''}\u0000${row.year?.trim() ?? ''}\u0000${row.section.trim()}`
+const detailsFromRows = (items: PreviewRow[]) => Object.fromEntries([...new Map(items.filter(r => r.section.trim()).map(row => [sectionKey(row), row])).entries()].map(([key, row]) => {
+  return [key, { program: row.program ?? '', year: row.year ?? '', adviser: row.adviser ?? '', student_count: row.student_count ?? null }]
+})) as Record<string, SectionDetails>
+// A class with no room printed and a subject such as thesis or on-the-job training needs no room.
+const keyed = (rows: PreviewRow[]): Row[] => rows.map((r) => ({ ...r, no_room: r.no_room ?? (!r.room_id && needsNoRoom(r.subject)), key: crypto.randomUUID() }))
+// A held-back draft keeps only what the database stored, so the rest is filled in.
+const fromDraft = (rows: PreviewRow[]): Row[] => keyed(rows.map((r) => ({ ...r, room_text: '', instructor: null, confidence: 'high', problems: [], faculty_match: 'matched' })))
 
-export function ScheduleImport({ onClose }: { onClose: () => void }) {
+export function ScheduleImport({ onClose, draft }: { onClose: () => void; draft?: HeldImport }) {
   const { profile } = useAuth()
   const cal = useCalendar()
   const roomsQ = useRoomList()
@@ -41,33 +49,39 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' })
   const defaultSem = semesters.find((s) => s.start_date <= today && s.end_date >= today) ?? semesters.find((s) => s.start_date > today) ?? semesters[semesters.length - 1]
 
-  const [step, setStep] = useState<'choose' | 'review' | 'preview' | 'done'>('choose')
-  const [semester, setSemester] = useState('')
+  const [step, setStep] = useState<'choose' | 'review' | 'preview' | 'done'>(draft ? 'preview' : 'choose')
+  const [semester, setSemester] = useState(draft?.semester_id ?? '')
   const sem = semester || defaultSem?.id || ''
   const [kind, setKind] = useState<Kind>('pdf')
   const [pdf, setPdf] = useState<{ file: File; pages: ExtractedPage[] } | null>(null)
   const [review, setReview] = useState<ReviewResult | null>(null)
   const [reading, setReading] = useState(false)
   const [report, setReport] = useState<ReactNode>(null)
-  const [rows, setRows] = useState<Row[]>([])
+  const [rows, setRows] = useState<Row[]>(() => (draft ? fromDraft(draft.parsed) : []))
+  const [sectionDetails, setSectionDetails] = useState<Record<string, SectionDetails>>(() => detailsFromRows(draft?.parsed ?? []))
   const [notes, setNotes] = useState<string[]>([])
   const [aiRead, setAiRead] = useState(false)
-  const [importId, setImportId] = useState<string | null>(null)
+  const [importId, setImportId] = useState<string | null>(draft?.id ?? null)
   const [analysis, setAnalysis] = useState<RowAnalysis[] | null>(null)
   const [dirty, setDirty] = useState(true)
   const [readError, setReadError] = useState<string | null>(null)
   const [result, setResult] = useState<ImportResult | null>(null)
 
   const linkedRows = useMemo(() => rows.map((r) => {
-    if (r.faculty_id !== undefined) return r
+    const details = sectionDetails[sectionKey(r)] ?? {}
+    const withDetails = { ...r, ...details }
+    if (r.faculty_id !== undefined) return withDetails
     const match = matchFaculty(r.instructor, facultyQ.data ?? [])
-    return { ...r, faculty_id: match.facultyId, faculty_match: match.status }
-  }), [rows, facultyQ.data])
+    return { ...withDetails, faculty_id: match.facultyId, faculty_match: match.status }
+  }), [rows, facultyQ.data, sectionDetails])
+
+  const sectionRows = useMemo(() => [...new Map(rows.filter(r => r.section.trim()).map(row => [sectionKey(row), row])).entries()].sort((a, b) => a[1].section.localeCompare(b[1].section)), [rows])
 
   const roomLabel = (id: string) => { const r = roomsQ.data?.find((x) => x.id === id); return r ? `${r.name}${r.owner_department_id && r.owner_department_id !== profile?.department_id ? ' — needs approval' : ''}` : '' }
 
   const begin = (k: Kind, parsed: PreviewRow[], n: string[] = [], ai = false) => {
     setKind(k); setRows(keyed(parsed)); setNotes(n); setAiRead(ai)
+    setSectionDetails(detailsFromRows(parsed))
     setImportId(null); setAnalysis(null); setDirty(true); setStep('preview')
   }
 
@@ -91,16 +105,22 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
   }
 
   const edit = (key: string, patch: Partial<PreviewRow>) => { setRows((x) => x.map((r) => (r.key === key ? { ...r, ...patch } : r))); setDirty(true) }
+  const editSection = (key: string, patch: Partial<SectionDetails>) => {
+    setSectionDetails(current => ({ ...current, [key]: { ...(current[key] ?? {}), ...patch } }))
+    setDirty(true)
+  }
 
   const check = () => stage.mutate({ importId, kind, semester: sem, rows: linkedRows }, { onSuccess: (s) => {
     setImportId(s.id); setAnalysis(s.analysis); setDirty(false)
     // The review (what was read, every flag and the head's answers) is stored once, with the first staged import.
     if (review && !importId) saveReview.mutate({ importId: s.id, extracted: review.extracted, fileName: pdf?.file.name ?? 'schedule.pdf', issues: review.issues, answers: review.answers, rules: review.rules })
   } })
-  const errorsAnywhere = analysis?.some((a) => a.errors.length > 0) ?? false
+  // Classes with errors are held back as a draft; the rest are reserved. Only an all-error import cannot be confirmed.
+  const okCount = analysis?.filter((a) => a.errors.length === 0).length ?? 0
+  const badCount = (analysis?.length ?? 0) - okCount
   // A reviewed PDF can be confirmed only once its review (questions and answers) is stored; the database checks the answers too.
   const reviewSaved = !review || saveReview.isSuccess
-  const canConfirm = !!importId && !dirty && !errorsAnywhere && rows.length > 0 && reviewSaved
+  const canConfirm = !!importId && !dirty && okCount > 0 && rows.length > 0 && reviewSaved
   const saveAgain = () => importId && review && saveReview.mutate({ importId, extracted: review.extracted, fileName: pdf?.file.name ?? 'schedule.pdf', issues: review.issues, answers: review.answers, rules: review.rules })
 
   // The approved comparison report: every question with its result, what changed, and the change log; printed with the browser.
@@ -166,6 +186,8 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
         <ul className="space-y-1 text-sm text-ink-soft">
           {result.pending_approval > 0 && <li>{result.pending_approval} are waiting for approval from the owning department’s head. They decide each class once for the whole semester.</li>}
           {result.displaced > 0 && <li>{result.displaced} ad hoc booking{result.displaced === 1 ? ' was' : 's were'} replaced because class schedules take priority. Their owners were notified.</li>}
+          {result.no_room > 0 && <li>{result.no_room} timetable date{result.no_room === 1 ? '' : 's'} saved for classes that need no room.</li>}
+          {result.held > 0 && <li className="font-semibold text-warning">{result.held} class{result.held === 1 ? '' : 'es'} held back to fix later. Open them from Schedule.</li>}
           {result.calendar_skipped > 0 && <li>{result.calendar_skipped} date{result.calendar_skipped === 1 ? '' : 's'} skipped (exam weeks).</li>}
           {result.skipped.length > 0 && <li className="text-warning">{result.skipped.length} date{result.skipped.length === 1 ? '' : 's'} skipped because another class or event already holds the room.</li>}
         </ul>
@@ -195,66 +217,31 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
         </div>
       )}
 
-      <div className="space-y-3">
-        {rows.map((r, i) => {
-          const a = dirty ? null : analysis?.[i]
-          const errs = a?.errors ?? []
-          const bad = errs.length > 0
-          const hints = r.problems.filter((p) => !errs.includes(p))
-          return (
-            <Card key={r.key} className={cx('space-y-3 p-3', bad ? 'border-danger' : (r.confidence === 'low' || r.problems.length > 0) && 'border-warning')}>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-ink-soft">Class {i + 1}</span>
-                <button aria-label={`Remove class ${i + 1}`} onClick={() => { setRows((x) => x.filter((y) => y.key !== r.key)); setDirty(true) }} className="press grid h-9 w-9 place-items-center rounded-full text-ink-soft hover:bg-surface-muted"><Trash size={18} /></button>
-              </div>
-              <input aria-label={`Class ${i + 1} subject`} placeholder="Subject, for example Computer Science 101" maxLength={120} value={r.subject} onChange={(e) => edit(r.key, { subject: e.target.value })} className={inputCls} />
-              <div className="grid grid-cols-2 gap-2">
-                <select aria-label={`Class ${i + 1} day`} value={r.day ?? ''} onChange={(e) => edit(r.key, { day: e.target.value === '' ? null : Number(e.target.value) })} className={inputCls}>
-                  <option value="">Day…</option>{DAYS.map((d, n) => <option key={d} value={n}>{d}</option>)}
-                </select>
-                <input aria-label={`Class ${i + 1} section`} placeholder="Section" maxLength={20} value={r.section} onChange={(e) => edit(r.key, { section: e.target.value })} className={inputCls} />
-                <input aria-label={`Class ${i + 1} start time`} type="time" value={r.start} onChange={(e) => edit(r.key, { start: e.target.value })} className={inputCls} />
-                <input aria-label={`Class ${i + 1} end time`} type="time" value={r.end} onChange={(e) => edit(r.key, { end: e.target.value })} className={inputCls} />
-              </div>
-              <select aria-label={`Class ${i + 1} room`} value={r.room_id ?? ''} onChange={(e) => edit(r.key, { room_id: e.target.value || null, problems: r.problems.filter((p) => !/[Rr]oom/.test(p)) })} className={inputCls}>
-                <option value="">{r.room_text ? `Choose a room (“${r.room_text}”)` : 'Choose a room…'}</option>
-                {roomsQ.data?.filter((x) => x.active).map((x) => <option key={x.id} value={x.id}>{roomLabel(x.id)}</option>)}
-              </select>
-              <div className="rounded-xl bg-surface-muted p-3 text-sm">
-                <div className="font-semibold">Faculty synchronization</div>
-                <div className="mt-1 text-ink-soft">Schedule name: {r.instructor || 'No instructor name detected'}</div>
-                <div className="mt-1">
-                  {linkedRows[i].faculty_id
-                    ? <span>Matched to {facultyQ.data?.find((p) => p.id === linkedRows[i].faculty_id)?.full_name ?? 'Faculty account'} · review before confirming</span>
-                    : linkedRows[i].faculty_match === 'ambiguous' ? 'More than one account matches; this class will remain unassigned.'
-                      : linkedRows[i].faculty_match === 'unmatched' ? 'No exact account match; this class will remain unassigned.'
-                        : linkedRows[i].faculty_match === 'missing' ? 'No instructor name was detected; this class will remain unassigned.'
-                          : linkedRows[i].faculty_match === 'matched' ? 'Head of Department chose to leave this class unassigned.'
-                          : 'No Faculty account match; this class will remain unassigned.'}
-                </div>
-                {linkedRows[i].faculty_id && <button type="button" className="mt-2 font-semibold text-primary" onClick={() => edit(r.key, { faculty_id: null, faculty_match: 'matched' })}>Keep this class unassigned</button>}
-              </div>
-              {errs.map((e) => <p key={e} role="alert" className="flex items-start gap-1.5 text-sm text-danger"><WarningCircle size={18} className="mt-0.5 shrink-0" />{e}</p>)}
-              {!a && hints.map((h) => <p key={h} className="flex items-start gap-1.5 text-sm text-warning"><WarningCircle size={18} className="mt-0.5 shrink-0" />{h}</p>)}
-              {a && !bad && (
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="rounded-full bg-success/10 px-2 py-0.5 font-semibold text-success">{a.occurrences} date{a.occurrences === 1 ? '' : 's'}</span>
-                  {a.needs_approval && <span className="rounded-full bg-accent-light px-2 py-0.5 font-semibold text-warning">Needs approval</span>}
-                  {a.calendar_skipped > 0 && <span className="rounded-full bg-surface-muted px-2 py-0.5 text-ink-soft">{a.calendar_skipped} skipped (exam weeks)</span>}
-                  {a.displaces > 0 && <span className="rounded-full bg-accent-light px-2 py-0.5 text-warning">replaces {a.displaces} ad hoc booking{a.displaces === 1 ? '' : 's'}</span>}
-                  {a.conflicts > 0 && <span className="rounded-full bg-danger/10 px-2 py-0.5 text-danger">{a.conflicts} date{a.conflicts === 1 ? '' : 's'} already taken, will be skipped</span>}
-                </div>
-              )}
-            </Card>
-          )
+      <ImportClassList rows={rows} linked={linkedRows} analysis={rows.map((_, i) => (dirty ? null : analysis?.[i]))} rooms={roomsQ.data ?? []} roomLabel={roomLabel}
+        facultyName={(id) => facultyQ.data?.find((p) => p.id === id)?.full_name} onEdit={edit}
+        onRemove={(key) => { setRows((x) => x.filter((y) => y.key !== key)); setDirty(true) }} />
+
+      {sectionRows.length > 0 && <Card className="space-y-3 p-4">
+        <h3 className="font-semibold">Review section details from PDF</h3>
+        {sectionRows.map(([key, row]) => {
+          const details = sectionDetails[key] ?? {}
+          return <fieldset key={key} className="space-y-2 border-t border-line pt-3">
+            <legend className="px-1 text-sm font-semibold">{details.program || row.program || 'Program not provided'} · {row.section}{(details.year || row.year) ? ` · ${details.year || row.year}` : ''}</legend>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <input aria-label={`${row.section} program`} placeholder="Program" maxLength={120} value={details.program ?? ''} onChange={e => editSection(key, { program: e.target.value })} className={inputCls} />
+              <input aria-label={`${row.section} year`} placeholder="Year level" maxLength={40} value={details.year ?? ''} onChange={e => editSection(key, { year: e.target.value })} className={inputCls} />
+              <input aria-label={`${row.section} adviser`} placeholder="Adviser" maxLength={120} value={details.adviser ?? ''} onChange={e => editSection(key, { adviser: e.target.value })} className={inputCls} />
+              <input aria-label={`${row.section} student count`} placeholder="Student count" type="number" min="0" max="999" step="1" value={details.student_count ?? ''} onChange={e => editSection(key, { student_count: e.target.value ? Number(e.target.value) : null })} className={inputCls} />
+            </div>
+          </fieldset>
         })}
-      </div>
+      </Card>}
 
       {analysis && !dirty && (
         <Card className="p-4 text-sm">
-          {errorsAnywhere
+          {okCount === 0
             ? <p className="font-semibold text-danger">Fix the highlighted classes, then check again.</p>
-            : <p><span className="font-semibold">Ready.</span> {totals.occ} reservations{totals.appr ? `, ${totals.appr} class${totals.appr === 1 ? '' : 'es'} needing approval` : ''}{totals.disp ? `, ${totals.disp} ad hoc booking${totals.disp === 1 ? '' : 's'} will be replaced` : ''}{totals.conf ? `, ${totals.conf} date${totals.conf === 1 ? '' : 's'} already taken` : ''}.</p>}
+            : <p>{badCount > 0 && <span className="font-semibold text-danger">{badCount} to fix later. </span>}<span className="font-semibold">{okCount} ready.</span> {totals.occ} reservations{totals.appr ? `, ${totals.appr} class${totals.appr === 1 ? '' : 'es'} needing approval` : ''}{totals.disp ? `, ${totals.disp} ad hoc booking${totals.disp === 1 ? '' : 's'} will be replaced` : ''}{totals.conf ? `, ${totals.conf} date${totals.conf === 1 ? '' : 's'} already taken` : ''}.</p>}
         </Card>
       )}
       {dirty && analysis && <p className="text-sm text-ink-soft">You changed something. Check the schedule again before confirming.</p>}
@@ -268,7 +255,8 @@ export function ScheduleImport({ onClose }: { onClose: () => void }) {
       )}
       <div className="space-y-2">
         <Button variant={canConfirm ? 'outline' : 'solid'} className="w-full" disabled={stage.isPending || !rows.length || !sem || facultyQ.isLoading || facultyQ.isError || linkedRows.some((r) => r.faculty_match === undefined)} onClick={check}>{stage.isPending ? 'Checking…' : 'Check schedule'}</Button>
-        <Button className="w-full" disabled={!canConfirm || confirm.isPending} onClick={finish}>{confirm.isPending ? 'Creating reservations…' : 'Confirm and create reservations'}</Button>
+        <Button className="w-full" disabled={!canConfirm || confirm.isPending} onClick={finish}>{confirm.isPending ? 'Creating reservations…' : badCount > 0 ? `Reserve ${okCount}, fix ${badCount} later` : 'Confirm and create reservations'}</Button>
+        {!canConfirm && rows.length > 0 && <p className="text-center text-xs text-ink-soft">{!importId || dirty ? 'Check the schedule first.' : okCount === 0 ? 'Fix at least one class to reserve.' : ''}</p>}
         <Button variant="ghost" className="w-full" onClick={startOver}>Start over</Button>
       </div>
     </div>

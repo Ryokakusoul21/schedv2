@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/form.tsx"
 type: "code"
-community: "Community 38"
+community: "Community 58"
 location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_38
+  - community/Community_58
 ---
 
 # Field()
@@ -25,6 +25,8 @@ tags:
 - [[ChangePassword.tsx]] - `imports` [EXTRACTED]
 - [[CreateUserForm()]] - `calls` [EXTRACTED]
 - [[DayTimetable()]] - `calls` [EXTRACTED]
+- [[Departments()]] - `calls` [EXTRACTED]
+- [[Departments.tsx]] - `imports` [EXTRACTED]
 - [[DirectTimes()]] - `calls` [EXTRACTED]
 - [[EntryDialog()]] - `calls` [EXTRACTED]
 - [[FloorDialog()]] - `calls` [EXTRACTED]
@@ -40,4 +42,4 @@ tags:
 - [[VenueEditor.tsx]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_38
+#graphify/code #graphify/EXTRACTED #community/Community_58

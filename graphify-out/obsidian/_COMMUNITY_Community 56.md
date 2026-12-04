@@ -1,38 +1,55 @@
 ---
 type: community
-members: 25
+members: 42
 ---
 
 # Community 56
 
-**Members:** 25 nodes
+**Members:** 42 nodes
 
 ## Members
-- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - document - docs/activity-log.md
-- [[DAY_COL]] - code - src/lib/importLayout.ts
-- [[FILL]] - code - src/lib/importLayout.ts
-- [[Grid]] - code - src/lib/pdfGrid.ts
-- [[Mark]] - code - src/lib/importLayout.ts
-- [[STROKE]] - code - src/lib/importLayout.ts
-- [[Sheet]] - code - src/lib/importLayout.ts
-- [[SheetBlock]] - code - src/lib/importLayout.ts
-- [[badge()]] - code - src/lib/importLayout.ts
-- [[check()_8]] - code - scripts/test-import-diff.mjs
-- [[check()_9]] - code - scripts/test-import-layout.mjs
-- [[clock()_2]] - code - src/lib/importLayout.ts
-- [[eq()_6]] - code - scripts/test-import-diff.mjs
-- [[esc()_1]] - code - src/lib/importLayout.ts
-- [[importLayout.ts]] - code - src/lib/importLayout.ts
-- [[min()_1]] - code - src/lib/importLayout.ts
-- [[near()]] - code - scripts/test-import-layout.mjs
-- [[pdfjs-dist]] - concept - package.json
-- [[pdfjs-dist@6.5.438]] - code - package.json
-- [[runs()]] - code - src/lib/importLayout.ts
-- [[sheetSvg()]] - code - src/lib/importLayout.ts
-- [[test-import-diff.mjs]] - code - scripts/test-import-diff.mjs
-- [[test-import-layout.mjs]] - code - scripts/test-import-layout.mjs
-- [[wrap()]] - code - src/lib/importLayout.ts
-- [[yAt()]] - code - src/lib/importLayout.ts
+- [[2026-11-27 Ã‚Â· Schedule import accuracy Stage 7 (automatic comparison)]] - document - docs/activity-log.md
+- [[CellMark]] - code - src/lib/importDiff.ts
+- [[DAY_6]] - code - src/lib/importDiff.ts
+- [[DAY_NUM_1]] - code - src/lib/importDiff.ts
+- [[DiffField]] - code - src/lib/importDiff.ts
+- [[DiffKind]] - code - src/lib/importDiff.ts
+- [[ImportReportPrint()]] - code - src/components/ImportReportPrint.tsx
+- [[Kind]] - code - src/components/ScheduleImport.tsx
+- [[RANK]] - code - src/lib/importDiff.ts
+- [[ReviewResult]] - code - src/components/ImportReview.tsx
+- [[Row_1]] - code - src/components/ScheduleImport.tsx
+- [[ScheduleImport.tsx]] - code - src/components/ScheduleImport.tsx
+- [[SectionDetails]] - code - src/components/ScheduleImport.tsx
+- [[ai()]] - code - src/components/ScheduleImport.tsx
+- [[at()_3]] - code - src/components/ScheduleImport.tsx
+- [[begin()]] - code - src/components/ScheduleImport.tsx
+- [[cellMarks()]] - code - src/lib/importDiff.ts
+- [[codeOf()_1]] - code - src/components/ScheduleImport.tsx
+- [[days()]] - code - src/lib/importDiff.ts
+- [[detailsFromRows()]] - code - src/components/ScheduleImport.tsx
+- [[diffImport()]] - code - src/lib/importDiff.ts
+- [[fromDraft()]] - code - src/components/ScheduleImport.tsx
+- [[import-report-harness.tsx]] - code - scripts/import-report-harness.tsx
+- [[import-review-harness.tsx]] - code - scripts/import-review-harness.tsx
+- [[importDiff.ts]] - code - src/lib/importDiff.ts
+- [[keyed()]] - code - src/components/ScheduleImport.tsx
+- [[looksScanned()]] - code - src/lib/pdfRead.ts
+- [[mount()]] - code - scripts/import-report-harness.tsx
+- [[mount()_1]] - code - scripts/import-review-harness.tsx
+- [[nameOf()]] - code - src/components/ScheduleImport.tsx
+- [[needsNoRoom()]] - code - src/lib/importMatch.ts
+- [[onFile()]] - code - src/components/ScheduleImport.tsx
+- [[pdfRead.ts]] - code - src/lib/pdfRead.ts
+- [[pdfjs-dist_1]] - code - pdfjs-dist
+- [[personWords()]] - code - src/lib/importDiff.ts
+- [[printApproved()]] - code - src/components/ScheduleImport.tsx
+- [[put()]] - code - src/lib/importDiff.ts
+- [[readSchedulePdf()]] - code - src/lib/pdfRead.ts
+- [[renderPageImages()]] - code - src/lib/pdfRead.ts
+- [[sectionKey()]] - code - src/components/ScheduleImport.tsx
+- [[span()]] - code - src/lib/importDiff.ts
+- [[squash()_2]] - code - src/lib/importDiff.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -42,24 +59,35 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 22 edges to [[_COMMUNITY_Community 7]]
-- 10 edges to [[_COMMUNITY_Community 12]]
-- 6 edges to [[_COMMUNITY_Community 22]]
-- 4 edges to [[_COMMUNITY_Community 72]]
-- 2 edges to [[_COMMUNITY_Community 55]]
-- 2 edges to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 1]]
-- 1 edge to [[_COMMUNITY_Community 11]]
-- 1 edge to [[_COMMUNITY_Community 24]]
-- 1 edge to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 5]]
-- 1 edge to [[_COMMUNITY_Community 61]]
-- 1 edge to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 87]]
+- 16 edges to [[_COMMUNITY_Community 36]]
+- 14 edges to [[_COMMUNITY_Community 28]]
+- 13 edges to [[_COMMUNITY_Community 18]]
+- 9 edges to [[_COMMUNITY_Community 12]]
+- 9 edges to [[_COMMUNITY_Community 22]]
+- 9 edges to [[_COMMUNITY_Community 95]]
+- 8 edges to [[_COMMUNITY_Community 11]]
+- 6 edges to [[_COMMUNITY_Community 7]]
+- 6 edges to [[_COMMUNITY_Community 58]]
+- 3 edges to [[_COMMUNITY_Community 137]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 3 edges to [[_COMMUNITY_Community 76]]
+- 3 edges to [[_COMMUNITY_Community 46]]
+- 3 edges to [[_COMMUNITY_Community 59]]
+- 2 edges to [[_COMMUNITY_Community 78]]
+- 2 edges to [[_COMMUNITY_Community 131]]
+- 2 edges to [[_COMMUNITY_Community 29]]
+- 2 edges to [[_COMMUNITY_Community 60]]
+- 2 edges to [[_COMMUNITY_Community 20]]
+- 2 edges to [[_COMMUNITY_Community 24]]
+- 2 edges to [[_COMMUNITY_Community 52]]
+- 2 edges to [[_COMMUNITY_Community 21]]
+- 1 edge to [[_COMMUNITY_Community 13]]
+- 1 edge to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 96]]
 
 ## Top bridge nodes
-- [[pdfjs-dist]] - degree 16, connects to 11 communities
-- [[test-import-diff.mjs]] - degree 15, connects to 5 communities
-- [[test-import-layout.mjs]] - degree 14, connects to 5 communities
-- [[importLayout.ts]] - degree 27, connects to 4 communities
-- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - degree 3, connects to 2 communities
+- [[ScheduleImport.tsx]] - degree 68, connects to 23 communities
+- [[import-review-harness.tsx]] - degree 11, connects to 7 communities
+- [[diffImport()]] - degree 16, connects to 6 communities
+- [[importDiff.ts]] - degree 24, connects to 5 communities
+- [[import-report-harness.tsx]] - degree 19, connects to 5 communities

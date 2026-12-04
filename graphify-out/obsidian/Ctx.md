@@ -1,17 +1,17 @@
 ---
-source_file: "src/lib/importCommand.ts"
+source_file: "src/components/RegistrarOperationsCopilot.tsx"
 type: "code"
-community: "Community 36"
+community: "Community 63"
 location: "L13"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_36
+  - community/Community_63
 ---
 
 # Ctx
 
 ## Connections
-- [[importCommand.ts]] - `contains` [EXTRACTED]
+- [[RegistrarOperationsCopilot.tsx]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_36
+#graphify/code #graphify/EXTRACTED #community/Community_63

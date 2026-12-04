@@ -13,6 +13,7 @@ tags:
 
 ## Connections
 - [[RoomTimeline.tsx]] - `imports` [EXTRACTED]
+- [[RoomToday.tsx]] - `imports` [EXTRACTED]
 - [[roomDay.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_2

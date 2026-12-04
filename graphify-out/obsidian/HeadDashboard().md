@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/HeadDashboard.tsx"
 type: "code"
-community: "Community 27"
-location: "L250"
+community: "Community 5"
+location: "L263"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_27
+  - community/Community_5
 ---
 
 # HeadDashboard()
@@ -16,12 +16,13 @@ tags:
 - [[DashboardFrame()]] - `calls` [EXTRACTED]
 - [[DeptActivity()]] - `calls` [EXTRACTED]
 - [[HeadDashboard.tsx]] - `contains` [EXTRACTED]
+- [[NextClassCard()]] - `calls` [EXTRACTED]
 - [[PendingApprovals()]] - `calls` [EXTRACTED]
 - [[RecentActivity()]] - `calls` [EXTRACTED]
 - [[Stats()]] - `calls` [EXTRACTED]
 - [[Utilization()]] - `calls` [EXTRACTED]
-- [[errMsg()]] - `calls` [EXTRACTED]
-- [[fmtDate()]] - `calls` [EXTRACTED]
+- [[errMsg()_1]] - `calls` [EXTRACTED]
+- [[fmtDate()_1]] - `calls` [EXTRACTED]
 - [[fmtTime()]] - `calls` [EXTRACTED]
 - [[relTime()]] - `calls` [EXTRACTED]
 - [[safeRange()]] - `calls` [EXTRACTED]
@@ -31,4 +32,4 @@ tags:
 - [[useHeadDash()]] - `calls` [EXTRACTED]
 - [[useProvisional()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_27
+#graphify/code #graphify/EXTRACTED #community/Community_5

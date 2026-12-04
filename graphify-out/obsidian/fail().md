@@ -1,21 +1,21 @@
 ---
 source_file: "api/_lib/passwordLinks.ts"
 type: "code"
-community: "Community 74"
+community: "Community 44"
 location: "L21"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_74
+  - community/Community_44
 ---
 
 # fail()
 
 ## Connections
-- [[dot-invalidateOld()_1]] - `calls` [EXTRACTED]
-- [[dot-recentCount()_1]] - `calls` [EXTRACTED]
-- [[dot-store()_1]] - `calls` [EXTRACTED]
+- [[dot-invalidateOld()]] - `calls` [EXTRACTED]
+- [[dot-recentCount()]] - `calls` [EXTRACTED]
+- [[dot-store()]] - `calls` [EXTRACTED]
 - [[lookupToken()]] - `calls` [EXTRACTED]
 - [[passwordLinks.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_74
+#graphify/code #graphify/EXTRACTED #community/Community_44

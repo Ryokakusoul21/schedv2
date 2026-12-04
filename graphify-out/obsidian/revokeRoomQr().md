@@ -1,12 +1,12 @@
 ---
 source_file: "src/hooks/useStaffData.ts"
 type: "code"
-community: "Community 90"
-location: "L124"
+community: "Community 53"
+location: "L162"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_90
+  - community/Community_53
 ---
 
 # revokeRoomQr()
@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[RoomExtras.tsx]] - `imports` [EXTRACTED]
 - [[revoke()]] - `calls` [EXTRACTED]
-- [[rpc()_4]] - `calls` [EXTRACTED]
+- [[rpc()_2]] - `calls` [EXTRACTED]
 - [[useStaffData.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_90
+#graphify/code #graphify/EXTRACTED #community/Community_53

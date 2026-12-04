@@ -14,7 +14,7 @@ tags:
 ## Connections
 - [[FileKind]] - `contains` [EXTRACTED]
 - [[ImportRoomsDialog.tsx]] - `imports_from` [EXTRACTED]
-- [[KIND_LABEL_1]] - `contains` [EXTRACTED]
+- [[KIND_LABEL]] - `contains` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports_from` [EXTRACTED]
 - [[Users.tsx]] - `imports_from` [EXTRACTED]
 - [[detectFile()]] - `contains` [EXTRACTED]

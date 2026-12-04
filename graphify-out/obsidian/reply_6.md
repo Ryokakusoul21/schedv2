@@ -1,8 +1,8 @@
 ---
-source_file: "supabase/functions/admin-create-user/index.ts"
+source_file: "supabase/functions/nlp-booking/index.ts"
 type: "code"
 community: "Community 17"
-location: "L11"
+location: "L12"
 tags:
   - graphify/code
   - graphify/EXTRACTED
@@ -12,6 +12,6 @@ tags:
 # reply
 
 ## Connections
-- [[admin-create-userindex.ts]] - `contains` [EXTRACTED]
+- [[nlp-bookingindex.ts]] - `contains` [EXTRACTED]
 
 #graphify/code #graphify/EXTRACTED #community/Community_17

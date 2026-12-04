@@ -1,16 +1,15 @@
 ---
 type: community
-members: 43
+members: 39
 ---
 
 # Community 1
 
-**Members:** 43 nodes
+**Members:** 39 nodes
 
 ## Members
 - [[Action_1]] - code - src/lib/importQuestions.ts
 - [[Part]] - code - src/lib/importQuestions.ts
-- [[Question]] - code - src/lib/importQuestions.ts
 - [[a1]] - code - scripts/test-import-same.mjs
 - [[a2]] - code - scripts/test-import-same.mjs
 - [[b()]] - code - src/lib/importQuestions.ts
@@ -20,7 +19,6 @@ members: 43
 - [[classes]] - code - scripts/test-import-same.mjs
 - [[clock()]] - code - src/lib/importQuestions.ts
 - [[eq()]] - code - scripts/test-import-questions.mjs
-- [[finish()]] - code - src/components/ImportReview.tsx
 - [[groupQuestion()]] - code - src/lib/importQuestions.ts
 - [[h1]] - code - scripts/test-import-same.mjs
 - [[h2]] - code - scripts/test-import-same.mjs
@@ -49,8 +47,6 @@ members: 43
 - [[test-import-same.mjs]] - code - scripts/test-import-same.mjs
 - [[text()]] - code - scripts/test-import-questions.mjs
 - [[text()_1]] - code - scripts/test-import-same.mjs
-- [[toRows()]] - code - src/components/ImportReview.tsx
-- [[where()]] - code - src/lib/importReport.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -60,19 +56,16 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 8 edges to [[_COMMUNITY_Community 7]]
-- 6 edges to [[_COMMUNITY_Community 11]]
-- 5 edges to [[_COMMUNITY_Community 31]]
-- 5 edges to [[_COMMUNITY_Community 36]]
-- 4 edges to [[_COMMUNITY_Community 72]]
-- 4 edges to [[_COMMUNITY_Community 12]]
+- 17 edges to [[_COMMUNITY_Community 36]]
+- 5 edges to [[_COMMUNITY_Community 12]]
+- 4 edges to [[_COMMUNITY_Community 18]]
 - 3 edges to [[_COMMUNITY_Community 22]]
+- 2 edges to [[_COMMUNITY_Community 11]]
 - 2 edges to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 56]]
 
 ## Top bridge nodes
-- [[importQuestions.ts]] - degree 23, connects to 6 communities
-- [[test-import-questions.mjs]] - degree 21, connects to 6 communities
-- [[test-import-same.mjs]] - degree 22, connects to 4 communities
+- [[test-import-questions.mjs]] - degree 21, connects to 5 communities
+- [[importQuestions.ts]] - degree 23, connects to 4 communities
+- [[test-import-same.mjs]] - degree 22, connects to 3 communities
 - [[questionFor()]] - degree 12, connects to 2 communities
-- [[where()]] - degree 9, connects to 2 communities
+- [[placeOf()]] - degree 7, connects to 2 communities

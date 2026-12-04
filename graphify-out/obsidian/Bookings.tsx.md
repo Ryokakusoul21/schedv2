@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Bookings.tsx"
 type: "code"
-community: "Community 45"
+community: "Community 60"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_45
+  - community/Community_60
 ---
 
 # Bookings.tsx
@@ -29,7 +29,7 @@ tags:
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[VenueReservations()]] - `imports` [EXTRACTED]
 - [[VenueReservations.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[finalResult()]] - `imports` [EXTRACTED]
 - [[fmtRange()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
@@ -38,7 +38,7 @@ tags:
 - [[parseRange()]] - `imports` [EXTRACTED]
 - [[react]] - `imports_from` [EXTRACTED]
 - [[react-router-dom]] - `imports_from` [EXTRACTED]
-- [[tone_2]] - `contains` [EXTRACTED]
+- [[tone_3]] - `contains` [EXTRACTED]
 - [[ui.tsx]] - `imports_from` [EXTRACTED]
 - [[useBooking.ts]] - `imports_from` [EXTRACTED]
 - [[useCancelBooking()]] - `imports` [EXTRACTED]
@@ -50,4 +50,4 @@ tags:
 - [[useMyWaitlist()]] - `imports` [EXTRACTED]
 - [[usePhotos.ts]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_45
+#graphify/code #graphify/EXTRACTED #community/Community_60

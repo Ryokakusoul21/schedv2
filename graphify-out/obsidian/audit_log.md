@@ -15,6 +15,8 @@ tags:
 - [[0001_core.sql]] - `contains` [EXTRACTED]
 - [[account_analytics()]] - `reads_from` [EXTRACTED]
 - [[account_analytics()_1]] - `reads_from` [EXTRACTED]
+- [[account_analytics()_2]] - `reads_from` [EXTRACTED]
+- [[account_analytics()_3]] - `reads_from` [EXTRACTED]
 - [[admin_dashboard()]] - `reads_from` [EXTRACTED]
 - [[audit()]] - `writes_to` [EXTRACTED]
 

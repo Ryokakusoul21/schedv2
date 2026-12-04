@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Notifications.tsx"
 type: "code"
-community: "Community 83"
+community: "Community 24"
 location: "L1"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_83
+  - community/Community_24
 ---
 
 # Notifications.tsx
@@ -30,7 +30,7 @@ tags:
 - [[Skeleton()]] - `imports` [EXTRACTED]
 - [[action()]] - `imports` [EXTRACTED]
 - [[auth.tsx]] - `imports_from` [EXTRACTED]
-- [[cx()]] - `imports` [EXTRACTED]
+- [[cx()_1]] - `imports` [EXTRACTED]
 - [[disablePush()]] - `imports` [EXTRACTED]
 - [[enablePush()]] - `imports` [EXTRACTED]
 - [[form.tsx]] - `imports_from` [EXTRACTED]
@@ -49,4 +49,4 @@ tags:
 - [[useView()]] - `imports` [EXTRACTED]
 - [[view.tsx]] - `imports_from` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_83
+#graphify/code #graphify/EXTRACTED #community/Community_24

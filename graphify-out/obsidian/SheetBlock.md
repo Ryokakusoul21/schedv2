@@ -1,12 +1,12 @@
 ---
 source_file: "src/lib/importLayout.ts"
 type: "code"
-community: "Community 56"
+community: "Community 28"
 location: "L6"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_56
+  - community/Community_28
 ---
 
 # SheetBlock
@@ -14,4 +14,4 @@ tags:
 ## Connections
 - [[importLayout.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_56
+#graphify/code #graphify/EXTRACTED #community/Community_28

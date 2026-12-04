@@ -1,17 +1,17 @@
 ---
-source_file: "supabase/functions/purge-photos/index.ts"
+source_file: "supabase/functions/registrar-operations-copilot/index.ts"
 type: "code"
-community: "Community 92"
-location: "L6"
+community: "Community 42"
+location: "L7"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_92
+  - community/Community_42
 ---
 
 # env()
 
 ## Connections
-- [[purge-photosindex.ts]] - `contains` [EXTRACTED]
+- [[registrar-operations-copilotindex.ts]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_92
+#graphify/code #graphify/EXTRACTED #community/Community_42

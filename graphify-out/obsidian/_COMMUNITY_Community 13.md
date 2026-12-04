@@ -1,56 +1,85 @@
 ---
 type: community
-members: 43
+members: 72
 ---
 
 # Community 13
 
-**Members:** 43 nodes
+**Members:** 72 nodes
 
 ## Members
-- [[dot-constructor()]] - code - supabase/functions/_shared/ai.ts
-- [[dot-constructor()_1]] - code - supabase/functions/_shared/ai.ts
-- [[AiClient]] - code - supabase/functions/_shared/ai.ts
-- [[AiConfig]] - code - supabase/functions/_shared/ai.ts
-- [[AiFailure]] - code - supabase/functions/_shared/ai.ts
-- [[AiKind]] - code - supabase/functions/_shared/ai.ts
-- [[AiUnavailable]] - code - supabase/functions/_shared/ai.ts
-- [[Block]] - code - supabase/functions/_shared/ai.ts
-- [[ContentBlock]] - code - supabase/functions/_shared/ai.ts
-- [[HttpError]] - code - supabase/functions/_shared/ai.ts
-- [[MAX_SCHEDULE_BYTES]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[ParsedSchedule]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[SCHEDULE_SYSTEM]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[ai.ts]] - code - supabase/functions/_shared/ai.ts
-- [[aiConfig()]] - code - supabase/functions/_shared/ai.ts
-- [[analytics-summaryindex.ts]] - code - supabase/functions/analytics-summary/index.ts
-- [[askStructured()]] - code - supabase/functions/_shared/ai.ts
-- [[cfg]] - code - scripts/test-live-schedule.mjs
-- [[classify()]] - code - supabase/functions/_shared/ai.ts
-- [[client]] - code - scripts/test-live-schedule.mjs
-- [[cors]] - code - supabase/functions/analytics-summary/index.ts
-- [[cors_1]] - code - supabase/functions/import-chat/index.ts
-- [[cors_2]] - code - supabase/functions/parse-schedule/index.ts
-- [[create()]] - code - supabase/functions/_shared/ai.ts
-- [[create()_1]] - code - supabase/functions/_shared/ai.ts
-- [[day_1]] - code - supabase/functions/analytics-summary/index.ts
-- [[env()]] - code - supabase/functions/analytics-summary/index.ts
-- [[env()_1]] - code - supabase/functions/import-chat/index.ts
-- [[env()_2]] - code - supabase/functions/parse-schedule/index.ts
-- [[file()]] - code - scripts/test-import-browser.mjs
-- [[import-chatindex.ts]] - code - supabase/functions/import-chat/index.ts
-- [[input]] - code - supabase/functions/analytics-summary/index.ts
-- [[makeClient()]] - code - supabase/functions/_shared/ai.ts
-- [[parse-scheduleindex.ts]] - code - supabase/functions/parse-schedule/index.ts
-- [[ref_node_timers]] - concept
-- [[reply_2]] - code - supabase/functions/analytics-summary/index.ts
-- [[reply_3]] - code - supabase/functions/import-chat/index.ts
-- [[reply_4]] - code - supabase/functions/parse-schedule/index.ts
-- [[rooms_2]] - code - scripts/test-live-schedule.mjs
-- [[s()]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[sniffScheduleFile()]] - code - supabase/functions/_shared/schedule-ai.ts
-- [[test-live-schedule.mjs]] - code - scripts/test-live-schedule.mjs
-- [[toPart()]] - code - supabase/functions/_shared/ai.ts
+- [[Account()]] - code - src/pages/Account.tsx
+- [[Account.tsx]] - code - src/pages/Account.tsx
+- [[AccountActions()]] - code - src/components/AppShell.tsx
+- [[AccountTab()]] - code - src/pages/Account.tsx
+- [[Action]] - code - src/components/DashboardFrame.tsx
+- [[AdminDashboard.tsx]] - code - src/pages/AdminDashboard.tsx
+- [[AppShell()]] - code - src/components/AppShell.tsx
+- [[AppShell.tsx]] - code - src/components/AppShell.tsx
+- [[Appearance()]] - code - src/pages/Account.tsx
+- [[ApprovalsBadge()]] - code - src/components/AppShell.tsx
+- [[Avatar()]] - code - src/components/AvatarEditor.tsx
+- [[AvatarEditor.tsx]] - code - src/components/AvatarEditor.tsx
+- [[CameraDialog()]] - code - src/components/AvatarEditor.tsx
+- [[Ctx_2]] - code - src/lib/view.tsx
+- [[DashboardFrame.tsx]] - code - src/components/DashboardFrame.tsx
+- [[LEGACY]] - code - src/pages/Account.tsx
+- [[MoreSheet()]] - code - src/components/AppShell.tsx
+- [[NameRow()]] - code - src/pages/Account.tsx
+- [[NavItem]] - code - src/components/AppShell.tsx
+- [[PALETTES]] - code - src/lib/theme.ts
+- [[PROFILE_LINKS]] - code - src/components/AppShell.tsx
+- [[Palette]] - code - src/lib/theme.ts
+- [[PhotoMenu()]] - code - src/components/AvatarEditor.tsx
+- [[ProfileCard()]] - code - src/pages/Account.tsx
+- [[ProfileLinks()]] - code - src/components/AppShell.tsx
+- [[ProfileMenuBody()]] - code - src/components/AppShell.tsx
+- [[Section()]] - code - src/pages/Account.tsx
+- [[TABS]] - code - src/pages/Account.tsx
+- [[Tab]] - code - src/pages/Account.tsx
+- [[ThemePref]] - code - src/lib/theme.ts
+- [[ThemeToggle()]] - code - src/components/AppShell.tsx
+- [[View]] - code - src/lib/view.tsx
+- [[ViewProvider()]] - code - src/lib/view.tsx
+- [[ViewState]] - code - src/lib/view.tsx
+- [[ViewSwitcher()]] - code - src/components/AppShell.tsx
+- [[WorkspaceSearch()]] - code - src/components/AppShell.tsx
+- [[actionText]] - code - src/pages/AdminDashboard.tsx
+- [[apply()]] - code - src/lib/theme.ts
+- [[capture()]] - code - src/components/AvatarEditor.tsx
+- [[choose()]] - code - src/lib/theme.ts
+- [[choose()_1]] - code - src/lib/theme.ts
+- [[done()]] - code - src/lib/avatar.ts
+- [[go()_1]] - code - src/pages/Account.tsx
+- [[initials()]] - code - src/components/AvatarEditor.tsx
+- [[item()]] - code - src/components/AppShell.tsx
+- [[lastSignIn()]] - code - src/pages/Account.tsx
+- [[link()]] - code - src/components/AppShell.tsx
+- [[media()]] - code - src/lib/theme.ts
+- [[navFor()]] - code - src/components/AppShell.tsx
+- [[pick()_2]] - code - src/components/AvatarEditor.tsx
+- [[react-router-dom]] - concept - package.json
+- [[read()]] - code - src/lib/theme.ts
+- [[read()_1]] - code - src/lib/view.tsx
+- [[readCollapsed()]] - code - src/components/AppShell.tsx
+- [[readPalette()]] - code - src/lib/theme.ts
+- [[roleLabel]] - code - src/pages/AdminDashboard.tsx
+- [[setView()]] - code - src/lib/view.tsx
+- [[submit()_2]] - code - src/pages/Account.tsx
+- [[sz]] - code - src/components/AppShell.tsx
+- [[theme.ts]] - code - src/lib/theme.ts
+- [[toggleCollapsed()]] - code - src/components/AppShell.tsx
+- [[use()]] - code - src/components/AvatarEditor.tsx
+- [[useAuth()]] - code - src/lib/auth.tsx
+- [[useAuthUser()]] - code - src/pages/Account.tsx
+- [[useAvatarActions()]] - code - src/lib/avatar.ts
+- [[useAvatarUrl()]] - code - src/lib/avatar.ts
+- [[usePalette()]] - code - src/lib/theme.ts
+- [[useTheme()]] - code - src/lib/theme.ts
+- [[useView()]] - code - src/lib/view.tsx
+- [[view.tsx]] - code - src/lib/view.tsx
+- [[viewLabel]] - code - src/lib/view.tsx
+- [[write()]] - code - src/lib/view.tsx
 
 ## Live Query (requires Dataview plugin)
 
@@ -60,23 +89,39 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 15 edges to [[_COMMUNITY_Community 14]]
-- 14 edges to [[_COMMUNITY_Community 17]]
-- 10 edges to [[_COMMUNITY_Community 6]]
-- 8 edges to [[_COMMUNITY_Community 41]]
-- 7 edges to [[_COMMUNITY_Community 131]]
-- 6 edges to [[_COMMUNITY_Community 30]]
-- 3 edges to [[_COMMUNITY_Community 52]]
-- 3 edges to [[_COMMUNITY_Community 92]]
-- 2 edges to [[_COMMUNITY_Community 23]]
-- 2 edges to [[_COMMUNITY_Community 67]]
-- 1 edge to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 40]]
-- 1 edge to [[_COMMUNITY_Community 38]]
+- 36 edges to [[_COMMUNITY_Community 24]]
+- 28 edges to [[_COMMUNITY_Community 58]]
+- 19 edges to [[_COMMUNITY_Community 21]]
+- 17 edges to [[_COMMUNITY_Community 60]]
+- 10 edges to [[_COMMUNITY_Community 19]]
+- 9 edges to [[_COMMUNITY_Community 76]]
+- 8 edges to [[_COMMUNITY_Community 121]]
+- 8 edges to [[_COMMUNITY_Community 5]]
+- 7 edges to [[_COMMUNITY_Community 78]]
+- 5 edges to [[_COMMUNITY_Community 135]]
+- 5 edges to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 48]]
+- 4 edges to [[_COMMUNITY_Community 4]]
+- 3 edges to [[_COMMUNITY_Community 10]]
+- 3 edges to [[_COMMUNITY_Community 63]]
+- 3 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 38]]
+- 1 edge to [[_COMMUNITY_Community 11]]
+- 1 edge to [[_COMMUNITY_Community 95]]
+- 1 edge to [[_COMMUNITY_Community 36]]
+- 1 edge to [[_COMMUNITY_Community 56]]
+- 1 edge to [[_COMMUNITY_Community 53]]
+- 1 edge to [[_COMMUNITY_Community 127]]
+- 1 edge to [[_COMMUNITY_Community 59]]
+- 1 edge to [[_COMMUNITY_Community 35]]
+- 1 edge to [[_COMMUNITY_Community 66]]
+- 1 edge to [[_COMMUNITY_Community 52]]
+- 1 edge to [[_COMMUNITY_Community 49]]
+- 1 edge to [[_COMMUNITY_Community 61]]
 
 ## Top bridge nodes
-- [[ai.ts]] - degree 30, connects to 8 communities
-- [[askStructured()]] - degree 13, connects to 5 communities
-- [[makeClient()]] - degree 13, connects to 5 communities
-- [[import-chatindex.ts]] - degree 17, connects to 4 communities
-- [[AiConfig]] - degree 10, connects to 4 communities
+- [[react-router-dom]] - degree 32, connects to 20 communities
+- [[useAuth()]] - degree 44, connects to 12 communities
+- [[AppShell.tsx]] - degree 46, connects to 9 communities
+- [[useView()]] - degree 24, connects to 9 communities
+- [[AppShell()]] - degree 24, connects to 7 communities

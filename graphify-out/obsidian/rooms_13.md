@@ -1,17 +1,17 @@
 ---
-source_file: "scripts/test-import-review-browser.mjs"
+source_file: "scripts/test-live-schedule.mjs"
 type: "code"
-community: "Community 79"
-location: "L8"
+community: "Community 90"
+location: "L11"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_79
+  - community/Community_90
 ---
 
 # rooms
 
 ## Connections
-- [[test-import-review-browser.mjs]] - `contains` [EXTRACTED]
+- [[test-live-schedule.mjs]] - `contains` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_79
+#graphify/code #graphify/EXTRACTED #community/Community_90

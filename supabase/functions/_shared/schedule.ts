@@ -5,12 +5,19 @@ export interface RoomRef { id: string; name: string; code: string; short_code: s
 
 export interface PreviewRow {
   subject: string
+  course_code?: string
+  units?: number | null
   day: number | null          // 0 = Sunday ... 6 = Saturday
   start: string               // 'HH:MM' or '' when unreadable
   end: string
   room_id: string | null
   room_text: string
+  no_room?: boolean           // on-the-job training or thesis: saved in the timetable, no room held
   section: string
+  program?: string
+  year?: string
+  adviser?: string
+  student_count?: number | null
   instructor?: string | null
   faculty_id?: string | null
   faculty_match?: 'matched' | 'ambiguous' | 'unmatched' | 'missing'
@@ -143,7 +150,9 @@ export function parseCsv(text: string): string[][] {
 }
 
 const HEADERS: Record<string, string[]> = {
-  subject: ['subject', 'course', 'coursecode', 'class', 'title', 'description', 'name', 'coursetitle'],
+  subject: ['subject', 'course', 'class', 'title', 'description', 'name', 'coursetitle'],
+  course_code: ['coursecode', 'subjectcode', 'subjcode'],
+  units: ['units', 'unit', 'credits'],
   day: ['day', 'days'],
   start: ['start', 'starttime', 'from', 'timestart', 'timein'],
   end: ['end', 'endtime', 'to', 'until', 'timeend', 'timeout'],
@@ -194,9 +203,9 @@ export function rowsFromTable(table: string[][], rooms: RoomRef[]): { rows: Prev
     const days = dayText ? parseDays(dayText) : null
     if (!days) {
       problems.push(dayText ? `Could not read the day "${dayText}"` : 'Day is missing')
-      rows.push({ subject, day: null, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems })
+      rows.push({ subject, course_code: get(r, 'course_code'), units: Number(get(r, 'units')) || null, day: null, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems })
     } else {
-      for (const d of days) rows.push({ subject, day: d, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems: [...problems] })
+      for (const d of days) rows.push({ subject, course_code: get(r, 'course_code'), units: Number(get(r, 'units')) || null, day: d, start, end, room_id: roomId, room_text: roomText, section: get(r, 'section'), instructor: get(r, 'instructor') || null, confidence: 'high', problems: [...problems] })
     }
   }
   return { rows, skipped }

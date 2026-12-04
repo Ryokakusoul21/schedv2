@@ -1,18 +1,18 @@
 ---
 source_file: "src/lib/importLayout.ts"
 type: "code"
-community: "Community 7"
+community: "Community 28"
 location: "L31"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_7
+  - community/Community_28
 ---
 
 # layoutSheet()
 
 ## Connections
-- [[2026-11-27 · Schedule import accuracy Stage 6 (redraw in the original layout)]] - `references` [INFERRED]
+- [[2026-11-27 Ã‚Â· Schedule import accuracy Stage 6 (redraw in the original layout)]] - `references` [INFERRED]
 - [[ImportReview()]] - `calls` [EXTRACTED]
 - [[ImportReview.tsx]] - `imports` [EXTRACTED]
 - [[ScheduleImport.tsx]] - `imports` [EXTRACTED]
@@ -25,4 +25,4 @@ tags:
 - [[test-import-layout.mjs]] - `imports` [EXTRACTED]
 - [[yAt()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_7
+#graphify/code #graphify/EXTRACTED #community/Community_28

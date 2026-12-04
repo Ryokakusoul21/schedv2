@@ -1,12 +1,12 @@
 ---
 source_file: "src/components/PrintSheet.tsx"
 type: "code"
-community: "Community 37"
+community: "Community 18"
 location: "L15"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_37
+  - community/Community_18
 ---
 
 # PrintSheet()
@@ -19,6 +19,8 @@ tags:
 - [[ImportReportPrint()]] - `calls` [EXTRACTED]
 - [[ImportReportPrint.tsx]] - `imports` [EXTRACTED]
 - [[PrintSheet.tsx]] - `contains` [EXTRACTED]
-- [[fmtDate()_1]] - `calls` [EXTRACTED]
+- [[Schedule()]] - `calls` [EXTRACTED]
+- [[Schedule.tsx]] - `imports` [EXTRACTED]
+- [[fmtDate()]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_37
+#graphify/code #graphify/EXTRACTED #community/Community_18

@@ -1,22 +1,27 @@
 ---
 type: community
-members: 9
+members: 14
 ---
 
 # Community 131
 
-**Members:** 9 nodes
+**Members:** 14 nodes
 
 ## Members
-- [[ChatContext]] - code - supabase/functions/_shared/import-chat.ts
-- [[MAX_CHAT_TEXT]] - code - supabase/functions/_shared/import-chat.ts
-- [[chatSystem()]] - code - supabase/functions/_shared/import-chat.ts
-- [[cleanText()]] - code - supabase/functions/_shared/ai.ts
-- [[import-chat.ts]] - code - supabase/functions/_shared/import-chat.ts
-- [[readChatBody()]] - code - supabase/functions/_shared/import-chat.ts
-- [[strs()]] - code - supabase/functions/_shared/import-chat.ts
-- [[zod_6]] - concept - package.json
-- [[zod@4.6.7]] - code - package.json
+- [[DAYS_2]] - code - src/components/SectionSchedulePrint.tsx
+- [[DAY_INDEX]] - code - src/components/SectionSchedulePrint.tsx
+- [[DepartmentScheduleImport]] - code - src/hooks/useSchedule.ts
+- [[HeldImport]] - code - src/hooks/useSchedule.ts
+- [[Page()]] - code - src/components/SectionSchedulePrint.tsx
+- [[PreviewRow]] - code - supabase/functions/_shared/schedule.ts
+- [[SectionSchedule]] - code - src/lib/sectionSchedule.ts
+- [[SectionSchedulePrint()]] - code - src/components/SectionSchedulePrint.tsx
+- [[SectionSchedulePrint.tsx]] - code - src/components/SectionSchedulePrint.tsx
+- [[clockLabel()]] - code - src/components/SectionSchedulePrint.tsx
+- [[dayName()]] - code - src/components/SectionSchedulePrint.tsx
+- [[groupSectionSchedules()]] - code - src/lib/sectionSchedule.ts
+- [[minute()]] - code - src/components/SectionSchedulePrint.tsx
+- [[sectionSchedule.ts]] - code - src/lib/sectionSchedule.ts
 
 ## Live Query (requires Dataview plugin)
 
@@ -26,23 +31,20 @@ SORT file.name ASC
 ```
 
 ## Connections to other communities
-- 7 edges to [[_COMMUNITY_Community 13]]
-- 4 edges to [[_COMMUNITY_Community 23]]
-- 3 edges to [[_COMMUNITY_Community 14]]
-- 3 edges to [[_COMMUNITY_Community 6]]
-- 3 edges to [[_COMMUNITY_Community 12]]
-- 2 edges to [[_COMMUNITY_Community 7]]
-- 1 edge to [[_COMMUNITY_Community 46]]
-- 1 edge to [[_COMMUNITY_Community 61]]
+- 7 edges to [[_COMMUNITY_Community 96]]
+- 4 edges to [[_COMMUNITY_Community 7]]
+- 4 edges to [[_COMMUNITY_Community 33]]
+- 2 edges to [[_COMMUNITY_Community 56]]
+- 2 edges to [[_COMMUNITY_Community 6]]
+- 1 edge to [[_COMMUNITY_Community 137]]
 - 1 edge to [[_COMMUNITY_Community 36]]
-- 1 edge to [[_COMMUNITY_Community 91]]
-- 1 edge to [[_COMMUNITY_Community 52]]
-- 1 edge to [[_COMMUNITY_Community 43]]
-- 1 edge to [[_COMMUNITY_Community 3]]
+- 1 edge to [[_COMMUNITY_Community 22]]
+- 1 edge to [[_COMMUNITY_Community 90]]
+- 1 edge to [[_COMMUNITY_Community 18]]
 
 ## Top bridge nodes
-- [[zod_6]] - degree 11, connects to 8 communities
-- [[import-chat.ts]] - degree 13, connects to 5 communities
-- [[cleanText()]] - degree 11, connects to 4 communities
-- [[readChatBody()]] - degree 5, connects to 2 communities
-- [[chatSystem()]] - degree 3, connects to 2 communities
+- [[PreviewRow]] - degree 11, connects to 7 communities
+- [[SectionSchedulePrint.tsx]] - degree 13, connects to 3 communities
+- [[sectionSchedule.ts]] - degree 8, connects to 3 communities
+- [[HeldImport]] - degree 4, connects to 3 communities
+- [[Page()]] - degree 5, connects to 1 community

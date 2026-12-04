@@ -1,12 +1,12 @@
 ---
 source_file: "src/pages/Book.tsx"
 type: "code"
-community: "Community 86"
+community: "Community 48"
 location: "L147"
 tags:
   - graphify/code
   - graphify/EXTRACTED
-  - community/Community_86
+  - community/Community_48
 ---
 
 # pickFreeRoom()
@@ -15,6 +15,6 @@ tags:
 - [[Book()]] - `contains` [EXTRACTED]
 - [[manilaDate()]] - `calls` [EXTRACTED]
 - [[manilaTime()]] - `calls` [EXTRACTED]
-- [[toIso()_1]] - `calls` [EXTRACTED]
+- [[toIso()_2]] - `calls` [EXTRACTED]
 
-#graphify/code #graphify/EXTRACTED #community/Community_86
+#graphify/code #graphify/EXTRACTED #community/Community_48

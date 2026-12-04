@@ -8,14 +8,14 @@ members: 9
 **Members:** 9 nodes
 
 ## Members
-- [[buildings_4]] - code - scripts/test-timetable-browser.mjs
+- [[buildings_3]] - code - scripts/test-timetable-browser.mjs
 - [[checkWidth()]] - code - scripts/test-timetable-browser.mjs
 - [[errors_3]] - code - scripts/test-timetable-browser.mjs
-- [[floors_3]] - code - scripts/test-timetable-browser.mjs
+- [[floors_1]] - code - scripts/test-timetable-browser.mjs
 - [[home()_1]] - code - scripts/test-timetable-browser.mjs
 - [[main_2]] - code - scripts/test-timetable-browser.mjs
 - [[room()_3]] - code - scripts/test-timetable-browser.mjs
-- [[rooms_14]] - code - scripts/test-timetable-browser.mjs
+- [[rooms_11]] - code - scripts/test-timetable-browser.mjs
 - [[test-timetable-browser.mjs]] - code - scripts/test-timetable-browser.mjs
 
 ## Live Query (requires Dataview plugin)
